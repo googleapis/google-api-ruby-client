@@ -533,4 +533,267 @@ RSpec.describe Google::Apis::Core::StorageUploadCommand do
     end
   end
 
+  describe 'upload URL scheme validation' do
+    let(:file) { StringIO.new(+'Hello world') }
+    let(:start_url) { 'https://www.googleapis.com/zoo/animals?uploadType=resumable' }
+
+    it 'should not expose verify_upload_url_scheme as a public method' do
+      expect(described_class.public_instance_methods(true)).not_to include(:verify_upload_url_scheme)
+    end
+
+    context 'when https start returns an http Location' do
+      let(:downgraded_url) { 'http://upload.example.com/session' }
+
+      before(:example) do
+        stub_request(:post, start_url)
+          .to_return(headers: { 'Location' => downgraded_url }, body: '')
+        stub_request(:put, downgraded_url)
+          .to_return(body: 'OK')
+      end
+
+      it 'should raise ClientError without retrying or sending a PUT to the http URL' do
+        expect(command.options.retries).to be > 0
+        expect { command.execute(client) }
+          .to raise_error(Google::Apis::ClientError, 'Upload URL must be a valid https URL')
+        expect(a_request(:post, start_url)).to have_been_made.once
+        expect(a_request(:put, downgraded_url)).not_to have_been_made
+      end
+    end
+
+    context 'when https initiation omits Location' do
+      before(:example) do
+        stub_request(:post, start_url).to_return(body: '')
+      end
+
+      it 'should raise ClientError without retrying or making a follow-up PUT' do
+        expect(command.options.retries).to be > 0
+        expect { command.execute(client) }
+          .to raise_error(Google::Apis::ClientError, 'Upload URL must be a valid https URL')
+        expect(a_request(:post, start_url)).to have_been_made.once
+        expect(a_request(:any, /.*/)).to have_been_made.once
+      end
+
+      it 'should raise ClientError in send_upload_command when upload_url is nil' do
+        command.prepare!
+        command.instance_variable_set(:@upload_chunk_size, 0)
+        expect { command.send_upload_command(client) }
+          .to raise_error(Google::Apis::ClientError, 'Upload URL must be a valid https URL')
+        expect(a_request(:any, /.*/)).not_to have_been_made
+      end
+    end
+
+    context 'when multi-chunk 308 response returns an http Location' do
+      let(:file) { StringIO.new(+'Hello world' * 2) }
+      let(:session_url) { 'https://www.googleapis.com/upload/session-1' }
+      let(:downgraded_url) { 'http://upload.example.com/session-2' }
+
+      before(:example) do
+        stub_request(:post, start_url)
+          .to_return(headers: { 'Location' => session_url }, body: '')
+        stub_request(:put, session_url)
+          .with(headers: { 'Content-Range' => 'bytes 0-10/22' })
+          .to_return(status: [308, 'Resume Incomplete'], headers: { 'Location' => downgraded_url })
+        stub_request(:put, session_url)
+          .with(headers: { 'Content-Range' => 'bytes 11-21/22' })
+          .to_return(body: 'OK')
+        stub_request(:put, downgraded_url)
+          .to_return(body: 'OK')
+      end
+
+      it 'should raise ClientError and send no subsequent PUT requests' do
+        command.options.upload_chunk_size = 11
+        expect { command.execute(client) }
+          .to raise_error(Google::Apis::ClientError, 'Upload URL must be a valid https URL')
+        expect(a_request(:put, session_url)).to have_been_made.once
+        expect(a_request(:put, downgraded_url)).not_to have_been_made
+      end
+    end
+
+    context 'when start returns retriable 500 with an http Location' do
+      let(:downgraded_url) { 'http://upload.example.com/session-bad' }
+      let(:retry_session_url) { 'https://www.googleapis.com/upload/session-ok' }
+
+      before(:example) do
+        command.options.base_interval = 0
+        command.options.max_interval = 0
+        stub_request(:post, start_url)
+          .to_return(status: [500, 'Server error'], headers: { 'Location' => downgraded_url })
+          .to_return(headers: { 'Location' => retry_session_url }, body: '')
+        stub_request(:put, downgraded_url).to_return(body: 'WRONG')
+        stub_request(:put, retry_session_url).to_return(body: 'OK')
+      end
+
+      it 'should raise ServerError rather than masking 500 as ClientError' do
+        command.options.retries = 0
+        expect { command.execute(client) }.to raise_error(Google::Apis::ServerError)
+        expect(a_request(:put, downgraded_url)).not_to have_been_made
+      end
+
+      it 'should retry start cleanly and complete over https' do
+        command.options.retries = 1
+        expect(command.execute(client)).to eq('OK')
+        expect(a_request(:post, start_url)).to have_been_made.twice
+        expect(a_request(:put, downgraded_url)).not_to have_been_made
+        expect(a_request(:put, retry_session_url).with(body: 'Hello world')).to have_been_made.once
+      end
+    end
+
+    context 'when https start returns an invalid or non-https Location' do
+      [
+        'HTTP://upload.example.com/session',
+        'https:/no-host',
+        'https:opaque',
+        'ftp://upload.example.com/session',
+        'file:///etc/passwd',
+        'javascript:alert(1)',
+        '//other.host/upload',
+        '/relative/path',
+        '',
+        'https://bad host/upload',
+        'https://upload.example.com/bad path',
+        'https://[invalid/u',
+        'https://good.com\\@evil.com/u',
+        'https://user@/',
+        'https://:443/u',
+        'https:///evil.example',
+        'https:\\\\evil.example/u',
+        ' http://evil.example/u'
+      ].each do |invalid_url|
+        it "should reject #{invalid_url.inspect} with ClientError" do
+          stub_request(:post, start_url)
+            .to_return(headers: { 'Location' => invalid_url }, body: '')
+          expect { command.execute(client) }
+            .to raise_error(Google::Apis::ClientError, 'Upload URL must be a valid https URL')
+          expect(a_request(:post, start_url)).to have_been_made.once
+        end
+      end
+
+      it 'should reject an explicit [nil] Location header array' do
+        command.prepare!
+        expect { command.process_response(200, { 'Location' => [nil] }, '') }
+          .to raise_error(Google::Apis::ClientError, 'Upload URL must be a valid https URL')
+      end
+
+      [
+        ' http://evil.example/u',
+        ' https://upload.example.com/session',
+        'https://upload.example.com/session ',
+        "https://upload.example.com/session\r\nX-Injected: 1",
+        "https://upload.example.com/session?a=1\r\nb=2",
+        "https://evil.com\u0000/upload"
+      ].each do |raw_invalid_url|
+        it "should reject malformed #{raw_invalid_url.inspect} in process_response" do
+          command.prepare!
+          expect { command.process_response(200, { 'Location' => raw_invalid_url }, '') }
+            .to raise_error(Google::Apis::ClientError, 'Upload URL must be a valid https URL')
+        end
+      end
+    end
+
+    context 'when https start returns an uppercase HTTPS Location' do
+      let(:uppercase_url) { 'HTTPS://other.example.com/upload?UploadId=AbC' }
+      let(:normalized_url) { 'https://other.example.com/upload?UploadId=AbC' }
+
+      before(:example) do
+        stub_request(:post, start_url)
+          .to_return(headers: { 'Location' => uppercase_url }, body: '')
+        stub_request(:put, normalized_url)
+          .to_return(body: 'OK')
+      end
+
+      it 'should normalize the scheme to lowercase while preserving query case' do
+        expect(command.execute(client)).to eq('OK')
+        expect(a_request(:put, normalized_url).with(body: 'Hello world')).to have_been_made.once
+      end
+    end
+
+    context 'when https start returns a cross-host https Location' do
+      let(:other_host_url) { 'https://other.example.com/upload' }
+
+      before(:example) do
+        stub_request(:post, start_url)
+          .to_return(headers: { 'Location' => other_host_url }, body: '')
+        stub_request(:put, other_host_url)
+          .to_return(body: 'OK')
+      end
+
+      it 'should allow cross-host https upload URLs' do
+        expect(command.execute(client)).to eq('OK')
+        expect(a_request(:put, other_host_url).with(body: 'Hello world')).to have_been_made.once
+      end
+    end
+
+    context 'when https start returns an IPv6 https Location' do
+      let(:ipv6_url) { 'https://[::1]:8443/upload' }
+
+      before(:example) do
+        stub_request(:post, start_url)
+          .to_return(headers: { 'Location' => ipv6_url }, body: '')
+        stub_request(:put, ipv6_url)
+          .to_return(body: 'OK')
+      end
+
+      it 'should allow IPv6 https upload URLs' do
+        expect(command.execute(client)).to eq('OK')
+        expect(a_request(:put, ipv6_url).with(body: 'Hello world')).to have_been_made.once
+      end
+    end
+
+    context 'when final 200 response includes a non-https or relative Location' do
+      let(:session_url) { 'https://www.googleapis.com/upload/session-1' }
+
+      ['http://upload.example.com/done', '/relative/done'].each do |final_location|
+        it "should succeed without rejecting #{final_location.inspect}" do
+          stub_request(:post, start_url)
+            .to_return(headers: { 'Location' => session_url }, body: '')
+          stub_request(:put, session_url)
+            .to_return(headers: { 'Location' => final_location }, body: 'OK')
+
+          expect(command.execute(client)).to eq('OK')
+          expect(a_request(:put, session_url).with(body: 'Hello world')).to have_been_made.once
+        end
+      end
+    end
+
+    context 'when initiated over http against a local emulator' do
+      let(:emulator_start_url) { 'http://localhost:9000/zoo/animals?uploadType=resumable' }
+      let(:emulator_session_url) { 'http://localhost:9000/session' }
+      let(:command) do
+        cmd = Google::Apis::Core::StorageUploadCommand.new(:post, 'http://localhost:9000/zoo/animals')
+        cmd.upload_source = file
+        cmd.upload_content_type = 'text/plain'
+        cmd
+      end
+
+      before(:example) do
+        stub_request(:post, emulator_start_url)
+          .to_return(headers: { 'Location' => emulator_session_url }, body: '')
+        stub_request(:put, emulator_session_url)
+          .to_return(body: 'OK')
+      end
+
+      it 'should allow http Location URLs' do
+        expect(command.execute(client)).to eq('OK')
+        expect(a_request(:put, emulator_session_url).with(body: 'Hello world')).to have_been_made.once
+      end
+    end
+
+    context 'when process_response is invoked directly before prepare!' do
+      it 'should validate against a plain Addressable::Template without crashing' do
+        cmd = Google::Apis::Core::StorageUploadCommand.new(:post, 'https://www.googleapis.com/zoo/animals')
+        expect { cmd.process_response(200, { 'Location' => 'http://upload.example.com/session' }, '') }
+          .to raise_error(Google::Apis::ClientError, 'Upload URL must be a valid https URL')
+        expect(cmd.process_response(200, { 'Location' => 'https://upload.example.com/session' }, 'OK')).to eq('OK')
+        expect(cmd.instance_variable_get(:@upload_url)).to eq('https://upload.example.com/session')
+      end
+
+      it 'should validate against a host-variable Addressable::Template without crashing' do
+        cmd = Google::Apis::Core::StorageUploadCommand.new(:post, 'https://{host}/upload')
+        expect { cmd.process_response(200, { 'Location' => 'http://upload.example.com/session' }, '') }
+          .to raise_error(Google::Apis::ClientError, 'Upload URL must be a valid https URL')
+        expect(cmd.process_response(200, { 'Location' => 'https://upload.example.com/session' }, 'OK')).to eq('OK')
+        expect(cmd.instance_variable_get(:@upload_url)).to eq('https://upload.example.com/session')
+      end
+    end
+  end
 end

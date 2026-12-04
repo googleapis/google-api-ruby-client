@@ -162,19 +162,25 @@ module Google
         def process_response(status, header, body)
           bytes_received_header = Array(header[BYTES_RECEIVED_HEADER])
           @offset = Integer(bytes_received_header.first) unless bytes_received_header.empty?
-          upload_url_header = Array(header[UPLOAD_URL_HEADER])
-          @upload_url = upload_url_header.first unless upload_url_header.empty?
           upload_status = Array(header[UPLOAD_STATUS_HEADER]).first
           logger.debug { sprintf('Upload status %s', upload_status) }
-          if upload_status == STATUS_ACTIVE
-            @state = :active
-          elsif upload_status == STATUS_FINAL
+          if upload_status == STATUS_FINAL
             @state = :final
           elsif upload_status == STATUS_CANCELLED
             @state = :cancelled
             fail Google::Apis::ClientError, body
           end
-          super(status, header, body)
+          result = super(status, header, body)
+          unless @state == :final
+            upload_url_header = Array(header[UPLOAD_URL_HEADER])
+            if !upload_url_header.empty?
+              @upload_url = verify_upload_url_scheme(upload_url_header.first)
+            elsif upload_status == STATUS_ACTIVE && @upload_url.nil?
+              verify_upload_url_scheme(@upload_url)
+            end
+          end
+          @state = :active if upload_status == STATUS_ACTIVE
+          result
         end
 
         def send_start_command(client)

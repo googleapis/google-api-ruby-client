@@ -141,6 +141,7 @@ module Google
             request.params.replace(request_query)
           end
           result = process_response(response.status.to_i, response.headers, response.body)
+          verify_upload_url_scheme(@upload_url) if @upload_url.nil?
           success(result)
         rescue => e
           error(e, rethrow: true)
@@ -168,6 +169,7 @@ module Google
         # @return [HTTP::Message]
         # @raise [Google::Apis::ServerError] Unable to send the request
         def send_upload_command(client)
+          verify_upload_url_scheme(@upload_url) if @upload_url.nil?
           logger.debug { sprintf('Sending upload command to %s', @upload_url) }
 
           remaining_content_size = upload_io.size - @offset
@@ -215,9 +217,12 @@ module Google
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
         def process_response(status, header, body)
-          location_header = Array(header[LOCATION_HEADER])
-          @upload_url = location_header.first unless location_header.empty?
-          super(status, header, body)
+          result = super(status, header, body)
+          unless @upload_url && status == OK_STATUS
+            location_header = Array(header[LOCATION_HEADER])
+            @upload_url = verify_upload_url_scheme(location_header.first) unless location_header.empty?
+          end
+          result
         end
 
         def check_resumable_upload(client)
