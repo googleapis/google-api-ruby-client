@@ -221,15 +221,18 @@ module Google
         # @yield [self]
         # @return [void]
         def batch(options = nil)
+          batch_universe_domain = universe_domain
           batch_command = BatchCommand.new(:post, Addressable::URI.parse(root_url + batch_path))
           batch_command.options = request_options.merge(options)
           apply_command_defaults(batch_command)
+          verify_credential_universe_domain!(batch_command.options&.authorization, batch_universe_domain)
           begin
             start_batch(batch_command)
             yield self
           ensure
             end_batch
           end
+          verify_batch_universe_domain!(batch_command, batch_universe_domain)
           batch_command.execute(client)
         end
 
@@ -253,15 +256,18 @@ module Google
         # @yield [self]
         # @return [void]
         def batch_upload(options = nil)
+          batch_universe_domain = universe_domain
           batch_command = BatchUploadCommand.new(:put, Addressable::URI.parse(root_url + upload_path))
           batch_command.options = request_options.merge(options)
           apply_command_defaults(batch_command)
+          verify_credential_universe_domain!(batch_command.options&.authorization, batch_universe_domain)
           begin
             start_batch(batch_command)
             yield self
           ensure
             end_batch
           end
+          verify_batch_universe_domain!(batch_command, batch_universe_domain)
           batch_command.execute(client)
         end
 
@@ -343,13 +349,7 @@ module Google
         #
         # @raise [Google::Apis::UniverseDomainError] if there is a mismatch
         def verify_universe_domain!
-          auth = authorization
-          auth_universe_domain = auth.universe_domain if auth.respond_to? :universe_domain
-          if auth_universe_domain && auth_universe_domain != universe_domain
-            raise UniverseDomainError,
-                  "Universe domain is #{universe_domain} but credentials are in #{auth_universe_domain}"
-          end
-          true
+          verify_credential_universe_domain!(authorization)
         end
 
         # Restarts An interrupted Resumable upload
@@ -508,6 +508,7 @@ module Google
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
         def execute_or_queue_command(command, &callback)
+          verify_credential_universe_domain!(command.options&.authorization)
           batch_command = current_batch
           if batch_command
             fail "Can not combine services in a batch" if Thread.current[:google_api_batch_service] != self
@@ -524,6 +525,25 @@ module Google
         end
 
         private
+
+        # TODO: Consider honoring GCECredentials#disable_universe_domain_check for parity with gapic-common.
+        def verify_credential_universe_domain!(auth, expected_universe_domain = universe_domain)
+          auth_universe_domain = auth.universe_domain if auth.respond_to? :universe_domain
+          if auth_universe_domain && auth_universe_domain != expected_universe_domain
+            raise UniverseDomainError,
+                  "Universe domain is #{expected_universe_domain} but credentials are in #{auth_universe_domain}"
+          end
+          true
+        end
+
+        def verify_batch_universe_domain!(batch_command, batch_universe_domain)
+          [batch_universe_domain, universe_domain].uniq.each do |expected_universe_domain|
+            verify_credential_universe_domain!(batch_command.options&.authorization, expected_universe_domain)
+            batch_command.calls.each do |call, _callback|
+              verify_credential_universe_domain!(call.options&.authorization, expected_universe_domain)
+            end
+          end
+        end
 
         # Get the current batch context
         #
