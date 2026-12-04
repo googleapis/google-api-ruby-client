@@ -19,11 +19,85 @@ module Google
   module Apis
     module Core
       # Customized version of the FollowRedirects middleware that does not
-      # trigger on 308. HttpCommand wants to handle 308 itself for resumable
-      # uploads.
+      # trigger on 308 (HttpCommand handles 308 for resumable uploads),
+      # restricts redirect schemes, and strips authorization and encryption
+      # headers on cross-origin redirects.
       class FollowRedirectsMiddleware < Faraday::FollowRedirects::Middleware
+        # @private
+        CROSS_ORIGIN_STRIPPED_HEADERS = %w[
+          authorization
+          proxy-authorization
+          cookie
+          x-goog-api-key
+          x-goog-iam-authorization-token
+          x-goog-iam-authority-selector
+        ].freeze
+
+        # @private
+        CROSS_ORIGIN_STRIPPED_HEADER_PREFIXES = %w[
+          x-goog-encryption-
+          x-goog-copy-source-encryption-
+        ].freeze
+
+        def initialize(app, options = {})
+          options ||= {}
+          caller_callback = options[:callback]
+          callback = proc do |old_env, new_env|
+            strip_cross_origin_headers(old_env, new_env)
+            caller_callback&.call(old_env, new_env)
+          end
+          super(app, options.merge(callback: callback, clear_authorization_header: false))
+        end
+
         def follow_redirect?(env, response)
-          super && response.status != 308
+          super && response.status != 308 && allowed_redirect_scheme?(env, response)
+        end
+
+        private
+
+        def allowed_redirect_scheme?(env, response)
+          return false unless env[:url]
+
+          location = response['location']
+          return false if location.nil?
+
+          location_str = location.to_s
+          return false if !location_str.valid_encoding? || location_str.strip.empty?
+
+          target = env[:url] + safe_escape(location_str)
+          return false if target.host.nil? || target.host.empty?
+
+          target_scheme = target.scheme&.downcase
+          return false unless %w[http https].include?(target_scheme)
+          return target_scheme == 'https' if env[:url].scheme&.downcase == 'https'
+
+          true
+        rescue URI::Error, ArgumentError, EncodingError
+          false
+        end
+
+        def strip_cross_origin_headers(old_env, new_env)
+          return if same_origin?(old_env[:url], new_env[:url])
+          return unless new_env[:request_headers]
+
+          # Dup headers so old_env[:request_headers] seen by caller_callback stays intact
+          # while subsequent hops inherit the stripped headers.
+          headers = new_env[:request_headers].dup
+          headers.keys.each { |name| headers.delete(name) if stripped_header?(name) }
+          new_env[:request_headers] = headers
+        end
+
+        def stripped_header?(name)
+          downcased = name.to_s.downcase
+          CROSS_ORIGIN_STRIPPED_HEADERS.include?(downcased) ||
+            CROSS_ORIGIN_STRIPPED_HEADER_PREFIXES.any? { |prefix| downcased.start_with?(prefix) }
+        end
+
+        def same_origin?(from, to)
+          return false unless from && to
+
+          [from.scheme&.downcase, from.host&.downcase, from.port] ==
+            [to.scheme&.downcase, to.host&.downcase, to.port]
         end
       end
 

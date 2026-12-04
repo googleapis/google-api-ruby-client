@@ -275,6 +275,153 @@ RSpec.describe Google::Apis::Core::HttpCommand do
       result = command.execute(client)
       expect(result).to eql 'Hello world'
     end
+
+    it 'should preserve headers on same-origin redirects' do
+      command.options.authorization = 'my-token'
+      command.header['X-Goog-Api-Key'] = 'api-key'
+      command.header['x-goog-encryption-key'] = 'csek-key'
+      command.header['X-Custom-Header'] = 'custom-val'
+
+      stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+        .to_return(status: [302, 'Redirect'], headers: { 'Location' => '/zoo/moved' })
+      stub_request(:get, 'https://www.googleapis.com/zoo/moved')
+        .to_return(body: 'Moved body')
+
+      result = command.execute(client)
+      expect(result).to eql 'Moved body'
+      expect(a_request(:get, 'https://www.googleapis.com/zoo/moved').with { |req|
+        req.headers['Authorization'] == 'Bearer my-token' &&
+          req.headers['X-Goog-Api-Key'] == 'api-key' &&
+          req.headers['X-Goog-Encryption-Key'] == 'csek-key' &&
+          req.headers['X-Custom-Header'] == 'custom-val'
+      }).to have_been_made
+    end
+
+    it 'should strip authorization and encryption headers on cross-origin redirects including multi-hop' do
+      command.options.authorization = 'my-token'
+      command.header['Proxy-Authorization'] = 'Basic proxy'
+      command.header['Cookie'] = 'session=abc'
+      command.header['X-Goog-Api-Key'] = 'api-key'
+      command.header['X-Goog-Iam-Authorization-Token'] = 'iam-tok'
+      command.header['X-Goog-Iam-Authority-Selector'] = 'iam-sel'
+      command.header['x-goog-encryption-algorithm'] = 'AES256'
+      command.header['x-goog-encryption-key'] = 'csek-key'
+      command.header['x-goog-encryption-key-sha256'] = 'csek-sha'
+      command.header['x-goog-copy-source-encryption-algorithm'] = 'AES256'
+      command.header['x-goog-copy-source-encryption-key'] = 'src-key'
+      command.header['x-goog-copy-source-encryption-key-sha256'] = 'src-sha'
+      command.header['X-Custom-Header'] = 'custom-val'
+      command.header['x-goog-user-project'] = 'proj-123'
+
+      stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+        .to_return(status: [302, 'Redirect'], headers: { 'Location' => '//other.example.com/bounce' })
+      stub_request(:get, 'https://other.example.com/bounce')
+        .to_return(status: [302, 'Redirect'], headers: { 'Location' => 'https://www.googleapis.com/zoo/final' })
+      stub_request(:get, 'https://www.googleapis.com/zoo/final')
+        .to_return(body: 'Final body')
+
+      result = command.execute(client)
+      expect(result).to eql 'Final body'
+
+      stripped = %w[
+        Authorization Proxy-Authorization Cookie X-Goog-Api-Key
+        X-Goog-Iam-Authorization-Token X-Goog-Iam-Authority-Selector
+        X-Goog-Encryption-Algorithm X-Goog-Encryption-Key X-Goog-Encryption-Key-Sha256
+        X-Goog-Copy-Source-Encryption-Algorithm X-Goog-Copy-Source-Encryption-Key
+        X-Goog-Copy-Source-Encryption-Key-Sha256
+      ]
+
+      ['https://other.example.com/bounce', 'https://www.googleapis.com/zoo/final'].each do |url|
+        expect(a_request(:get, url).with { |req|
+          stripped.none? { |h| req.headers.key?(h) } &&
+            req.headers['X-Custom-Header'] == 'custom-val' &&
+            req.headers['X-Goog-User-Project'] == 'proj-123'
+        }).to have_been_made
+      end
+    end
+
+    [
+      'http://www.googleapis.com/zoo/animals',
+      'HTTP://www.googleapis.com/zoo/animals',
+      'ftp://other.example.com/x',
+      'ws://other.example.com/x',
+      'gopher://other.example.com/x',
+      'file:///path/to/resource',
+      'https:foo',
+      'https:///other.example.com/x',
+      'https://:8080/x',
+      '',
+      'http://[::1',
+      "\xFF\xFE".dup.force_encoding('UTF-8')
+    ].each do |disallowed_location|
+      it "should reject disallowed redirect target #{disallowed_location.inspect} from https://" do
+        stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+          .to_return(status: [302, 'Redirect'], headers: { 'Location' => disallowed_location })
+
+        expect { command.execute(client) }.to raise_error(Google::Apis::RedirectError)
+        expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
+        expect(WebMock::RequestRegistry.instance.requested_signatures.hash.size).to eq(1)
+      end
+    end
+
+    context 'when originating from http://' do
+      let(:command) do
+        cmd = Google::Apis::Core::HttpCommand.new(:get, 'http://localhost:4443/upload')
+        cmd.options.authorization = 'my-token'
+        cmd.header['x-goog-encryption-key'] = 'csek-key'
+        cmd.header['X-Custom-Header'] = 'custom-val'
+        cmd
+      end
+
+      it 'should follow same-origin http:// -> http:// redirects with headers intact' do
+        stub_request(:get, 'http://localhost:4443/upload')
+          .to_return(status: [302, 'Redirect'], headers: { 'Location' => 'http://localhost:4443/moved' })
+        stub_request(:get, 'http://localhost:4443/moved')
+          .to_return(body: 'Emulator moved')
+
+        expect(command.execute(client)).to eql 'Emulator moved'
+        expect(a_request(:get, 'http://localhost:4443/moved').with { |req|
+          req.headers['Authorization'] == 'Bearer my-token' &&
+            req.headers['X-Goog-Encryption-Key'] == 'csek-key' &&
+            req.headers['X-Custom-Header'] == 'custom-val'
+        }).to have_been_made
+      end
+
+      it 'should follow http:// -> https:// redirects and strip auth and encryption headers' do
+        stub_request(:get, 'http://localhost:4443/upload')
+          .to_return(status: [302, 'Redirect'], headers: { 'Location' => 'https://localhost:4443/moved' })
+        stub_request(:get, 'https://localhost:4443/moved')
+          .to_return(body: 'Upgraded')
+
+        expect(command.execute(client)).to eql 'Upgraded'
+        expect(a_request(:get, 'https://localhost:4443/moved').with { |req|
+          !req.headers.key?('Authorization') &&
+            !req.headers.key?('X-Goog-Encryption-Key') &&
+            req.headers['X-Custom-Header'] == 'custom-val'
+        }).to have_been_made
+      end
+
+      it 'should reject non-http/https redirects from http://' do
+        stub_request(:get, 'http://localhost:4443/upload')
+          .to_return(status: [302, 'Redirect'], headers: { 'Location' => 'ftp://other.example.com/x' })
+
+        expect { command.execute(client) }.to raise_error(Google::Apis::RedirectError)
+        expect(a_request(:get, 'http://localhost:4443/upload')).to have_been_made.once
+      end
+    end
+
+    it 'should not follow 308 redirects' do
+      put_cmd = Google::Apis::Core::HttpCommand.new(:put, 'https://www.googleapis.com/upload/resumable')
+      stub_request(:put, 'https://www.googleapis.com/upload/resumable')
+        .to_return(
+          status: [308, 'Resume Incomplete'],
+          headers: { 'Location' => 'https://www.googleapis.com/other' },
+          body: 'partial'
+        )
+
+      expect(put_cmd.execute(client)).to eql 'partial'
+      expect(a_request(:get, 'https://www.googleapis.com/other')).not_to have_been_made
+    end
   end
 
   context('with too many redirects') do
