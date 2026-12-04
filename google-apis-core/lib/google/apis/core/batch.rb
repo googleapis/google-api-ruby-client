@@ -41,6 +41,9 @@ module Google
       class BatchCommand < HttpCommand
         MULTIPART_MIXED = 'multipart/mixed'
 
+        # @private
+        attr_reader :calls
+
         # @param [symbol] method
         #   HTTP method
         # @param [String,Addressable::URI, Addressable::Template] url
