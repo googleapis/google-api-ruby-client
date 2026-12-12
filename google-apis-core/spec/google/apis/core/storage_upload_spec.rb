@@ -585,4 +585,170 @@ RSpec.describe Google::Apis::Core::StorageUploadCommand do
       end
     end
   end
+
+  describe 'multipart upload' do
+    let(:multipart_url) { 'https://www.googleapis.com/zoo/animals?uploadType=multipart' }
+    let(:resumable_url) { 'https://www.googleapis.com/zoo/animals?uploadType=resumable' }
+
+    def build_multipart_command(source, content_type: 'text/plain', body: nil, query: {}, retries: 0, threshold: 5 * 1024 * 1024)
+      cmd = Google::Apis::Core::StorageUploadCommand.new(:post, 'https://www.googleapis.com/zoo/animals')
+      cmd.upload_source = source
+      cmd.upload_content_type = content_type
+      cmd.body = body unless body.nil?
+      cmd.query.merge!(query)
+      cmd.options.retries = retries
+      cmd.options.upload_multipart_threshold = threshold
+      cmd
+    end
+
+    it 'uploads a small payload in a single multipart POST with metadata, headers, query params, and span' do
+      captured = nil
+      stub_request(:post, 'https://www.googleapis.com/zoo/animals?name=dir/hello.txt&uploadType=multipart')
+        .with { |req| captured = req; true }
+        .to_return(status: 200, headers: { 'Content-Type' => 'application/json' }, body: '{"name":"dir/hello.txt"}')
+
+      io = StringIO.new('Hello multipart!')
+      cmd = build_multipart_command(
+        io,
+        body: { 'metadata' => { 'author' => 'José' }, 'crc32c' => 'AAAAAA==' }.to_json,
+        query: { 'name' => 'dir/hello.txt' }
+      )
+      cmd.options.header = { 'x-goog-encryption-algorithm' => 'AES256' }
+
+      OpenCensus::Trace.start_request_trace do |span_context|
+        expect(cmd.execute(client)).to eq('{"name":"dir/hello.txt"}')
+        expect(span_context.build_contained_spans.size).to eq(1)
+      end
+
+      expect(a_request(:post, /uploadType=resumable/)).not_to have_been_made
+      expect(captured.headers['Content-Type']).to start_with('multipart/related; boundary=')
+      expect(captured.headers['Content-Length']).to eq(captured.body.bytesize.to_s)
+      expect(captured.headers['X-Goog-Encryption-Algorithm']).to eq('AES256')
+      expect(captured.body.b).to include('"author":"José"'.b, 'Hello multipart!'.b)
+      expect(io.closed?).to be false
+    end
+
+    it 'streams binary files from a path and encoded File without transcoding' do
+      binary_bytes = "\xFF\xD8\xFF\xE0\x00\x80\xFE\r\n".b
+      captured = []
+      stub_request(:post, multipart_url)
+        .with { |req| captured << req; true }
+        .to_return(status: 200, body: 'OK')
+
+      Tempfile.open(['binary', '.jpg']) do |tmpfile|
+        tmpfile.binmode
+        tmpfile.write(binary_bytes)
+        tmpfile.flush
+
+        build_multipart_command(tmpfile.path, content_type: nil).execute(client)
+
+        File.open(tmpfile.path, 'rb:UTF-8:US-ASCII') do |encoded_file|
+          build_multipart_command(encoded_file, content_type: 'image/jpeg').execute(client)
+          expect(encoded_file.closed?).to be false
+        end
+      end
+
+      expect(captured.size).to eq(2)
+      captured.each do |req|
+        expect(req.body.b).to include('Content-Type: image/jpeg'.b, binary_bytes)
+      end
+    end
+
+    it 'defaults blank content_type to application/octet-stream for empty uploads' do
+      captured = nil
+      stub_request(:post, multipart_url)
+        .with { |req| captured = req; true }
+        .to_return(status: 200, body: 'OK')
+
+      build_multipart_command(StringIO.new(''), content_type: '').execute(client)
+
+      expect(captured.body).to include('Content-Type: application/octet-stream', '{}')
+    end
+
+    it 'falls back to resumable above threshold, above upload_chunk_size, when disabled, at non-zero pos, or with non-idempotent retries' do
+      multipart_bodies = []
+      resumable_puts = []
+      stub_request(:post, multipart_url)
+        .with { |req| multipart_bodies << req.body; true }
+        .to_return(status: 200, body: 'OK')
+      stub_request(:post, resumable_url)
+        .to_return(headers: { 'Location' => 'https://www.googleapis.com/zoo/session' }, body: '')
+      stub_request(:put, 'https://www.googleapis.com/zoo/session')
+        .with { |req| resumable_puts << req.body; true }
+        .to_return(status: 200, body: 'OK')
+
+      at_limit = build_multipart_command(StringIO.new('a' * 16), threshold: 16)
+      at_limit.options.upload_chunk_size = 0
+      at_limit.execute(client)
+
+      over_limit = build_multipart_command(StringIO.new('b' * 17), threshold: 16)
+      over_limit.options.upload_chunk_size = 0
+      over_limit.execute(client)
+
+      over_chunk = build_multipart_command(StringIO.new('c' * 17), threshold: 32)
+      over_chunk.options.upload_chunk_size = 16
+      over_chunk.execute(client)
+
+      build_multipart_command(StringIO.new('disabled'), threshold: 0).execute(client)
+      build_multipart_command(StringIO.new('retried'), retries: 2).execute(client)
+
+      seeked = StringIO.new('prefix-body')
+      seeked.read(7)
+      build_multipart_command(seeked).execute(client)
+
+      expect(multipart_bodies.size).to eq(1)
+      expect(multipart_bodies.first).to include('a' * 16)
+      expect(resumable_puts).to eq(['b' * 17, 'c' * 16, 'disabled', 'retried', 'body'])
+      expect(a_request(:post, resumable_url)).to have_been_made.times(5)
+    end
+
+    it 'retries transient 503 with metadata and payload when ifGenerationMatch is set' do
+      bodies = []
+      url_with_precondition = 'https://www.googleapis.com/zoo/animals?ifGenerationMatch=0&uploadType=multipart'
+      stub_request(:post, url_with_precondition)
+        .with { |req| bodies << req.body; true }
+        .to_return({ status: 503, body: 'Unavailable' }, { status: 200, body: 'OK' })
+
+      cmd = build_multipart_command(
+        StringIO.new('hello'),
+        body: '{"crc32c":"AAAAAA=="}',
+        query: { 'ifGenerationMatch' => 0 },
+        retries: 2
+      )
+      cmd.options.base_interval = 0.001
+      expect(cmd.execute(client)).to eq('OK')
+      expect(bodies.size).to eq(2)
+      expect(bodies).to all(include('{"crc32c":"AAAAAA=="}', 'hello'))
+    end
+
+    it 'does not retry 400 errors even when ifGenerationMatch and retries are set' do
+      url_with_precondition = 'https://www.googleapis.com/zoo/animals?ifGenerationMatch=0&uploadType=multipart'
+      stub_request(:post, url_with_precondition).to_return(status: 400, body: 'Bad MD5')
+
+      cmd = build_multipart_command(StringIO.new('hello'), query: { 'ifGenerationMatch' => 0 }, retries: 2)
+      expect { cmd.execute(client) }.to raise_error(Google::Apis::ClientError)
+      expect(a_request(:post, url_with_precondition)).to have_been_made.once
+    end
+
+    it 'refreshes authorization once on 401 and resends payload even with retries disabled' do
+      auth_headers = []
+      bodies = []
+      auth_calls = 0
+      auth = Object.new
+      auth.define_singleton_method(:apply!) do |headers|
+        auth_calls += 1
+        headers['Authorization'] = "Bearer token-#{auth_calls}"
+      end
+      stub_request(:post, multipart_url)
+        .with { |req| auth_headers << req.headers['Authorization']; bodies << req.body; true }
+        .to_return({ status: 401, body: 'Unauthorized' }, { status: 200, body: 'OK' })
+
+      cmd = build_multipart_command(StringIO.new('hello'), retries: 0)
+      cmd.options.authorization = auth
+      expect(cmd.execute(client)).to eq('OK')
+      expect(auth_headers).to eq(['Bearer token-1', 'Bearer token-2'])
+      expect(bodies.size).to eq(2)
+      expect(bodies).to all(include('hello'))
+    end
+  end
 end

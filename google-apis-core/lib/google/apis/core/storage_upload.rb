@@ -14,6 +14,7 @@
 
 require 'google/apis/core/http_command'
 require 'google/apis/core/api_command'
+require 'google/apis/core/multipart'
 require 'google/apis/errors'
 require 'stringio'
 require 'tempfile'
@@ -31,6 +32,7 @@ module Google
         LOCATION_HEADER = "Location"
         CONTENT_RANGE_HEADER = "Content-Range"
         RESUMABLE = "resumable"
+        MULTIPART = "multipart"
         OK_STATUS = 200
 
         # File name or IO containing the content to upload
@@ -74,7 +76,7 @@ module Google
             self.upload_io = upload_source
             @close_io_on_finish = false
           elsif self.upload_source.is_a?(String)
-            self.upload_io = File.new(upload_source, 'r')
+            self.upload_io = File.new(upload_source, 'rb')
             if self.upload_content_type.nil?
               type = MiniMime.lookup_by_filename(upload_source)
               self.upload_content_type = type&.content_type
@@ -104,7 +106,9 @@ module Google
           prepare!
           opencensus_begin_span
           @upload_chunk_size = options.upload_chunk_size
-          if upload_id.nil?
+          if upload_id.nil? && use_multipart_upload?
+            res = do_retry :send_multipart_upload, client
+          elsif upload_id.nil?
             res = do_retry :initiate_resumable_upload, client
           elsif delete_upload && !upload_id.nil?
             construct_resumable_upload_url upload_id
@@ -122,6 +126,34 @@ module Google
           opencensus_end_span
           @http_res = nil
           release!
+        end
+
+        def send_multipart_upload(client)
+          logger.debug { sprintf('Sending multipart upload command to %s', url) }
+
+          upload_io.rewind if upload_io.respond_to?(:rewind)
+          multipart = Multipart.new
+          multipart.add_json(body.nil? || body.empty? ? '{}' : body)
+          content_type = upload_content_type.to_s.empty? ? 'application/octet-stream' : upload_content_type
+          multipart.add_upload(upload_io, content_type: content_type)
+          multipart_body = multipart.assemble
+
+          request_header = header.dup
+          apply_request_options(request_header)
+          request_header[CONTENT_TYPE_HEADER] = multipart.content_type
+          request_header[CONTENT_LENGTH_HEADER] = multipart_body.size.to_s
+
+          request_query = query.dup
+          request_query['uploadType'] = MULTIPART
+
+          response = client.post(url.to_s, multipart_body, request_header) do |request|
+            request.params.replace(request_query)
+          end
+          result = process_response(response.status.to_i, response.headers, response.body)
+          @upload_incomplete = false
+          success(result)
+        rescue => e
+          error(e, rethrow: true)
         end
 
         def initiate_resumable_upload(client)
@@ -279,6 +311,18 @@ module Google
 
         def streamable?(upload_source)
           upload_source.is_a?(IO) || upload_source.is_a?(StringIO) || upload_source.is_a?(Tempfile)
+        end
+
+        def use_multipart_upload?
+          return false if delete_upload
+          return false if options&.retries.to_i > 0 && !query.key?('ifGenerationMatch')
+          threshold = options&.upload_multipart_threshold
+          return false unless threshold&.positive?
+          max_size = @upload_chunk_size&.positive? ? [threshold, @upload_chunk_size].min : threshold
+          size = upload_io.respond_to?(:size) && upload_io.respond_to?(:pos) ? upload_io.size : nil
+          !size.nil? && upload_io.pos == 0 && size <= max_size
+        rescue SystemCallError, IOError, NotImplementedError
+          false
         end
 
         def get_current_chunk_size remaining_content_size

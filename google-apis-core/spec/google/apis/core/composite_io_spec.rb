@@ -73,4 +73,25 @@ RSpec.describe Google::Apis::Core::CompositeIO do
     include_examples 'should act like IO'
   end
 
+  context 'with mixed UTF-8 and binary IOs' do
+    it 'reads binary bytes across chunk boundaries without encoding errors' do
+      binary = ("\xFF\xD8\xFF\xE0\x00".b * 14_000)
+      io = Google::Apis::Core::CompositeIO.new(StringIO.new('café '), StringIO.new(binary))
+      expect(io.read).to eq('café '.b + binary)
+    end
+
+    it 'streams in fixed byte chunks with a caller-supplied buffer' do
+      utf8_source = Object.new
+      chunks = ['café', nil]
+      utf8_source.define_singleton_method(:size) { 5 }
+      utf8_source.define_singleton_method(:read) { |_len = nil| chunks.shift }
+
+      io = Google::Apis::Core::CompositeIO.new(utf8_source, StringIO.new("\xFF\x00".b))
+      outbuf = +''
+      expect(io.read(5, outbuf)).to eq('café'.b)
+      expect(io.read(5, outbuf)).to eq("\xFF\x00".b)
+      expect(io.read(5, outbuf)).to be_nil
+    end
+  end
+
 end
