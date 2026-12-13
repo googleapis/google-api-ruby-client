@@ -108,10 +108,10 @@ module Google
       
       # An `activity` resource contains information about an action that a particular
       # channel, or user, has taken on YouTube. The actions reported in activity feeds
-      # include sharing a video, uploading a video, and so forth. Each `activity`
-      # resource identifies the type of action, the channel associated with the action,
-      # and the resource(s) associated with the action, such as the video that was
-      # rated or uploaded.
+      # include uploading a video, subscribing to a channel, and adding a video to a
+      # playlist. Each `activity` resource identifies the type of action, the channel
+      # associated with the action, and the resource(s) associated with the action,
+      # such as the uploaded video or subscribed channel.
       class Activity
         include Google::Apis::Core::Hashable
       
@@ -137,8 +137,8 @@ module Google
         # @return [String]
         attr_accessor :kind
       
-        # Basic details about an activity, including title, description, thumbnails,
-        # activity type and group. Next ID: 12
+        # Basic details about an activity, including title, description, thumbnails, and
+        # activity type.
         # Corresponds to the JSON property `snippet`
         # @return [Google::Apis::YoutubeV3::ActivitySnippet]
         attr_accessor :snippet
@@ -520,7 +520,7 @@ module Google
         # @return [String]
         attr_accessor :event_id
       
-        # 
+        # A list of activities that match the request criteria.
         # Corresponds to the JSON property `items`
         # @return [Array<Google::Apis::YoutubeV3::Activity>]
         attr_accessor :items
@@ -577,8 +577,8 @@ module Google
         end
       end
       
-      # Basic details about an activity, including title, description, thumbnails,
-      # activity type and group. Next ID: 12
+      # Basic details about an activity, including title, description, thumbnails, and
+      # activity type.
       class ActivitySnippet
         include Google::Apis::Core::Hashable
       
@@ -593,8 +593,7 @@ module Google
         # @return [String]
         attr_accessor :channel_title
       
-        # The description of the resource primarily associated with the activity. @
-        # mutable youtube.activities.insert
+        # The description of the resource primarily associated with the activity.
         # Corresponds to the JSON property `description`
         # @return [String]
         attr_accessor :description
@@ -613,7 +612,23 @@ module Google
         # @return [DateTime]
         attr_accessor :published_at
       
-        # Internal representation of thumbnails for a YouTube resource.
+        # Identifies different thumbnail image sizes associated with a YouTube resource.
+        # * A resource's `snippet.thumbnails` property contains the thumbnail images
+        # available for that resource, keyed by image size (`default`, `medium`, `high`,
+        # and so on). * Different resource types support different thumbnail sizes and
+        # define different dimensions for the same size name. For example, the `default`
+        # thumbnail is 120px wide and 90px tall for a video resource, and 88px wide and
+        # 88px tall for a channel resource. * Resources of the same type can expose
+        # different thumbnail sizes depending on the resolution of the original image or
+        # video. For example, higher resolution videos or custom thumbnails can support `
+        # standard`, `maxres`, `fhd`, `qhd`, or `uhd` images. * Each thumbnail object
+        # has `width` and `height` properties, though these dimensions might not be
+        # returned for every resource (for example, channel search results return only `
+        # url`). * If an uploaded thumbnail image doesn't match the required dimensions,
+        # YouTube resizes it without changing its aspect ratio. For standard videos, the
+        # image isn't cropped and might include black bars to fill the frame. For
+        # YouTube Shorts, custom thumbnail images are center-cropped to a 9:16 portrait
+        # aspect ratio (up to 2160px wide and 3840px tall).
         # Corresponds to the JSON property `thumbnails`
         # @return [Google::Apis::YoutubeV3::ThumbnailDetails]
         attr_accessor :thumbnails
@@ -676,7 +691,8 @@ module Google
       class AvailabilityConfigGlobalConfig
         include Google::Apis::Core::Hashable
       
-        # Optional. Regions where video is blocked
+        # Optional. Regions where the video is blocked, specified as uppercase two-
+        # letter ISO 3166-1 alpha-2 country codes.
         # Corresponds to the JSON property `excludedRegionCodes`
         # @return [Array<String>]
         attr_accessor :excluded_region_codes
@@ -704,8 +720,8 @@ module Google
       class AvailabilityConfigRegionsConfig
         include Google::Apis::Core::Hashable
       
-        # Required. List of regions and time windows where video is available. If a
-        # region is specified multiple times, the union of all intervals is used.
+        # Required. A list of regions and time windows where the video is available. If
+        # a region is specified multiple times, the union of all intervals is used.
         # Corresponds to the JSON property `regionIntervals`
         # @return [Array<Google::Apis::YoutubeV3::AvailabilityConfigRegionsConfigRegionInterval>]
         attr_accessor :region_intervals
@@ -732,7 +748,8 @@ module Google
         # @return [Google::Apis::YoutubeV3::Interval]
         attr_accessor :interval
       
-        # Required. Region where video is available
+        # Required. Region where the video is available, specified as an uppercase two-
+        # letter ISO 3166-1 alpha-2 country code.
         # Corresponds to the JSON property `regionCode`
         # @return [String]
         attr_accessor :region_code
@@ -748,11 +765,7 @@ module Google
         end
       end
       
-      # Response for the Videos.stats API. Returns VideoStat information about a batch
-      # of videos. VideoStat contains a subset of the information in Video that is
-      # relevant to statistics and content details. BatchGetStats is intentionally not
-      # atomic to provide a better user experience. BatchGetStatsResponse returns a
-      # summary to help users understand the outcome of the operation.
+      # Returns video statistics for the requested videos.
       class BatchGetStatsResponse
         include Google::Apis::Core::Hashable
       
@@ -766,8 +779,8 @@ module Google
         # @return [Array<Google::Apis::YoutubeV3::VideoStat>]
         attr_accessor :items
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # batchGetStatsResponse".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # batchGetStatsResponse"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
@@ -785,16 +798,21 @@ module Google
       end
       
       # Details about the brand partner linked to the video for Creator Initiated
-      # Linking (CIL). Next ID: 6
+      # Brand Partner Access (CI BPA).
       class BrandPartner
         include Google::Apis::Core::Hashable
       
-        # Required. Channel handle, must begin with "@"
+        # Optional. Input only. Channel handle (must begin with `"@"`). Set either `
+        # channelId` or `channelHandle` when linking a brand partner. This field is
+        # accepted on write requests only; responses return `channelId`.
         # Corresponds to the JSON property `channelHandle`
         # @return [String]
         attr_accessor :channel_handle
       
-        # Required. External Channel ID, must begin with "UC"
+        # Optional. External channel ID (must begin with `"UC"`). Set either `channelId`
+        # or `channelHandle` when linking a brand partner (only `channelId` is returned
+        # in responses). Omitting both (or omitting the `brandPartner` object from the
+        # request body) when updating the `brandPartner` part removes an existing link.
         # Corresponds to the JSON property `channelId`
         # @return [String]
         attr_accessor :channel_id
@@ -810,7 +828,7 @@ module Google
         end
       end
       
-      # A *caption* resource represents a YouTube caption track. A caption track is
+      # A `caption` resource represents a YouTube caption track. A caption track is
       # associated with exactly one YouTube video.
       class Caption
         include Google::Apis::Core::Hashable
@@ -825,8 +843,8 @@ module Google
         # @return [String]
         attr_accessor :id
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # caption".
+        # Output only. Identifies what kind of resource this is. Value: the fixed string
+        # `"youtube#caption"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
@@ -897,59 +915,70 @@ module Google
       class CaptionSnippet
         include Google::Apis::Core::Hashable
       
-        # The type of audio track associated with the caption track.
+        # The type of audio track associated with the caption track. `unknown` is the
+        # default value; `primary` corresponds to the video's primary audio track; `
+        # commentary` corresponds to an alternate audio track with commentary, such as
+        # director's commentary; `descriptive` corresponds to an alternate audio track
+        # with additional descriptive audio. This property is read-only; setting it in a
+        # `captions.insert` request fails with `400 invalidMetadata`.
         # Corresponds to the JSON property `audioTrackType`
         # @return [String]
         attr_accessor :audio_track_type
       
         # The reason that YouTube failed to process the caption track. This property is
-        # only present if the state property's value is failed.
+        # only present if the `snippet.status` property's value is `failed`. `
+        # unknownFormat` means the track's format wasn't recognized; `unsupportedFormat`
+        # means the format isn't supported; `processingFailed` means YouTube failed to
+        # process the uploaded track. This property is read-only; setting it in a `
+        # captions.insert` request fails with `400 invalidMetadata`.
         # Corresponds to the JSON property `failureReason`
         # @return [String]
         attr_accessor :failure_reason
       
-        # Indicates whether YouTube synchronized the caption track to the audio track in
-        # the video. The value will be true if a sync was explicitly requested when the
-        # caption track was uploaded. For example, when calling the captions.insert or
-        # captions.update methods, you can set the sync parameter to true to instruct
-        # YouTube to sync the uploaded track to the video. If the value is false,
-        # YouTube uses the time codes in the uploaded caption track to determine when to
-        # display captions.
+        # Indicates whether YouTube automatically synchronized the caption track to the
+        # video's audio track. If the value is `false`, YouTube uses the time codes in
+        # the uploaded caption track to determine when to display captions. This
+        # property is read-only; setting it in a `captions.insert` request fails with `
+        # 400 invalidMetadata`.
         # Corresponds to the JSON property `isAutoSynced`
         # @return [Boolean]
         attr_accessor :is_auto_synced
         alias_method :is_auto_synced?, :is_auto_synced
       
         # Indicates whether the track contains closed captions for the deaf and hard of
-        # hearing. The default value is false.
+        # hearing. The default value is `false`. This property is read-only; setting it
+        # in a `captions.insert` request fails with `400 invalidMetadata`.
         # Corresponds to the JSON property `isCC`
         # @return [Boolean]
         attr_accessor :is_cc
         alias_method :is_cc?, :is_cc
       
-        # Indicates whether the caption track is a draft. If the value is true, then the
-        # track is not publicly visible. The default value is false. @mutable youtube.
-        # captions.insert youtube.captions.update
+        # Indicates whether the caption track is a draft. If the value is `true`, then
+        # the track is not publicly visible. The default value is `false`.
         # Corresponds to the JSON property `isDraft`
         # @return [Boolean]
         attr_accessor :is_draft
         alias_method :is_draft?, :is_draft
       
-        # Indicates whether caption track is formatted for "easy reader," meaning it is
-        # at a third-grade level for language learners. The default value is false.
+        # Indicates whether the caption track is formatted for "easy reader," meaning it
+        # is at a third-grade level for language learners. The default value is `false`.
+        # This property is read-only; setting it in a `captions.insert` request fails
+        # with `400 invalidMetadata`.
         # Corresponds to the JSON property `isEasyReader`
         # @return [Boolean]
         attr_accessor :is_easy_reader
         alias_method :is_easy_reader?, :is_easy_reader
       
         # Indicates whether the caption track uses large text for the vision-impaired.
-        # The default value is false.
+        # The default value is `false`. This property is read-only; setting it in a `
+        # captions.insert` request fails with `400 invalidMetadata`.
         # Corresponds to the JSON property `isLarge`
         # @return [Boolean]
         attr_accessor :is_large
         alias_method :is_large?, :is_large
       
-        # The language of the caption track. The property value is a BCP-47 language tag.
+        # The language of the caption track. The property value is a [BCP-47](https://
+        # www.rfc-editor.org/info/bcp47/) language tag.
         # Corresponds to the JSON property `language`
         # @return [String]
         attr_accessor :language
@@ -960,23 +989,33 @@ module Google
         attr_accessor :last_updated
       
         # The name of the caption track. The name is intended to be visible to the user
-        # as an option during playback.
+        # as an option during playback. The maximum supported length is 150 bytes (UTF-8
+        # encoded).
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name
       
-        # The caption track's status.
+        # The caption track's status. `serving` indicates the track has been processed
+        # and is available to serve (draft tracks remain hidden from viewers); `syncing`
+        # indicates the track is being processed; `failed` indicates YouTube failed to
+        # process the track. This property is read-only; setting it in a `captions.
+        # insert` request fails with `400 invalidMetadata`.
         # Corresponds to the JSON property `status`
         # @return [String]
         attr_accessor :status
       
-        # The caption track's type.
+        # The caption track's type. `standard` (the default) identifies a regular
+        # caption track; `ASR` identifies a track generated using automatic speech
+        # recognition; `forced` identifies a track that plays when no other track is
+        # selected in the player (for example, subtitles for an alien language). This
+        # property is read-only; setting it in a `captions.insert` request fails with `
+        # 400 invalidMetadata`.
         # Corresponds to the JSON property `trackKind`
         # @return [String]
         attr_accessor :track_kind
       
         # The ID that YouTube uses to uniquely identify the video associated with the
-        # caption track. @mutable youtube.captions.insert
+        # caption track.
         # Corresponds to the JSON property `videoId`
         # @return [String]
         attr_accessor :video_id
@@ -1007,27 +1046,40 @@ module Google
       class CdnSettings
         include Google::Apis::Core::Hashable
       
-        # The format of the video stream that you are sending to Youtube.
+        # Deprecated: No longer supported; any supplied value is ignored. Use `cdn.
+        # frameRate` and `cdn.resolution` instead to specify the frame rate and
+        # resolution separately.
         # Corresponds to the JSON property `format`
         # @return [String]
         attr_accessor :format
       
-        # The frame rate of the inbound video data.
+        # The frame rate of the inbound video data. Set this property to `variable` to
+        # have YouTube automatically detect your streamed video's frame rate; when using
+        # `variable`, you must also set `cdn.resolution` to `variable`. The `60fps`
+        # value is only valid when `cdn.resolution` is `720p`, `1080p`, `1440p`, or `
+        # 2160p`. See the YouTube Help Center for [recommended encoder settings](https://
+        # support.google.com/youtube/answer/2853702).
         # Corresponds to the JSON property `frameRate`
         # @return [String]
         attr_accessor :frame_rate
       
-        # Describes information necessary for ingesting an RTMP, HTTP, or SRT stream.
+        # Describes information necessary for ingesting an RTMP, DASH, or HLS stream.
         # Corresponds to the JSON property `ingestionInfo`
         # @return [Google::Apis::YoutubeV3::IngestionInfo]
         attr_accessor :ingestion_info
       
-        # The method or protocol used to transmit the video stream.
+        # The method or protocol used to transmit the video stream. The `rtmp` value
+        # includes RTMPS.
         # Corresponds to the JSON property `ingestionType`
         # @return [String]
         attr_accessor :ingestion_type
       
-        # The resolution of the inbound video data.
+        # The resolution of the inbound video data. Set this property to `variable` to
+        # have YouTube automatically detect your streamed video's resolution; when using
+        # `variable`, you must also set `cdn.frameRate` to `variable`. Setting `cdn.
+        # frameRate` to `60fps` requires a resolution of `720p`, `1080p`, `1440p`, or `
+        # 2160p`. See the YouTube Help Center for [recommended encoder settings](https://
+        # support.google.com/youtube/answer/2853702).
         # Corresponds to the JSON property `resolution`
         # @return [String]
         attr_accessor :resolution
@@ -1050,8 +1102,8 @@ module Google
       class Channel
         include Google::Apis::Core::Hashable
       
-        # The auditDetails object encapsulates channel data that is relevant for YouTube
-        # Partners during the audit process.
+        # Encapsulates channel data that is relevant for YouTube Partners during the
+        # audit process.
         # Corresponds to the JSON property `auditDetails`
         # @return [Google::Apis::YoutubeV3::ChannelAuditDetails]
         attr_accessor :audit_details
@@ -1094,7 +1146,10 @@ module Google
         # @return [String]
         attr_accessor :kind
       
-        # Localizations for different languages
+        # Encapsulates translations of the channel's metadata. The property value is a
+        # map of string keys to objects. Each key is a [BCP-47 language tag](https://www.
+        # rfc-editor.org/info/bcp47) that identifies a language to which the channel's
+        # metadata has been translated.
         # Corresponds to the JSON property `localizations`
         # @return [Hash<String,Google::Apis::YoutubeV3::ChannelLocalization>]
         attr_accessor :localizations
@@ -1115,7 +1170,7 @@ module Google
         # @return [Google::Apis::YoutubeV3::ChannelStatus]
         attr_accessor :status
       
-        # Freebase topic information related to the channel.
+        # Wikipedia topic information related to the channel.
         # Corresponds to the JSON property `topicDetails`
         # @return [Google::Apis::YoutubeV3::ChannelTopicDetails]
         attr_accessor :topic_details
@@ -1142,24 +1197,27 @@ module Google
         end
       end
       
-      # The auditDetails object encapsulates channel data that is relevant for YouTube
-      # Partners during the audit process.
+      # Encapsulates channel data that is relevant for YouTube Partners during the
+      # audit process.
       class ChannelAuditDetails
         include Google::Apis::Core::Hashable
       
-        # Whether or not the channel respects the community guidelines.
+        # Whether the channel respects the community guidelines (`true` indicates good
+        # standing).
         # Corresponds to the JSON property `communityGuidelinesGoodStanding`
         # @return [Boolean]
         attr_accessor :community_guidelines_good_standing
         alias_method :community_guidelines_good_standing?, :community_guidelines_good_standing
       
-        # Whether or not the channel has any unresolved claims.
+        # Whether the channel has any unresolved Content ID claims (`true` indicates no
+        # unresolved claims). This property always returns `true`.
         # Corresponds to the JSON property `contentIdClaimsGoodStanding`
         # @return [Boolean]
         attr_accessor :content_id_claims_good_standing
         alias_method :content_id_claims_good_standing?, :content_id_claims_good_standing
       
-        # Whether or not the channel has any copyright strikes.
+        # Whether the channel has any copyright strikes (`true` indicates no copyright
+        # strikes).
         # Corresponds to the JSON property `copyrightStrikesGoodStanding`
         # @return [Boolean]
         attr_accessor :copyright_strikes_good_standing
@@ -1177,11 +1235,11 @@ module Google
         end
       end
       
-      # A channel banner returned as the response to a channel_banner.insert call.
+      # A channel banner returned as the response to a `channelBanners.insert` call.
       class ChannelBannerResource
         include Google::Apis::Core::Hashable
       
-        # 
+        # Etag of this resource.
         # Corresponds to the JSON property `etag`
         # @return [String]
         attr_accessor :etag
@@ -1250,7 +1308,11 @@ module Google
       class ChannelContentDetails
         include Google::Apis::Core::Hashable
       
-        # 
+        # Encapsulates information about the playlists associated with the channel, such
+        # as its uploaded or liked videos. Retrieve playlist metadata with [`playlists.
+        # list`](https://developers.google.com/youtube/data/reference/rest/v3/playlists/
+        # list) or the videos in a playlist with [`playlistItems.list`](https://
+        # developers.google.com/youtube/data/reference/rest/v3/playlistItems/list).
         # Corresponds to the JSON property `relatedPlaylists`
         # @return [Google::Apis::YoutubeV3::ChannelContentDetails::RelatedPlaylists]
         attr_accessor :related_playlists
@@ -1264,7 +1326,11 @@ module Google
           @related_playlists = args[:related_playlists] if args.key?(:related_playlists)
         end
         
-        # 
+        # Encapsulates information about the playlists associated with the channel, such
+        # as its uploaded or liked videos. Retrieve playlist metadata with [`playlists.
+        # list`](https://developers.google.com/youtube/data/reference/rest/v3/playlists/
+        # list) or the videos in a playlist with [`playlistItems.list`](https://
+        # developers.google.com/youtube/data/reference/rest/v3/playlistItems/list).
         class RelatedPlaylists
           include Google::Apis::Core::Hashable
         
@@ -1277,16 +1343,17 @@ module Google
           # @return [String]
           attr_accessor :favorites
         
-          # The ID of the playlist that contains the channel"s liked videos. Use the [`
+          # The ID of the playlist that contains the channel's liked videos. Use the [`
           # playlistItems.insert`](https://developers.google.com/youtube/data/reference/
           # rest/v3/playlistItems/insert) and [`playlistItems.delete`](https://developers.
-          # google.com/youtube/data/reference/rest/v3/playlistItems/delete) to add or
-          # remove items from that list.
+          # google.com/youtube/data/reference/rest/v3/playlistItems/delete) methods to add
+          # or remove items from that list. Populated with `"LL"` only for the channel
+          # owner (empty string for other callers).
           # Corresponds to the JSON property `likes`
           # @return [String]
           attr_accessor :likes
         
-          # The ID of the playlist that contains the channel"s uploaded videos. Use the [`
+          # The ID of the playlist that contains the channel's uploaded videos. Use the [`
           # videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/
           # videos/insert) method to upload new videos and the [`videos.delete`](https://
           # developers.google.com/youtube/data/reference/rest/v3/videos/delete) method to
@@ -1422,7 +1489,7 @@ module Google
         # @return [String]
         attr_accessor :event_id
       
-        # 
+        # A list of channels that match the request criteria.
         # Corresponds to the JSON property `items`
         # @return [Array<Google::Apis::YoutubeV3::Channel>]
         attr_accessor :items
@@ -1445,8 +1512,9 @@ module Google
         # @return [Google::Apis::YoutubeV3::PageInfo]
         attr_accessor :page_info
       
-        # The token that can be used as the value of the pageToken parameter to retrieve
-        # the previous page in the result set.
+        # The token that can be used as the value of the `pageToken` parameter to
+        # retrieve the previous page in the result set. The `channels.list` method doesn'
+        # t populate this property.
         # Corresponds to the JSON property `prevPageToken`
         # @return [String]
         attr_accessor :prev_page_token
@@ -1456,7 +1524,7 @@ module Google
         # @return [Google::Apis::YoutubeV3::TokenPagination]
         attr_accessor :token_pagination
       
-        # The visitorId identifies the visitor.
+        # Identifies the visitor.
         # Corresponds to the JSON property `visitorId`
         # @return [String]
         attr_accessor :visitor_id
@@ -1479,16 +1547,16 @@ module Google
         end
       end
       
-      # Channel localization setting
+      # Channel localization setting.
       class ChannelLocalization
         include Google::Apis::Core::Hashable
       
-        # The localized strings for channel's description.
+        # The localized channel description.
         # Corresponds to the JSON property `description`
         # @return [String]
         attr_accessor :description
       
-        # The localized strings for channel's title.
+        # The localized channel title.
         # Corresponds to the JSON property `title`
         # @return [String]
         attr_accessor :title
@@ -1523,7 +1591,7 @@ module Google
         # @return [String]
         attr_accessor :display_name
       
-        # The channels's avatar URL.
+        # The channel's avatar URL.
         # Corresponds to the JSON property `profileImageUrl`
         # @return [String]
         attr_accessor :profile_image_url
@@ -1541,11 +1609,14 @@ module Google
         end
       end
       
-      # 
+      # A `channelSection` resource contains information about a set of videos that a
+      # channel has chosen to feature. For example, a section can feature a channel's
+      # latest uploads, most popular uploads, or videos from one or more playlists. A
+      # channel can create a maximum of 10 channel sections.
       class ChannelSection
         include Google::Apis::Core::Hashable
       
-        # Details about a channelsection, including playlists and channels.
+        # Details about a channel section, including featured playlists and channels.
         # Corresponds to the JSON property `contentDetails`
         # @return [Google::Apis::YoutubeV3::ChannelSectionContentDetails]
         attr_accessor :content_details
@@ -1560,8 +1631,8 @@ module Google
         # @return [String]
         attr_accessor :id
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # channelSection".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # channelSection"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
@@ -1571,7 +1642,7 @@ module Google
         # @return [Hash<String,Google::Apis::YoutubeV3::ChannelSectionLocalization>]
         attr_accessor :localizations
       
-        # Basic details about a channel section, including title, style and position.
+        # Basic details about a channel section, including title and position.
         # Corresponds to the JSON property `snippet`
         # @return [Google::Apis::YoutubeV3::ChannelSectionSnippet]
         attr_accessor :snippet
@@ -1597,17 +1668,24 @@ module Google
         end
       end
       
-      # Details about a channelsection, including playlists and channels.
+      # Details about a channel section, including featured playlists and channels.
       class ChannelSectionContentDetails
         include Google::Apis::Core::Hashable
       
-        # The channel ids for type multiple_channels.
+        # A list of 1 to 100 unique public channel IDs featured in a channel section.
+        # Specify this property only when `snippet.type` is `multipleChannels`. The API
+        # returns `channelsNotExpected` for `singlePlaylist` and `multiplePlaylists`
+        # sections and ignores the property for other section types.
         # Corresponds to the JSON property `channels`
         # @return [Array<String>]
         attr_accessor :channels
       
-        # The playlist ids for type single_playlist and multiple_playlists. For
-        # singlePlaylist, only one playlistId is allowed.
+        # A list of one or more unique public playlist IDs featured in a channel section.
+        # Specify this property only when `snippet.type` is `singlePlaylist` or `
+        # multiplePlaylists`. The API returns `playlistsNotExpected` for `
+        # multipleChannels` sections and ignores the property for other section types.
+        # For `singlePlaylist`, specify exactly one playlist ID. For `multiplePlaylists`,
+        # specify between 1 and 100 playlist IDs.
         # Corresponds to the JSON property `playlists`
         # @return [Array<String>]
         attr_accessor :playlists
@@ -1637,13 +1715,13 @@ module Google
         # @return [String]
         attr_accessor :event_id
       
-        # A list of ChannelSections that match the request criteria.
+        # A list of channel sections that match the request criteria.
         # Corresponds to the JSON property `items`
         # @return [Array<Google::Apis::YoutubeV3::ChannelSection>]
         attr_accessor :items
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # channelSectionListResponse".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # channelSectionListResponse"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
@@ -1686,12 +1764,12 @@ module Google
         end
       end
       
-      # Basic details about a channel section, including title, style and position.
+      # Basic details about a channel section, including title and position.
       class ChannelSectionSnippet
         include Google::Apis::Core::Hashable
       
-        # The ID that YouTube uses to uniquely identify the channel that published the
-        # channel section.
+        # Output only. The ID that YouTube uses to uniquely identify the channel that
+        # published the channel section.
         # Corresponds to the JSON property `channelId`
         # @return [String]
         attr_accessor :channel_id
@@ -1706,7 +1784,13 @@ module Google
         # @return [Google::Apis::YoutubeV3::ChannelSectionLocalization]
         attr_accessor :localized
       
-        # The position of the channel section in the channel.
+        # The section's position on the channel page. This property uses a 0-based index,
+        # where `0` identifies the first section, `1` identifies the second section,
+        # and so forth. When omitted in a `channelSections.insert` request, the new
+        # section is appended to the end of the channel's sections; however, if the
+        # channel already has sections, the insert response returns the first existing
+        # section (`position` `0`) instead of the newly created section. When omitted in
+        # a `channelSections.update` request, the section keeps its existing position.
         # Corresponds to the JSON property `position`
         # @return [Fixnum]
         attr_accessor :position
@@ -1716,12 +1800,15 @@ module Google
         # @return [String]
         attr_accessor :style
       
-        # The channel section's title for multiple_playlists and multiple_channels.
+        # The section's title. This property should be set when `snippet.type` is `
+        # multiplePlaylists` or `multipleChannels` and has a maximum length of 100 bytes.
         # Corresponds to the JSON property `title`
         # @return [String]
         attr_accessor :title
       
-        # The type of the channel section.
+        # The channel section's type. `channelsectionTypeUndefined` is returned in read
+        # responses for channel section types that the API doesn't represent and can't
+        # be set in `channelSections.insert` or `channelSections.update` requests.
         # Corresponds to the JSON property `type`
         # @return [String]
         attr_accessor :type
@@ -1777,12 +1864,13 @@ module Google
       class ChannelSettings
         include Google::Apis::Core::Hashable
       
-        # The country of the channel.
+        # The country with which the channel is associated.
         # Corresponds to the JSON property `country`
         # @return [String]
         attr_accessor :country
       
-        # 
+        # The default language of the channel's title and description. When updating `
+        # brandingSettings`, omitting this property sets the default language to `"en"`.
         # Corresponds to the JSON property `defaultLanguage`
         # @return [String]
         attr_accessor :default_language
@@ -1792,7 +1880,8 @@ module Google
         # @return [String]
         attr_accessor :default_tab
       
-        # Specifies the channel description.
+        # Specifies the channel description. The property value has a maximum length of
+        # 1,000 characters.
         # Corresponds to the JSON property `description`
         # @return [String]
         attr_accessor :description
@@ -1807,7 +1896,9 @@ module Google
         # @return [Array<String>]
         attr_accessor :featured_channels_urls
       
-        # Lists keywords associated with the channel, comma-separated.
+        # Lists keywords associated with the channel, separated by spaces. Use quotation
+        # marks around multi-word keywords. The property value has a maximum length of
+        # 500 characters.
         # Corresponds to the JSON property `keywords`
         # @return [String]
         attr_accessor :keywords
@@ -1836,18 +1927,20 @@ module Google
         attr_accessor :show_related_channels
         alias_method :show_related_channels?, :show_related_channels
       
-        # Specifies the channel title.
+        # The channel's title. When updating `brandingSettings`, the API ignores this
+        # field; update the title in YouTube Studio instead.
         # Corresponds to the JSON property `title`
         # @return [String]
         attr_accessor :title
       
-        # The ID for a Google Analytics account to track and measure traffic to the
-        # channels.
+        # The ID for a [Google Analytics](https://marketingplatform.google.com/about/
+        # analytics/) account to track and measure traffic to the channel.
         # Corresponds to the JSON property `trackingAnalyticsAccountId`
         # @return [String]
         attr_accessor :tracking_analytics_account_id
       
-        # The trailer of the channel, for users that are not subscribers.
+        # The video ID of the trailer that plays on the channel page for users who aren'
+        # t subscribed to the channel.
         # Corresponds to the JSON property `unsubscribedTrailer`
         # @return [String]
         attr_accessor :unsubscribed_trailer
@@ -1879,12 +1972,15 @@ module Google
       class ChannelSnippet
         include Google::Apis::Core::Hashable
       
-        # The country of the channel.
+        # The country with which the channel is associated. Set this value using `
+        # brandingSettings.channel.country`.
         # Corresponds to the JSON property `country`
         # @return [String]
         attr_accessor :country
       
-        # The custom url of the channel.
+        # The channel's custom URL (`@handle` or legacy custom URL). The [YouTube Help
+        # Center](https://support.google.com/youtube/answer/2657968) explains custom
+        # URLs and handles.
         # Corresponds to the JSON property `customUrl`
         # @return [String]
         attr_accessor :custom_url
@@ -1894,12 +1990,13 @@ module Google
         # @return [String]
         attr_accessor :default_language
       
-        # The description of the channel.
+        # The description of the channel. The property value has a maximum length of 1,
+        # 000 characters.
         # Corresponds to the JSON property `description`
         # @return [String]
         attr_accessor :description
       
-        # Channel localization setting
+        # Channel localization setting.
         # Corresponds to the JSON property `localized`
         # @return [Google::Apis::YoutubeV3::ChannelLocalization]
         attr_accessor :localized
@@ -1909,7 +2006,23 @@ module Google
         # @return [DateTime]
         attr_accessor :published_at
       
-        # Internal representation of thumbnails for a YouTube resource.
+        # Identifies different thumbnail image sizes associated with a YouTube resource.
+        # * A resource's `snippet.thumbnails` property contains the thumbnail images
+        # available for that resource, keyed by image size (`default`, `medium`, `high`,
+        # and so on). * Different resource types support different thumbnail sizes and
+        # define different dimensions for the same size name. For example, the `default`
+        # thumbnail is 120px wide and 90px tall for a video resource, and 88px wide and
+        # 88px tall for a channel resource. * Resources of the same type can expose
+        # different thumbnail sizes depending on the resolution of the original image or
+        # video. For example, higher resolution videos or custom thumbnails can support `
+        # standard`, `maxres`, `fhd`, `qhd`, or `uhd` images. * Each thumbnail object
+        # has `width` and `height` properties, though these dimensions might not be
+        # returned for every resource (for example, channel search results return only `
+        # url`). * If an uploaded thumbnail image doesn't match the required dimensions,
+        # YouTube resizes it without changing its aspect ratio. For standard videos, the
+        # image isn't cropped and might include black bars to fill the frame. For
+        # YouTube Shorts, custom thumbnail images are center-cropped to a 9:16 portrait
+        # aspect ratio (up to 2160px wide and 3840px tall).
         # Corresponds to the JSON property `thumbnails`
         # @return [Google::Apis::YoutubeV3::ThumbnailDetails]
         attr_accessor :thumbnails
@@ -1941,23 +2054,30 @@ module Google
       class ChannelStatistics
         include Google::Apis::Core::Hashable
       
-        # The number of comments for the channel.
+        # Deprecated: This property isn't populated.
         # Corresponds to the JSON property `commentCount`
         # @return [Fixnum]
         attr_accessor :comment_count
       
-        # Whether or not the number of subscribers is shown for this user.
+        # Indicates whether the channel's subscriber count is hidden from public view (`
+        # true` means the subscriber count is hidden).
         # Corresponds to the JSON property `hiddenSubscriberCount`
         # @return [Boolean]
         attr_accessor :hidden_subscriber_count
         alias_method :hidden_subscriber_count?, :hidden_subscriber_count
       
-        # The number of subscribers that the channel has.
+        # The number of subscribers that the channel has. This value is rounded down to
+        # three significant figures, as explained in the [API revision history](https://
+        # developers.google.com/youtube/data/revision_history#release_notes_09_10_2019)
+        # and the [YouTube Help Center](https://support.google.com/youtube/answer/
+        # 6051134). If `hiddenSubscriberCount` is `true`, this value is returned only to
+        # the channel owner.
         # Corresponds to the JSON property `subscriberCount`
         # @return [Fixnum]
         attr_accessor :subscriber_count
       
-        # The number of videos uploaded to the channel.
+        # The number of public videos uploaded to the channel. Private and unlisted
+        # videos aren't included, even when requested by the channel owner.
         # Corresponds to the JSON property `videoCount`
         # @return [Fixnum]
         attr_accessor :video_count
@@ -1990,38 +2110,56 @@ module Google
       class ChannelStatus
         include Google::Apis::Core::Hashable
       
-        # Whether the channel is considered ypp monetization enabled. See go/yppornot
-        # for more details.
+        # 
         # Corresponds to the JSON property `isChannelMonetizationEnabled`
         # @return [Boolean]
         attr_accessor :is_channel_monetization_enabled
         alias_method :is_channel_monetization_enabled?, :is_channel_monetization_enabled
       
-        # If true, then the user is linked to either a YouTube username or G+ account.
-        # Otherwise, the user doesn't have a public YouTube identity.
+        # Indicates whether the user is linked to a YouTube channel identity. For
+        # existing channels, this property is always `true`.
         # Corresponds to the JSON property `isLinked`
         # @return [Boolean]
         attr_accessor :is_linked
         alias_method :is_linked?, :is_linked
       
-        # The long uploads status of this channel. See https://support.google.com/
-        # youtube/answer/71673 for more information.
+        # The long uploads status of this channel, indicating whether it can upload
+        # videos longer than 15 minutes. An `allowed` channel can upload longer videos.
+        # An `eligible` channel can upload longer videos after the owner verifies their
+        # account at [youtube.com/verify](https://www.youtube.com/verify). A `disallowed`
+        # channel isn't eligible to upload longer videos and can't unlock the feature
+        # through account verification (for example, due to account eligibility
+        # restrictions or a copyright or [Community Guidelines](https://www.youtube.com/
+        # t/community_guidelines) strike). Requests not authorized by the channel owner
+        # always return `longUploadsUnspecified`. See the [YouTube Help Center](https://
+        # support.google.com/youtube/answer/71673) for details.
         # Corresponds to the JSON property `longUploadsStatus`
         # @return [String]
         attr_accessor :long_uploads_status
       
-        # 
+        # Indicates whether the channel is designated as child-directed, and contains
+        # the channel's "made for kids" status as determined by the creator's setting (`
+        # selfDeclaredMadeForKids`) or YouTube's determination. See the [YouTube Help
+        # Center](https://support.google.com/youtube/answer/9527654) for details. This
+        # property is read-only.
         # Corresponds to the JSON property `madeForKids`
         # @return [Boolean]
         attr_accessor :made_for_kids
         alias_method :made_for_kids?, :made_for_kids
       
-        # Privacy status of the channel.
+        # Privacy status of the channel. Although the shared enum includes `unlisted`,
+        # channels only use `public` and `private`. Private channels are returned only
+        # to the channel owner or authorized delegates.
         # Corresponds to the JSON property `privacyStatus`
         # @return [String]
         attr_accessor :privacy_status
       
-        # 
+        # In a `channels.list` response, this property indicates whether the channel
+        # owner designated the channel as child-directed. In a [`channels.update`](https:
+        # //developers.google.com/youtube/data/reference/rest/v3/channels/update)
+        # request, set this property to designate the channel as "made for kids" (`true`)
+        # or not (`false`). This property is writable and is returned only to an
+        # authorized owner of the channel.
         # Corresponds to the JSON property `selfDeclaredMadeForKids`
         # @return [Boolean]
         attr_accessor :self_declared_made_for_kids
@@ -2162,7 +2300,7 @@ module Google
         end
       end
       
-      # Freebase topic information related to the channel.
+      # Wikipedia topic information related to the channel.
       class ChannelTopicDetails
         include Google::Apis::Core::Hashable
       
@@ -2171,8 +2309,10 @@ module Google
         # @return [Array<String>]
         attr_accessor :topic_categories
       
-        # A list of Freebase topic IDs associated with the channel. You can retrieve
-        # information about each topic using the Freebase Topic API.
+        # Deprecated: A list of Freebase topic IDs associated with the channel. Freebase
+        # topic IDs were deprecated on November 10, 2016, as announced in the [API
+        # revision history](https://developers.google.com/youtube/data/revision_history#
+        # release_notes_11_10_2016); use `topicCategories` instead.
         # Corresponds to the JSON property `topicIds`
         # @return [Array<String>]
         attr_accessor :topic_ids
@@ -2188,7 +2328,11 @@ module Google
         end
       end
       
-      # A *comment* represents a single YouTube comment.
+      # A `comment` resource contains information about a single YouTube comment on a
+      # video or a post. The comment can be a top-level comment or a reply to a top-
+      # level comment. Comments on posts are in a pilot phase with access limited to
+      # select launch partners (approved Google Cloud projects). Broader public API
+      # access is planned for General Availability in 2027.
       class Comment
         include Google::Apis::Core::Hashable
       
@@ -2202,8 +2346,8 @@ module Google
         # @return [String]
         attr_accessor :id
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # comment".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # comment"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
@@ -2235,7 +2379,7 @@ module Google
         # @return [String]
         attr_accessor :etag
       
-        # Serialized EventId of the request which produced this response.
+        # 
         # Corresponds to the JSON property `eventId`
         # @return [String]
         attr_accessor :event_id
@@ -2245,14 +2389,14 @@ module Google
         # @return [Array<Google::Apis::YoutubeV3::Comment>]
         attr_accessor :items
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # commentListResponse".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # commentListResponse"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # The token that can be used as the value of the pageToken parameter to retrieve
-        # the next page in the result set.
+        # The token that can be used as the value of the `pageToken` parameter to
+        # retrieve the next page in the result set.
         # Corresponds to the JSON property `nextPageToken`
         # @return [String]
         attr_accessor :next_page_token
@@ -2268,7 +2412,7 @@ module Google
         # @return [Google::Apis::YoutubeV3::TokenPagination]
         attr_accessor :token_pagination
       
-        # The visitorId identifies the visitor.
+        # 
         # Corresponds to the JSON property `visitorId`
         # @return [String]
         attr_accessor :visitor_id
@@ -2294,17 +2438,17 @@ module Google
       class CommentSnippet
         include Google::Apis::Core::Hashable
       
-        # Contains the id of the author's YouTube channel, if any.
+        # Encapsulates information about the comment author's YouTube channel.
         # Corresponds to the JSON property `authorChannelId`
         # @return [Google::Apis::YoutubeV3::CommentSnippetAuthorChannelId]
         attr_accessor :author_channel_id
       
-        # Link to the author's YouTube channel, if any.
+        # The URL of the comment author's YouTube channel, if available.
         # Corresponds to the JSON property `authorChannelUrl`
         # @return [String]
         attr_accessor :author_channel_url
       
-        # The name of the user who posted the comment.
+        # The display name of the user who posted the comment.
         # Corresponds to the JSON property `authorDisplayName`
         # @return [String]
         attr_accessor :author_display_name
@@ -2314,15 +2458,14 @@ module Google
         # @return [String]
         attr_accessor :author_profile_image_url
       
-        # Whether the current viewer can rate this comment.
+        # Indicates whether the viewer can rate the comment.
         # Corresponds to the JSON property `canRate`
         # @return [Boolean]
         attr_accessor :can_rate
         alias_method :can_rate?, :can_rate
       
-        # The id of the corresponding YouTube channel. In case of a channel comment this
-        # is the channel the comment refers to. In case of a video or post comment it's
-        # the video/post's channel.
+        # The ID of the YouTube channel associated with the comment (the channel that
+        # owns the video or post the comment refers to).
         # Corresponds to the JSON property `channelId`
         # @return [String]
         attr_accessor :channel_id
@@ -2335,18 +2478,20 @@ module Google
         # @return [String]
         attr_accessor :image_url
       
-        # The total number of likes this comment has received.
+        # The total number of likes (positive ratings) the comment has received.
         # Corresponds to the JSON property `likeCount`
         # @return [Fixnum]
         attr_accessor :like_count
       
-        # The comment's moderation status. Will not be set if the comments were
-        # requested through the id filter.
+        # The comment's moderation status. This property is populated whenever a
+        # returned comment is held for review (`heldForReview`) or flagged as spam (`
+        # likelySpam`), and is omitted for published comments.
         # Corresponds to the JSON property `moderationStatus`
         # @return [String]
         attr_accessor :moderation_status
       
-        # The unique id of the top-level comment, only set for replies.
+        # The unique ID of the parent top-level comment. This property is only set if
+        # the comment was submitted as a reply to another comment.
         # Corresponds to the JSON property `parentId`
         # @return [String]
         attr_accessor :parent_id
@@ -2356,17 +2501,14 @@ module Google
         # @return [DateTime]
         attr_accessor :published_at
       
-        # The comment's text. The format is either plain text or HTML dependent on what
-        # has been requested. Even the plain text representation may differ from the
-        # text originally posted in that it may replace video links with video titles
-        # etc.
+        # The comment's text, formatted as either HTML or plain text depending on the `
+        # textFormat` parameter in `comments.list` and `commentThreads.list` requests (
+        # or plain text in `comments.insert` and `comments.update` responses).
         # Corresponds to the JSON property `textDisplay`
         # @return [String]
         attr_accessor :text_display
       
-        # The comment's original raw text as initially posted or last updated. The
-        # original text will only be returned if it is accessible to the viewer, which
-        # is only guaranteed if the viewer is the comment's author.
+        # The original, raw text of the comment as initially posted or last updated.
         # Corresponds to the JSON property `textOriginal`
         # @return [String]
         attr_accessor :text_original
@@ -2376,14 +2518,14 @@ module Google
         # @return [DateTime]
         attr_accessor :updated_at
       
-        # The ID of the video the comment refers to, if any.
+        # The ID of the video the comment refers to, if any. The API returns this field
+        # only for comments in a `commentThread` resource, in `snippet.topLevelComment`
+        # and `replies.comments[]`.
         # Corresponds to the JSON property `videoId`
         # @return [String]
         attr_accessor :video_id
       
-        # The rating the viewer has given to this comment. For the time being this will
-        # never return RATE_TYPE_DISLIKE and instead return RATE_TYPE_NONE. This may
-        # change in the future.
+        # The rating the viewer has given to this comment.
         # Corresponds to the JSON property `viewerRating`
         # @return [String]
         attr_accessor :viewer_rating
@@ -2413,11 +2555,11 @@ module Google
         end
       end
       
-      # Contains the id of the author's YouTube channel, if any.
+      # Encapsulates information about the comment author's YouTube channel.
       class CommentSnippetAuthorChannelId
         include Google::Apis::Core::Hashable
       
-        # The id of the author's YouTube channel.
+        # The ID of the comment author's YouTube channel, if available.
         # Corresponds to the JSON property `value`
         # @return [String]
         attr_accessor :value
@@ -2432,9 +2574,18 @@ module Google
         end
       end
       
-      # A *comment thread* represents information that applies to a top level comment
-      # and all its replies. It can also include the top level comment itself and some
-      # of the replies.
+      # A `commentThread` resource contains information about a YouTube comment thread,
+      # which comprises a top-level comment and replies, if any exist, to that
+      # comment. A `commentThread` resource represents comments on a video or a post.
+      # Both the top-level comment and the replies are [`comment`](https://developers.
+      # google.com/youtube/data/reference/rest/v3/comments) resources nested inside
+      # the `commentThread` resource. A `commentThread` resource doesn't necessarily
+      # contain all replies to a comment; call the [`comments.list`](https://
+      # developers.google.com/youtube/data/reference/rest/v3/comments/list) method to
+      # retrieve all replies for a particular comment. Some comments don't have
+      # replies. Comments on posts are in a pilot phase with access limited to select
+      # launch partners (approved Google Cloud projects). Broader public API access is
+      # planned for General Availability in 2027.
       class CommentThread
         include Google::Apis::Core::Hashable
       
@@ -2448,13 +2599,13 @@ module Google
         # @return [String]
         attr_accessor :id
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # commentThread".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # commentThread"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # Comments written in (direct or indirect) reply to the top level comment.
+        # Comments written in direct or indirect reply to the top-level comment.
         # Corresponds to the JSON property `replies`
         # @return [Google::Apis::YoutubeV3::CommentThreadReplies]
         attr_accessor :replies
@@ -2497,14 +2648,14 @@ module Google
         # @return [Array<Google::Apis::YoutubeV3::CommentThread>]
         attr_accessor :items
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # commentThreadListResponse".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # commentThreadListResponse"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # The token that can be used as the value of the pageToken parameter to retrieve
-        # the next page in the result set.
+        # The token that can be used as the value of the `pageToken` parameter to
+        # retrieve the next page in the result set.
         # Corresponds to the JSON property `nextPageToken`
         # @return [String]
         attr_accessor :next_page_token
@@ -2542,13 +2693,16 @@ module Google
         end
       end
       
-      # Comments written in (direct or indirect) reply to the top level comment.
+      # Comments written in direct or indirect reply to the top-level comment.
       class CommentThreadReplies
         include Google::Apis::Core::Hashable
       
-        # A limited number of replies. Unless the number of replies returned equals
-        # total_reply_count in the snippet the returned replies are only a subset of the
-        # total number of replies.
+        # A list of one or more replies to the top-level comment. The list contains a
+        # limited number of replies (at most 5). Unless the number of returned items
+        # equals `snippet.totalReplyCount`, the list is only a subset of the total
+        # replies. To retrieve all replies for the top-level comment, call [`comments.
+        # list`](https://developers.google.com/youtube/data/reference/rest/v3/comments/
+        # list) and set the `parentId` parameter to the top-level comment's ID.
         # Corresponds to the JSON property `comments`
         # @return [Array<Google::Apis::YoutubeV3::Comment>]
         attr_accessor :comments
@@ -2567,33 +2721,37 @@ module Google
       class CommentThreadSnippet
         include Google::Apis::Core::Hashable
       
-        # Whether the current viewer of the thread can reply to it. This is viewer
-        # specific - other viewers may see a different value for this field.
+        # Indicates whether the viewer can reply to the thread. This value is viewer-
+        # specific; other viewers might see a different value.
         # Corresponds to the JSON property `canReply`
         # @return [Boolean]
         attr_accessor :can_reply
         alias_method :can_reply?, :can_reply
       
-        # The YouTube channel the comments in the thread refer to or the channel with
-        # the video the comments refer to. If neither video_id nor post_id is set the
-        # comments refer to the channel itself.
+        # The YouTube channel associated with the comments in the thread. The `snippet.
+        # videoId` or `snippet.postId` property identifies the video or post.
         # Corresponds to the JSON property `channelId`
         # @return [String]
         attr_accessor :channel_id
       
-        # Whether the thread (and therefore all its comments) is visible to all YouTube
-        # users.
+        # Indicates whether the thread, including all of its comments and replies, is
+        # visible to all YouTube users. Always `true`.
         # Corresponds to the JSON property `isPublic`
         # @return [Boolean]
         attr_accessor :is_public
         alias_method :is_public?, :is_public
       
-        # A *comment* represents a single YouTube comment.
+        # A `comment` resource contains information about a single YouTube comment on a
+        # video or a post. The comment can be a top-level comment or a reply to a top-
+        # level comment. Comments on posts are in a pilot phase with access limited to
+        # select launch partners (approved Google Cloud projects). Broader public API
+        # access is planned for General Availability in 2027.
         # Corresponds to the JSON property `topLevelComment`
         # @return [Google::Apis::YoutubeV3::Comment]
         attr_accessor :top_level_comment
       
-        # The total number of replies (not including the top level comment).
+        # The total number of replies submitted in response to the top-level comment (
+        # excluding the top-level comment itself).
         # Corresponds to the JSON property `totalReplyCount`
         # @return [Fixnum]
         attr_accessor :total_reply_count
@@ -2658,17 +2816,18 @@ module Google
         # @return [String]
         attr_accessor :bmukk_rating
       
-        # Rating system for Canadian TV - Canadian TV Classification System The video's
-        # rating from the Canadian Radio-Television and Telecommunications Commission (
-        # CRTC) for Canadian English-language broadcasts. For more information, see the
-        # Canadian Broadcast Standards Council website.
+        # The video's rating from the Canadian Radio-Television and Telecommunications
+        # Commission (CRTC) for Canadian English-language broadcasts. For more
+        # information, see the [Canadian Broadcast Standards Council](https://www.cbsc.
+        # ca/tools/ratings-classifications) website.
         # Corresponds to the JSON property `catvRating`
         # @return [String]
         attr_accessor :catv_rating
       
         # The video's rating from the Canadian Radio-Television and Telecommunications
         # Commission (CRTC) for Canadian French-language broadcasts. For more
-        # information, see the Canadian Broadcast Standards Council website.
+        # information, see the [Canadian Broadcast Standards Council](https://www.cbsc.
+        # ca/fr/les-outils/classifications) website.
         # Corresponds to the JSON property `catvfrRating`
         # @return [String]
         attr_accessor :catvfr_rating
@@ -2683,7 +2842,7 @@ module Google
         # @return [String]
         attr_accessor :ccc_rating
       
-        # The video's rating from Portugal's Comissão de Classificação de Espect´culos.
+        # The video's rating from Portugal's Comissão de Classificação de Espectáculos.
         # Corresponds to the JSON property `cceRating`
         # @return [String]
         attr_accessor :cce_rating
@@ -2708,12 +2867,12 @@ module Google
         # @return [String]
         attr_accessor :cna_rating
       
-        # Rating system in France - Commission de classification cinematographique
+        # Rating system in France - Commission de classification cinématographique.
         # Corresponds to the JSON property `cncRating`
         # @return [String]
         attr_accessor :cnc_rating
       
-        # The video's rating from France's Conseil supérieur de l’audiovisuel, which
+        # The video's rating from France's Conseil supérieur de l'audiovisuel, which
         # rates broadcast content.
         # Corresponds to the JSON property `csaRating`
         # @return [String]
@@ -2731,18 +2890,18 @@ module Google
         attr_accessor :czfilm_rating
       
         # The video's Departamento de Justiça, Classificação, Qualificação e Títulos (
-        # DJCQT - Brazil) rating.
+        # DJCTQ - Brazil) rating.
         # Corresponds to the JSON property `djctqRating`
         # @return [String]
         attr_accessor :djctq_rating
       
-        # Reasons that explain why the video received its DJCQT (Brazil) rating.
+        # Reasons that explain why the video received its DJCTQ (Brazil) rating.
         # Corresponds to the JSON property `djctqRatingReasons`
         # @return [Array<String>]
         attr_accessor :djctq_rating_reasons
       
         # Rating system in Turkey - Evaluation and Classification Board of the Ministry
-        # of Culture and Tourism
+        # of Culture and Tourism.
         # Corresponds to the JSON property `ecbmctRating`
         # @return [String]
         attr_accessor :ecbmct_rating
@@ -2773,8 +2932,9 @@ module Google
         # @return [String]
         attr_accessor :fco_rating
       
-        # This property has been deprecated. Use the contentDetails.contentRating.
-        # cncRating instead.
+        # Deprecated: As of November 4, 2015, use `contentDetails.contentRating.
+        # cncRating` instead. The video's Centre national du cinéma et de l'image animée
+        # (French Ministry of Culture) rating.
         # Corresponds to the JSON property `fmocRating`
         # @return [String]
         attr_accessor :fmoc_rating
@@ -2806,8 +2966,8 @@ module Google
         # @return [String]
         attr_accessor :icaa_rating
       
-        # The video's Irish Film Classification Office (IFCO - Ireland) rating. See the
-        # IFCO website for more information.
+        # The video's Irish Film Classification Office (IFCO - Ireland) rating. See the [
+        # IFCO](https://www.ifco.ie/) website for more information.
         # Corresponds to the JSON property `ifcoRating`
         # @return [String]
         attr_accessor :ifco_rating
@@ -2856,13 +3016,13 @@ module Google
         # @return [String]
         attr_accessor :mccyp_rating
       
-        # The video's rating system for Vietnam - MCST
+        # The video's rating system for Vietnam - MCST.
         # Corresponds to the JSON property `mcstRating`
         # @return [String]
         attr_accessor :mcst_rating
       
         # The video's rating from Singapore's Media Development Authority (MDA) and,
-        # specifically, it's Board of Film Censors (BFC).
+        # specifically, its Board of Film Censors (BFC).
         # Corresponds to the JSON property `mdaRating`
         # @return [String]
         attr_accessor :mda_rating
@@ -2878,9 +3038,7 @@ module Google
         # @return [String]
         attr_accessor :meku_rating
       
-        # The rating system for MENA countries, a clone of MPAA. It is needed to prevent
-        # titles go live w/o additional QC check, since some of them can be
-        # inappropriate for the countries at all. See b/33408548 for more details.
+        # The rating system for MENA countries, a clone of MPAA.
         # Corresponds to the JSON property `menaMpaaRating`
         # @return [String]
         attr_accessor :mena_mpaa_rating
@@ -2906,8 +3064,8 @@ module Google
         # @return [String]
         attr_accessor :mpaa_rating
       
-        # The rating system for trailer, DVD, and Ad in the US. See http://movielabs.com/
-        # md/ratings/v2.3/html/US_MPAAT_Ratings.html.
+        # The rating system for trailer, DVD, and Ad in the US. See [US MPAAT Ratings](
+        # https://movielabs.com/md/ratings/v2.3/html/US_MPAAT_Ratings.html).
         # Corresponds to the JSON property `mpaatRating`
         # @return [String]
         attr_accessor :mpaat_rating
@@ -2928,7 +3086,8 @@ module Google
         # @return [String]
         attr_accessor :nbcpl_rating
       
-        # The video's rating from the Bulgarian National Film Center.
+        # The video's rating from the [Bulgarian National Film Center](https://www.nfc.
+        # bg/).
         # Corresponds to the JSON property `nfrcRating`
         # @return [String]
         attr_accessor :nfrc_rating
@@ -2938,7 +3097,7 @@ module Google
         # @return [String]
         attr_accessor :nfvcb_rating
       
-        # The video's rating from the Nacionãlais Kino centrs (National Film Centre of
+        # The video's rating from the Nacionālais Kino centrs (National Film Centre of
         # Latvia).
         # Corresponds to the JSON property `nkclvRating`
         # @return [String]
@@ -3093,40 +3252,47 @@ module Google
         end
       end
       
-      # Note that there may be a 5-second end-point resolution issue. For instance, if
-      # a cuepoint comes in for 22:03:27, we may stuff the cuepoint into 22:03:25 or
-      # 22:03:30, depending. This is an artifact of HLS.
+      # Represents an ad cuepoint inserted into a live broadcast. Because of HLS
+      # segment boundaries, the actual insertion point can shift by up to 5 seconds
+      # from the requested time.
       class Cuepoint
         include Google::Apis::Core::Hashable
       
-        # 
+        # Required. The cuepoint type. Valid value is `cueTypeAd` (inserts an ad break).
         # Corresponds to the JSON property `cueType`
         # @return [String]
         attr_accessor :cue_type
       
-        # The duration of this cuepoint.
+        # Duration of the cuepoint in seconds. Defaults to `30` for broadcasts with
+        # fixed-duration ad breaks and `60` otherwise.
         # Corresponds to the JSON property `durationSecs`
         # @return [Fixnum]
         attr_accessor :duration_secs
       
-        # 
+        # Etag of this resource.
         # Corresponds to the JSON property `etag`
         # @return [String]
         attr_accessor :etag
       
-        # The identifier for cuepoint resource.
+        # Output only. Unique identifier assigned by YouTube for the inserted cuepoint
+        # resource.
         # Corresponds to the JSON property `id`
         # @return [String]
         attr_accessor :id
       
-        # The time when the cuepoint should be inserted by offset to the broadcast
-        # actual start time.
+        # Non-negative offset in milliseconds from the beginning of the broadcast's
+        # monitor stream (including the `testing` phase, if applicable) at which to
+        # insert the cuepoint; see [Setting time offsets](https://developers.google.com/
+        # youtube/data/live/getting-started#Setting_Time_Offsets). Setting this field (
+        # including `0`) requires `enableMonitorStream` to be `true`. Omit both `
+        # insertionOffsetTimeMs` and `walltimeMs` to insert the cuepoint immediately
+        # without requiring a monitor stream. Mutually exclusive with `walltimeMs`.
         # Corresponds to the JSON property `insertionOffsetTimeMs`
         # @return [Fixnum]
         attr_accessor :insertion_offset_time_ms
       
-        # The wall clock time at which the cuepoint should be inserted. Only one of
-        # insertion_offset_time_ms and walltime_ms may be set at a time.
+        # Unix epoch time in milliseconds (`> 0`) at which to insert the cuepoint.
+        # Mutually exclusive with `insertionOffsetTimeMs`.
         # Corresponds to the JSON property `walltimeMs`
         # @return [Fixnum]
         attr_accessor :walltime_ms
@@ -3146,19 +3312,24 @@ module Google
         end
       end
       
-      # Schedule to insert cuepoints into a broadcast by ads automator.
+      # Schedule for inserting automated midroll ad cuepoints into a broadcast.
       class CuepointSchedule
         include Google::Apis::Core::Hashable
       
-        # This field is semantically required. If it is set false or not set, other
-        # fields in this message will be ignored.
+        # Whether automated midroll ad insertion is enabled (`false` by default).
+        # Required when updating `monetizationDetails` with `adsMonetizationStatus` set
+        # to `on`, except for pause-only updates that specify only `cuepointSchedule.
+        # pauseAdsUntil`. If `false`, other `cuepointSchedule` fields must be omitted.
         # Corresponds to the JSON property `enabled`
         # @return [Boolean]
         attr_accessor :enabled
         alias_method :enabled?, :enabled
       
-        # If set, automatic cuepoint insertion is paused until this timestamp ("No Ad
-        # Zone"). The value is specified in ISO 8601 format.
+        # Pauses automatic cuepoint insertion until this timestamp, in [ISO 8601](https:/
+        # /www.w3.org/TR/NOTE-datetime) format. The timestamp can be at most 10 minutes
+        # in the future and is valid only while the broadcast is `live` and ads
+        # automation is enabled. Setting an empty string or a past timestamp resumes
+        # automatic cuepoint insertion.
         # Corresponds to the JSON property `pauseAdsUntil`
         # @return [String]
         attr_accessor :pause_ads_until
@@ -3248,8 +3419,15 @@ module Google
         end
       end
       
-      # An *i18nLanguage* resource identifies a UI language currently supported by
-      # YouTube.
+      # An `i18nLanguage` resource identifies an application language that the YouTube
+      # website supports. The application language can also be referred to as a UI
+      # language. For the YouTube website, an application language can be
+      # automatically selected based on Google Account settings, browser language, or
+      # IP location, or manually selected from the YouTube site footer. Each `
+      # i18nLanguage` resource identifies a language code and a localized name. The
+      # language code can be used as the value of the `hl` parameter when calling API
+      # methods such as `videoCategories.list`, `i18nRegions.list`, `videos.list`, and
+      # `channels.list`.
       class I18nLanguage
         include Google::Apis::Core::Hashable
       
@@ -3302,8 +3480,7 @@ module Google
         # @return [String]
         attr_accessor :event_id
       
-        # A list of supported i18n languages. In this map, the i18n language ID is the
-        # map key, and its value is the corresponding i18nLanguage resource.
+        # A list of supported i18n languages.
         # Corresponds to the JSON property `items`
         # @return [Array<Google::Apis::YoutubeV3::I18nLanguage>]
         attr_accessor :items
@@ -3314,7 +3491,7 @@ module Google
         # @return [String]
         attr_accessor :kind
       
-        # The visitorId identifies the visitor.
+        # Identifies the visitor.
         # Corresponds to the JSON property `visitorId`
         # @return [String]
         attr_accessor :visitor_id
@@ -3338,12 +3515,15 @@ module Google
       class I18nLanguageSnippet
         include Google::Apis::Core::Hashable
       
-        # A short BCP-47 code that uniquely identifies a language.
+        # A BCP-47 code that uniquely identifies a language.
         # Corresponds to the JSON property `hl`
         # @return [String]
         attr_accessor :hl
       
-        # The human-readable name of the language in the language itself.
+        # The human-readable name of the language as written in the language specified
+        # by the `i18nLanguages.list` method's [`hl`](https://developers.google.com/
+        # youtube/data/reference/rest/v3/i18nLanguages/list#body.QUERY_PARAMETERS.hl)
+        # parameter.
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name
@@ -3359,7 +3539,14 @@ module Google
         end
       end
       
-      # A *i18nRegion* resource identifies a region where YouTube is available.
+      # An `i18nRegion` resource identifies a geographic area that a YouTube user can
+      # select as the preferred content region, also called a content locale. On the
+      # YouTube website, a content region can be selected automatically from
+      # heuristics such as the YouTube domain or the user's IP location, or manually
+      # from the YouTube site footer. Each `i18nRegion` resource identifies a region
+      # code and a name. Use the region code as the value of the `regionCode`
+      # parameter when calling API methods such as `search.list`, `videos.list`, and `
+      # videoCategories.list`.
       class I18nRegion
         include Google::Apis::Core::Hashable
       
@@ -3373,8 +3560,8 @@ module Google
         # @return [String]
         attr_accessor :id
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # i18nRegion".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # i18nRegion"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
@@ -3407,24 +3594,23 @@ module Google
         # @return [String]
         attr_accessor :etag
       
-        # Serialized EventId of the request which produced this response.
+        # 
         # Corresponds to the JSON property `eventId`
         # @return [String]
         attr_accessor :event_id
       
-        # A list of regions where YouTube is available. In this map, the i18n region ID
-        # is the map key, and its value is the corresponding i18nRegion resource.
+        # A list of regions where YouTube is available.
         # Corresponds to the JSON property `items`
         # @return [Array<Google::Apis::YoutubeV3::I18nRegion>]
         attr_accessor :items
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # i18nRegionListResponse".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # i18nRegionListResponse"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # The visitorId identifies the visitor.
+        # Identifies the visitor.
         # Corresponds to the JSON property `visitorId`
         # @return [String]
         attr_accessor :visitor_id
@@ -3479,8 +3665,9 @@ module Google
         # @return [Google::Apis::YoutubeV3::LocalizedProperty]
         attr_accessor :background_image_url
       
-        # This is generated when a ChannelBanner.Insert request has succeeded for the
-        # given channel.
+        # This value is generated when a [`channelBanners.insert`](https://developers.
+        # google.com/youtube/data/reference/rest/v3/channelBanners/insert) request
+        # succeeds for the channel.
         # Corresponds to the JSON property `bannerExternalUrl`
         # @return [String]
         attr_accessor :banner_external_url
@@ -3621,39 +3808,43 @@ module Google
         end
       end
       
-      # Describes information necessary for ingesting an RTMP, HTTP, or SRT stream.
+      # Describes information necessary for ingesting an RTMP, DASH, or HLS stream.
       class IngestionInfo
         include Google::Apis::Core::Hashable
       
-        # The backup ingestion URL that you should use to stream video to YouTube. You
-        # have the option of simultaneously streaming the content that you are sending
-        # to the ingestionAddress to this URL.
+        # Output only. The backup ingestion URL that you should use to stream video to
+        # YouTube if you use RTMP, DASH, or HLS. You have the option of simultaneously
+        # streaming the content that you are sending to `ingestionAddress` to this URL.
         # Corresponds to the JSON property `backupIngestionAddress`
         # @return [String]
         attr_accessor :backup_ingestion_address
       
-        # The primary ingestion URL that you should use to stream video to YouTube. You
-        # must stream video to this URL. Depending on which application or tool you use
-        # to encode your video stream, you may need to enter the stream URL and stream
-        # name separately or you may need to concatenate them in the following format: *
-        # STREAM_URL/STREAM_NAME*
+        # Output only. The primary ingestion URL that you should use to stream video to
+        # YouTube if you use RTMP, DASH, or HLS. You must stream video to this URL.
+        # Depending on which application or tool you use to encode your video stream,
+        # you may need to enter the stream URL and stream name separately or concatenate
+        # them in the format `STREAM_URL/STREAM_NAME`.
         # Corresponds to the JSON property `ingestionAddress`
         # @return [String]
         attr_accessor :ingestion_address
       
-        # This ingestion url may be used instead of backupIngestionAddress in order to
-        # stream via RTMPS. Not applicable to non-RTMP streams.
+        # Output only. The backup ingestion URL that you should use to stream video to
+        # YouTube instead of `backupIngestionAddress` when streaming using RTMPS. Not
+        # applicable to non-RTMP streams.
         # Corresponds to the JSON property `rtmpsBackupIngestionAddress`
         # @return [String]
         attr_accessor :rtmps_backup_ingestion_address
       
-        # This ingestion url may be used instead of ingestionAddress in order to stream
-        # via RTMPS. Not applicable to non-RTMP streams.
+        # Output only. The primary ingestion URL that you should use to stream video to
+        # YouTube instead of `ingestionAddress` when streaming using RTMPS. Not
+        # applicable to non-RTMP streams. Depending on which application or tool you use
+        # to encode your video stream, you may need to enter the stream URL and stream
+        # name separately or concatenate them in the format `STREAM_URL/STREAM_NAME`.
         # Corresponds to the JSON property `rtmpsIngestionAddress`
         # @return [String]
         attr_accessor :rtmps_ingestion_address
       
-        # The stream name that YouTube assigns to the video stream.
+        # Output only. The stream name that YouTube assigns to the video stream.
         # Corresponds to the JSON property `streamName`
         # @return [String]
         attr_accessor :stream_name
@@ -3702,17 +3893,22 @@ module Google
         end
       end
       
-      # Describes an invideo branding.
+      # A `watermark` resource (`InvideoBranding`) identifies an image that displays
+      # during playbacks of a channel's videos, along with the timing details that
+      # control when and how long it appears and an optional target channel that it
+      # links to.
       class InvideoBranding
         include Google::Apis::Core::Hashable
       
-        # The bytes the uploaded image. Only used in api to youtube communication.
+        # Ignored in API requests. To set a watermark image, upload the image as media
+        # content with `watermarks.set`.
         # Corresponds to the JSON property `imageBytes`
         # NOTE: Values are automatically base64 encoded/decoded in the client library.
         # @return [String]
         attr_accessor :image_bytes
       
-        # The url of the uploaded image. Only used in apiary to api communication.
+        # The URL of the uploaded watermark image. Ignored in `watermarks.set` requests;
+        # upload the image as media content instead.
         # Corresponds to the JSON property `imageUrl`
         # @return [String]
         attr_accessor :image_url
@@ -3723,13 +3919,15 @@ module Google
         # @return [Google::Apis::YoutubeV3::InvideoPosition]
         attr_accessor :position
       
-        # The channel to which this branding links. If not present it defaults to the
-        # current channel.
+        # The YouTube channel ID of the channel that the watermark image links to. If
+        # omitted, the watermark links to the channel specified by the `channelId` query
+        # parameter. If set to a different channel ID, the authenticated user must also
+        # have write permission on that target channel.
         # Corresponds to the JSON property `targetChannelId`
         # @return [String]
         attr_accessor :target_channel_id
       
-        # Describes a temporal position of a visual widget inside a video.
+        # Describes the temporal position of a watermark image during video playback.
         # Corresponds to the JSON property `timing`
         # @return [Google::Apis::YoutubeV3::InvideoTiming]
         attr_accessor :timing
@@ -3774,27 +3972,33 @@ module Google
         end
       end
       
-      # Describes a temporal position of a visual widget inside a video.
+      # Describes the temporal position of a watermark image during video playback.
       class InvideoTiming
         include Google::Apis::Core::Hashable
       
-        # Defines the duration in milliseconds for which the promotion should be
-        # displayed. If missing, the client should use the default.
+        # The length of time, in milliseconds, that the watermark image displays. If
+        # specified, the value must be at least `1000` milliseconds, and when `type` is `
+        # offsetFromEnd`, `durationMs` must not exceed `offsetMs`. If omitted, the
+        # watermark remains visible until the end of the video. If the video has end
+        # screens, the watermark is hidden before they appear, even when `durationMs` is
+        # set.
         # Corresponds to the JSON property `durationMs`
         # @return [Fixnum]
         attr_accessor :duration_ms
       
-        # Defines the time at which the promotion will appear. Depending on the value of
-        # type the value of the offsetMs field will represent a time offset from the
-        # start or from the end of the video, expressed in milliseconds.
+        # Required. The time offset, in milliseconds, that determines when the watermark
+        # image appears during video playback. Depending on `type`, this value
+        # represents an offset from the start (`offsetFromStart`) or end (`offsetFromEnd`
+        # ) of the video. When `type` is `offsetFromEnd`, `offsetMs` must be at least `
+        # 1000` milliseconds.
         # Corresponds to the JSON property `offsetMs`
         # @return [Fixnum]
         attr_accessor :offset_ms
       
-        # Describes a timing type. If the value is offsetFromStart, then the offsetMs
-        # field represents an offset from the start of the video. If the value is
-        # offsetFromEnd, then the offsetMs field represents an offset from the end of
-        # the video.
+        # Required. The timing method that determines when the watermark image appears
+        # during video playback. If the value is `offsetFromStart`, `offsetMs`
+        # represents an offset from the start of the video. If the value is `
+        # offsetFromEnd`, `offsetMs` represents an offset from the end of the video.
         # Corresponds to the JSON property `type`
         # @return [String]
         attr_accessor :type
@@ -3834,7 +4038,7 @@ module Google
       class LevelDetails
         include Google::Apis::Core::Hashable
       
-        # The name that should be used when referring to this level.
+        # The level's display name.
         # Corresponds to the JSON property `displayName`
         # @return [String]
         attr_accessor :display_name
@@ -3849,8 +4053,8 @@ module Google
         end
       end
       
-      # A *liveBroadcast* resource represents an event that will be streamed, via live
-      # video, on YouTube.
+      # A `liveBroadcast` resource represents an event that is streamed as live video
+      # on YouTube.
       class LiveBroadcast
         include Google::Apis::Core::Hashable
       
@@ -3869,8 +4073,8 @@ module Google
         # @return [String]
         attr_accessor :id
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # liveBroadcast".
+        # Output only. Identifies what kind of resource this is. Value: the fixed string
+        # `"youtube#liveBroadcast"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
@@ -3885,8 +4089,8 @@ module Google
         # @return [Google::Apis::YoutubeV3::LiveBroadcastSnippet]
         attr_accessor :snippet
       
-        # Statistics about the live broadcast. These represent a snapshot of the values
-        # at the time of the request. Statistics are only returned for live broadcasts.
+        # Statistics about a live broadcast, representing a snapshot at the time of the
+        # request.
         # Corresponds to the JSON property `statistics`
         # @return [Google::Apis::YoutubeV3::LiveBroadcastStatistics]
         attr_accessor :statistics
@@ -3922,8 +4126,8 @@ module Google
         # @return [Google::Apis::YoutubeV3::AvailabilityConfig]
         attr_accessor :availability_config
       
-        # This value uniquely identifies the [`live stream`](https://developers.google.
-        # com/youtube/data/live/reference/rest/v3/liveStreams) bound to the broadcast.
+        # Output only. The unique ID of the [live stream](https://developers.google.com/
+        # youtube/data/reference/rest/v3/liveStreams) bound to the broadcast.
         # Corresponds to the JSON property `boundStreamId`
         # @return [String]
         attr_accessor :bound_stream_id
@@ -3934,104 +4138,142 @@ module Google
         # @return [DateTime]
         attr_accessor :bound_stream_last_update_time_ms
       
-        # 
+        # Configures closed captioning for the broadcast. Valid values are `
+        # closedCaptionsDisabled` (the default; disables closed captions), `
+        # closedCaptionsHttpPost` (send captions using HTTP POST to the ingestion URL
+        # returned on the bound [`liveStream`](https://developers.google.com/youtube/
+        # data/reference/rest/v3/liveStreams#LiveStream.FIELDS.content_details) resource)
+        # , and `closedCaptionsEmbedded` (captions encoded in the video using EIA-608 or
+        # CEA-708). This property is unsupported with `ultraLow` latency and can't be
+        # modified once `testing` or `live` starts. Omitting both `closedCaptionsType`
+        # and `enableClosedCaptions` in `liveBroadcasts.update` when `part` includes `
+        # contentDetails` disables captions before testing; once `testing` or `live`
+        # starts, omitting them fails if captions are enabled on the broadcast and
+        # succeeds if captions are already disabled.
         # Corresponds to the JSON property `closedCaptionsType`
         # @return [String]
         attr_accessor :closed_captions_type
       
-        # This setting indicates whether auto start is enabled for this broadcast. The
-        # default value for this property is false. This setting can only be used by
-        # Events.
+        # Whether the broadcast starts automatically when you begin streaming video to
+        # the bound live stream, transitioning directly to `live` without calling `
+        # liveBroadcasts.transition`. The default value is `false`. This property can be
+        # modified only before `testing` or `live` starts and while the bound ingestion
+        # is inactive. This setting can be used only for events.
         # Corresponds to the JSON property `enableAutoStart`
         # @return [Boolean]
         attr_accessor :enable_auto_start
         alias_method :enable_auto_start?, :enable_auto_start
       
-        # This setting indicates whether auto stop is enabled for this broadcast. The
-        # default value for this property is false. This setting can only be used by
-        # Events.
+        # Whether the broadcast stops automatically about one minute after you stop
+        # streaming video to the bound live stream. The default value is `false`. This
+        # setting can be used only for events.
         # Corresponds to the JSON property `enableAutoStop`
         # @return [Boolean]
         attr_accessor :enable_auto_stop
         alias_method :enable_auto_stop?, :enable_auto_stop
       
-        # This setting indicates whether HTTP POST closed captioning is enabled for this
-        # broadcast. The ingestion URL of the closed captions is returned through the
-        # liveStreams API. This is mutually exclusive with using the
-        # closed_captions_type property, and is equivalent to setting
-        # closed_captions_type to CLOSED_CAPTIONS_HTTP_POST.
+        # Deprecated: Use `closedCaptionsType` instead. Whether HTTP POST closed
+        # captioning is enabled for this broadcast (`false` corresponds to `
+        # closedCaptionsDisabled`, and `true` corresponds to `closedCaptionsHttpPost`).
+        # When enabled, the captions ingestion URL is returned on the bound [`liveStream`
+        # ](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams#
+        # LiveStream.FIELDS.content_details) resource. Setting this to `true` is
+        # mutually exclusive with setting `closedCaptionsType` to `
+        # closedCaptionsEmbedded`. Omitting both closed-caption properties in `
+        # liveBroadcasts.update` when `part` includes `contentDetails` disables captions
+        # before testing; once `testing` or `live` starts, omitting them fails if
+        # captions are enabled on the broadcast and succeeds if captions are already
+        # disabled.
         # Corresponds to the JSON property `enableClosedCaptions`
         # @return [Boolean]
         attr_accessor :enable_closed_captions
         alias_method :enable_closed_captions?, :enable_closed_captions
       
-        # This setting indicates whether YouTube should enable content encryption for
-        # the broadcast.
+        # Whether YouTube enables content encryption for the broadcast. Accepted in `
+        # liveBroadcasts.insert` and returned in responses; ignored in `liveBroadcasts.
+        # update`.
         # Corresponds to the JSON property `enableContentEncryption`
         # @return [Boolean]
         attr_accessor :enable_content_encryption
         alias_method :enable_content_encryption?, :enable_content_encryption
       
-        # This setting determines whether viewers can access DVR controls while watching
-        # the video. DVR controls enable the viewer to control the video playback
-        # experience by pausing, rewinding, or fast forwarding content. The default
-        # value for this property is true. *Important:* You must set the value to true
-        # and also set the enableArchive property's value to true if you want to make
-        # playback available immediately after the broadcast ends.
+        # Whether viewers can access DVR controls (pausing, rewinding, or fast
+        # forwarding) while watching the video. The default value is `true`. Set both `
+        # enableDvr` and `recordFromStart` to `true` to make playback available
+        # immediately after the broadcast ends. Omitting this property in `
+        # liveBroadcasts.update` preserves its existing value, and it can be updated
+        # while the broadcast is live.
         # Corresponds to the JSON property `enableDvr`
         # @return [Boolean]
         attr_accessor :enable_dvr
         alias_method :enable_dvr?, :enable_dvr
       
-        # This setting indicates whether the broadcast video can be played in an
-        # embedded player. If you choose to archive the video (using the enableArchive
-        # property), this setting will also apply to the archived video.
+        # Whether the broadcast video can play in an embedded player. If you also record
+        # the video (using `recordFromStart`), this setting applies to the recorded
+        # video. The default value is `true`. Omitting this property in `liveBroadcasts.
+        # update` preserves its existing value. Enabling embedding requires live
+        # embedding eligibility for the video.
         # Corresponds to the JSON property `enableEmbed`
         # @return [Boolean]
         attr_accessor :enable_embed
         alias_method :enable_embed?, :enable_embed
       
-        # Indicates whether this broadcast has low latency enabled.
+        # Deprecated: Use `latencyPreference` instead. Whether low latency is enabled
+        # for this broadcast. Incompatible with a nonzero `broadcastStreamDelayMs`. If
+        # both `enableLowLatency` and `latencyPreference` are set, they must match (`
+        # false` matches `normal`, `true` matches `low`, and `ultraLow` requires
+        # omitting `enableLowLatency`). Can't be modified once `testing` or `live`
+        # starts.
         # Corresponds to the JSON property `enableLowLatency`
         # @return [Boolean]
         attr_accessor :enable_low_latency
         alias_method :enable_low_latency?, :enable_low_latency
       
-        # If both this and enable_low_latency are set, they must match. LATENCY_NORMAL
-        # should match enable_low_latency=false LATENCY_LOW should match
-        # enable_low_latency=true LATENCY_ULTRA_LOW should have enable_low_latency
-        # omitted.
+        # The broadcast latency mode. Valid values are `normal` (best for highest-
+        # quality viewer playback and higher resolutions), `low` (near real-time
+        # interaction with minimal buffering; doesn't support a nonzero `
+        # broadcastStreamDelayMs`), and `ultraLow` (real-time interaction; doesn't
+        # support closed captions, a nonzero `broadcastStreamDelayMs`, or resolutions
+        # above 1080p such as 1440p and 4K). If both `latencyPreference` and the
+        # deprecated `enableLowLatency` property are set, they must match (`normal`
+        # matches `false`, `low` matches `true`, and `ultraLow` requires omitting `
+        # enableLowLatency`). Can't be modified once `testing` or `live` starts.
         # Corresponds to the JSON property `latencyPreference`
         # @return [String]
         attr_accessor :latency_preference
       
-        # The mesh for projecting the video if projection is mesh. The mesh value must
-        # be a UTF-8 string containing the base-64 encoding of 3D mesh data that follows
-        # the [Spherical Video V2 RFC specification](https://github.com/google/spatial-
-        # media/blob/master/docs/spherical-video-v2-rfc.md) for an mshp box, excluding
-        # the box size and type but including the following four reserved zero bytes for
-        # the version and flags.
+        # The projection mesh when `projection` is `mesh`. Required if and only if `
+        # projection` is `mesh` when creating a broadcast, and can't be modified once `
+        # testing` or `live` starts. The value must be a UTF-8 string containing the
+        # base64-encoded 3D mesh data following the [Spherical Video V2 RFC
+        # specification](https://github.com/google/spatial-media/blob/master/docs/
+        # spherical-video-v2-rfc.md) for an `mshp` box, excluding the box size and type
+        # but including the following four reserved zero bytes for the version and flags.
         # Corresponds to the JSON property `mesh`
         # NOTE: Values are automatically base64 encoded/decoded in the client library.
         # @return [String]
         attr_accessor :mesh
       
-        # Settings and Info of the monitor stream
+        # Settings and details of the monitor stream.
         # Corresponds to the JSON property `monitorStream`
         # @return [Google::Apis::YoutubeV3::MonitorStreamInfo]
         attr_accessor :monitor_stream
       
-        # The projection format of this broadcast. This defaults to rectangular.
+        # The projection format of this broadcast. Valid values are `rectangular` (the
+        # default), `360`, and `mesh`. Can't be modified once `testing` or `live` starts.
+        # When updating `contentDetails` on a `360` broadcast after testing starts,
+        # continue to include `projection: "360"`.
         # Corresponds to the JSON property `projection`
         # @return [String]
         attr_accessor :projection
       
-        # Automatically start recording after the event goes live. The default value for
-        # this property is true. *Important:* You must also set the enableDvr property's
-        # value to true if you want the playback to be available immediately after the
-        # broadcast ends. If you set this property's value to true but do not also set
-        # the enableDvr property to true, there may be a delay of around one day before
-        # the archived video will be available for playback.
+        # Whether YouTube automatically starts recording when the event goes live. The
+        # default value is `true`. Setting this property to `false` requires permission
+        # to modify recording settings (`403 forbidden` otherwise), and it can't be
+        # modified once the broadcast is `live`. Set both `recordFromStart` and `
+        # enableDvr` to `true` to make recorded playback available immediately after the
+        # broadcast ends; if `recordFromStart` is `true` and `enableDvr` is `false`,
+        # recorded playback can take up to one day to become available.
         # Corresponds to the JSON property `recordFromStart`
         # @return [Boolean]
         attr_accessor :record_from_start
@@ -4100,14 +4342,14 @@ module Google
         # @return [Array<Google::Apis::YoutubeV3::LiveBroadcast>]
         attr_accessor :items
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # liveBroadcastListResponse".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # liveBroadcastListResponse"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # The token that can be used as the value of the pageToken parameter to retrieve
-        # the next page in the result set.
+        # The token that can be used as the value of the `pageToken` parameter to
+        # retrieve the next page in the result set.
         # Corresponds to the JSON property `nextPageToken`
         # @return [String]
         attr_accessor :next_page_token
@@ -4118,8 +4360,8 @@ module Google
         # @return [Google::Apis::YoutubeV3::PageInfo]
         attr_accessor :page_info
       
-        # The token that can be used as the value of the pageToken parameter to retrieve
-        # the previous page in the result set.
+        # The token that can be used as the value of the `pageToken` parameter to
+        # retrieve the previous page in the result set.
         # Corresponds to the JSON property `prevPageToken`
         # @return [String]
         attr_accessor :prev_page_token
@@ -4156,7 +4398,7 @@ module Google
       class LiveBroadcastMonetizationDetails
         include Google::Apis::Core::Hashable
       
-        # Schedule to insert cuepoints into a broadcast by ads automator.
+        # Schedule for inserting automated midroll ad cuepoints into a broadcast.
         # Corresponds to the JSON property `cuepointSchedule`
         # @return [Google::Apis::YoutubeV3::CuepointSchedule]
         attr_accessor :cuepoint_schedule
@@ -4188,32 +4430,42 @@ module Google
         attr_accessor :actual_start_time
       
         # The YouTube [video category](https://developers.google.com/youtube/data/
-        # reference/rest/v3/videoCategories/list) associated with the video broadcast.
+        # reference/rest/v3/videoCategories/list) associated with the broadcast. If
+        # omitted when creating a broadcast, YouTube assigns the Entertainment category.
         # Corresponds to the JSON property `categoryId`
         # @return [String]
         attr_accessor :category_id
       
-        # The ID that YouTube uses to uniquely identify the channel that is publishing
-        # the broadcast.
+        # Output only. The ID that YouTube uses to uniquely identify the channel that is
+        # publishing the broadcast.
         # Corresponds to the JSON property `channelId`
         # @return [String]
         attr_accessor :channel_id
       
-        # The broadcast's description. As with the title, you can set this field by
-        # modifying the broadcast resource or by setting the [`description`](https://
-        # developers.google.com/youtube/data/reference/rest/v3/videos#snippet.
-        # description) field of the corresponding video resource.
+        # The broadcast's description, up to 5000 characters long. You can set this
+        # field by modifying the broadcast resource or by setting the [`description`](
+        # https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.
+        # FIELDS.snippet) field of the corresponding video resource.
         # Corresponds to the JSON property `description`
         # @return [String]
         attr_accessor :description
       
-        # Indicates whether this broadcast is the default broadcast. Internal only.
+        # Whether this broadcast is the channel's default broadcast for the deprecated
+        # Stream Now workflow. See the [YouTube Live Streaming API revision history](
+        # https://developers.google.com/youtube/data/live/revision_history#
+        # release_notes_04_16_2020) for details. This field is read-only; setting it to `
+        # true` in `liveBroadcasts.insert` or changing it in `liveBroadcasts.update`
+        # returns an error.
         # Corresponds to the JSON property `isDefaultBroadcast`
         # @return [Boolean]
         attr_accessor :is_default_broadcast
         alias_method :is_default_broadcast?, :is_default_broadcast
       
-        # The id of the live chat for this broadcast.
+        # Output only. The ID of the live chat bound to this broadcast. You can use this
+        # value with `liveChatMessages`, `liveChatModerators`, and `liveChatBans`
+        # methods to manage live chat messages (see the [`liveChatMessage`](https://
+        # developers.google.com/youtube/data/reference/rest/v3/liveChatMessages#
+        # LiveChatMessage) resource).
         # Corresponds to the JSON property `liveChatId`
         # @return [String]
         attr_accessor :live_chat_id
@@ -4234,15 +4486,32 @@ module Google
         # @return [DateTime]
         attr_accessor :scheduled_start_time
       
-        # Internal representation of thumbnails for a YouTube resource.
+        # Identifies different thumbnail image sizes associated with a YouTube resource.
+        # * A resource's `snippet.thumbnails` property contains the thumbnail images
+        # available for that resource, keyed by image size (`default`, `medium`, `high`,
+        # and so on). * Different resource types support different thumbnail sizes and
+        # define different dimensions for the same size name. For example, the `default`
+        # thumbnail is 120px wide and 90px tall for a video resource, and 88px wide and
+        # 88px tall for a channel resource. * Resources of the same type can expose
+        # different thumbnail sizes depending on the resolution of the original image or
+        # video. For example, higher resolution videos or custom thumbnails can support `
+        # standard`, `maxres`, `fhd`, `qhd`, or `uhd` images. * Each thumbnail object
+        # has `width` and `height` properties, though these dimensions might not be
+        # returned for every resource (for example, channel search results return only `
+        # url`). * If an uploaded thumbnail image doesn't match the required dimensions,
+        # YouTube resizes it without changing its aspect ratio. For standard videos, the
+        # image isn't cropped and might include black bars to fill the frame. For
+        # YouTube Shorts, custom thumbnail images are center-cropped to a 9:16 portrait
+        # aspect ratio (up to 2160px wide and 3840px tall).
         # Corresponds to the JSON property `thumbnails`
         # @return [Google::Apis::YoutubeV3::ThumbnailDetails]
         attr_accessor :thumbnails
       
-        # The broadcast's title. Note that the broadcast represents exactly one YouTube
-        # video. You can set this field by modifying the broadcast resource or by
-        # setting the [`title`](https://developers.google.com/youtube/data/reference/
-        # rest/v3/videos#snippet.title) field of the corresponding video resource.
+        # The broadcast's title, up to 100 characters long. Required when creating a
+        # broadcast. Each broadcast represents one YouTube video, so you can set this
+        # field by modifying the broadcast resource or by setting the [`title`](https://
+        # developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.
+        # snippet) field of the corresponding video resource.
         # Corresponds to the JSON property `title`
         # @return [String]
         attr_accessor :title
@@ -4268,17 +4537,15 @@ module Google
         end
       end
       
-      # Statistics about the live broadcast. These represent a snapshot of the values
-      # at the time of the request. Statistics are only returned for live broadcasts.
+      # Statistics about a live broadcast, representing a snapshot at the time of the
+      # request.
       class LiveBroadcastStatistics
         include Google::Apis::Core::Hashable
       
-        # The number of viewers currently watching the broadcast. The property and its
-        # value will be present if the broadcast has current viewers and the broadcast
-        # owner has not hidden the viewcount for the video. Note that YouTube stops
-        # tracking the number of concurrent viewers for a broadcast when the broadcast
-        # ends. So, this property would not identify the number of viewers watching an
-        # archived video of a live broadcast that already ended.
+        # Output only. Number of viewers watching the broadcast. Defaults to `0` when
+        # the broadcast isn't live or when view counts are hidden or unavailable.
+        # YouTube stops tracking concurrent viewers when the broadcast ends, so this
+        # property doesn't reflect viewers watching an archived replay.
         # Corresponds to the JSON property `concurrentViewers`
         # @return [Fixnum]
         attr_accessor :concurrent_viewers
@@ -4297,9 +4564,14 @@ module Google
       class LiveBroadcastStatus
         include Google::Apis::Core::Hashable
       
-        # The broadcast's status. The status can be updated using the API's [`
-        # liveBroadcasts.transition`](https://developers.google.com/youtube/data/live/
-        # reference/rest/v3/liveBroadcasts/transition) method.
+        # Output only. The broadcast's status, updated using the [`liveBroadcasts.
+        # transition`](https://developers.google.com/youtube/data/reference/rest/v3/
+        # liveBroadcasts/transition) method. Valid values are `complete` (the broadcast
+        # is finished), `created` (incomplete settings, but otherwise valid), `live` (
+        # the broadcast is visible to its audience), `liveStarting` (moving into the `
+        # live` state), `ready` (complete settings, ready to start), `revoked` (removed
+        # by admin action), `testStarting` (moving into the `testing` state), and `
+        # testing` (visible only to the partner).
         # Corresponds to the JSON property `lifeCycleStatus`
         # @return [String]
         attr_accessor :life_cycle_status
@@ -4309,30 +4581,36 @@ module Google
         # @return [String]
         attr_accessor :live_broadcast_priority
       
-        # Whether the broadcast is made for kids or not, decided by YouTube instead of
-        # the creator. This field is read only.
+        # Whether YouTube designates the broadcast as made for kids. This field is read-
+        # only; setting it in `liveBroadcasts.insert` or changing it in `liveBroadcasts.
+        # update` returns an error.
         # Corresponds to the JSON property `madeForKids`
         # @return [Boolean]
         attr_accessor :made_for_kids
         alias_method :made_for_kids?, :made_for_kids
       
-        # The broadcast's privacy status. Note that the broadcast represents exactly one
-        # YouTube video, so the privacy settings are identical to those supported for
-        # videos. In addition, you can set this field by modifying the broadcast
-        # resource or by setting the [`privacyStatus`](https://developers.google.com/
-        # youtube/data/reference/rest/v3/videos#status.privacyStatus) field of the
-        # corresponding video resource.
+        # The broadcast's privacy status. Each broadcast represents one YouTube video,
+        # so privacy settings match those supported for videos. You can set this field
+        # by modifying the broadcast resource or by setting the [`privacyStatus`](https:/
+        # /developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.
+        # status) field of the corresponding video resource. Valid values are `private`,
+        # `public`, and `unlisted`.
         # Corresponds to the JSON property `privacyStatus`
         # @return [String]
         attr_accessor :privacy_status
       
-        # The broadcast's recording status.
+        # Output only. The broadcast's recording status. Valid values are `notRecording`
+        # (the recording has not started), `recorded` (the recording is complete and can'
+        # t restart), and `recording` (the recording is active).
         # Corresponds to the JSON property `recordingStatus`
         # @return [String]
         attr_accessor :recording_status
       
-        # This field will be set to True if the creator declares the broadcast to be
-        # kids only: go/live-cw-work.
+        # Whether the creator declares the broadcast to be made for kids. You can set
+        # this value only when creating a broadcast with `liveBroadcasts.insert`; it can'
+        # t be modified in `liveBroadcasts.update`. In `liveBroadcasts.list` responses,
+        # this property is returned only when the request is authorized by the channel
+        # owner.
         # Corresponds to the JSON property `selfDeclaredMadeForKids`
         # @return [Boolean]
         attr_accessor :self_declared_made_for_kids
@@ -4353,27 +4631,29 @@ module Google
         end
       end
       
-      # A `__liveChatBan__` resource represents a ban for a YouTube live chat.
+      # A `liveChatBan` resource identifies a YouTube user and a YouTube live chat
+      # that the user is banned from participating in.
       class LiveChatBan
         include Google::Apis::Core::Hashable
       
-        # Etag of this resource.
+        # Output only. Etag of this resource.
         # Corresponds to the JSON property `etag`
         # @return [String]
         attr_accessor :etag
       
-        # The ID that YouTube assigns to uniquely identify the ban.
+        # Output only. The ID that YouTube assigns to uniquely identify the ban.
         # Corresponds to the JSON property `id`
         # @return [String]
         attr_accessor :id
       
-        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
-        # liveChatBan"`.
+        # Output only. Identifies what kind of resource this is. Value: the fixed string
+        # `"youtube#liveChatBan"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # The `snippet` object contains basic details about the ban.
+        # Required. The `snippet` object identifies the banned user and contains details
+        # about the ban.
         # Corresponds to the JSON property `snippet`
         # @return [Google::Apis::YoutubeV3::LiveChatBanSnippet]
         attr_accessor :snippet
@@ -4395,22 +4675,30 @@ module Google
       class LiveChatBanSnippet
         include Google::Apis::Core::Hashable
       
-        # The duration of a ban, only filled if the ban has type TEMPORARY.
+        # Optional. Input only. The duration of the ban, in seconds. Set a value for
+        # this property only if the ban's type is `temporary`; the property is ignored
+        # for `permanent` bans. Acceptable values are up to `86400` (24 hours). The
+        # default value is `300` (5 minutes).
         # Corresponds to the JSON property `banDurationSeconds`
         # @return [Fixnum]
         attr_accessor :ban_duration_seconds
       
-        # 
+        # Required. Identifies the banned user. In `liveChatBans.insert` requests, set
+        # only `channelId`; the API populates `channelUrl`, `displayName`, and `
+        # profileImageUrl` in the response.
         # Corresponds to the JSON property `bannedUserDetails`
         # @return [Google::Apis::YoutubeV3::ChannelProfileDetails]
         attr_accessor :banned_user_details
       
-        # The chat this ban is pertinent to.
+        # Required. Input only. The live chat to which the ban applies. The live chat ID
+        # associated with a broadcast is returned in the [`liveBroadcast`](https://
+        # developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts) resource'
+        # s `snippet.liveChatId` property.
         # Corresponds to the JSON property `liveChatId`
         # @return [String]
         attr_accessor :live_chat_id
       
-        # The type of ban.
+        # Required. The type of ban.
         # Corresponds to the JSON property `type`
         # @return [String]
         attr_accessor :type
@@ -4432,17 +4720,19 @@ module Google
       class LiveChatFanFundingEventDetails
         include Google::Apis::Core::Hashable
       
-        # A rendered string that displays the fund amount and currency to the user.
+        # A rendered string that displays the contribution amount and currency to the
+        # user.
         # Corresponds to the JSON property `amountDisplayString`
         # @return [String]
         attr_accessor :amount_display_string
       
-        # The amount of the fund.
+        # The amount of the fan funding contribution, in micros of the contribution
+        # currency.
         # Corresponds to the JSON property `amountMicros`
         # @return [Fixnum]
         attr_accessor :amount_micros
       
-        # The currency in which the fund was made.
+        # The currency in which the fan funding contribution was made.
         # Corresponds to the JSON property `currency`
         # @return [String]
         attr_accessor :currency
@@ -4465,21 +4755,22 @@ module Google
         end
       end
       
-      # Details about the gift event, this is only set if the type is `giftEvent`.
+      # Details about the gift event. Only set if `snippet.type` is `giftEvent`.
       class LiveChatGiftDetails
         include Google::Apis::Core::Hashable
       
-        # The alternative text to be used for accessibility.
+        # The alternative text to use for accessibility.
         # Corresponds to the JSON property `altText`
         # @return [String]
         attr_accessor :alt_text
       
-        # The number of times the gift has been sent in a row.
+        # The number of times the gift has been sent in a row. Omitted when the gift is
+        # not part of a combo.
         # Corresponds to the JSON property `comboCount`
         # @return [Fixnum]
         attr_accessor :combo_count
       
-        # The duration of the gift.
+        # The duration to display the gift.
         # Corresponds to the JSON property `giftDuration`
         # @return [String]
         attr_accessor :gift_duration
@@ -4489,7 +4780,7 @@ module Google
         # @return [String]
         attr_accessor :gift_name
       
-        # The URL of the gift image.
+        # The URL of the gift asset.
         # Corresponds to the JSON property `giftUrl`
         # @return [String]
         attr_accessor :gift_url
@@ -4500,12 +4791,12 @@ module Google
         attr_accessor :has_visual_effect
         alias_method :has_visual_effect?, :has_visual_effect
       
-        # The value of the gift in jewels.
+        # The number of Jewels redeemed for the gift.
         # Corresponds to the JSON property `jewelsAmount`
         # @return [Fixnum]
         attr_accessor :jewels_amount
       
-        # The BCP-47 language code of the gift.
+        # The BCP-47 language code of `altText` and `giftName`.
         # Corresponds to the JSON property `language`
         # @return [String]
         attr_accessor :language
@@ -4532,7 +4823,7 @@ module Google
         include Google::Apis::Core::Hashable
       
         # The ID of the membership gifting message that is related to this gift
-        # membership. This ID will always refer to a message whose type is `
+        # membership. This ID refers to a message whose `snippet.type` is `
         # membershipGiftingEvent`.
         # Corresponds to the JSON property `associatedMembershipGiftingMessageId`
         # @return [String]
@@ -4544,10 +4835,10 @@ module Google
         # @return [String]
         attr_accessor :gifter_channel_id
       
-        # The name of the Level at which the viewer is a member. This matches the `
+        # The name of the level at which the viewer is a member. This matches the `
         # snippet.membershipGiftingDetails.giftMembershipsLevelName` of the associated
-        # membership gifting message. The Level names are defined by the YouTube channel
-        # offering the Membership. In some situations this field isn't filled.
+        # membership gifting message. Level names are defined by the YouTube channel
+        # offering the membership. In some situations this field isn't filled.
         # Corresponds to the JSON property `memberLevelName`
         # @return [String]
         attr_accessor :member_level_name
@@ -4568,22 +4859,22 @@ module Google
       class LiveChatMemberMilestoneChatDetails
         include Google::Apis::Core::Hashable
       
-        # The name of the Level at which the viever is a member. The Level names are
-        # defined by the YouTube channel offering the Membership. In some situations
-        # this field isn't filled.
+        # The name of the level at which the viewer is a member. Level names are defined
+        # by the YouTube channel offering the membership. In some situations this field
+        # isn't filled.
         # Corresponds to the JSON property `memberLevelName`
         # @return [String]
         attr_accessor :member_level_name
       
-        # The total amount of months (rounded up) the viewer has been a member that
-        # granted them this Member Milestone Chat. This is the same number of months as
-        # is being displayed to YouTube users.
+        # The total number of months (rounded up) the viewer has been a member that
+        # granted them this Member Milestone Chat. This is the same number of months
+        # displayed to YouTube users.
         # Corresponds to the JSON property `memberMonth`
         # @return [Fixnum]
         attr_accessor :member_month
       
-        # The comment added by the member to this Member Milestone Chat. This field is
-        # empty for messages without a comment from the member.
+        # The comment added by the member to this Member Milestone Chat. Empty for
+        # messages without a comment from the member.
         # Corresponds to the JSON property `userComment`
         # @return [String]
         attr_accessor :user_comment
@@ -4609,8 +4900,8 @@ module Google
         # @return [Fixnum]
         attr_accessor :gift_memberships_count
       
-        # The name of the level of the gift memberships purchased by the user. The Level
-        # names are defined by the YouTube channel offering the Membership. In some
+        # The name of the level of the gift memberships purchased by the user. Level
+        # names are defined by the YouTube channel offering the membership. In some
         # situations this field isn't filled.
         # Corresponds to the JSON property `giftMembershipsLevelName`
         # @return [String]
@@ -4627,33 +4918,40 @@ module Google
         end
       end
       
-      # A *liveChatMessage* resource represents a chat message in a YouTube Live Chat.
+      # A `liveChatMessage` resource represents a chat message in a YouTube live chat.
+      # The resource can contain details about several types of messages, such as text
+      # messages, Super Chats, Super Stickers, membership events, live polls, and
+      # virtual gifts. Live chat is enabled by default for live broadcasts and is
+      # available while the live broadcast is active. After the broadcast ends, live
+      # chat is no longer available for that event.
       class LiveChatMessage
         include Google::Apis::Core::Hashable
       
-        # The authorDetails object contains basic details about the user that posted
-        # this message.
+        # Output only. The `authorDetails` object contains basic details about the user
+        # that posted this message.
         # Corresponds to the JSON property `authorDetails`
         # @return [Google::Apis::YoutubeV3::LiveChatMessageAuthorDetails]
         attr_accessor :author_details
       
-        # Etag of this resource.
+        # Output only. Etag of this resource.
         # Corresponds to the JSON property `etag`
         # @return [String]
         attr_accessor :etag
       
-        # The ID that YouTube assigns to uniquely identify the message.
+        # Output only. The ID that YouTube assigns to uniquely identify the message. For
+        # `giftEvent` messages, the same ID can be reused across combo updates to
+        # increment `snippet.giftDetails.comboCount`.
         # Corresponds to the JSON property `id`
         # @return [String]
         attr_accessor :id
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # liveChatMessage".
+        # Output only. Identifies what kind of resource this is. Value: the fixed string
+        # `"youtube#liveChatMessage"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # Next ID: 35
+        # The `snippet` object contains basic details about the message.
         # Corresponds to the JSON property `snippet`
         # @return [Google::Apis::YoutubeV3::LiveChatMessageSnippet]
         attr_accessor :snippet
@@ -4676,17 +4974,17 @@ module Google
       class LiveChatMessageAuthorDetails
         include Google::Apis::Core::Hashable
       
-        # The YouTube channel ID.
+        # The author's YouTube channel ID.
         # Corresponds to the JSON property `channelId`
         # @return [String]
         attr_accessor :channel_id
       
-        # The channel's URL.
+        # The URL of the author's YouTube channel.
         # Corresponds to the JSON property `channelUrl`
         # @return [String]
         attr_accessor :channel_url
       
-        # The channel's display name.
+        # The display name of the author's YouTube channel.
         # Corresponds to the JSON property `displayName`
         # @return [String]
         attr_accessor :display_name
@@ -4715,7 +5013,7 @@ module Google
         attr_accessor :is_verified
         alias_method :is_verified?, :is_verified
       
-        # The channels's avatar URL.
+        # The avatar URL of the author's YouTube channel.
         # Corresponds to the JSON property `profileImageUrl`
         # @return [String]
         attr_accessor :profile_image_url
@@ -4760,12 +5058,17 @@ module Google
       class LiveChatMessageListResponse
         include Google::Apis::Core::Hashable
       
-        # A *liveChatMessage* resource represents a chat message in a YouTube Live Chat.
+        # A `liveChatMessage` resource represents a chat message in a YouTube live chat.
+        # The resource can contain details about several types of messages, such as text
+        # messages, Super Chats, Super Stickers, membership events, live polls, and
+        # virtual gifts. Live chat is enabled by default for live broadcasts and is
+        # available while the live broadcast is active. After the broadcast ends, live
+        # chat is no longer available for that event.
         # Corresponds to the JSON property `activePollItem`
         # @return [Google::Apis::YoutubeV3::LiveChatMessage]
         attr_accessor :active_poll_item
       
-        # Etag of this resource.
+        # Output only. Etag of this resource.
         # Corresponds to the JSON property `etag`
         # @return [String]
         attr_accessor :etag
@@ -4775,18 +5078,20 @@ module Google
         # @return [String]
         attr_accessor :event_id
       
-        # 
+        # A list of messages. Each item is a `liveChatMessage` resource.
         # Corresponds to the JSON property `items`
         # @return [Array<Google::Apis::YoutubeV3::LiveChatMessage>]
         attr_accessor :items
       
-        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
-        # liveChatMessageListResponse"`.
+        # Output only. Identifies what kind of resource this is. Value: the fixed string
+        # `"youtube#liveChatMessageListResponse"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # 
+        # The token to pass as the `pageToken` parameter to retrieve the next page of
+        # messages, or to reopen `liveChatMessages.streamList` after the server closes
+        # the stream or your client disconnects.
         # Corresponds to the JSON property `nextPageToken`
         # @return [String]
         attr_accessor :next_page_token
@@ -4802,7 +5107,9 @@ module Google
         # @return [Google::Apis::YoutubeV3::PageInfo]
         attr_accessor :page_info
       
-        # The amount of time the client should wait before polling again.
+        # The amount of time, in milliseconds, that the client should wait before
+        # polling again. Returned by `liveChatMessages.list` only; omitted by `
+        # liveChatMessages.streamList`.
         # Corresponds to the JSON property `pollingIntervalMillis`
         # @return [Fixnum]
         attr_accessor :polling_interval_millis
@@ -4856,68 +5163,79 @@ module Google
         end
       end
       
-      # Next ID: 35
+      # 
       class LiveChatMessageSnippet
         include Google::Apis::Core::Hashable
       
-        # The ID of the user that authored this message, this field is not always filled.
-        # textMessageEvent - the user that wrote the message fanFundingEvent - the user
-        # that funded the broadcast newSponsorEvent - the user that just became a
-        # sponsor memberMilestoneChatEvent - the member that sent the message
-        # membershipGiftingEvent - the user that made the purchase
-        # giftMembershipReceivedEvent - the user that received the gift membership
-        # messageDeletedEvent - the moderator that took the action. Unused.
-        # messageRetractedEvent - the author that retracted their message. Unused.
-        # userBannedEvent - the moderator that took the action superChatEvent - the user
-        # that made the purchase superStickerEvent - the user that made the purchase
-        # pollEvent - the user that created the poll
+        # Output only. The ID of the user associated with authoring this message. This
+        # field is populated based on `snippet.type`: * `textMessageEvent`: The user who
+        # wrote the message. * `tombstone`: The original author of the deleted message. *
+        # `sponsorOnlyModeStartedEvent` and `sponsorOnlyModeEndedEvent`: The channel
+        # owner. * `superChatEvent`: The user who purchased the Super Chat. * `
+        # superStickerEvent`: The user who purchased the Super Sticker. * `
+        # newSponsorEvent`: The user who joined or upgraded a membership. * `
+        # memberMilestoneChatEvent`: The member who sent the milestone message. * `
+        # membershipGiftingEvent`: The user who purchased the gift memberships. * `
+        # giftMembershipReceivedEvent`: The user who received the gift membership. * `
+        # userBannedEvent`: The moderator who took the ban or timeout action. * `
+        # pollEvent`: The user who created the poll. * `giftEvent`: The user who sent
+        # the gift. * `fanFundingEvent` (deprecated): The user who funded the broadcast.
         # Corresponds to the JSON property `authorChannelId`
         # @return [String]
         attr_accessor :author_channel_id
       
-        # Contains a string that can be displayed to the user. If this field is not
-        # present the message is silent, at the moment only messages of type TOMBSTONE
-        # and CHAT_ENDED_EVENT are silent.
+        # Output only. Contains a string that can be displayed to users. Omitted for
+        # silent events that have no display message, such as `tombstone`, `
+        # userBannedEvent`, and `pollEvent`.
         # Corresponds to the JSON property `displayMessage`
         # @return [String]
         attr_accessor :display_message
       
-        # Details about the funding event, this is only set if the type is `
-        # fanFundingEvent`.
+        # Output only. Deprecated: As of February 28, 2017, `liveChatMessage` resources
+        # no longer return details for Fan Funding events. Only set if `snippet.type` is
+        # `fanFundingEvent`.
         # Corresponds to the JSON property `fanFundingEventDetails`
         # @return [Google::Apis::YoutubeV3::LiveChatFanFundingEventDetails]
         attr_accessor :fan_funding_event_details
       
-        # Details about the gift event, this is only set if the type is `giftEvent`.
+        # Details about the gift event. Only set if `snippet.type` is `giftEvent`.
         # Corresponds to the JSON property `giftDetails`
         # @return [Google::Apis::YoutubeV3::LiveChatGiftDetails]
         attr_accessor :gift_details
       
-        # Details about the Gift Membership Received event, this is only set if the type
-        # is `giftMembershipReceivedEvent`.
+        # Output only. Details about the Gift Membership Received event. Only set if `
+        # snippet.type` is `giftMembershipReceivedEvent`.
         # Corresponds to the JSON property `giftMembershipReceivedDetails`
         # @return [Google::Apis::YoutubeV3::LiveChatGiftMembershipReceivedDetails]
         attr_accessor :gift_membership_received_details
       
-        # Whether the message has display content that should be displayed to users.
+        # Output only. Whether the message has display content that should be displayed
+        # to users.
         # Corresponds to the JSON property `hasDisplayContent`
         # @return [Boolean]
         attr_accessor :has_display_content
         alias_method :has_display_content?, :has_display_content
       
-        # 
+        # The ID that uniquely identifies the live chat associated with this message.
+        # The live chat ID for a broadcast appears in the [liveBroadcast](https://
+        # developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts#
+        # LiveBroadcast) resource's `snippet.liveChatId` property or the [video](https://
+        # developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.
+        # live_streaming_details) resource's `liveStreamingDetails.activeLiveChatId`
+        # property.
         # Corresponds to the JSON property `liveChatId`
         # @return [String]
         attr_accessor :live_chat_id
       
-        # Details about the Member Milestone Chat event, this is only set if the type is
-        # `memberMilestoneChatEvent`.
+        # Output only. Details about the [Member Milestone Chat](https://support.google.
+        # com/youtube/answer/9072033#zippy=%2Cother-updates%2Cmonetization) event. Only
+        # set if `snippet.type` is `memberMilestoneChatEvent`.
         # Corresponds to the JSON property `memberMilestoneChatDetails`
         # @return [Google::Apis::YoutubeV3::LiveChatMemberMilestoneChatDetails]
         attr_accessor :member_milestone_chat_details
       
-        # Details about the Membership Gifting event, this is only set if the type is `
-        # membershipGiftingEvent`.
+        # Output only. Details about the Membership Gifting event. Only set if `snippet.
+        # type` is `membershipGiftingEvent`.
         # Corresponds to the JSON property `membershipGiftingDetails`
         # @return [Google::Apis::YoutubeV3::LiveChatMembershipGiftingDetails]
         attr_accessor :membership_gifting_details
@@ -4932,13 +5250,13 @@ module Google
         # @return [Google::Apis::YoutubeV3::LiveChatMessageRetractedDetails]
         attr_accessor :message_retracted_details
       
-        # Details about the New Member Announcement event, this is only set if the type
-        # is `newSponsorEvent`. The term "member" replaces "sponsor".
+        # Output only. Details about the New Member Announcement event. Only set if `
+        # snippet.type` is `newSponsorEvent`. The term "member" replaces "sponsor".
         # Corresponds to the JSON property `newSponsorDetails`
         # @return [Google::Apis::YoutubeV3::LiveChatNewSponsorDetails]
         attr_accessor :new_sponsor_details
       
-        # Details about the poll event, this is only set if the type is `pollEvent`.
+        # Details about the poll event. Only set if `snippet.type` is `pollEvent`.
         # Corresponds to the JSON property `pollDetails`
         # @return [Google::Apis::YoutubeV3::LiveChatPollDetails]
         attr_accessor :poll_details
@@ -4948,31 +5266,59 @@ module Google
         # @return [DateTime]
         attr_accessor :published_at
       
-        # Details about the Super Chat event, this is only set if the type is `
-        # superChatEvent`.
+        # Output only. Details about the Super Chat event. Only set if `snippet.type` is
+        # `superChatEvent`.
         # Corresponds to the JSON property `superChatDetails`
         # @return [Google::Apis::YoutubeV3::LiveChatSuperChatDetails]
         attr_accessor :super_chat_details
       
-        # Details about the Super Sticker event, this is only set if the type is `
-        # superStickerEvent`.
+        # Output only. Details about the Super Sticker event. Only set if `snippet.type`
+        # is `superStickerEvent`.
         # Corresponds to the JSON property `superStickerDetails`
         # @return [Google::Apis::YoutubeV3::LiveChatSuperStickerDetails]
         attr_accessor :super_sticker_details
       
-        # Details about the text message, this is only set if the type is `
+        # Details about the text message. Only set if `snippet.type` is `
         # textMessageEvent`.
         # Corresponds to the JSON property `textMessageDetails`
         # @return [Google::Apis::YoutubeV3::LiveChatTextMessageDetails]
         attr_accessor :text_message_details
       
-        # The type of message, this will always be present, it determines the contents
-        # of the message as well as which fields will be present.
+        # The type of message. This property is always present and determines the
+        # contents of the message and which fields appear in the resource. * `
+        # textMessageEvent`: A user sent a text message. * `tombstone`: Signifies that a
+        # message used to exist with this ID and publish time, but has since been
+        # deleted. Only `snippet.liveChatId`, `snippet.type`, `snippet.authorChannelId`,
+        # and `snippet.publishedAt` are populated. Removed `superChatEvent`, `
+        # superStickerEvent`, `newSponsorEvent`, `membershipGiftingEvent`, `
+        # giftMembershipReceivedEvent`, and `giftEvent` messages are omitted instead of
+        # returning tombstones; removed `memberMilestoneChatEvent` messages return
+        # tombstones. * `fanFundingEvent`: Deprecated. As of February 28, 2017, `
+        # liveChatMessage` resources no longer return Fan Funding events. * `
+        # chatEndedEvent`: Legacy event type no longer emitted by the API. Once a live
+        # chat ends, requests return HTTP 403 `liveChatEnded`. * `
+        # sponsorOnlyModeStartedEvent`: The chat entered members-only mode, restricting
+        # new messages to channel members. Includes localized text in `snippet.
+        # displayMessage`. * `sponsorOnlyModeEndedEvent`: The chat exited members-only
+        # mode, allowing non-members to send messages. Includes localized text in `
+        # snippet.displayMessage`. * `newSponsorEvent`: A viewer joined or upgraded a
+        # channel membership. `snippet.authorChannelId` and `authorDetails` identify the
+        # member. * `memberMilestoneChatEvent`: A channel member sent a [Member
+        # Milestone Chat](https://support.google.com/youtube/answer/9072033#zippy=%
+        # 2Cother-updates%2Cmonetization). * `membershipGiftingEvent`: A user purchased
+        # gift memberships for other viewers. * `giftMembershipReceivedEvent`: A viewer
+        # received a gift membership. * `userBannedEvent`: A moderator banned or timed
+        # out a user. `snippet.authorChannelId` and `authorDetails` identify the
+        # moderator. * `superChatEvent`: A user purchased a Super Chat. * `
+        # superStickerEvent`: A user purchased a Super Sticker. * `pollEvent`: A live
+        # poll was created or closed. * `giftEvent`: A user redeemed Jewels for a
+        # virtual gift.
         # Corresponds to the JSON property `type`
         # @return [String]
         attr_accessor :type
       
-        # 
+        # Output only. Details about a user banned or timed out from the live chat and
+        # details about the ban. Only set if `snippet.type` is `userBannedEvent`.
         # Corresponds to the JSON property `userBannedDetails`
         # @return [Google::Apis::YoutubeV3::LiveChatUserBannedMessageDetails]
         attr_accessor :user_banned_details
@@ -5006,28 +5352,29 @@ module Google
       end
       
       # A *liveChatModerator* resource represents a moderator for a YouTube live chat.
-      # A chat moderator has the ability to ban/unban users from a chat, remove
-      # message, etc.
+      # A chat moderator has the ability to ban or unban users from a chat, remove
+      # messages, and perform other administrative actions for the live chat.
       class LiveChatModerator
         include Google::Apis::Core::Hashable
       
-        # Etag of this resource.
+        # Output only. Etag of this resource.
         # Corresponds to the JSON property `etag`
         # @return [String]
         attr_accessor :etag
       
-        # The ID that YouTube assigns to uniquely identify the moderator.
+        # Output only. The ID that YouTube assigns to uniquely identify the moderator
+        # for a specific live chat. Pass this value to `liveChatModerators.delete`.
         # Corresponds to the JSON property `id`
         # @return [String]
         attr_accessor :id
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # liveChatModerator".
+        # Output only. Identifies what kind of resource this is. Value: the fixed string
+        # "youtube#liveChatModerator".
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # The snippet object contains basic details about the moderator.
+        # Required. The snippet object contains basic details about the moderator.
         # Corresponds to the JSON property `snippet`
         # @return [Google::Apis::YoutubeV3::LiveChatModeratorSnippet]
         attr_accessor :snippet
@@ -5120,12 +5467,20 @@ module Google
       class LiveChatModeratorSnippet
         include Google::Apis::Core::Hashable
       
-        # The ID of the live chat this moderator can act on.
+        # Required. Input only. The ID of a live chat on the channel that the moderator
+        # has privileges to administer. The moderator role applies to all live chats on
+        # that channel. The live chat ID associated with a broadcast is returned in the [
+        # liveBroadcast](https://developers.google.com/youtube/data/reference/rest/v3/
+        # liveBroadcasts#LiveBroadcast) resource's `snippet.liveChatId` property.
+        # Specify this property in `liveChatModerators.insert` requests. API responses
+        # don't populate this property.
         # Corresponds to the JSON property `liveChatId`
         # @return [String]
         attr_accessor :live_chat_id
       
-        # Details about the moderator.
+        # Required. Details about the moderator. In `liveChatModerators.insert` requests,
+        # set only `channelId`; the API populates `channelUrl`, `displayName`, and `
+        # profileImageUrl` in the response.
         # Corresponds to the JSON property `moderatorDetails`
         # @return [Google::Apis::YoutubeV3::ChannelProfileDetails]
         attr_accessor :moderator_details
@@ -5145,16 +5500,17 @@ module Google
       class LiveChatNewSponsorDetails
         include Google::Apis::Core::Hashable
       
-        # If the viewer just had upgraded from a lower level. For viewers that were not
-        # members at the time of purchase, this field is false.
+        # Whether the viewer upgraded from a lower membership level. Set to `true` on
+        # upgrades; omitted or `false` when the viewer wasn't a member at the time of
+        # purchase.
         # Corresponds to the JSON property `isUpgrade`
         # @return [Boolean]
         attr_accessor :is_upgrade
         alias_method :is_upgrade?, :is_upgrade
       
-        # The name of the Level that the viewer just had joined. The Level names are
-        # defined by the YouTube channel offering the Membership. In some situations
-        # this field isn't filled.
+        # The name of the level that the viewer joined. Level names are defined by the
+        # YouTube channel offering the membership. In some situations this field isn't
+        # filled.
         # Corresponds to the JSON property `memberLevelName`
         # @return [String]
         attr_accessor :member_level_name
@@ -5174,12 +5530,13 @@ module Google
       class LiveChatPollDetails
         include Google::Apis::Core::Hashable
       
-        # 
+        # Metadata for the live poll, including the question and options.
         # Corresponds to the JSON property `metadata`
         # @return [Google::Apis::YoutubeV3::LiveChatPollDetailsPollMetadata]
         attr_accessor :metadata
       
-        # 
+        # Output only. The poll's lifecycle status: `active` while open for voting, or `
+        # closed` once ended. Do not set this field when creating a poll.
         # Corresponds to the JSON property `status`
         # @return [String]
         attr_accessor :status
@@ -5199,12 +5556,13 @@ module Google
       class LiveChatPollDetailsPollMetadata
         include Google::Apis::Core::Hashable
       
-        # The options will be returned in the order that is displayed in 1P
+        # The list of poll choices, returned in display order. When creating a poll,
+        # provide between 2 and 4 options.
         # Corresponds to the JSON property `options`
         # @return [Array<Google::Apis::YoutubeV3::LiveChatPollDetailsPollMetadataPollOption>]
         attr_accessor :options
       
-        # 
+        # The question text for the live poll. Maximum length is 100 characters.
         # Corresponds to the JSON property `questionText`
         # @return [String]
         attr_accessor :question_text
@@ -5224,12 +5582,15 @@ module Google
       class LiveChatPollDetailsPollMetadataPollOption
         include Google::Apis::Core::Hashable
       
-        # 
+        # The text displayed for this poll choice. Maximum length is 35 characters.
         # Corresponds to the JSON property `optionText`
         # @return [String]
         attr_accessor :option_text
       
-        # 
+        # Output only. The vote count for this poll option. For an active poll, present
+        # only when the request is authorized by the channel owner or a user who has
+        # voted; for a closed poll, present with the final vote count. Do not set this
+        # field when creating a poll.
         # Corresponds to the JSON property `tally`
         # @return [Fixnum]
         attr_accessor :tally
@@ -5249,23 +5610,31 @@ module Google
       class LiveChatSuperChatDetails
         include Google::Apis::Core::Hashable
       
-        # A rendered string that displays the fund amount and currency to the user.
+        # A rendered string that displays the purchase amount and currency (for example,
+        # `$1.00`) to the user.
         # Corresponds to the JSON property `amountDisplayString`
         # @return [String]
         attr_accessor :amount_display_string
       
-        # The amount purchased by the user, in micros (1,750,000 micros = 1.75).
+        # The amount purchased by the user, in micros of the purchase currency (1,750,
+        # 000 micros = 1.75).
         # Corresponds to the JSON property `amountMicros`
         # @return [Fixnum]
         attr_accessor :amount_micros
       
-        # The currency in which the purchase was made.
+        # The currency in which the purchase was made, specified as an [ISO 4217](https:/
+        # /en.wikipedia.org/wiki/ISO_4217) currency code.
         # Corresponds to the JSON property `currency`
         # @return [String]
         attr_accessor :currency
       
-        # The tier in which the amount belongs. Lower amounts belong to lower tiers. The
-        # lowest tier is `1`.
+        # The tier for the paid message, matching the `snippet.messageType` property in
+        # a [superChatEvent](https://developers.google.com/youtube/data/reference/rest/
+        # v3/superChatEvents#SuperChatEvent) resource. The tier is based on the purchase
+        # amount and determines the highlight color in the live chat UI, maximum message
+        # length, and ticker pin duration. Super Chat tiers are documented in the [
+        # YouTube Help Center](https://support.google.com/youtube/answer/7277005); the
+        # lowest purchase amount is tier `1`.
         # Corresponds to the JSON property `tier`
         # @return [Fixnum]
         attr_accessor :tier
@@ -5293,17 +5662,20 @@ module Google
       class LiveChatSuperStickerDetails
         include Google::Apis::Core::Hashable
       
-        # A rendered string that displays the fund amount and currency to the user.
+        # A rendered string that displays the purchase amount and currency (for example,
+        # `$1.00`) to the user.
         # Corresponds to the JSON property `amountDisplayString`
         # @return [String]
         attr_accessor :amount_display_string
       
-        # The amount purchased by the user, in micros (1,750,000 micros = 1.75).
+        # The amount purchased by the user, in micros of the purchase currency (1,750,
+        # 000 micros = 1.75).
         # Corresponds to the JSON property `amountMicros`
         # @return [Fixnum]
         attr_accessor :amount_micros
       
-        # The currency in which the purchase was made.
+        # The currency in which the purchase was made, specified as an [ISO 4217](https:/
+        # /en.wikipedia.org/wiki/ISO_4217) currency code.
         # Corresponds to the JSON property `currency`
         # @return [String]
         attr_accessor :currency
@@ -5313,8 +5685,13 @@ module Google
         # @return [Google::Apis::YoutubeV3::SuperStickerMetadata]
         attr_accessor :super_sticker_metadata
       
-        # The tier in which the amount belongs. Lower amounts belong to lower tiers. The
-        # lowest tier is `1`.
+        # The tier for the paid message, matching the `snippet.messageType` property in
+        # a [superChatEvent](https://developers.google.com/youtube/data/reference/rest/
+        # v3/superChatEvents#SuperChatEvent) resource. The tier is based on the purchase
+        # amount and determines the highlight color in the live chat UI, maximum message
+        # length, and ticker pin duration. Super Chat tiers, which also cover Super
+        # Stickers, are documented in the [YouTube Help Center](https://support.google.
+        # com/youtube/answer/7277005); the lowest purchase amount is tier `1`.
         # Corresponds to the JSON property `tier`
         # @return [Fixnum]
         attr_accessor :tier
@@ -5356,13 +5733,13 @@ module Google
       class LiveChatUserBannedMessageDetails
         include Google::Apis::Core::Hashable
       
-        # The duration of the ban. This property is only present if the `banType` is `
-        # temporary`.
+        # The duration of the ban, in seconds. This property is only present if `banType`
+        # is `temporary`.
         # Corresponds to the JSON property `banDurationSeconds`
         # @return [Fixnum]
         attr_accessor :ban_duration_seconds
       
-        # The type of ban.
+        # The type of ban. Valid values are `permanent` and `temporary`.
         # Corresponds to the JSON property `banType`
         # @return [String]
         attr_accessor :ban_type
@@ -5384,7 +5761,11 @@ module Google
         end
       end
       
-      # A live stream describes a live ingestion point.
+      # A `liveStream` resource contains information about the video stream that you
+      # are transmitting to YouTube. The stream provides the content that is broadcast
+      # to YouTube users. Once created, a `liveStream` resource can be bound to one or
+      # more [`liveBroadcast`](https://developers.google.com/youtube/data/reference/
+      # rest/v3/liveBroadcasts) resources.
       class LiveStream
         include Google::Apis::Core::Hashable
       
@@ -5398,7 +5779,7 @@ module Google
         # @return [Google::Apis::YoutubeV3::LiveStreamContentDetails]
         attr_accessor :content_details
       
-        # Etag of this resource.
+        # Output only. Etag of this resource.
         # Corresponds to the JSON property `etag`
         # @return [String]
         attr_accessor :etag
@@ -5408,13 +5789,13 @@ module Google
         # @return [String]
         attr_accessor :id
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # liveStream".
+        # Output only. Identifies what kind of resource this is. Value: the fixed string
+        # `"youtube#liveStream"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # The snippet object contains basic details about the stream, including its
+        # The `snippet` object contains basic details about the stream, including its
         # channel, title, and description.
         # Corresponds to the JSON property `snippet`
         # @return [Google::Apis::YoutubeV3::LiveStreamSnippet]
@@ -5445,22 +5826,34 @@ module Google
       class LiveStreamConfigurationIssue
         include Google::Apis::Core::Hashable
       
-        # The long-form description of the issue and how to resolve it.
+        # Output only. A detailed description of the issue and, when possible, how to
+        # resolve it. See [Configuration Issues for LiveStream Resources](https://
+        # developers.google.com/youtube/data/reference/rest/v3/liveStreams/
+        # health_status_messages) for details.
         # Corresponds to the JSON property `description`
         # @return [String]
         attr_accessor :description
       
-        # The short-form reason for this issue.
+        # Output only. A short description of the issue. See [Configuration Issues for
+        # LiveStream Resources](https://developers.google.com/youtube/data/reference/
+        # rest/v3/liveStreams/health_status_messages) for the reason associated with
+        # each issue type.
         # Corresponds to the JSON property `reason`
         # @return [String]
         attr_accessor :reason
       
-        # How severe this issue is to the stream.
+        # Output only. Indicates how severe the issue is to the stream. `info` means the
+        # video is broadcast to viewers with no adverse effect on performance; `warning`
+        # means the video is broadcast to viewers, but performance isn't optimal; `error`
+        # means the video can't be broadcast to viewers.
         # Corresponds to the JSON property `severity`
         # @return [String]
         attr_accessor :severity
       
-        # The kind of error happening.
+        # Output only. Identifies the type of configuration issue affecting the stream.
+        # See [Configuration Issues for LiveStream Resources](https://developers.google.
+        # com/youtube/data/reference/rest/v3/liveStreams/health_status_messages) for
+        # issue details. The `videoResolutionSuboptimal` enum value isn't emitted.
         # Corresponds to the JSON property `type`
         # @return [String]
         attr_accessor :type
@@ -5482,24 +5875,25 @@ module Google
       class LiveStreamContentDetails
         include Google::Apis::Core::Hashable
       
-        # The ingestion URL where the closed captions of this stream are sent.
+        # Output only. The ingestion URL where the closed captions of this stream are
+        # sent.
         # Corresponds to the JSON property `closedCaptionsIngestionUrl`
         # @return [String]
         attr_accessor :closed_captions_ingestion_url
       
         # Indicates whether the stream is reusable, which means that it can be bound to
         # multiple broadcasts. It is common for broadcasters to reuse the same stream
-        # for many different broadcasts if those broadcasts occur at different times. If
-        # you set this value to false, then the stream will not be reusable, which means
-        # that it can only be bound to one broadcast. Non-reusable streams differ from
-        # reusable streams in the following ways: * A non-reusable stream can only be
-        # bound to one broadcast. * A non-reusable stream might be deleted by an
-        # automated process after the broadcast ends. * The [`liveStreams.list`](https://
-        # developers.google.com/youtube/data/live/reference/rest/v3/liveStreams/list)
-        # method does not list non-reusable streams if you call the method and set the
-        # mine parameter to true. The only way to use that method to retrieve the
-        # resource for a non-reusable stream is to use the id parameter to identify the
-        # stream.
+        # for many different broadcasts if those broadcasts occur at different times.
+        # The default value is `true`, and this property can't be changed after the
+        # stream is created. If you set this value to `false`, the stream isn't reusable,
+        # which means that it can only be bound to one broadcast. Non-reusable streams
+        # differ from reusable streams in the following ways: * A non-reusable stream
+        # can only be bound to one broadcast. * A non-reusable stream might be deleted
+        # by an automated process after the broadcast ends. * The [`liveStreams.list`](
+        # https://developers.google.com/youtube/data/reference/rest/v3/liveStreams/list)
+        # method doesn't list non-reusable streams if you call the method and set the `
+        # mine` parameter to `true`. The only way to retrieve the resource for a non-
+        # reusable stream using that method is to specify the stream's `id` parameter.
         # Corresponds to the JSON property `isReusable`
         # @return [Boolean]
         attr_accessor :is_reusable
@@ -5520,17 +5914,24 @@ module Google
       class LiveStreamHealthStatus
         include Google::Apis::Core::Hashable
       
-        # The configurations issues on this stream
+        # Output only. A list of configuration issues affecting the stream.
         # Corresponds to the JSON property `configurationIssues`
         # @return [Array<Google::Apis::YoutubeV3::LiveStreamConfigurationIssue>]
         attr_accessor :configuration_issues
       
-        # The last time this status was updated (in seconds)
+        # Output only. The last time that the stream's health status was updated, as a
+        # UNIX timestamp in seconds. The API doesn't populate this field.
         # Corresponds to the JSON property `lastUpdateTimeSeconds`
         # @return [Fixnum]
         attr_accessor :last_update_time_seconds
       
-        # The status code of this stream
+        # Output only. The health status code of the stream. Live health data is
+        # populated only when `status.streamStatus` is `active`; otherwise the value is `
+        # noData`. Valid values: `good` (no configuration issues with severity `warning`
+        # or worse), `ok` (one or more configuration issues with severity `warning`, and
+        # none with severity `error`), `bad` (one or more configuration issues with
+        # severity `error`), and `noData` (YouTube's live streaming servers have no
+        # health information for the stream). The `revoked` enum value isn't returned.
         # Corresponds to the JSON property `status`
         # @return [String]
         attr_accessor :status
@@ -5622,18 +6023,22 @@ module Google
       class LiveStreamSnippet
         include Google::Apis::Core::Hashable
       
-        # The ID that YouTube uses to uniquely identify the channel that is transmitting
-        # the stream.
+        # Output only. The ID that YouTube uses to uniquely identify the channel that is
+        # transmitting the stream.
         # Corresponds to the JSON property `channelId`
         # @return [String]
         attr_accessor :channel_id
       
-        # The stream's description. The value cannot be longer than 10000 characters.
+        # The stream's description. The value can't exceed 10,000 bytes (UTF-8 encoded)
+        # and can't contain `<` or `>` characters. Leading and trailing whitespace is
+        # trimmed.
         # Corresponds to the JSON property `description`
         # @return [String]
         attr_accessor :description
       
-        # 
+        # Output only. Deprecated: Indicates whether this stream is the channel's
+        # default stream. YouTube stopped creating default streams in October 2020, so
+        # this value is `false` for streams created after that time.
         # Corresponds to the JSON property `isDefaultStream`
         # @return [Boolean]
         attr_accessor :is_default_stream
@@ -5644,7 +6049,9 @@ module Google
         # @return [DateTime]
         attr_accessor :published_at
       
-        # The stream's title. The value must be between 1 and 128 characters long.
+        # The stream's title. The value must be between 1 and 128 characters long and
+        # can't contain `<` or `>` characters. Leading and trailing whitespace is
+        # trimmed.
         # Corresponds to the JSON property `title`
         # @return [String]
         attr_accessor :title
@@ -5667,12 +6074,17 @@ module Google
       class LiveStreamStatus
         include Google::Apis::Core::Hashable
       
-        # The health status of the stream.
+        # Output only. Contains information about the live stream's health status, which
+        # helps identify, diagnose, and resolve streaming problems.
         # Corresponds to the JSON property `healthStatus`
         # @return [Google::Apis::YoutubeV3::LiveStreamHealthStatus]
         attr_accessor :health_status
       
-        # 
+        # Output only. The stream's status. The API returns `ready` (the stream has
+        # valid CDN settings), `active` (YouTube is receiving data on the stream), or `
+        # inactive` (YouTube isn't receiving data on the stream). Legacy enum values `
+        # created` (stream created without valid CDN settings) and `error` (an error
+        # condition exists on the stream) aren't returned.
         # Corresponds to the JSON property `streamStatus`
         # @return [String]
         attr_accessor :stream_status
@@ -5744,8 +6156,15 @@ module Google
         end
       end
       
-      # A *member* resource represents a member for a YouTube channel. A member
-      # provides recurring monetary support to a creator and receives special benefits.
+      # A `member` resource represents a channel member for a YouTube channel. A
+      # member provides recurring monetary support to a creator and receives special
+      # benefits. For example, members can chat when the creator turns on members-only
+      # mode for a chat. The following access restrictions apply: * Access to the `
+      # members` endpoint is limited to YouTube creators who have a dedicated YouTube
+      # Partner Manager. * Access requires allowlisting through your YouTube Partner
+      # Manager. Because of this allowlisting process, the `youtube.channel-
+      # memberships.creator` OAuth scope doesn't go through the standard Google Cloud
+      # OAuth verification process.
       class Member
         include Google::Apis::Core::Hashable
       
@@ -5754,13 +6173,13 @@ module Google
         # @return [String]
         attr_accessor :etag
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # member".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # member"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # The snippet object contains basic details about the member.
+        # The `snippet` object contains basic details about the member.
         # Corresponds to the JSON property `snippet`
         # @return [Google::Apis::YoutubeV3::MemberSnippet]
         attr_accessor :snippet
@@ -5796,14 +6215,17 @@ module Google
         # @return [Array<Google::Apis::YoutubeV3::Member>]
         attr_accessor :items
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # memberListResponse".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # memberListResponse"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # The token that can be used as the value of the pageToken parameter to retrieve
-        # the next page in the result set.
+        # The token that can be used as the value of the `pageToken` parameter to
+        # retrieve the next page in the result set. Tokens expire after a limited time
+        # and return HTTP 400 `invalidPageToken` if reused after expiration. If a token
+        # expires, discard it and call the API without `pageToken` to start a new
+        # request.
         # Corresponds to the JSON property `nextPageToken`
         # @return [String]
         attr_accessor :next_page_token
@@ -5845,17 +6267,24 @@ module Google
       class MemberSnippet
         include Google::Apis::Core::Hashable
       
-        # The id of the channel that's offering memberships.
+        # The YouTube channel ID of the creator that offers memberships.
         # Corresponds to the JSON property `creatorChannelId`
         # @return [String]
         attr_accessor :creator_channel_id
       
-        # Details about the member.
+        # Profile data about the YouTube channel paying for the membership. A channel
+        # can have members whose profile data is unavailable (for example, members who
+        # deleted their channels while still paying for memberships). API responses
+        # include `member` resources for those members to keep counts accurate, omitting
+        # `memberDetails` (so `channelId` isn't available as a unique identifier) while
+        # still populating `membershipsDetails`. When populated, `memberDetails.
+        # displayName` returns the member channel's `@handle`, and `memberDetails.
+        # channelId` uniquely identifies the member.
         # Corresponds to the JSON property `memberDetails`
         # @return [Google::Apis::YoutubeV3::ChannelProfileDetails]
         attr_accessor :member_details
       
-        # Details about the user's membership.
+        # Membership details for the member channel.
         # Corresponds to the JSON property `membershipsDetails`
         # @return [Google::Apis::YoutubeV3::MembershipsDetails]
         attr_accessor :memberships_details
@@ -5876,30 +6305,47 @@ module Google
       class MembershipsDetails
         include Google::Apis::Core::Hashable
       
-        # Ids of all levels that the user has access to. This includes the currently
-        # active level and all other levels that are included because of a higher
-        # purchase.
+        # IDs of all membership levels that the member can access, including the active
+        # level and all lower levels included through that membership.
         # Corresponds to the JSON property `accessibleLevels`
         # @return [Array<String>]
         attr_accessor :accessible_levels
       
-        # Id of the highest level that the user has access to at the moment.
+        # The ID of the highest membership level that the member channel can access.
+        # Corresponds to the [`id`](https://developers.google.com/youtube/data/reference/
+        # rest/v3/membershipsLevels#MembershipsLevel.FIELDS.id) property of a `
+        # membershipsLevel` resource.
         # Corresponds to the JSON property `highestAccessibleLevel`
         # @return [String]
         attr_accessor :highest_accessible_level
       
-        # Display name for the highest level that the user has access to at the moment.
+        # The display name of the highest membership level that the member channel can
+        # access. Corresponds to the `snippet.levelDetails.displayName` property of a [`
+        # membershipsLevel`](https://developers.google.com/youtube/data/reference/rest/
+        # v3/membershipsLevels) resource. Omitted if the level isn't publicly available (
+        # for example, if it was rejected or removed).
         # Corresponds to the JSON property `highestAccessibleLevelDisplayName`
         # @return [String]
         attr_accessor :highest_accessible_level_display_name
       
-        # Data about memberships duration without taking into consideration pricing
-        # levels.
+        # Information about the overall duration of the member's membership without
+        # regard to pricing levels. The `membershipsDurationAtLevels` array contains
+        # duration details for each individual level the member can access. For example,
+        # suppose a member joins at level 1 in January through March, has no membership
+        # in April and May, restarts at level 1 in June, and upgrades to level 2 in
+        # August. An API call in October returns: ```json "membershipsDetails": ` "
+        # membershipsDuration": ` "memberSince": "2020-06-01T12:00:00.000000Z", "
+        # memberTotalDurationMonths": 7 `, "membershipsDurationAtLevels": [ ` "level": "
+        # level_1_ID", "memberSince": "2020-06-01T12:00:00.000000Z", "
+        # memberTotalDurationMonths": 7 `, ` "level": "level_2_ID", "memberSince": "2020-
+        # 08-01T12:00:00.000000Z", "memberTotalDurationMonths": 2 ` ] ` ```
         # Corresponds to the JSON property `membershipsDuration`
         # @return [Google::Apis::YoutubeV3::MembershipsDuration]
         attr_accessor :memberships_duration
       
-        # Data about memberships duration on particular pricing levels.
+        # Duration details for each membership level that the member can access. Each
+        # item covers a level included in `accessibleLevels` for which a duration
+        # summary is available.
         # Corresponds to the JSON property `membershipsDurationAtLevels`
         # @return [Array<Google::Apis::YoutubeV3::MembershipsDurationAtLevel>]
         attr_accessor :memberships_duration_at_levels
@@ -5922,13 +6368,17 @@ module Google
       class MembershipsDuration
         include Google::Apis::Core::Hashable
       
-        # The date and time when the user became a continuous member across all levels.
+        # The date and time when the member's continuous active membership started
+        # across all levels, formatted in UTC ISO 8601 (`YYYY-MM-DDThh:mm:ss.ssssssZ`).
+        # Different periods of that continuous membership might have been spent at
+        # different levels.
         # Corresponds to the JSON property `memberSince`
         # @return [String]
         attr_accessor :member_since
       
-        # The cumulative time the user has been a member across all levels in complete
-        # months (the time is rounded down to the nearest integer).
+        # The cumulative number of complete months (rounded down to the nearest integer)
+        # that the user has been a member across all levels. This total doesn't imply
+        # that the membership was continuous for that entire duration.
         # Corresponds to the JSON property `memberTotalDurationMonths`
         # @return [Fixnum]
         attr_accessor :member_total_duration_months
@@ -5948,18 +6398,24 @@ module Google
       class MembershipsDurationAtLevel
         include Google::Apis::Core::Hashable
       
-        # Pricing level ID.
+        # The membership level ID. Corresponds to the [`id`](https://developers.google.
+        # com/youtube/data/reference/rest/v3/membershipsLevels#MembershipsLevel.FIELDS.
+        # id) property of a `membershipsLevel` resource.
         # Corresponds to the JSON property `level`
         # @return [String]
         attr_accessor :level
       
-        # The date and time when the user became a continuous member for the given level.
+        # The date and time from which the member has continuously had access to the
+        # specified level, formatted in UTC ISO 8601 (`YYYY-MM-DDThh:mm:ss.ssssssZ`).
+        # Different periods of access might have been spent at higher levels.
         # Corresponds to the JSON property `memberSince`
         # @return [String]
         attr_accessor :member_since
       
-        # The cumulative time the user has been a member for the given level in complete
-        # months (the time is rounded down to the nearest integer).
+        # The cumulative number of complete months (rounded down to the nearest integer)
+        # that the user has had access to the specified level, including time spent at
+        # higher levels. This total doesn't imply continuous access for that entire
+        # duration.
         # Corresponds to the JSON property `memberTotalDurationMonths`
         # @return [Fixnum]
         attr_accessor :member_total_duration_months
@@ -5976,10 +6432,11 @@ module Google
         end
       end
       
-      # A *membershipsLevel* resource represents an offer made by YouTube creators for
-      # their fans. Users can become members of the channel by joining one of the
-      # available levels. They will provide recurring monetary support and receives
-      # special benefits.
+      # A `membershipsLevel` resource identifies a pricing level managed by a YouTube
+      # creator for channel memberships. Users can become channel members by joining
+      # an available level to provide recurring monetary support and receive perks.
+      # This resource is available only for the channel-memberships-enabled YouTube
+      # channel that authorized the API request.
       class MembershipsLevel
         include Google::Apis::Core::Hashable
       
@@ -5988,18 +6445,19 @@ module Google
         # @return [String]
         attr_accessor :etag
       
-        # The ID that YouTube assigns to uniquely identify the memberships level.
+        # The ID that YouTube assigns to uniquely identify the membership level. This
+        # value doesn't change even if the level's display name changes.
         # Corresponds to the JSON property `id`
         # @return [String]
         attr_accessor :id
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # membershipsLevelListResponse".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # membershipsLevel"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # The snippet object contains basic details about the level.
+        # The `snippet` object contains basic details about the membership level.
         # Corresponds to the JSON property `snippet`
         # @return [Google::Apis::YoutubeV3::MembershipsLevelSnippet]
         attr_accessor :snippet
@@ -6031,18 +6489,19 @@ module Google
         # @return [String]
         attr_accessor :event_id
       
-        # A list of pricing levels offered by a creator to the fans.
+        # A list of `membershipsLevel` resources owned by the channel that authorized
+        # the API request.
         # Corresponds to the JSON property `items`
         # @return [Array<Google::Apis::YoutubeV3::MembershipsLevel>]
         attr_accessor :items
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # membershipsLevelListResponse".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # membershipsLevelListResponse"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # The visitorId identifies the visitor.
+        # Identifies the visitor.
         # Corresponds to the JSON property `visitorId`
         # @return [String]
         attr_accessor :visitor_id
@@ -6065,7 +6524,7 @@ module Google
       class MembershipsLevelSnippet
         include Google::Apis::Core::Hashable
       
-        # The id of the channel that's offering channel memberships.
+        # The YouTube channel ID of the creator that owns the pricing level.
         # Corresponds to the JSON property `creatorChannelId`
         # @return [String]
         attr_accessor :creator_channel_id
@@ -6086,30 +6545,32 @@ module Google
         end
       end
       
-      # Settings and Info of the monitor stream
+      # Settings and details of the monitor stream.
       class MonitorStreamInfo
         include Google::Apis::Core::Hashable
       
-        # If you have set the [`enableMonitorStream`](https://developers.google.com/
-        # youtube/data/live/reference/rest/v3/liveBroadcasts#contentDetails.
-        # monitorStream.enableMonitorStream) property to true, then this property
-        # determines the length of the live broadcast delay.
+        # Length of the live broadcast delay in milliseconds when `enableMonitorStream`
+        # is `true`. The default value is `0`. Nonzero delays aren't supported with `low`
+        # or `ultraLow` latency. This property is required in `liveBroadcasts.update`
+        # when `part` includes `contentDetails` and `enableMonitorStream` is `true`.
         # Corresponds to the JSON property `broadcastStreamDelayMs`
         # @return [Fixnum]
         attr_accessor :broadcast_stream_delay_ms
       
-        # HTML code that embeds a player that plays the monitor stream.
+        # Output only. HTML code that embeds a player for the monitor stream, populated
+        # when `enableMonitorStream` is `true`.
         # Corresponds to the JSON property `embedHtml`
         # @return [String]
         attr_accessor :embed_html
       
-        # This value determines whether the monitor stream is enabled for the broadcast.
-        # If the monitor stream is enabled, then YouTube will broadcast the event
-        # content on a special stream intended only for the broadcaster's consumption.
-        # The broadcaster can use the stream to review the event content and also to
-        # identify the optimal times to insert cuepoints. You need to set this value to
-        # true if you intend to have a broadcast delay for your event. *Note:* This
-        # property cannot be updated once the broadcast is in the testing or live state.
+        # Whether the monitor stream is enabled for the broadcast. When `true` (the
+        # default), YouTube streams event content to a special stream visible only to
+        # the broadcaster so you can review the video before going live, and you must
+        # change the broadcast status to `testing` before moving to `live`. Set this to `
+        # true` to use `broadcastStreamDelayMs`. When `false`, you can move directly to `
+        # live`. This property is required in `liveBroadcasts.update` when `part`
+        # includes `contentDetails`, and can't be modified once `testing` or `live`
+        # starts.
         # Corresponds to the JSON property `enableMonitorStream`
         # @return [Boolean]
         attr_accessor :enable_monitor_stream
@@ -6153,28 +6614,25 @@ module Google
         end
       end
       
-      # A *playlist* resource represents a YouTube playlist. A playlist is a
+      # A `playlist` resource represents a YouTube playlist. A playlist is a
       # collection of videos that can be viewed sequentially and shared with other
-      # users. A playlist can contain up to 200 videos, and YouTube does not limit the
-      # number of playlists that each user creates. By default, playlists are publicly
-      # visible to other users, but playlists can be public or private. YouTube also
-      # uses playlists to identify special collections of videos for a channel, such
-      # as: * uploaded videos * favorite videos * positively rated (liked) videos *
-      # watch history * watch later To be more specific, these lists are associated
-      # with a channel, which is a collection of a person, group, or company's videos,
-      # playlists, and other YouTube information. You can retrieve the playlist IDs
-      # for each of these lists from the [`channel resource`](https://developers.
-      # google.com/youtube/data/reference/rest/v3/channels) for a given channel. You
-      # can then use the [`playlistItems.list`](https://developers.google.com/youtube/
-      # data/reference/rest/v3/playlistItems/list) method to retrieve any of those
-      # lists. You can also add or remove items from those lists by calling the [`
-      # playlistItems.insert`](https://developers.google.com/youtube/data/reference/
-      # rest/v3/playlistItems/insert) and [`playlistItems.delete`](https://developers.
-      # google.com/youtube/data/reference/rest/v3/playlistItems/delete) methods.
+      # users. Playlists can be `public`, `private`, or `unlisted`; playlists created
+      # with the API default to `private`. YouTube also uses playlists to identify
+      # special collections of videos for a channel, such as uploaded videos and
+      # positively rated (liked) videos. These lists are associated with a channel,
+      # and you can retrieve their playlist IDs from the [channel resource](https://
+      # developers.google.com/youtube/data/reference/rest/v3/channels). You can call [`
+      # playlistItems.list`](https://developers.google.com/youtube/data/reference/rest/
+      # v3/playlistItems/list) to retrieve any of those lists, and [`playlistItems.
+      # insert`](https://developers.google.com/youtube/data/reference/rest/v3/
+      # playlistItems/insert) or [`playlistItems.delete`](https://developers.google.
+      # com/youtube/data/reference/rest/v3/playlistItems/delete) to add or remove
+      # items from supported lists.
       class Playlist
         include Google::Apis::Core::Hashable
       
-        # The contentDetails object contains information like video count.
+        # Output only. The `contentDetails` object contains information about the
+        # playlist content, including the number of videos in the playlist.
         # Corresponds to the JSON property `contentDetails`
         # @return [Google::Apis::YoutubeV3::PlaylistContentDetails]
         attr_accessor :content_details
@@ -6189,19 +6647,23 @@ module Google
         # @return [String]
         attr_accessor :id
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # playlist".
+        # Output only. Identifies what kind of resource this is. Value: the fixed string
+        # `"youtube#playlist"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # Localizations for different languages
+        # The `localizations` object encapsulates translations of the playlist's
+        # metadata. Each map key is a [BCP-47](https://www.rfc-editor.org/info/bcp47/)
+        # language code identifying the language of the localized title and description.
+        # Read responses include this object only when the playlist has a `
+        # defaultLanguage` or translations set.
         # Corresponds to the JSON property `localizations`
         # @return [Hash<String,Google::Apis::YoutubeV3::PlaylistLocalization>]
         attr_accessor :localizations
       
-        # The player object contains information that you would use to play the playlist
-        # in an embedded player.
+        # Output only. The `player` object contains information that you use to play the
+        # playlist in an embedded player.
         # Corresponds to the JSON property `player`
         # @return [Google::Apis::YoutubeV3::PlaylistPlayer]
         attr_accessor :player
@@ -6211,7 +6673,7 @@ module Google
         # @return [Google::Apis::YoutubeV3::PlaylistSnippet]
         attr_accessor :snippet
       
-        # The status object contains status information for the playlist.
+        # The `status` object contains status information for the playlist.
         # Corresponds to the JSON property `status`
         # @return [Google::Apis::YoutubeV3::PlaylistStatus]
         attr_accessor :status
@@ -6237,7 +6699,7 @@ module Google
       class PlaylistContentDetails
         include Google::Apis::Core::Hashable
       
-        # The number of videos in the playlist.
+        # Output only. The number of videos in the playlist.
         # Corresponds to the JSON property `itemCount`
         # @return [Fixnum]
         attr_accessor :item_count
@@ -6252,38 +6714,25 @@ module Google
         end
       end
       
-      # 
+      # A `playlistImage` resource identifies a thumbnail image associated with a
+      # playlist.
       class PlaylistImage
         include Google::Apis::Core::Hashable
       
-        # Identifies this resource (playlist id and image type).
+        # The ID that YouTube uses to uniquely identify the playlist image (combines the
+        # playlist ID and image type).
         # Corresponds to the JSON property `id`
         # @return [String]
         attr_accessor :id
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # playlistImages".
+        # Output only. Identifies what kind of resource this is. Value: the fixed string
+        # `"youtube#playlistImage"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # A *playlistImage* resource identifies another resource, such as a image, that
-        # is associated with a playlist. In addition, the playlistImage resource
-        # contains details about the included resource that pertain specifically to how
-        # that resource is used in that playlist. YouTube uses playlists to identify
-        # special collections of videos for a channel, such as: * uploaded videos *
-        # favorite videos * positively rated (liked) videos * watch history To be more
-        # specific, these lists are associated with a channel, which is a collection of
-        # a person, group, or company's videos, playlists, and other YouTube information.
-        # You can retrieve the playlist IDs for each of these lists from the [`channel
-        # resource`](https://developers.google.com/youtube/data/reference/rest/v3/
-        # channels) for a given channel. You can then use the [`playlistImages.list`](
-        # https://developers.google.com/youtube/data/reference/rest/v3/playlistImages/
-        # list) method to retrieve image data for any of those playlists. You can also
-        # add or remove images from those lists by calling the [`playlistImages.insert`](
-        # https://developers.google.com/youtube/data/reference/rest/v3/playlistImages/
-        # insert) and [`playlistImages.delete`](https://developers.google.com/youtube/
-        # data/reference/rest/v3/playlistImages/delete) methods.
+        # Basic details about a playlist image, including its associated playlist, type,
+        # and dimensions.
         # Corresponds to the JSON property `snippet`
         # @return [Google::Apis::YoutubeV3::PlaylistImageSnippet]
         attr_accessor :snippet
@@ -6304,19 +6753,19 @@ module Google
       class PlaylistImageListResponse
         include Google::Apis::Core::Hashable
       
-        # 
+        # A list of playlist images that match the request criteria.
         # Corresponds to the JSON property `items`
         # @return [Array<Google::Apis::YoutubeV3::PlaylistImage>]
         attr_accessor :items
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # playlistImageListResponse".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # playlistImageListResponse"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # The token that can be used as the value of the pageToken parameter to retrieve
-        # the next page in the result set.
+        # The token that can be used as the value of the `pageToken` parameter to
+        # retrieve the next page in the result set.
         # Corresponds to the JSON property `nextPageToken`
         # @return [String]
         attr_accessor :next_page_token
@@ -6327,8 +6776,8 @@ module Google
         # @return [Google::Apis::YoutubeV3::PageInfo]
         attr_accessor :page_info
       
-        # The token that can be used as the value of the pageToken parameter to retrieve
-        # the previous page in the result set.
+        # The token that can be used as the value of the `pageToken` parameter to
+        # retrieve the previous page in the result set.
         # Corresponds to the JSON property `prevPageToken`
         # @return [String]
         attr_accessor :prev_page_token
@@ -6347,42 +6796,30 @@ module Google
         end
       end
       
-      # A *playlistImage* resource identifies another resource, such as a image, that
-      # is associated with a playlist. In addition, the playlistImage resource
-      # contains details about the included resource that pertain specifically to how
-      # that resource is used in that playlist. YouTube uses playlists to identify
-      # special collections of videos for a channel, such as: * uploaded videos *
-      # favorite videos * positively rated (liked) videos * watch history To be more
-      # specific, these lists are associated with a channel, which is a collection of
-      # a person, group, or company's videos, playlists, and other YouTube information.
-      # You can retrieve the playlist IDs for each of these lists from the [`channel
-      # resource`](https://developers.google.com/youtube/data/reference/rest/v3/
-      # channels) for a given channel. You can then use the [`playlistImages.list`](
-      # https://developers.google.com/youtube/data/reference/rest/v3/playlistImages/
-      # list) method to retrieve image data for any of those playlists. You can also
-      # add or remove images from those lists by calling the [`playlistImages.insert`](
-      # https://developers.google.com/youtube/data/reference/rest/v3/playlistImages/
-      # insert) and [`playlistImages.delete`](https://developers.google.com/youtube/
-      # data/reference/rest/v3/playlistImages/delete) methods.
+      # Basic details about a playlist image, including its associated playlist, type,
+      # and dimensions.
       class PlaylistImageSnippet
         include Google::Apis::Core::Hashable
       
-        # The image height.
+        # Read-only. The image height, in pixels. The server computes this value from
+        # the uploaded image and rejects requests that specify it on insert or update.
         # Corresponds to the JSON property `height`
         # @return [Fixnum]
         attr_accessor :height
       
-        # The Playlist ID of the playlist this image is associated with.
+        # The ID of the playlist that this image is associated with.
         # Corresponds to the JSON property `playlistId`
         # @return [String]
         attr_accessor :playlist_id
       
-        # The image type.
+        # The image type. `hero` identifies the main custom thumbnail image for the
+        # playlist.
         # Corresponds to the JSON property `type`
         # @return [String]
         attr_accessor :type
       
-        # The image width.
+        # Read-only. The image width, in pixels. The server computes this value from the
+        # uploaded image and rejects requests that specify it on insert or update.
         # Corresponds to the JSON property `width`
         # @return [Fixnum]
         attr_accessor :width
@@ -6400,30 +6837,21 @@ module Google
         end
       end
       
-      # A *playlistItem* resource identifies another resource, such as a video, that
-      # is included in a playlist. In addition, the playlistItem resource contains
+      # A `playlistItem` resource identifies another resource, such as a video, that
+      # is included in a playlist. In addition, the `playlistItem` resource contains
       # details about the included resource that pertain specifically to how that
-      # resource is used in that playlist. YouTube uses playlists to identify special
-      # collections of videos for a channel, such as: * uploaded videos * favorite
-      # videos * positively rated (liked) videos * watch history * watch later To be
-      # more specific, these lists are associated with a channel, which is a
-      # collection of a person, group, or company's videos, playlists, and other
-      # YouTube information. You can retrieve the playlist IDs for each of these lists
-      # from the [`channel resource`](https://developers.google.com/youtube/data/
-      # reference/rest/v3/channels) for a given channel. You can then use the [`
+      # resource is used in that playlist. YouTube also uses a playlist to identify a
+      # channel's list of uploaded videos, with each `playlistItem` in that list
+      # representing one uploaded video. You can retrieve the playlist ID for that
+      # list from the [`channel`](https://developers.google.com/youtube/data/reference/
+      # rest/v3/channels) resource for a given channel, and then call the [`
       # playlistItems.list`](https://developers.google.com/youtube/data/reference/rest/
-      # v3/playlistItems/list) method to retrieve any of those lists. You can also add
-      # or remove items from those lists by calling the [`playlistItems.insert`](https:
-      # //developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert)
-      # and [`playlistItems.delete`](https://developers.google.com/youtube/data/
-      # reference/rest/v3/playlistItems/delete) methods. For example, if a user gives
-      # a positive rating to a video, you would insert that video into the liked
-      # videos playlist for that user's channel.
+      # v3/playlistItems/list) method to retrieve the list.
       class PlaylistItem
         include Google::Apis::Core::Hashable
       
-        # The contentDetails object is included in the resource if the included item is
-        # a YouTube video. The object contains additional information about the video.
+        # The `contentDetails` object is included in the resource if the included item
+        # is a YouTube video. The object contains additional information about the video.
         # Corresponds to the JSON property `contentDetails`
         # @return [Google::Apis::YoutubeV3::PlaylistItemContentDetails]
         attr_accessor :content_details
@@ -6438,14 +6866,14 @@ module Google
         # @return [String]
         attr_accessor :id
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # playlistItem".
+        # Output only. Identifies what kind of resource this is. Value: the fixed string
+        # `"youtube#playlistItem"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # Basic details about a playlist, including title, description and thumbnails.
-        # Basic details of a YouTube Playlist item provided by the author. Next ID: 15
+        # Basic details about a playlist item, including its title, description,
+        # thumbnails, and position in the playlist.
         # Corresponds to the JSON property `snippet`
         # @return [Google::Apis::YoutubeV3::PlaylistItemSnippet]
         attr_accessor :snippet
@@ -6474,30 +6902,26 @@ module Google
       class PlaylistItemContentDetails
         include Google::Apis::Core::Hashable
       
-        # The time, measured in seconds from the start of the video, when the video
-        # should stop playing. (The playlist owner can specify the times when the video
-        # should start and stop playing when the video is played in the context of the
-        # playlist.) By default, assume that the video.endTime is the end of the video.
+        # Deprecated: This property is ignored if set.
         # Corresponds to the JSON property `endAt`
         # @return [String]
         attr_accessor :end_at
       
-        # A user-generated note for this item.
+        # A user-generated note for this item. The property value has a maximum length
+        # of 280 characters. Set this property using `playlistItems.update`.
         # Corresponds to the JSON property `note`
         # @return [String]
         attr_accessor :note
       
-        # The time, measured in seconds from the start of the video, when the video
-        # should start playing. (The playlist owner can specify the times when the video
-        # should start and stop playing when the video is played in the context of the
-        # playlist.) The default value is 0.
+        # Deprecated: This property is ignored if set.
         # Corresponds to the JSON property `startAt`
         # @return [String]
         attr_accessor :start_at
       
-        # The ID that YouTube uses to uniquely identify a video. To [retrieve the `video`
-        # resource](https://developers.google.com/youtube/data/reference/rest/v3/videos/
-        # list), set the id query parameter to this value in your API request.
+        # Output only. The ID that YouTube uses to uniquely identify a video. To
+        # retrieve the [`video`](https://developers.google.com/youtube/data/reference/
+        # rest/v3/videos/list) resource, set the `id` query parameter to this value in
+        # your API request.
         # Corresponds to the JSON property `videoId`
         # @return [String]
         attr_accessor :video_id
@@ -6525,7 +6949,7 @@ module Google
       class ListPlaylistItemsResponse
         include Google::Apis::Core::Hashable
       
-        # 
+        # Etag of this resource.
         # Corresponds to the JSON property `etag`
         # @return [String]
         attr_accessor :etag
@@ -6540,14 +6964,14 @@ module Google
         # @return [Array<Google::Apis::YoutubeV3::PlaylistItem>]
         attr_accessor :items
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # playlistItemListResponse".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # playlistItemListResponse"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # The token that can be used as the value of the pageToken parameter to retrieve
-        # the next page in the result set.
+        # The token that can be used as the value of the `pageToken` parameter to
+        # retrieve the next page in the result set.
         # Corresponds to the JSON property `nextPageToken`
         # @return [String]
         attr_accessor :next_page_token
@@ -6558,8 +6982,8 @@ module Google
         # @return [Google::Apis::YoutubeV3::PageInfo]
         attr_accessor :page_info
       
-        # The token that can be used as the value of the pageToken parameter to retrieve
-        # the previous page in the result set.
+        # The token that can be used as the value of the `pageToken` parameter to
+        # retrieve the previous page in the result set.
         # Corresponds to the JSON property `prevPageToken`
         # @return [String]
         attr_accessor :prev_page_token
@@ -6592,36 +7016,39 @@ module Google
         end
       end
       
-      # Basic details about a playlist, including title, description and thumbnails.
-      # Basic details of a YouTube Playlist item provided by the author. Next ID: 15
+      # Basic details about a playlist item, including its title, description,
+      # thumbnails, and position in the playlist.
       class PlaylistItemSnippet
         include Google::Apis::Core::Hashable
       
-        # The ID that YouTube uses to uniquely identify the user that added the item to
-        # the playlist.
+        # Output only. The ID that YouTube uses to uniquely identify the channel that
+        # owns the playlist item.
         # Corresponds to the JSON property `channelId`
         # @return [String]
         attr_accessor :channel_id
       
-        # Channel title for the channel that the playlist item belongs to.
+        # Output only. The channel title of the channel that the playlist item belongs
+        # to.
         # Corresponds to the JSON property `channelTitle`
         # @return [String]
         attr_accessor :channel_title
       
-        # The item's description.
+        # Output only. The item's description. For private videos that aren't accessible
+        # to the caller, this value is `"This video is private."`; for deleted videos,
+        # it is `"This video is unavailable."`.
         # Corresponds to the JSON property `description`
         # @return [String]
         attr_accessor :description
       
-        # The ID that YouTube uses to uniquely identify thGe playlist that the playlist
+        # The ID that YouTube uses to uniquely identify the playlist that the playlist
         # item is in.
         # Corresponds to the JSON property `playlistId`
         # @return [String]
         attr_accessor :playlist_id
       
         # The order in which the item appears in the playlist. The value uses a zero-
-        # based index, so the first item has a position of 0, the second item has a
-        # position of 1, and so forth.
+        # based index, so the first item has a position of `0`, the second item has a
+        # position of `1`, and so forth.
         # Corresponds to the JSON property `position`
         # @return [Fixnum]
         attr_accessor :position
@@ -6636,22 +7063,42 @@ module Google
         # @return [Google::Apis::YoutubeV3::ResourceId]
         attr_accessor :resource_id
       
-        # Internal representation of thumbnails for a YouTube resource.
+        # Identifies different thumbnail image sizes associated with a YouTube resource.
+        # * A resource's `snippet.thumbnails` property contains the thumbnail images
+        # available for that resource, keyed by image size (`default`, `medium`, `high`,
+        # and so on). * Different resource types support different thumbnail sizes and
+        # define different dimensions for the same size name. For example, the `default`
+        # thumbnail is 120px wide and 90px tall for a video resource, and 88px wide and
+        # 88px tall for a channel resource. * Resources of the same type can expose
+        # different thumbnail sizes depending on the resolution of the original image or
+        # video. For example, higher resolution videos or custom thumbnails can support `
+        # standard`, `maxres`, `fhd`, `qhd`, or `uhd` images. * Each thumbnail object
+        # has `width` and `height` properties, though these dimensions might not be
+        # returned for every resource (for example, channel search results return only `
+        # url`). * If an uploaded thumbnail image doesn't match the required dimensions,
+        # YouTube resizes it without changing its aspect ratio. For standard videos, the
+        # image isn't cropped and might include black bars to fill the frame. For
+        # YouTube Shorts, custom thumbnail images are center-cropped to a 9:16 portrait
+        # aspect ratio (up to 2160px wide and 3840px tall).
         # Corresponds to the JSON property `thumbnails`
         # @return [Google::Apis::YoutubeV3::ThumbnailDetails]
         attr_accessor :thumbnails
       
-        # The item's title.
+        # Output only. The item's title. For private videos that aren't accessible to
+        # the caller, this value is `"Private video"`; for deleted videos, it is `"
+        # Deleted video"`.
         # Corresponds to the JSON property `title`
         # @return [String]
         attr_accessor :title
       
-        # Channel id for the channel this video belongs to.
+        # Output only. The channel ID of the channel that uploaded this video. Omitted
+        # for private or deleted videos that aren't accessible to the caller.
         # Corresponds to the JSON property `videoOwnerChannelId`
         # @return [String]
         attr_accessor :video_owner_channel_id
       
-        # Channel title for the channel this video belongs to.
+        # Output only. The channel title of the channel that uploaded this video.
+        # Omitted for private or deleted videos that aren't accessible to the caller.
         # Corresponds to the JSON property `videoOwnerChannelTitle`
         # @return [String]
         attr_accessor :video_owner_channel_title
@@ -6680,7 +7127,11 @@ module Google
       class PlaylistItemStatus
         include Google::Apis::Core::Hashable
       
-        # This resource's privacy status.
+        # Output only. The playlist item's privacy status. The channel that uploaded the
+        # video that the playlist item represents can set this value using either the [`
+        # videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/
+        # videos/insert) or [`videos.update`](https://developers.google.com/youtube/data/
+        # reference/rest/v3/videos/update) method.
         # Corresponds to the JSON property `privacyStatus`
         # @return [String]
         attr_accessor :privacy_status
@@ -6709,19 +7160,19 @@ module Google
         # @return [String]
         attr_accessor :event_id
       
-        # A list of playlists that match the request criteria
+        # A list of playlists that match the request criteria.
         # Corresponds to the JSON property `items`
         # @return [Array<Google::Apis::YoutubeV3::Playlist>]
         attr_accessor :items
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # playlistListResponse".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # playlistListResponse"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # The token that can be used as the value of the pageToken parameter to retrieve
-        # the next page in the result set.
+        # The token that can be used as the value of the `pageToken` parameter to
+        # retrieve the next page in the result set.
         # Corresponds to the JSON property `nextPageToken`
         # @return [String]
         attr_accessor :next_page_token
@@ -6732,8 +7183,8 @@ module Google
         # @return [Google::Apis::YoutubeV3::PageInfo]
         attr_accessor :page_info
       
-        # The token that can be used as the value of the pageToken parameter to retrieve
-        # the previous page in the result set.
+        # The token that can be used as the value of the `pageToken` parameter to
+        # retrieve the previous page in the result set.
         # Corresponds to the JSON property `prevPageToken`
         # @return [String]
         attr_accessor :prev_page_token
@@ -6743,7 +7194,7 @@ module Google
         # @return [Google::Apis::YoutubeV3::TokenPagination]
         attr_accessor :token_pagination
       
-        # The visitorId identifies the visitor.
+        # Identifies the visitor.
         # Corresponds to the JSON property `visitorId`
         # @return [String]
         attr_accessor :visitor_id
@@ -6770,12 +7221,12 @@ module Google
       class PlaylistLocalization
         include Google::Apis::Core::Hashable
       
-        # The localized strings for playlist's description.
+        # The localized playlist description.
         # Corresponds to the JSON property `description`
         # @return [String]
         attr_accessor :description
       
-        # The localized strings for playlist's title.
+        # The localized playlist title.
         # Corresponds to the JSON property `title`
         # @return [String]
         attr_accessor :title
@@ -6795,7 +7246,7 @@ module Google
       class PlaylistPlayer
         include Google::Apis::Core::Hashable
       
-        # An <iframe> tag that embeds a player that will play the playlist.
+        # Output only. An `` tag that embeds a player that plays the playlist.
         # Corresponds to the JSON property `embedHtml`
         # @return [String]
         attr_accessor :embed_html
@@ -6814,23 +7265,28 @@ module Google
       class PlaylistSnippet
         include Google::Apis::Core::Hashable
       
-        # The ID that YouTube uses to uniquely identify the channel that published the
-        # playlist.
+        # Output only. The ID that YouTube uses to uniquely identify the channel that
+        # published the playlist.
         # Corresponds to the JSON property `channelId`
         # @return [String]
         attr_accessor :channel_id
       
-        # The channel title of the channel that the video belongs to.
+        # Output only. The channel title of the channel that the playlist belongs to.
         # Corresponds to the JSON property `channelTitle`
         # @return [String]
         attr_accessor :channel_title
       
-        # The language of the playlist's default title and description.
+        # The language of the text in the `playlist` resource's `snippet.title` and `
+        # snippet.description` properties, specified as a [BCP-47](https://www.rfc-
+        # editor.org/info/bcp47/) language code. Required whenever `localizations` is
+        # included in the `part` parameter on `playlists.insert` and `playlists.update`
+        # requests.
         # Corresponds to the JSON property `defaultLanguage`
         # @return [String]
         attr_accessor :default_language
       
-        # The playlist's description.
+        # The playlist's description. The description can be up to 5,000 characters long
+        # and can't contain HTML tags.
         # Corresponds to the JSON property `description`
         # @return [String]
         attr_accessor :description
@@ -6845,7 +7301,8 @@ module Google
         # @return [DateTime]
         attr_accessor :published_at
       
-        # Keyword tags associated with the playlist.
+        # Deprecated: Keyword tags associated with the playlist. YouTube no longer
+        # supports playlist keyword tags.
         # Corresponds to the JSON property `tags`
         # @return [Array<String>]
         attr_accessor :tags
@@ -6861,12 +7318,29 @@ module Google
         # @return [String]
         attr_accessor :thumbnail_video_id
       
-        # Internal representation of thumbnails for a YouTube resource.
+        # Identifies different thumbnail image sizes associated with a YouTube resource.
+        # * A resource's `snippet.thumbnails` property contains the thumbnail images
+        # available for that resource, keyed by image size (`default`, `medium`, `high`,
+        # and so on). * Different resource types support different thumbnail sizes and
+        # define different dimensions for the same size name. For example, the `default`
+        # thumbnail is 120px wide and 90px tall for a video resource, and 88px wide and
+        # 88px tall for a channel resource. * Resources of the same type can expose
+        # different thumbnail sizes depending on the resolution of the original image or
+        # video. For example, higher resolution videos or custom thumbnails can support `
+        # standard`, `maxres`, `fhd`, `qhd`, or `uhd` images. * Each thumbnail object
+        # has `width` and `height` properties, though these dimensions might not be
+        # returned for every resource (for example, channel search results return only `
+        # url`). * If an uploaded thumbnail image doesn't match the required dimensions,
+        # YouTube resizes it without changing its aspect ratio. For standard videos, the
+        # image isn't cropped and might include black bars to fill the frame. For
+        # YouTube Shorts, custom thumbnail images are center-cropped to a 9:16 portrait
+        # aspect ratio (up to 2160px wide and 3840px tall).
         # Corresponds to the JSON property `thumbnails`
         # @return [Google::Apis::YoutubeV3::ThumbnailDetails]
         attr_accessor :thumbnails
       
-        # The playlist's title.
+        # The playlist's title. The title must be 1 to 150 characters long and can't
+        # contain HTML tags.
         # Corresponds to the JSON property `title`
         # @return [String]
         attr_accessor :title
@@ -6894,12 +7368,19 @@ module Google
       class PlaylistStatus
         include Google::Apis::Core::Hashable
       
-        # The playlist's podcast status.
+        # The playlist's podcast status. When set to `enabled`, the playlist is marked
+        # as a podcast show. This property is writable only in [`playlists.update`](
+        # https://developers.google.com/youtube/data/reference/rest/v3/playlists/update)
+        # requests. Before setting `podcastStatus` to `enabled`, the playlist must have
+        # a square [playlist image](https://developers.google.com/youtube/data/reference/
+        # rest/v3/playlistImages/insert) (aspect ratio within 5% of 1:1), or the API
+        # returns `400 failedPrecondition`.
         # Corresponds to the JSON property `podcastStatus`
         # @return [String]
         attr_accessor :podcast_status
       
-        # The playlist's privacy status.
+        # The playlist's privacy status. Defaults to `private` when omitted in a `
+        # playlists.insert` request.
         # Corresponds to the JSON property `privacyStatus`
         # @return [String]
         attr_accessor :privacy_status
@@ -7016,7 +7497,7 @@ module Google
         # @return [String]
         attr_accessor :event_id
       
-        # Pagination information for token pagination.
+        # A list of search results that match the search criteria.
         # Corresponds to the JSON property `items`
         # @return [Array<Google::Apis::YoutubeV3::SearchResult>]
         attr_accessor :items
@@ -7155,7 +7636,23 @@ module Google
         # @return [DateTime]
         attr_accessor :published_at
       
-        # Internal representation of thumbnails for a YouTube resource.
+        # Identifies different thumbnail image sizes associated with a YouTube resource.
+        # * A resource's `snippet.thumbnails` property contains the thumbnail images
+        # available for that resource, keyed by image size (`default`, `medium`, `high`,
+        # and so on). * Different resource types support different thumbnail sizes and
+        # define different dimensions for the same size name. For example, the `default`
+        # thumbnail is 120px wide and 90px tall for a video resource, and 88px wide and
+        # 88px tall for a channel resource. * Resources of the same type can expose
+        # different thumbnail sizes depending on the resolution of the original image or
+        # video. For example, higher resolution videos or custom thumbnails can support `
+        # standard`, `maxres`, `fhd`, `qhd`, or `uhd` images. * Each thumbnail object
+        # has `width` and `height` properties, though these dimensions might not be
+        # returned for every resource (for example, channel search results return only `
+        # url`). * If an uploaded thumbnail image doesn't match the required dimensions,
+        # YouTube resizes it without changing its aspect ratio. For standard videos, the
+        # image isn't cropped and might include black bars to fill the frame. For
+        # YouTube Shorts, custom thumbnail images are center-cropped to a 9:16 portrait
+        # aspect ratio (up to 2160px wide and 3840px tall).
         # Corresponds to the JSON property `thumbnails`
         # @return [Google::Apis::YoutubeV3::ThumbnailDetails]
         attr_accessor :thumbnails
@@ -7181,42 +7678,42 @@ module Google
         end
       end
       
-      # A *subscription* resource contains information about a YouTube user
+      # A `subscription` resource contains information about a YouTube user
       # subscription. A subscription notifies a user when new videos are added to a
       # channel or when another user takes one of several actions on YouTube, such as
       # uploading a video, rating a video, or commenting on a video.
       class Subscription
         include Google::Apis::Core::Hashable
       
-        # Details about the content to witch a subscription refers.
+        # Details about the content to which a subscription refers.
         # Corresponds to the JSON property `contentDetails`
         # @return [Google::Apis::YoutubeV3::SubscriptionContentDetails]
         attr_accessor :content_details
       
-        # Etag of this resource.
+        # Output only. Etag of this resource.
         # Corresponds to the JSON property `etag`
         # @return [String]
         attr_accessor :etag
       
-        # The ID that YouTube uses to uniquely identify the subscription.
+        # Output only. The ID that YouTube uses to uniquely identify the subscription.
         # Corresponds to the JSON property `id`
         # @return [String]
         attr_accessor :id
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # subscription".
+        # Output only. Identifies what kind of resource this is. Value: the fixed string
+        # `"youtube#subscription"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # Basic details about a subscription, including title, description and
-        # thumbnails of the subscribed item.
+        # Basic details about a subscription, including title, description, and
+        # thumbnails of the subscribed channel.
         # Corresponds to the JSON property `snippet`
         # @return [Google::Apis::YoutubeV3::SubscriptionSnippet]
         attr_accessor :snippet
       
-        # Basic details about a subscription's subscriber including title, description,
-        # channel ID and thumbnails.
+        # Basic details about a subscription's subscriber, including title, description,
+        # channel ID, and thumbnails.
         # Corresponds to the JSON property `subscriberSnippet`
         # @return [Google::Apis::YoutubeV3::SubscriptionSubscriberSnippet]
         attr_accessor :subscriber_snippet
@@ -7236,21 +7733,28 @@ module Google
         end
       end
       
-      # Details about the content to witch a subscription refers.
+      # Details about the content to which a subscription refers.
       class SubscriptionContentDetails
         include Google::Apis::Core::Hashable
       
-        # The type of activity this subscription is for (only uploads, everything).
+        # The type of activity this subscription is for: `all` for all public activity
+        # or `uploads` for uploads only. `subscriptions.insert` always creates
+        # subscriptions with all public activity enabled; passing `uploads` only changes
+        # the immediate response.
         # Corresponds to the JSON property `activityType`
         # @return [String]
         attr_accessor :activity_type
       
-        # The number of new items in the subscription since its content was last read.
+        # Output only. The number of new items in the subscription since its content was
+        # last read. `subscriptions.list` returns `0` or `1` to indicate whether new
+        # content is available when listing the authenticated user's own subscriptions (`
+        # mine=true`, or `channelId` matching the caller), and `0` for `subscriptions.
+        # insert` and other `subscriptions.list` filters.
         # Corresponds to the JSON property `newItemCount`
         # @return [Fixnum]
         attr_accessor :new_item_count
       
-        # The approximate number of items that the subscription points to.
+        # Output only. The approximate number of items that the subscription points to.
         # Corresponds to the JSON property `totalItemCount`
         # @return [Fixnum]
         attr_accessor :total_item_count
@@ -7286,14 +7790,14 @@ module Google
         # @return [Array<Google::Apis::YoutubeV3::Subscription>]
         attr_accessor :items
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # subscriptionListResponse".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # SubscriptionListResponse"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # The token that can be used as the value of the pageToken parameter to retrieve
-        # the next page in the result set.
+        # The token that can be used as the value of the `pageToken` parameter to
+        # retrieve the next page in the result set.
         # Corresponds to the JSON property `nextPageToken`
         # @return [String]
         attr_accessor :next_page_token
@@ -7304,8 +7808,8 @@ module Google
         # @return [Google::Apis::YoutubeV3::PageInfo]
         attr_accessor :page_info
       
-        # The token that can be used as the value of the pageToken parameter to retrieve
-        # the previous page in the result set.
+        # The token that can be used as the value of the `pageToken` parameter to
+        # retrieve the previous page in the result set.
         # Corresponds to the JSON property `prevPageToken`
         # @return [String]
         attr_accessor :prev_page_token
@@ -7338,17 +7842,20 @@ module Google
         end
       end
       
-      # Basic details about a subscription, including title, description and
-      # thumbnails of the subscribed item.
+      # Basic details about a subscription, including title, description, and
+      # thumbnails of the subscribed channel.
       class SubscriptionSnippet
         include Google::Apis::Core::Hashable
       
-        # The ID that YouTube uses to uniquely identify the subscriber's channel.
+        # The ID that YouTube uses to uniquely identify the subscriber's channel. The `
+        # snippet.resourceId` object identifies the channel that the user subscribed to.
+        # In `subscriptions.insert` requests, if this property is specified, it must
+        # match the authenticated user's channel ID.
         # Corresponds to the JSON property `channelId`
         # @return [String]
         attr_accessor :channel_id
       
-        # The subscription's details.
+        # Output only. The subscription's details.
         # Corresponds to the JSON property `description`
         # @return [String]
         attr_accessor :description
@@ -7363,12 +7870,28 @@ module Google
         # @return [Google::Apis::YoutubeV3::ResourceId]
         attr_accessor :resource_id
       
-        # Internal representation of thumbnails for a YouTube resource.
+        # Identifies different thumbnail image sizes associated with a YouTube resource.
+        # * A resource's `snippet.thumbnails` property contains the thumbnail images
+        # available for that resource, keyed by image size (`default`, `medium`, `high`,
+        # and so on). * Different resource types support different thumbnail sizes and
+        # define different dimensions for the same size name. For example, the `default`
+        # thumbnail is 120px wide and 90px tall for a video resource, and 88px wide and
+        # 88px tall for a channel resource. * Resources of the same type can expose
+        # different thumbnail sizes depending on the resolution of the original image or
+        # video. For example, higher resolution videos or custom thumbnails can support `
+        # standard`, `maxres`, `fhd`, `qhd`, or `uhd` images. * Each thumbnail object
+        # has `width` and `height` properties, though these dimensions might not be
+        # returned for every resource (for example, channel search results return only `
+        # url`). * If an uploaded thumbnail image doesn't match the required dimensions,
+        # YouTube resizes it without changing its aspect ratio. For standard videos, the
+        # image isn't cropped and might include black bars to fill the frame. For
+        # YouTube Shorts, custom thumbnail images are center-cropped to a 9:16 portrait
+        # aspect ratio (up to 2160px wide and 3840px tall).
         # Corresponds to the JSON property `thumbnails`
         # @return [Google::Apis::YoutubeV3::ThumbnailDetails]
         attr_accessor :thumbnails
       
-        # The subscription's title.
+        # Output only. The subscription's title.
         # Corresponds to the JSON property `title`
         # @return [String]
         attr_accessor :title
@@ -7388,27 +7911,44 @@ module Google
         end
       end
       
-      # Basic details about a subscription's subscriber including title, description,
-      # channel ID and thumbnails.
+      # Basic details about a subscription's subscriber, including title, description,
+      # channel ID, and thumbnails.
       class SubscriptionSubscriberSnippet
         include Google::Apis::Core::Hashable
       
-        # The channel ID of the subscriber.
+        # Output only. The ID that YouTube assigns to uniquely identify the subscriber's
+        # channel.
         # Corresponds to the JSON property `channelId`
         # @return [String]
         attr_accessor :channel_id
       
-        # The description of the subscriber.
+        # Output only. The description of the subscriber's channel.
         # Corresponds to the JSON property `description`
         # @return [String]
         attr_accessor :description
       
-        # Internal representation of thumbnails for a YouTube resource.
+        # Identifies different thumbnail image sizes associated with a YouTube resource.
+        # * A resource's `snippet.thumbnails` property contains the thumbnail images
+        # available for that resource, keyed by image size (`default`, `medium`, `high`,
+        # and so on). * Different resource types support different thumbnail sizes and
+        # define different dimensions for the same size name. For example, the `default`
+        # thumbnail is 120px wide and 90px tall for a video resource, and 88px wide and
+        # 88px tall for a channel resource. * Resources of the same type can expose
+        # different thumbnail sizes depending on the resolution of the original image or
+        # video. For example, higher resolution videos or custom thumbnails can support `
+        # standard`, `maxres`, `fhd`, `qhd`, or `uhd` images. * Each thumbnail object
+        # has `width` and `height` properties, though these dimensions might not be
+        # returned for every resource (for example, channel search results return only `
+        # url`). * If an uploaded thumbnail image doesn't match the required dimensions,
+        # YouTube resizes it without changing its aspect ratio. For standard videos, the
+        # image isn't cropped and might include black bars to fill the frame. For
+        # YouTube Shorts, custom thumbnail images are center-cropped to a 9:16 portrait
+        # aspect ratio (up to 2160px wide and 3840px tall).
         # Corresponds to the JSON property `thumbnails`
         # @return [Google::Apis::YoutubeV3::ThumbnailDetails]
         attr_accessor :thumbnails
       
-        # The title of the subscriber.
+        # Output only. The title of the subscriber's channel.
         # Corresponds to the JSON property `title`
         # @return [String]
         attr_accessor :title
@@ -7426,8 +7966,13 @@ module Google
         end
       end
       
-      # A `__superChatEvent__` resource represents a Super Chat purchase on a YouTube
-      # channel.
+      # A `superChatEvent` resource represents a Super Chat or Super Sticker purchase
+      # during a YouTube live stream. In live chat, Super Chats stand out from other
+      # messages in two ways: * Super Chats are highlighted with a color. * Super
+      # Chats stay pinned in the ticker for a set period of time. The highlight color,
+      # pin duration, and maximum message length depend on the purchase amount. See
+      # the [YouTube Help Center](https://support.google.com/youtube/answer/9178268)
+      # to learn more about Super Chats and Super Stickers.
       class SuperChatEvent
         include Google::Apis::Core::Hashable
       
@@ -7474,24 +8019,25 @@ module Google
         # @return [String]
         attr_accessor :etag
       
-        # Serialized EventId of the request which produced this response.
+        # 
         # Corresponds to the JSON property `eventId`
         # @return [String]
         attr_accessor :event_id
       
-        # A list of Super Chat purchases that match the request criteria.
+        # A list of Super Chat and Super Sticker purchases that match the request
+        # criteria.
         # Corresponds to the JSON property `items`
         # @return [Array<Google::Apis::YoutubeV3::SuperChatEvent>]
         attr_accessor :items
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # superChatEventListResponse".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # superChatEventListResponse"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # The token that can be used as the value of the pageToken parameter to retrieve
-        # the next page in the result set.
+        # The token that can be used as the value of the `pageToken` parameter to
+        # retrieve the next page in the result set.
         # Corresponds to the JSON property `nextPageToken`
         # @return [String]
         attr_accessor :next_page_token
@@ -7507,7 +8053,7 @@ module Google
         # @return [Google::Apis::YoutubeV3::TokenPagination]
         attr_accessor :token_pagination
       
-        # The visitorId identifies the visitor.
+        # 
         # Corresponds to the JSON property `visitorId`
         # @return [String]
         attr_accessor :visitor_id
@@ -7533,18 +8079,21 @@ module Google
       class SuperChatEventSnippet
         include Google::Apis::Core::Hashable
       
-        # The purchase amount, in micros of the purchase currency. e.g., 1 is
-        # represented as 1000000.
+        # The purchase amount, in micros of the purchase currency. For example, if the
+        # purchase amount is one dollar, the `snippet.amountMicros` property value is `
+        # 1000000`.
         # Corresponds to the JSON property `amountMicros`
         # @return [Fixnum]
         attr_accessor :amount_micros
       
-        # Channel id where the event occurred.
+        # The YouTube channel ID that identifies the channel that broadcast the live
+        # stream associated with the Super Chat event.
         # Corresponds to the JSON property `channelId`
         # @return [String]
         attr_accessor :channel_id
       
-        # The text contents of the comment left by the user.
+        # The text content of the supporter's comment. This property is omitted for
+        # Super Sticker events.
         # Corresponds to the JSON property `commentText`
         # @return [String]
         attr_accessor :comment_text
@@ -7554,36 +8103,52 @@ module Google
         # @return [DateTime]
         attr_accessor :created_at
       
-        # The currency in which the purchase was made. ISO 4217.
+        # The currency in which the purchase was made. The value is an [ISO 4217](https:/
+        # /en.wikipedia.org/wiki/ISO_4217) currency code.
         # Corresponds to the JSON property `currency`
         # @return [String]
         attr_accessor :currency
       
-        # A rendered string that displays the purchase amount and currency (e.g., "$1.00"
-        # ). The string is rendered for the given language.
+        # A string, such as `$1.00`, that displays the purchase amount and currency. The
+        # string is rendered using the conventions for the language specified by the [`
+        # hl`](https://developers.google.com/youtube/data/reference/rest/v3/
+        # superChatEvents/list#body.QUERY_PARAMETERS.hl) request parameter. By default,
+        # display strings use English (`en-US`) formatting (for example, `$1.00` rather
+        # than `1,00 $`).
         # Corresponds to the JSON property `displayString`
         # @return [String]
         attr_accessor :display_string
       
-        # True if this event is a Super Sticker event.
+        # Indicates whether the resource represents a Super Sticker, which is a Super
+        # Chat purchase with an associated sticker image. This property is set to `true`
+        # for Super Sticker events and omitted for Super Chat events; treat a missing
+        # value as `false`. When `true`, `snippet.superStickerMetadata` contains
+        # metadata describing the Super Sticker.
         # Corresponds to the JSON property `isSuperStickerEvent`
         # @return [Boolean]
         attr_accessor :is_super_sticker_event
         alias_method :is_super_sticker_event?, :is_super_sticker_event
       
-        # The tier for the paid message, which is based on the amount of money spent to
-        # purchase the message.
+        # The tier for the paid message, based on the purchase amount. In a [`
+        # liveChatMessage`](https://developers.google.com/youtube/data/reference/rest/v3/
+        # liveChatMessages) resource, this value appears in `snippet.superChatDetails.
+        # tier` (for Super Chats) or `snippet.superStickerDetails.tier` (for Super
+        # Stickers). The tier determines the highlight color in live chat, the maximum
+        # message length, and how long the message stays pinned in the ticker. For tier
+        # details, see the [YouTube Help Center](https://support.google.com/youtube/
+        # answer/9178268).
         # Corresponds to the JSON property `messageType`
         # @return [Fixnum]
         attr_accessor :message_type
       
-        # If this event is a Super Sticker event, this field will contain metadata about
-        # the Super Sticker.
+        # Metadata about the Super Sticker. This object is only returned when `snippet.
+        # isSuperStickerEvent` is `true`.
         # Corresponds to the JSON property `superStickerMetadata`
         # @return [Google::Apis::YoutubeV3::SuperStickerMetadata]
         attr_accessor :super_sticker_metadata
       
-        # Details about the supporter.
+        # Details about the supporter's channel. In `superChatEvent` resources, `
+        # channelUrl` is returned as a relative path (for example, `/channel/`).
         # Corresponds to the JSON property `supporterDetails`
         # @return [Google::Apis::YoutubeV3::ChannelProfileDetails]
         attr_accessor :supporter_details
@@ -7612,18 +8177,25 @@ module Google
         include Google::Apis::Core::Hashable
       
         # Internationalized alt text that describes the sticker image and any animation
-        # associated with it.
+        # associated with it. The `altTextLanguage` field identifies the language of
+        # this text. Set the `hl` request parameter to retrieve the text in a specific
+        # language.
         # Corresponds to the JSON property `altText`
         # @return [String]
         attr_accessor :alt_text
       
-        # Specifies the localization language in which the alt text is returned.
+        # Specifies the localization language in which `altText` is returned. The value
+        # is derived from the `hl` request parameter.
         # Corresponds to the JSON property `altTextLanguage`
         # @return [String]
         attr_accessor :alt_text_language
       
-        # Unique identifier of the Super Sticker. This is a shorter form of the alt_text
-        # that includes pack name and a recognizable characteristic of the sticker.
+        # Unique identifier of the Super Sticker. This is a shorter form of `altText`
+        # that includes the pack name and a recognizable characteristic of the sticker.
+        # The sticker image is displayed in YouTube live chat, and the image URL isn't
+        # available through the API. For reference, see the [Super Sticker ID to URL
+        # mapping CSV](https://youtube.googleapis.com/super_stickers/sticker_ids_to_urls.
+        # csv).
         # Corresponds to the JSON property `stickerId`
         # @return [String]
         attr_accessor :sticker_id
@@ -7831,11 +8403,11 @@ module Google
         end
       end
       
-      # A thumbnail is an image representing a YouTube resource.
+      # A thumbnail image representing a YouTube resource.
       class Thumbnail
         include Google::Apis::Core::Hashable
       
-        # (Optional) Height of the thumbnail image.
+        # The thumbnail image's height in pixels.
         # Corresponds to the JSON property `height`
         # @return [Fixnum]
         attr_accessor :height
@@ -7845,7 +8417,7 @@ module Google
         # @return [String]
         attr_accessor :url
       
-        # (Optional) Width of the thumbnail image.
+        # The thumbnail image's width in pixels.
         # Corresponds to the JSON property `width`
         # @return [Fixnum]
         attr_accessor :width
@@ -7862,51 +8434,67 @@ module Google
         end
       end
       
-      # Internal representation of thumbnails for a YouTube resource.
+      # Identifies different thumbnail image sizes associated with a YouTube resource.
+      # * A resource's `snippet.thumbnails` property contains the thumbnail images
+      # available for that resource, keyed by image size (`default`, `medium`, `high`,
+      # and so on). * Different resource types support different thumbnail sizes and
+      # define different dimensions for the same size name. For example, the `default`
+      # thumbnail is 120px wide and 90px tall for a video resource, and 88px wide and
+      # 88px tall for a channel resource. * Resources of the same type can expose
+      # different thumbnail sizes depending on the resolution of the original image or
+      # video. For example, higher resolution videos or custom thumbnails can support `
+      # standard`, `maxres`, `fhd`, `qhd`, or `uhd` images. * Each thumbnail object
+      # has `width` and `height` properties, though these dimensions might not be
+      # returned for every resource (for example, channel search results return only `
+      # url`). * If an uploaded thumbnail image doesn't match the required dimensions,
+      # YouTube resizes it without changing its aspect ratio. For standard videos, the
+      # image isn't cropped and might include black bars to fill the frame. For
+      # YouTube Shorts, custom thumbnail images are center-cropped to a 9:16 portrait
+      # aspect ratio (up to 2160px wide and 3840px tall).
       class ThumbnailDetails
         include Google::Apis::Core::Hashable
       
-        # A thumbnail is an image representing a YouTube resource.
+        # A thumbnail image representing a YouTube resource.
         # Corresponds to the JSON property `default`
         # @return [Google::Apis::YoutubeV3::Thumbnail]
         attr_accessor :default
       
-        # A thumbnail is an image representing a YouTube resource.
+        # A thumbnail image representing a YouTube resource.
         # Corresponds to the JSON property `fhd`
         # @return [Google::Apis::YoutubeV3::Thumbnail]
         attr_accessor :fhd
       
-        # A thumbnail is an image representing a YouTube resource.
+        # A thumbnail image representing a YouTube resource.
         # Corresponds to the JSON property `high`
         # @return [Google::Apis::YoutubeV3::Thumbnail]
         attr_accessor :high
       
-        # A thumbnail is an image representing a YouTube resource.
+        # A thumbnail image representing a YouTube resource.
         # Corresponds to the JSON property `maxres`
         # @return [Google::Apis::YoutubeV3::Thumbnail]
         attr_accessor :maxres
       
-        # A thumbnail is an image representing a YouTube resource.
+        # A thumbnail image representing a YouTube resource.
         # Corresponds to the JSON property `medium`
         # @return [Google::Apis::YoutubeV3::Thumbnail]
         attr_accessor :medium
       
-        # A thumbnail is an image representing a YouTube resource.
+        # A thumbnail image representing a YouTube resource.
         # Corresponds to the JSON property `qhd`
         # @return [Google::Apis::YoutubeV3::Thumbnail]
         attr_accessor :qhd
       
-        # A thumbnail is an image representing a YouTube resource.
+        # A thumbnail image representing a YouTube resource.
         # Corresponds to the JSON property `shortsAspectRatio`
         # @return [Google::Apis::YoutubeV3::Thumbnail]
         attr_accessor :shorts_aspect_ratio
       
-        # A thumbnail is an image representing a YouTube resource.
+        # A thumbnail image representing a YouTube resource.
         # Corresponds to the JSON property `standard`
         # @return [Google::Apis::YoutubeV3::Thumbnail]
         attr_accessor :standard
       
-        # A thumbnail is an image representing a YouTube resource.
+        # A thumbnail image representing a YouTube resource.
         # Corresponds to the JSON property `uhd`
         # @return [Google::Apis::YoutubeV3::Thumbnail]
         attr_accessor :uhd
@@ -7948,8 +8536,8 @@ module Google
         # @return [Array<Google::Apis::YoutubeV3::ThumbnailDetails>]
         attr_accessor :items
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # thumbnailSetResponse".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # thumbnailSetResponse"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
@@ -7986,7 +8574,7 @@ module Google
         end
       end
       
-      # A *video* resource represents a YouTube video.
+      # A `video` resource represents a YouTube video.
       class Video
         include Google::Apis::Core::Hashable
       
@@ -7997,7 +8585,7 @@ module Google
         attr_accessor :age_gating
       
         # Details about the brand partner linked to the video for Creator Initiated
-        # Linking (CIL). Next ID: 6
+        # Brand Partner Access (CI BPA).
         # Corresponds to the JSON property `brandPartner`
         # @return [Google::Apis::YoutubeV3::BrandPartner]
         attr_accessor :brand_partner
@@ -8024,8 +8612,8 @@ module Google
         # @return [String]
         attr_accessor :id
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # video".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # video"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
@@ -8035,8 +8623,13 @@ module Google
         # @return [Google::Apis::YoutubeV3::VideoLiveStreamingDetails]
         attr_accessor :live_streaming_details
       
-        # The localizations object contains localized versions of the basic details
-        # about the video, such as its title and description.
+        # The `localizations` object contains localized versions of the basic details
+        # about the video, such as its title and description. Each key is a [BCP-47](
+        # https://tools.ietf.org/html/bcp47) language code, and its value contains
+        # localized `title` and `description` properties. Setting non-empty `
+        # localizations` requires `snippet.defaultLanguage` (or an existing default
+        # language on update). On update, a non-empty `localizations` map replaces
+        # existing non-default localizations.
         # Corresponds to the JSON property `localizations`
         # @return [Hash<String,Google::Apis::YoutubeV3::VideoLocalization>]
         attr_accessor :localizations
@@ -8046,9 +8639,9 @@ module Google
         # @return [Google::Apis::YoutubeV3::VideoMonetizationDetails]
         attr_accessor :monetization_details
       
-        # Details about paid content, such as paid product placement, sponsorships or
+        # Details about paid content, such as paid product placement, sponsorships, or
         # endorsement, contained in a YouTube video and a method to inform viewers of
-        # paid promotion. This data can only be retrieved by the video owner.
+        # paid promotion.
         # Corresponds to the JSON property `paidProductPlacementDetails`
         # @return [Google::Apis::YoutubeV3::VideoPaidProductPlacementDetails]
         attr_accessor :paid_product_placement_details
@@ -8094,7 +8687,7 @@ module Google
         # @return [Google::Apis::YoutubeV3::VideoStatistics]
         attr_accessor :statistics
       
-        # Basic details about a video category, such as its localized title. Next Id: 20
+        # Basic details about a video's upload, processing, and privacy statuses.
         # Corresponds to the JSON property `status`
         # @return [Google::Apis::YoutubeV3::VideoStatus]
         attr_accessor :status
@@ -8105,7 +8698,7 @@ module Google
         # @return [Google::Apis::YoutubeV3::VideoSuggestions]
         attr_accessor :suggestions
       
-        # Freebase topic information related to the video.
+        # Topic information related to the video.
         # Corresponds to the JSON property `topicDetails`
         # @return [Google::Apis::YoutubeV3::VideoTopicDetails]
         attr_accessor :topic_details
@@ -8148,25 +8741,31 @@ module Google
         # @return [String]
         attr_accessor :comments
       
-        # The language that the content was viewed in.
+        # Identifies a language spoken by the reporter (for example, `en-US`) or the
+        # language in which the content was viewed.
         # Corresponds to the JSON property `language`
         # @return [String]
         attr_accessor :language
       
-        # The high-level, or primary, reason that the content is abusive. The value is
-        # an abuse report reason ID.
+        # Required. The high-level, or primary, reason that the content is abusive. The
+        # value is an abuse report reason ID from the `id` property of a resource
+        # returned by [`videoAbuseReportReasons.list`](https://developers.google.com/
+        # youtube/data/reference/rest/v3/videoAbuseReportReasons/list).
         # Corresponds to the JSON property `reasonId`
         # @return [String]
         attr_accessor :reason_id
       
         # The specific, or secondary, reason that this content is abusive (if available).
-        # The value is an abuse report reason ID that is a valid secondary reason for
-        # the primary reason.
+        # The value is a `snippet.secondaryReasons[].id` value returned by [`
+        # videoAbuseReportReasons.list`](https://developers.google.com/youtube/data/
+        # reference/rest/v3/videoAbuseReportReasons/list) that is a valid secondary
+        # reason for the primary reason.
         # Corresponds to the JSON property `secondaryReasonId`
         # @return [String]
         attr_accessor :secondary_reason_id
       
-        # The ID that YouTube uses to uniquely identify the video.
+        # Required. The ID that YouTube uses to uniquely identify the video being
+        # reported for containing abusive content.
         # Corresponds to the JSON property `videoId`
         # @return [String]
         attr_accessor :video_id
@@ -8185,9 +8784,12 @@ module Google
         end
       end
       
-      # A `__videoAbuseReportReason__` resource identifies a reason that a video could
-      # be reported as abusive. Video abuse report reasons are used with `video.
-      # ReportAbuse`.
+      # A `videoAbuseReportReason` resource contains information about a reason that a
+      # video can be reported for containing abusive content. When your application
+      # calls the [`videos.reportAbuse`](https://developers.google.com/youtube/data/
+      # reference/rest/v3/videos/reportAbuse) method to report an abusive video, the
+      # request uses the information from a `videoAbuseReportReason` resource to
+      # identify the reason that the video is being reported.
       class VideoAbuseReportReason
         include Google::Apis::Core::Hashable
       
@@ -8196,7 +8798,9 @@ module Google
         # @return [String]
         attr_accessor :etag
       
-        # The ID of this abuse report reason.
+        # The ID that YouTube uses to identify the reason. When calling the [`videos.
+        # reportAbuse`](https://developers.google.com/youtube/data/reference/rest/v3/
+        # videos/reportAbuse) method, use this value to set the `reasonId` property.
         # Corresponds to the JSON property `id`
         # @return [String]
         attr_accessor :id
@@ -8207,7 +8811,7 @@ module Google
         # @return [String]
         attr_accessor :kind
       
-        # Basic details about a video category, such as its localized title.
+        # Basic details about an abuse report reason.
         # Corresponds to the JSON property `snippet`
         # @return [Google::Apis::YoutubeV3::VideoAbuseReportReasonSnippet]
         attr_accessor :snippet
@@ -8239,7 +8843,9 @@ module Google
         # @return [String]
         attr_accessor :event_id
       
-        # A list of valid abuse reasons that are used with `video.ReportAbuse`.
+        # A list of `videoAbuseReportReason` resources that identify valid reasons for
+        # reporting abusive videos with the [`videos.reportAbuse`](https://developers.
+        # google.com/youtube/data/reference/rest/v3/videos/reportAbuse) method.
         # Corresponds to the JSON property `items`
         # @return [Array<Google::Apis::YoutubeV3::VideoAbuseReportReason>]
         attr_accessor :items
@@ -8269,7 +8875,7 @@ module Google
         end
       end
       
-      # Basic details about a video category, such as its localized title.
+      # Basic details about an abuse report reason.
       class VideoAbuseReportReasonSnippet
         include Google::Apis::Core::Hashable
       
@@ -8299,7 +8905,10 @@ module Google
       class VideoAbuseReportSecondaryReason
         include Google::Apis::Core::Hashable
       
-        # The ID of this abuse report secondary reason.
+        # The ID that YouTube uses to identify the secondary reason. When calling the [`
+        # videos.reportAbuse`](https://developers.google.com/youtube/data/reference/rest/
+        # v3/videos/reportAbuse) method, use this value to set the `secondaryReasonId`
+        # property.
         # Corresponds to the JSON property `id`
         # @return [String]
         attr_accessor :id
@@ -8357,7 +8966,7 @@ module Google
         end
       end
       
-      # A *videoCategory* resource identifies a category that has been or could be
+      # A `videoCategory` resource identifies a category that has been or could be
       # associated with uploaded videos.
       class VideoCategory
         include Google::Apis::Core::Hashable
@@ -8372,8 +8981,8 @@ module Google
         # @return [String]
         attr_accessor :id
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # videoCategory".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # videoCategory"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
@@ -8410,15 +9019,13 @@ module Google
         # @return [String]
         attr_accessor :event_id
       
-        # A list of video categories that can be associated with YouTube videos. In this
-        # map, the video category ID is the map key, and its value is the corresponding
-        # videoCategory resource.
+        # A list of video categories that can be associated with YouTube videos.
         # Corresponds to the JSON property `items`
         # @return [Array<Google::Apis::YoutubeV3::VideoCategory>]
         attr_accessor :items
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # videoCategoryListResponse".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # videoCategoryListResponse"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
@@ -8473,13 +9080,14 @@ module Google
       class VideoCategorySnippet
         include Google::Apis::Core::Hashable
       
-        # 
+        # Indicates whether videos can be associated with the category.
         # Corresponds to the JSON property `assignable`
         # @return [Boolean]
         attr_accessor :assignable
         alias_method :assignable?, :assignable
       
-        # The YouTube channel that created the video category.
+        # The YouTube channel that created the video category. Value: the fixed string `"
+        # UCBR8-60-B28hp2BmDPdntcQ"`.
         # Corresponds to the JSON property `channelId`
         # @return [String]
         attr_accessor :channel_id
@@ -8505,7 +9113,7 @@ module Google
       class VideoContentDetails
         include Google::Apis::Core::Hashable
       
-        # The value of captions indicates whether the video has captions or not.
+        # Indicates whether captions are available for the video.
         # Corresponds to the JSON property `caption`
         # @return [String]
         attr_accessor :caption
@@ -8521,23 +9129,28 @@ module Google
         # @return [Google::Apis::YoutubeV3::AccessPolicy]
         attr_accessor :country_restriction
       
-        # The value of definition indicates whether the video is available in high
-        # definition or only in standard definition.
+        # Indicates whether the video is available in high definition (`hd`) or only in
+        # standard definition (`sd`).
         # Corresponds to the JSON property `definition`
         # @return [String]
         attr_accessor :definition
       
-        # The value of dimension indicates whether the video is available in 3D or in 2D.
+        # Indicates whether the video is available in 3D or in 2D. Valid values are `2d`
+        # and `3d`.
         # Corresponds to the JSON property `dimension`
         # @return [String]
         attr_accessor :dimension
       
-        # The length of the video. The tag value is an ISO 8601 duration in the format
-        # PT#M#S, in which the letters PT indicate that the value specifies a period of
-        # time, and the letters M and S refer to length in minutes and seconds,
-        # respectively. The # characters preceding the M and S letters are both integers
-        # that specify the number of minutes (or seconds) of the video. For example, a
-        # value of PT15M51S indicates that the video is 15 minutes and 51 seconds long.
+        # The length of the video. The value is an [ISO 8601](https://en.wikipedia.org/
+        # wiki/ISO_8601#Durations) duration. For a video at least one minute long and
+        # less than one hour long, the duration is formatted as `PT#M#S` (`PT` indicates
+        # a period of time, and `M` and `S` specify minutes and seconds; for example, `
+        # PT15M51S`). For videos at least one hour long, the format is `PT#H#M#S`. For
+        # videos at least one day long, the format is `P#DT#H#M#S` (or `P#D` for exact
+        # whole days). Live broadcasts with zero duration return `P0D`, and upcoming or
+        # active live premieres omit this property. The returned duration might differ
+        # slightly (for example, by 1 second) from the actual playback duration due to
+        # transcoding and encoding differences.
         # Corresponds to the JSON property `duration`
         # @return [String]
         attr_accessor :duration
@@ -8549,8 +9162,9 @@ module Google
         attr_accessor :has_custom_thumbnail
         alias_method :has_custom_thumbnail?, :has_custom_thumbnail
       
-        # The value of is_license_content indicates whether the video is licensed
-        # content.
+        # Indicates whether the video represents licensed content, meaning that the
+        # content was uploaded to a channel linked to a YouTube content partner and then
+        # claimed by that partner.
         # Corresponds to the JSON property `licensedContent`
         # @return [Boolean]
         attr_accessor :licensed_content
@@ -8561,7 +9175,7 @@ module Google
         # @return [String]
         attr_accessor :projection
       
-        # DEPRECATED Region restriction of the video.
+        # Region restriction of the video.
         # Corresponds to the JSON property `regionRestriction`
         # @return [Google::Apis::YoutubeV3::VideoContentDetailsRegionRestriction]
         attr_accessor :region_restriction
@@ -8585,7 +9199,7 @@ module Google
         end
       end
       
-      # DEPRECATED Region restriction of the video.
+      # Region restriction of the video.
       class VideoContentDetailsRegionRestriction
         include Google::Apis::Core::Hashable
       
@@ -8640,9 +9254,9 @@ module Google
         attr_accessor :container
       
         # The date and time when the uploaded video file was created. The value is
-        # specified in ISO 8601 format. Currently, the following ISO 8601 formats are
-        # supported: - Date only: YYYY-MM-DD - Naive time: YYYY-MM-DDTHH:MM:SS - Time
-        # with timezone: YYYY-MM-DDTHH:MM:SS+HH:MM
+        # specified in [ISO 8601](https://www.w3.org/TR/NOTE-datetime) format. The
+        # following ISO 8601 formats are supported: * Date only: `YYYY-MM-DD` * Naive
+        # time: `YYYY-MM-DDTHH:MM:SS` * Time with timezone: `YYYY-MM-DDTHH:MM:SS+HH:MM`
         # Corresponds to the JSON property `creationTime`
         # @return [String]
         attr_accessor :creation_time
@@ -8665,8 +9279,8 @@ module Google
         attr_accessor :file_size
       
         # The uploaded file's type as detected by YouTube's video processing engine.
-        # Currently, YouTube only processes video files, but this field is present
-        # whether a video file or another type of file was uploaded.
+        # YouTube only processes video files, though this field is present whether a
+        # video file or another type of file was uploaded.
         # Corresponds to the JSON property `fileType`
         # @return [String]
         attr_accessor :file_type
@@ -8714,7 +9328,7 @@ module Google
         # @return [String]
         attr_accessor :codec
       
-        # A value that uniquely identifies a video vendor. Typically, the value is a
+        # A value that uniquely identifies an audio vendor. Typically, the value is a
         # four-letter vendor code.
         # Corresponds to the JSON property `vendor`
         # @return [String]
@@ -8776,7 +9390,7 @@ module Google
         attr_accessor :vendor
       
         # The encoded video content's width in pixels. You can calculate the video's
-        # encoding aspect ratio as width_pixels / height_pixels.
+        # encoding aspect ratio as `widthPixels` / `heightPixels`.
         # Corresponds to the JSON property `widthPixels`
         # @return [Fixnum]
         attr_accessor :width_pixels
@@ -8817,8 +9431,8 @@ module Google
         # @return [Array<Google::Apis::YoutubeV3::VideoRating>]
         attr_accessor :items
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # videoGetRatingResponse".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # videoGetRatingResponse"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
@@ -8856,19 +9470,19 @@ module Google
         # @return [String]
         attr_accessor :event_id
       
-        # 
+        # A list of videos that match the request criteria.
         # Corresponds to the JSON property `items`
         # @return [Array<Google::Apis::YoutubeV3::Video>]
         attr_accessor :items
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # videoListResponse".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # videoListResponse"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # The token that can be used as the value of the pageToken parameter to retrieve
-        # the next page in the result set.
+        # The token that can be used as the value of `pageToken` to retrieve the next
+        # page in the result set.
         # Corresponds to the JSON property `nextPageToken`
         # @return [String]
         attr_accessor :next_page_token
@@ -8879,8 +9493,8 @@ module Google
         # @return [Google::Apis::YoutubeV3::PageInfo]
         attr_accessor :page_info
       
-        # The token that can be used as the value of the pageToken parameter to retrieve
-        # the previous page in the result set.
+        # The token that can be used as the value of `pageToken` to retrieve the
+        # previous page in the result set.
         # Corresponds to the JSON property `prevPageToken`
         # @return [String]
         attr_accessor :prev_page_token
@@ -8917,12 +9531,11 @@ module Google
       class VideoLiveStreamingDetails
         include Google::Apis::Core::Hashable
       
-        # The ID of the currently active live chat attached to this video. This field is
-        # filled only if the video is a currently live broadcast that has live chat.
-        # Once the broadcast transitions to complete this field will be removed and the
-        # live chat closed down. For persistent broadcasts that live chat id will no
-        # longer be tied to this video but rather to the new video being displayed at
-        # the persistent page.
+        # The ID of the active live chat attached to this video. This field is populated
+        # only if the video is an active live broadcast with live chat enabled. Once the
+        # broadcast transitions to complete, this field is removed and the live chat
+        # closes. For persistent broadcasts, the live chat ID is no longer tied to this
+        # video, and instead moves to the new video displayed on the persistent page.
         # Corresponds to the JSON property `activeLiveChatId`
         # @return [String]
         attr_accessor :active_live_chat_id
@@ -8941,15 +9554,14 @@ module Google
       
         # The number of viewers watching the broadcast at the time of the request. This
         # count includes co-viewers when multiple people watch together on a television
-        # screen. The property and its value will be present if the broadcast has
-        # current viewers and the broadcast owner has not hidden the viewcount for the
-        # video. Note that YouTube stops tracking the number of concurrent viewers for a
-        # broadcast when the broadcast ends. So, this property would not identify the
-        # number of viewers watching an archived video of a live broadcast that already
-        # ended. The concurrent viewer counts that the YouTube Data API returns might
-        # differ from the processed, despammed concurrent viewer counts available
-        # through YouTube Analytics. Learn more about live streaming metrics in the [
-        # YouTube Help Center](https://support.google.com/youtube/answer/2853833).
+        # screen. The property and its value are present if the broadcast has active
+        # viewers and the broadcast owner hasn't hidden the viewcount for the video.
+        # YouTube stops tracking concurrent viewers when a broadcast ends, so this
+        # property isn't present for archived videos of completed broadcasts. The
+        # concurrent viewer counts that the YouTube Data API returns might differ from
+        # the processed, despammed concurrent viewer counts available through YouTube
+        # Analytics. Learn more about live streaming metrics in the [YouTube Help Center]
+        # (https://support.google.com/youtube/answer/2853833).
         # Corresponds to the JSON property `concurrentViewers`
         # @return [Fixnum]
         attr_accessor :concurrent_viewers
@@ -8981,7 +9593,7 @@ module Google
         end
       end
       
-      # Localized versions of certain video properties (e.g. title).
+      # Localized versions of certain video properties (such as title).
       class VideoLocalization
         include Google::Apis::Core::Hashable
       
@@ -9025,14 +9637,18 @@ module Google
         end
       end
       
-      # Details about paid content, such as paid product placement, sponsorships or
+      # Details about paid content, such as paid product placement, sponsorships, or
       # endorsement, contained in a YouTube video and a method to inform viewers of
-      # paid promotion. This data can only be retrieved by the video owner.
+      # paid promotion.
       class VideoPaidProductPlacementDetails
         include Google::Apis::Core::Hashable
       
-        # This boolean represents whether the video contains Paid Product Placement,
-        # Studio equivalent: https://screenshot.googleplex.com/4Me79DE6AfT2ktp.png
+        # Set to `true` if the content uses paid product placement. Set to `false` if
+        # the content doesn't use paid product placement. Omitting the `
+        # paidProductPlacementDetails` object leaves the declaration unset on `videos.
+        # insert` and unchanged on `videos.update`; sending `paidProductPlacementDetails`
+        # without this property sets the declaration to `false`. Linking a `
+        # brandPartner` on insert or update automatically sets this property to `true`.
         # Corresponds to the JSON property `hasPaidProductPlacement`
         # @return [Boolean]
         attr_accessor :has_paid_product_placement
@@ -9052,17 +9668,36 @@ module Google
       class VideoPlayer
         include Google::Apis::Core::Hashable
       
-        # 
+        # The height of the embedded player returned in `player.embedHtml`. Returned
+        # only if the request specifies [`maxHeight`](https://developers.google.com/
+        # youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_height)
+        # or [`maxWidth`](https://developers.google.com/youtube/data/reference/rest/v3/
+        # videos/list#body.QUERY_PARAMETERS.max_width) in [`videos.list`](https://
+        # developers.google.com/youtube/data/reference/rest/v3/videos/list) and the
+        # video's aspect ratio is known.
         # Corresponds to the JSON property `embedHeight`
         # @return [Fixnum]
         attr_accessor :embed_height
       
-        # An <iframe> tag that embeds a player that will play the video.
+        # An `` tag that embeds a player that plays the video. * If the request
+        # specifies [`maxHeight`](https://developers.google.com/youtube/data/reference/
+        # rest/v3/videos/list#body.QUERY_PARAMETERS.max_height) or [`maxWidth`](https://
+        # developers.google.com/youtube/data/reference/rest/v3/videos/list#body.
+        # QUERY_PARAMETERS.max_width) in [`videos.list`](https://developers.google.com/
+        # youtube/data/reference/rest/v3/videos/list), the embedded player scales
+        # proportionally to fit within those dimensions. * If the video's aspect ratio
+        # is unknown, the embedded player defaults to a 4:3 format.
         # Corresponds to the JSON property `embedHtml`
         # @return [String]
         attr_accessor :embed_html
       
-        # The embed width
+        # The width of the embedded player returned in `player.embedHtml`. Returned only
+        # if the request specifies [`maxHeight`](https://developers.google.com/youtube/
+        # data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_height) or [`
+        # maxWidth`](https://developers.google.com/youtube/data/reference/rest/v3/videos/
+        # list#body.QUERY_PARAMETERS.max_width) in [`videos.list`](https://developers.
+        # google.com/youtube/data/reference/rest/v3/videos/list) and the video's aspect
+        # ratio is known.
         # Corresponds to the JSON property `embedWidth`
         # @return [Fixnum]
         attr_accessor :embed_width
@@ -9084,32 +9719,35 @@ module Google
       class VideoProcessingDetails
         include Google::Apis::Core::Hashable
       
-        # This value indicates whether video editing suggestions, which might improve
-        # video quality or the playback experience, are available for the video. You can
-        # retrieve these suggestions by requesting the suggestions part in your videos.
-        # list() request.
+        # Indicates whether video editing suggestions, which might improve video quality
+        # or the playback experience, are available for the video. Valid values are `
+        # available` and `inProgress` (omitted if `processingStatus` is `terminated`).
+        # You can retrieve these suggestions by requesting the `suggestions` part in
+        # your `videos.list` request.
         # Corresponds to the JSON property `editorSuggestionsAvailability`
         # @return [String]
         attr_accessor :editor_suggestions_availability
       
-        # This value indicates whether file details are available for the uploaded video.
-        # You can retrieve a video's file details by requesting the fileDetails part in
-        # your videos.list() request.
+        # Indicates whether file details are available for the uploaded video. Valid
+        # values are `available` and `inProgress` (omitted if `processingStatus` is `
+        # terminated`). You can retrieve a video's file details by requesting the `
+        # fileDetails` part in your `videos.list` request.
         # Corresponds to the JSON property `fileDetailsAvailability`
         # @return [String]
         attr_accessor :file_details_availability
       
-        # The reason that YouTube failed to process the video. This property will only
-        # have a value if the processingStatus property's value is failed.
+        # The reason that YouTube failed to process the video. This property has a value
+        # only if the `processingStatus` property's value is `failed`.
         # Corresponds to the JSON property `processingFailureReason`
         # @return [String]
         attr_accessor :processing_failure_reason
       
-        # This value indicates whether the video processing engine has generated
-        # suggestions that might improve YouTube's ability to process the the video,
-        # warnings that explain video processing problems, or errors that cause video
-        # processing problems. You can retrieve these suggestions by requesting the
-        # suggestions part in your videos.list() request.
+        # Indicates whether the video processing engine has generated suggestions that
+        # might improve YouTube's ability to process the video, warnings that explain
+        # video processing problems, or errors that cause video processing problems.
+        # Valid values are `available` and `inProgress` (omitted if `processingStatus`
+        # is `terminated`). You can retrieve these suggestions by requesting the `
+        # suggestions` part in your `videos.list` request.
         # Corresponds to the JSON property `processingIssuesAvailability`
         # @return [String]
         attr_accessor :processing_issues_availability
@@ -9125,16 +9763,17 @@ module Google
         # @return [String]
         attr_accessor :processing_status
       
-        # This value indicates whether keyword (tag) suggestions are available for the
-        # video. Tags can be added to a video's metadata to make it easier for other
-        # users to find the video. You can retrieve these suggestions by requesting the
-        # suggestions part in your videos.list() request.
+        # Indicates whether keyword (tag) suggestions are available for the video. Valid
+        # values are `available` and `inProgress` (omitted if `processingStatus` is `
+        # terminated`). Tags can be added to a video's metadata to make it easier for
+        # other users to find the video. You can retrieve these suggestions by
+        # requesting the `suggestions` part in your `videos.list` request.
         # Corresponds to the JSON property `tagSuggestionsAvailability`
         # @return [String]
         attr_accessor :tag_suggestions_availability
       
-        # This value indicates whether thumbnail images have been generated for the
-        # video.
+        # Indicates whether thumbnail images have been generated for the video. Valid
+        # values are `available`, `inProgress`, and `notAvailable`.
         # Corresponds to the JSON property `thumbnailsAvailability`
         # @return [String]
         attr_accessor :thumbnails_availability
@@ -9162,10 +9801,10 @@ module Google
       
         # The number of parts of the video that YouTube has already processed. You can
         # estimate the percentage of the video that YouTube has already processed by
-        # calculating: 100 * parts_processed / parts_total Note that since the estimated
-        # number of parts could increase without a corresponding increase in the number
-        # of parts that have already been processed, it is possible that the calculated
-        # progress could periodically decrease while YouTube processes a video.
+        # calculating `100 * partsProcessed / partsTotal`. Since the estimated number of
+        # parts could increase without a corresponding increase in the number of parts
+        # that have already been processed, the calculated progress could periodically
+        # decrease while YouTube processes a video.
         # Corresponds to the JSON property `partsProcessed`
         # @return [Fixnum]
         attr_accessor :parts_processed
@@ -9177,7 +9816,7 @@ module Google
         # @return [Fixnum]
         attr_accessor :parts_total
       
-        # An estimate of the amount of time, in millseconds, that YouTube needs to
+        # An estimate of the amount of time, in milliseconds, that YouTube needs to
         # finish processing the video.
         # Corresponds to the JSON property `timeLeftMs`
         # @return [Fixnum]
@@ -9220,7 +9859,8 @@ module Google
       class VideoRating
         include Google::Apis::Core::Hashable
       
-        # Rating of a video.
+        # The rating that the authorized user gave to the video. A value of `none`
+        # indicates the user hasn't rated the video or removed a previous rating.
         # Corresponds to the JSON property `rating`
         # @return [String]
         attr_accessor :rating
@@ -9250,6 +9890,10 @@ module Google
         # @return [Google::Apis::YoutubeV3::GeoPoint]
         attr_accessor :location
       
+        # Deprecated: Effective June 1, 2017. See the [deprecation announcement](https://
+        # developers.google.com/youtube/data/revision_history#release_notes_06_01_2017)
+        # for details. This field is cleared on `videos.insert` and `videos.update`
+        # requests, though legacy values can still appear in `videos.list` responses.
         # The text description of the location where the video was recorded.
         # Corresponds to the JSON property `locationDescription`
         # @return [String]
@@ -9278,45 +9922,59 @@ module Google
         include Google::Apis::Core::Hashable
       
         # The YouTube [video category](https://developers.google.com/youtube/data/
-        # reference/rest/v3/videoCategories/list) associated with the video.
+        # reference/rest/v3/videoCategories/list) associated with the video. You must
+        # set a value for this property if you call [`videos.update`](https://developers.
+        # google.com/youtube/data/reference/rest/v3/videos/update) and are updating the `
+        # snippet` part of a `video` resource.
         # Corresponds to the JSON property `categoryId`
         # @return [String]
         attr_accessor :category_id
       
-        # The ID that YouTube uses to uniquely identify the channel that the video was
-        # uploaded to.
+        # Output only. The ID that YouTube uses to uniquely identify the channel that
+        # the video was uploaded to. This value can change over time, such as when a
+        # video is reassigned to a different channel (for example, a topic channel or
+        # artist channel).
         # Corresponds to the JSON property `channelId`
         # @return [String]
         attr_accessor :channel_id
       
-        # Channel title for the channel that the video belongs to.
+        # Output only. Channel title for the channel that the video belongs to.
         # Corresponds to the JSON property `channelTitle`
         # @return [String]
         attr_accessor :channel_title
       
-        # The default_audio_language property specifies the language spoken in the video'
-        # s default audio track.
+        # The language spoken in the video's default audio track.
         # Corresponds to the JSON property `defaultAudioLanguage`
         # @return [String]
         attr_accessor :default_audio_language
       
-        # The language of the videos's default snippet.
+        # The language of the text in the `video` resource's `snippet.title` and `
+        # snippet.description` properties. This property is required when setting `
+        # localizations` on insert, or on update if the video doesn't already have a
+        # default language.
         # Corresponds to the JSON property `defaultLanguage`
         # @return [String]
         attr_accessor :default_language
       
-        # The video's description. @mutable youtube.videos.insert youtube.videos.update
+        # The video's description. The value has a maximum length of 5,000 characters
+        # and can contain any valid UTF-8 characters except `<` and `>`. For URLs in the
+        # description to render as clickable links in YouTube UIs, the channel must meet
+        # platform-level requirements, such as channel verification or having Advanced
+        # Features enabled. You can create video chapters by including formatted
+        # timestamps (starting at `00:00`) in the description text.
         # Corresponds to the JSON property `description`
         # @return [String]
         attr_accessor :description
       
-        # Indicates if the video is an upcoming/active live broadcast. Or it's "none" if
-        # the video is not an upcoming/active live broadcast.
+        # Output only. Indicates if the video is an upcoming or active live broadcast,
+        # or `none` if the video is not an upcoming or active live broadcast. For `video`
+        # resources, valid returned values are `live`, `none`, and `upcoming` (`
+        # completed` is not returned).
         # Corresponds to the JSON property `liveBroadcastContent`
         # @return [String]
         attr_accessor :live_broadcast_content
       
-        # Localized versions of certain video properties (e.g. title).
+        # Localized versions of certain video properties (such as title).
         # Corresponds to the JSON property `localized`
         # @return [Google::Apis::YoutubeV3::VideoLocalization]
         attr_accessor :localized
@@ -9326,17 +9984,43 @@ module Google
         # @return [DateTime]
         attr_accessor :published_at
       
-        # A list of keyword tags associated with the video. Tags may contain spaces.
+        # A list of keyword tags associated with the video. Tags can contain spaces. The
+        # value has a maximum total length of 500 characters, checked before filtering (
+        # each single-space separator between tags counts toward the limit, and tags
+        # containing spaces count as wrapped in quotation marks, adding 2 characters).
+        # Within the 500-character total limit, tags longer than 100 characters, single-
+        # character ASCII or Latin-1 tags, and duplicates are silently dropped without
+        # returning an error.
         # Corresponds to the JSON property `tags`
         # @return [Array<String>]
         attr_accessor :tags
       
-        # Internal representation of thumbnails for a YouTube resource.
+        # Identifies different thumbnail image sizes associated with a YouTube resource.
+        # * A resource's `snippet.thumbnails` property contains the thumbnail images
+        # available for that resource, keyed by image size (`default`, `medium`, `high`,
+        # and so on). * Different resource types support different thumbnail sizes and
+        # define different dimensions for the same size name. For example, the `default`
+        # thumbnail is 120px wide and 90px tall for a video resource, and 88px wide and
+        # 88px tall for a channel resource. * Resources of the same type can expose
+        # different thumbnail sizes depending on the resolution of the original image or
+        # video. For example, higher resolution videos or custom thumbnails can support `
+        # standard`, `maxres`, `fhd`, `qhd`, or `uhd` images. * Each thumbnail object
+        # has `width` and `height` properties, though these dimensions might not be
+        # returned for every resource (for example, channel search results return only `
+        # url`). * If an uploaded thumbnail image doesn't match the required dimensions,
+        # YouTube resizes it without changing its aspect ratio. For standard videos, the
+        # image isn't cropped and might include black bars to fill the frame. For
+        # YouTube Shorts, custom thumbnail images are center-cropped to a 9:16 portrait
+        # aspect ratio (up to 2160px wide and 3840px tall).
         # Corresponds to the JSON property `thumbnails`
         # @return [Google::Apis::YoutubeV3::ThumbnailDetails]
         attr_accessor :thumbnails
       
-        # The video's title. @mutable youtube.videos.insert youtube.videos.update
+        # The video's title. The value has a maximum length of 100 characters and can
+        # contain any valid UTF-8 characters except `<` and `>`. You must set a value
+        # for this property if you call [`videos.update`](https://developers.google.com/
+        # youtube/data/reference/rest/v3/videos/update) and are updating the `snippet`
+        # part of a `video` resource.
         # Corresponds to the JSON property `title`
         # @return [String]
         attr_accessor :title
@@ -9362,12 +10046,12 @@ module Google
         end
       end
       
-      # A *VideoStat* resource represents a YouTube video's stats.
+      # A `VideoStat` resource represents a YouTube video's stats.
       class VideoStat
         include Google::Apis::Core::Hashable
       
-        # Details about the content of a YouTube Video. This is a subset of the
-        # information in VideoContentDetails specifically for the Videos.stats API.
+        # Details about the content of a YouTube video. This is a subset of the
+        # information in VideoContentDetails.
         # Corresponds to the JSON property `contentDetails`
         # @return [Google::Apis::YoutubeV3::VideoStatsContentDetails]
         attr_accessor :content_details
@@ -9383,13 +10067,13 @@ module Google
         attr_accessor :id
       
         # Output only. Identifies what kind of resource this is. Value: the fixed string
-        # "youtube#videoStats".
+        # `"youtube#videoStats"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
         # Basic details about a video. This is a subset of the information in
-        # VideoSnippet specifically for the Videos.stats API.
+        # VideoSnippet.
         # Corresponds to the JSON property `snippet`
         # @return [Google::Apis::YoutubeV3::VideoStatsSnippet]
         attr_accessor :snippet
@@ -9426,12 +10110,16 @@ module Google
         attr_accessor :comment_count
       
         # The number of users who have indicated that they disliked the video by giving
-        # it a negative rating.
+        # it a negative rating. The `statistics.dislikeCount` property was made private
+        # as of December 13, 2021. This property is included in an API response only if
+        # the API request is authenticated by the video owner. See the [revision history]
+        # (https://developers.google.com/youtube/data/revision_history#
+        # release_notes_12_15_2021) for details.
         # Corresponds to the JSON property `dislikeCount`
         # @return [Fixnum]
         attr_accessor :dislike_count
       
-        # The number of users who currently have the video marked as a favorite video.
+        # Deprecated: Effective August 28, 2015, the property value is always `0`.
         # Corresponds to the JSON property `favoriteCount`
         # @return [Fixnum]
         attr_accessor :favorite_count
@@ -9465,14 +10153,12 @@ module Google
         end
       end
       
-      # Details about the content of a YouTube Video. This is a subset of the
-      # information in VideoContentDetails specifically for the Videos.stats API.
+      # Details about the content of a YouTube video. This is a subset of the
+      # information in VideoContentDetails.
       class VideoStatsContentDetails
         include Google::Apis::Core::Hashable
       
-        # Output only. The length of the video. The property value is a [`google.
-        # protobuf.Duration`](https://developers.google.com/protocol-buffers/docs/
-        # reference/google.protobuf#duration) object.
+        # Output only. The length of the video.
         # Corresponds to the JSON property `duration`
         # @return [String]
         attr_accessor :duration
@@ -9488,13 +10174,12 @@ module Google
       end
       
       # Basic details about a video. This is a subset of the information in
-      # VideoSnippet specifically for the Videos.stats API.
+      # VideoSnippet.
       class VideoStatsSnippet
         include Google::Apis::Core::Hashable
       
-        # Output only. The date and time that the video was uploaded. The property value
-        # is a [`google.protobuf.Timestamp`](https://developers.google.com/protocol-
-        # buffers/docs/reference/google.protobuf#timestamp) object.
+        # Output only. The date and time that the video was published (or uploaded, if
+        # never published).
         # Corresponds to the JSON property `publishTime`
         # @return [String]
         attr_accessor :publish_time
@@ -9544,51 +10229,71 @@ module Google
         end
       end
       
-      # Basic details about a video category, such as its localized title. Next Id: 20
+      # Basic details about a video's upload, processing, and privacy statuses.
       class VideoStatus
         include Google::Apis::Core::Hashable
       
-        # Indicates if the video contains altered or synthetic media.
+        # In a [`videos.insert`](https://developers.google.com/youtube/data/reference/
+        # rest/v3/videos/insert) or [`videos.update`](https://developers.google.com/
+        # youtube/data/reference/rest/v3/videos/update) request, allows the channel
+        # owner to disclose that a video contains realistic **Altered or Synthetic** (A/
+        # S) content (echoed in write responses, not returned by [`videos.list`](https://
+        # developers.google.com/youtube/data/reference/rest/v3/videos/list)). Learn more
+        # about [YouTube policies related to A/S content](https://blog.youtube/inside-
+        # youtube/our-approach-to-responsible-ai-innovation/). Examples of A/S content
+        # include videos that: * Make a real person appear to say or do something they
+        # didn't actually say or do * Alter footage of a real event or place * Generate
+        # a realistic-looking scene that did not actually occur
         # Corresponds to the JSON property `containsSyntheticMedia`
         # @return [Boolean]
         attr_accessor :contains_synthetic_media
         alias_method :contains_synthetic_media?, :contains_synthetic_media
       
-        # This value indicates if the video can be embedded on another website. @mutable
-        # youtube.videos.insert youtube.videos.update
+        # Indicates if the video can be embedded on another website. Defaults to `true`
+        # on upload; if omitted in a `videos.update` request with `part` including `
+        # status`, resets to `false`. Even if uploader settings allow embedding, videos
+        # can still be blocked from playback in embedded players due to platform
+        # policies or third-party claims (such as Content ID).
         # Corresponds to the JSON property `embeddable`
         # @return [Boolean]
         attr_accessor :embeddable
         alias_method :embeddable?, :embeddable
       
-        # This value explains why a video failed to upload. This property is only
-        # present if the `uploadStatus` property indicates that the upload failed.
+        # Output only. This value explains why a video failed to upload. This property
+        # is only present if the `uploadStatus` property indicates that the upload
+        # failed.
         # Corresponds to the JSON property `failureReason`
         # @return [String]
         attr_accessor :failure_reason
       
-        # The video's license. @mutable youtube.videos.insert youtube.videos.update
+        # The video's license.
         # Corresponds to the JSON property `license`
         # @return [String]
         attr_accessor :license
       
-        # 
+        # Output only. Indicates whether the video is designated as child-directed ("
+        # made for kids"). For example, this status can reflect `selfDeclaredMadeForKids`
+        # . See the [YouTube Help Center](https://support.google.com/youtube/answer/
+        # 9527654) for details on setting audience designations.
         # Corresponds to the JSON property `madeForKids`
         # @return [Boolean]
         attr_accessor :made_for_kids
         alias_method :made_for_kids?, :made_for_kids
       
-        # The video's privacy status. In a `videos.insert` request, if you don't specify
-        # a value for this property, the uploaded video's privacy status defaults to `
-        # public`. Videos uploaded from unverified API projects are not restricted to
-        # private viewing mode.
+        # The video's privacy status. In a [`videos.insert`](https://developers.google.
+        # com/youtube/data/reference/rest/v3/videos/insert) request, if you don't
+        # specify a value for this property, the uploaded video's privacy status
+        # defaults to `public`. Videos uploaded from unverified API projects are not
+        # restricted to private viewing mode.
         # Corresponds to the JSON property `privacyStatus`
         # @return [String]
         attr_accessor :privacy_status
       
-        # This value indicates if the extended video statistics on the watch page can be
-        # viewed by everyone. Note that the view count, likes, etc will still be visible
-        # if this is disabled. @mutable youtube.videos.insert youtube.videos.update
+        # Indicates if the extended video statistics on the watch page can be viewed by
+        # everyone. Defaults to `true` on upload; if omitted in a `videos.update`
+        # request with `part` including `status`, resets to `false`. Statistics such as
+        # view counts and ratings remain publicly visible even if this property is set
+        # to `false`.
         # Corresponds to the JSON property `publicStatsViewable`
         # @return [Boolean]
         attr_accessor :public_stats_viewable
@@ -9600,20 +10305,25 @@ module Google
         # @return [DateTime]
         attr_accessor :publish_at
       
-        # This value explains why YouTube rejected an uploaded video. This property is
-        # only present if the `uploadStatus` property indicates that the upload was
-        # rejected.
+        # Output only. This value explains why YouTube rejected an uploaded video. This
+        # property is only present if the `uploadStatus` property indicates that the
+        # upload was rejected.
         # Corresponds to the JSON property `rejectionReason`
         # @return [String]
         attr_accessor :rejection_reason
       
-        # 
+        # In a [`videos.insert`](https://developers.google.com/youtube/data/reference/
+        # rest/v3/videos/insert) or [`videos.update`](https://developers.google.com/
+        # youtube/data/reference/rest/v3/videos/update) request, allows the channel
+        # owner to designate the video as child-directed. In a [`videos.list`](https://
+        # developers.google.com/youtube/data/reference/rest/v3/videos/list) request,
+        # this property is returned only if the channel owner authorized the request.
         # Corresponds to the JSON property `selfDeclaredMadeForKids`
         # @return [Boolean]
         attr_accessor :self_declared_made_for_kids
         alias_method :self_declared_made_for_kids?, :self_declared_made_for_kids
       
-        # The status of the uploaded video.
+        # Output only. The status of the uploaded video.
         # Corresponds to the JSON property `uploadStatus`
         # @return [String]
         attr_accessor :upload_status
@@ -9650,9 +10360,9 @@ module Google
         attr_accessor :editor_suggestions
       
         # A list of errors that will prevent YouTube from successfully processing the
-        # uploaded video video. These errors indicate that, regardless of the video's
-        # current processing status, eventually, that status will almost certainly be
-        # failed.
+        # uploaded video. These errors indicate that, regardless of the video's `
+        # processingDetails.processingStatus` value, that status will almost certainly
+        # become `failed`.
         # Corresponds to the JSON property `processingErrors`
         # @return [Array<String>]
         attr_accessor :processing_errors
@@ -9662,12 +10372,12 @@ module Google
         # @return [Array<String>]
         attr_accessor :processing_hints
       
-        # A list of reasons why YouTube may have difficulty transcoding the uploaded
+        # A list of reasons why YouTube might have difficulty transcoding the uploaded
         # video or that might result in an erroneous transcoding. These warnings are
-        # generated before YouTube actually processes the uploaded video file. In
-        # addition, they identify issues that are unlikely to cause the video processing
-        # to fail but that might cause problems such as sync issues, video artifacts, or
-        # a missing audio track.
+        # generated before YouTube processes the uploaded video file, and identify
+        # issues that don't necessarily indicate that video processing will fail, though
+        # they might cause problems such as sync issues, video artifacts, or a missing
+        # audio track.
         # Corresponds to the JSON property `processingWarnings`
         # @return [Array<String>]
         attr_accessor :processing_warnings
@@ -9697,11 +10407,11 @@ module Google
       class VideoSuggestionsTagSuggestion
         include Google::Apis::Core::Hashable
       
-        # A set of video categories for which the tag is relevant. You can use this
-        # information to display appropriate tag suggestions based on the video category
-        # that the video uploader associates with the video. By default, tag suggestions
-        # are relevant for all categories if there are no restricts defined for the
-        # keyword.
+        # A set of category name strings (such as `MUSIC` or `GAMING`) for which the tag
+        # is relevant. You can use this information to display appropriate tag
+        # suggestions based on the video category that the video uploader associates
+        # with the video. By default, tag suggestions are relevant for all categories if
+        # there are no restricts defined for the keyword.
         # Corresponds to the JSON property `categoryRestricts`
         # @return [Array<String>]
         attr_accessor :category_restricts
@@ -9722,13 +10432,13 @@ module Google
         end
       end
       
-      # Freebase topic information related to the video.
+      # Topic information related to the video.
       class VideoTopicDetails
         include Google::Apis::Core::Hashable
       
-        # Similar to topic_id, except that these topics are merely relevant to the video.
-        # These are topics that may be mentioned in, or appear in the video. You can
-        # retrieve information about each topic using Freebase Topic API.
+        # Deprecated: Announced November 10, 2016, and supported until November 10, 2017.
+        # The API no longer returns values for this property; use `topicDetails.
+        # topicCategories` instead.
         # Corresponds to the JSON property `relevantTopicIds`
         # @return [Array<String>]
         attr_accessor :relevant_topic_ids
@@ -9739,11 +10449,9 @@ module Google
         # @return [Array<String>]
         attr_accessor :topic_categories
       
-        # A list of Freebase topic IDs that are centrally associated with the video.
-        # These are topics that are centrally featured in the video, and it can be said
-        # that the video is mainly about each of these. You can retrieve information
-        # about each topic using the < a href="http://wiki.freebase.com/wiki/Topic_API">
-        # Freebase Topic API.
+        # Deprecated: Announced November 10, 2016; the API stopped returning values for
+        # this property after February 10, 2017. Use `topicDetails.topicCategories`
+        # instead.
         # Corresponds to the JSON property `topicIds`
         # @return [Array<String>]
         attr_accessor :topic_ids
@@ -9760,7 +10468,7 @@ module Google
         end
       end
       
-      # Specifies who is allowed to train on the video.
+      # Specifies who is allowed to train AI models on a YouTube video.
       class VideoTrainability
         include Google::Apis::Core::Hashable
       
@@ -9769,14 +10477,19 @@ module Google
         # @return [String]
         attr_accessor :etag
       
-        # Identifies what kind of resource this is. Value: the fixed string "youtube#
-        # videoTrainability".
+        # Identifies what kind of resource this is. Value: the fixed string `"youtube#
+        # videoTrainability"`.
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
       
-        # Specifies who is allowed to train on the video. Valid values are: - a single
-        # string "all" - a single string "none" - a list of allowed parties
+        # Specifies who is allowed to train AI models on the video. Valid values are: *
+        # A single string `"All"`, indicating that any third party can use the video for
+        # training. * A single string `"None"`, indicating that the video isn't
+        # permitted for training. The API also returns `["None"]` when a video has no
+        # third-party training setting enabled (the default), isn't found, or isn't
+        # accessible. * A list of allowed third-party company names (for example, `"
+        # Amazon"`, `"Meta"`, or `"OpenAI"`).
         # Corresponds to the JSON property `permitted`
         # @return [Array<String>]
         attr_accessor :permitted
