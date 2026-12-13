@@ -147,8 +147,7 @@ module Google
         # Optional. The Service Directory resource name for routing traffic to AWS over
         # a private network connection through Cross-Cloud Interconnect, in the format `
         # projects/`project_id`/locations/`location`/namespaces/`namespace_id`/services/`
-        # service_id``. If both this field and `s3_service_directory_service` are set,
-        # this field takes precedence.
+        # service_id``.
         # Corresponds to the JSON property `serviceDirectoryService`
         # @return [String]
         attr_accessor :service_directory_service
@@ -577,6 +576,12 @@ module Google
         # @return [Fixnum]
         attr_accessor :last_modified_time
       
+        # Contains connection properties specific to Model Context Protocol (MCP)
+        # servers.
+        # Corresponds to the JSON property `mcp`
+        # @return [Google::Apis::BigqueryconnectionV1::McpProperties]
+        attr_accessor :mcp
+      
         # Output only. The resource name of the connection in the form of: `projects/`
         # project_id`/locations/`location_id`/connections/`connection_id``
         # Corresponds to the JSON property `name`
@@ -613,6 +618,7 @@ module Google
           @has_credential = args[:has_credential] if args.key?(:has_credential)
           @kms_key_name = args[:kms_key_name] if args.key?(:kms_key_name)
           @last_modified_time = args[:last_modified_time] if args.key?(:last_modified_time)
+          @mcp = args[:mcp] if args.key?(:mcp)
           @name = args[:name] if args.key?(:name)
           @salesforce_data_cloud = args[:salesforce_data_cloud] if args.key?(:salesforce_data_cloud)
           @spark = args[:spark] if args.key?(:spark)
@@ -1134,6 +1140,41 @@ module Google
         end
       end
       
+      # Contains connection properties specific to Model Context Protocol (MCP)
+      # servers.
+      class McpProperties
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Specifies which tools on the remote MCP server can be called. If
+        # omitted or set to `ALLOWED_TOOLS_UNSPECIFIED`, defaults to `READ_ONLY_TOOLS`.
+        # Corresponds to the JSON property `allowedTools`
+        # @return [String]
+        attr_accessor :allowed_tools
+      
+        # Configures authentication to a remote service using OAuth 2.0.
+        # Corresponds to the JSON property `oauthConfig`
+        # @return [Google::Apis::BigqueryconnectionV1::OAuthConfig]
+        attr_accessor :oauth_config
+      
+        # Optional. The base URL of the remote MCP server, including the `https://`
+        # scheme, host, and optional path (for example, `https://example.googleapis.com/
+        # mcp`).
+        # Corresponds to the JSON property `serverUrl`
+        # @return [String]
+        attr_accessor :server_url
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @allowed_tools = args[:allowed_tools] if args.key?(:allowed_tools)
+          @oauth_config = args[:oauth_config] if args.key?(:oauth_config)
+          @server_url = args[:server_url] if args.key?(:server_url)
+        end
+      end
+      
       # Configuration of the Dataproc Metastore Service.
       class MetastoreServiceConfig
         include Google::Apis::Core::Hashable
@@ -1151,6 +1192,124 @@ module Google
         # Update properties of this object
         def update!(**args)
           @metastore_service = args[:metastore_service] if args.key?(:metastore_service)
+        end
+      end
+      
+      # Configures authentication to a remote service using OAuth 2.0.
+      class OAuthConfig
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The OAuth 2.0 authorization endpoint URL of the external identity
+        # provider (for example, `https://login.microsoftonline.com/`tenant`/oauth2/v2.0/
+        # authorize` or `https://github.com/login/oauth/authorize?allow_signup=true`),
+        # where users are directed to grant consent. This URL can include query
+        # parameters required or supported by the identity provider (for example, `?
+        # prompt=consent`, `?access_type=offline`, or `?allow_signup=true`). Required
+        # when connecting to a third-party service with `grant_type` set to `
+        # AUTHORIZATION_CODE`. Omit for Google (`*.googleapis.com`) services or when `
+        # grant_type` is `CLIENT_CREDENTIALS`. Unlike `consent_url` (which is an output-
+        # only, per-user link containing dynamic session parameters), this field is the
+        # static endpoint URL configured by the connection administrator.
+        # Corresponds to the JSON property `authorizationUrl`
+        # @return [String]
+        attr_accessor :authorization_url
+      
+        # Optional. The OAuth 2.0 client ID issued by the external identity provider
+        # when registering the OAuth application. Required when connecting to a third-
+        # party service (for both `AUTHORIZATION_CODE` and `CLIENT_CREDENTIALS` grant
+        # types). Omit for Google (`*.googleapis.com`) services.
+        # Corresponds to the JSON property `clientId`
+        # @return [String]
+        attr_accessor :client_id
+      
+        # Optional. Input only. The plaintext OAuth 2.0 client secret corresponding to `
+        # client_id`. This value is write-only: it is securely stored for token
+        # exchanges and is never returned in read responses (see `client_secret_set` to
+        # check whether a secret has been configured). Required for third-party services
+        # unless `client_secret_version` is specified instead. Mutually exclusive with `
+        # client_secret_version`.
+        # Corresponds to the JSON property `clientSecret`
+        # @return [String]
+        attr_accessor :client_secret
+      
+        # Output only. Indicates whether a `client_secret` has been configured on this
+        # connection (since `client_secret` itself is input-only and omitted from read
+        # responses).
+        # Corresponds to the JSON property `clientSecretSet`
+        # @return [Boolean]
+        attr_accessor :client_secret_set
+        alias_method :client_secret_set?, :client_secret_set
+      
+        # Optional. The Secret Manager resource name of a secret version containing the
+        # OAuth 2.0 client secret corresponding to `client_id`. Format: `projects/`
+        # project`/secrets/`secret`/versions/`version`` Use this field instead of `
+        # client_secret` to manage and rotate the client secret in your own Secret
+        # Manager project. Mutually exclusive with `client_secret`.
+        # Corresponds to the JSON property `clientSecretVersion`
+        # @return [String]
+        attr_accessor :client_secret_version
+      
+        # Output only. The per-user OAuth 2.0 consent URL that the caller must visit in
+        # a browser to grant consent for this connection. This field is dynamically
+        # computed for the calling principal on `ConnectionService.GetConnection` and is
+        # not persisted on the connection. It is populated only when the connection's `
+        # grant_type` requires per-user consent.
+        # Corresponds to the JSON property `consentUrl`
+        # @return [String]
+        attr_accessor :consent_url
+      
+        # Optional. The OAuth 2.0 grant type that determines how credentials are
+        # obtained and whose identity is presented to the remote service. If omitted or
+        # set to `GRANT_TYPE_UNSPECIFIED`, defaults to `AUTHORIZATION_CODE`.
+        # Corresponds to the JSON property `grantType`
+        # @return [String]
+        attr_accessor :grant_type
+      
+        # Output only. The OAuth 2.0 redirect URI (callback URL) generated by BigQuery
+        # for this connection. Populated when connecting to a third-party service with `
+        # grant_type` set to `AUTHORIZATION_CODE`. The connection administrator must
+        # register this URL as an allowed redirect URI in their third-party OAuth
+        # application settings so that the identity provider can redirect users back to
+        # Google Cloud after they grant consent via `consent_url`.
+        # Corresponds to the JSON property `redirectUrl`
+        # @return [String]
+        attr_accessor :redirect_url
+      
+        # Optional. The OAuth 2.0 scopes to request from the authorization server when
+        # obtaining credentials (for example, `https://www.googleapis.com/auth/drive.
+        # readonly`). When per-user consent is required, the user is prompted to grant
+        # the union of these scopes on the authorization server's consent screen.
+        # Corresponds to the JSON property `scopes`
+        # @return [Array<String>]
+        attr_accessor :scopes
+      
+        # Optional. The OAuth 2.0 token endpoint URL of the external identity provider (
+        # for example, `https://login.microsoftonline.com/`tenant`/oauth2/v2.0/token`),
+        # used to exchange authorization codes or client credentials for access tokens.
+        # Required when connecting to a third-party service (for both `
+        # AUTHORIZATION_CODE` and `CLIENT_CREDENTIALS` grant types). Omit for Google (`*.
+        # googleapis.com`) services, which use Google's built-in OAuth endpoints
+        # automatically.
+        # Corresponds to the JSON property `tokenUrl`
+        # @return [String]
+        attr_accessor :token_url
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @authorization_url = args[:authorization_url] if args.key?(:authorization_url)
+          @client_id = args[:client_id] if args.key?(:client_id)
+          @client_secret = args[:client_secret] if args.key?(:client_secret)
+          @client_secret_set = args[:client_secret_set] if args.key?(:client_secret_set)
+          @client_secret_version = args[:client_secret_version] if args.key?(:client_secret_version)
+          @consent_url = args[:consent_url] if args.key?(:consent_url)
+          @grant_type = args[:grant_type] if args.key?(:grant_type)
+          @redirect_url = args[:redirect_url] if args.key?(:redirect_url)
+          @scopes = args[:scopes] if args.key?(:scopes)
+          @token_url = args[:token_url] if args.key?(:token_url)
         end
       end
       

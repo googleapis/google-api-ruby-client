@@ -1,5 +1,9 @@
 # Release history for google-apis-bigqueryconnection_v1
 
+### v0.14.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261130
+
 ### v0.13.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261107
