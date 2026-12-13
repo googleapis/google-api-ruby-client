@@ -349,8 +349,10 @@ module Google
       class GoogleFirebaseAppcheckV1betaAppAttestConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :etag, as: 'etag'
           property :name, as: 'name'
           property :token_ttl, as: 'tokenTtl'
+          property :update_time, as: 'updateTime'
         end
       end
       

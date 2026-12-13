@@ -32,6 +32,14 @@ module Google
       class GoogleFirebaseAppcheckV1betaAppAttestConfig
         include Google::Apis::Core::Hashable
       
+        # This checksum is computed by the server based on the value of other fields,
+        # and may be sent on update and delete requests to ensure the client has an up-
+        # to-date value before proceeding. This etag is strongly validated as defined by
+        # RFC 7232.
+        # Corresponds to the JSON property `etag`
+        # @return [String]
+        attr_accessor :etag
+      
         # Required. The relative resource name of the App Attest configuration object,
         # in the format: ``` projects/`project_number`/apps/`app_id`/appAttestConfig ```
         # Corresponds to the JSON property `name`
@@ -45,14 +53,22 @@ module Google
         # @return [String]
         attr_accessor :token_ttl
       
+        # Output only. Timestamp when this App Attest configuration object was most
+        # recently updated.
+        # Corresponds to the JSON property `updateTime`
+        # @return [String]
+        attr_accessor :update_time
+      
         def initialize(**args)
            update!(**args)
         end
       
         # Update properties of this object
         def update!(**args)
+          @etag = args[:etag] if args.key?(:etag)
           @name = args[:name] if args.key?(:name)
           @token_ttl = args[:token_ttl] if args.key?(:token_ttl)
+          @update_time = args[:update_time] if args.key?(:update_time)
         end
       end
       
@@ -451,10 +467,10 @@ module Google
         # @return [String]
         attr_accessor :display_name
       
-        # Optional. This checksum is computed by the server based on the value of other
-        # fields, and may be sent on update and delete requests to ensure the client has
-        # an up-to-date value before proceeding. This etag is strongly validated as
-        # defined by RFC 7232.
+        # This checksum is computed by the server based on the value of other fields,
+        # and may be sent on update and delete requests to ensure the client has an up-
+        # to-date value before proceeding. This etag is strongly validated as defined by
+        # RFC 7232.
         # Corresponds to the JSON property `etag`
         # @return [String]
         attr_accessor :etag

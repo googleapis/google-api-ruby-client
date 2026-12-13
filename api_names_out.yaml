@@ -307544,8 +307544,10 @@
 "/firebaseappcheck:v1beta/GoogleFirebaseAppcheckV1betaAppAttestChallengeResponse/challenge": challenge
 "/firebaseappcheck:v1beta/GoogleFirebaseAppcheckV1betaAppAttestChallengeResponse/ttl": ttl
 "/firebaseappcheck:v1beta/GoogleFirebaseAppcheckV1betaAppAttestConfig": google_firebase_appcheck_v1beta_app_attest_config
+"/firebaseappcheck:v1beta/GoogleFirebaseAppcheckV1betaAppAttestConfig/etag": etag
 "/firebaseappcheck:v1beta/GoogleFirebaseAppcheckV1betaAppAttestConfig/name": name
 "/firebaseappcheck:v1beta/GoogleFirebaseAppcheckV1betaAppAttestConfig/tokenTtl": token_ttl
+"/firebaseappcheck:v1beta/GoogleFirebaseAppcheckV1betaAppAttestConfig/updateTime": update_time
 "/firebaseappcheck:v1beta/GoogleFirebaseAppcheckV1betaAppCheckToken": google_firebase_appcheck_v1beta_app_check_token
 "/firebaseappcheck:v1beta/GoogleFirebaseAppcheckV1betaAppCheckToken/attestationToken": attestation_token
 "/firebaseappcheck:v1beta/GoogleFirebaseAppcheckV1betaAppCheckToken/token": token
