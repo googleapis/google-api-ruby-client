@@ -1756,6 +1756,7 @@ module Google
           property :client_key, as: 'clientKey'
           property :client_key_set, as: 'clientKeySet'
           property :secret_manager_stored_client_key, as: 'secretManagerStoredClientKey'
+          property :server_certificate_hostname, as: 'serverCertificateHostname'
         end
       end
       

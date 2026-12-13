@@ -208160,6 +208160,7 @@
 "/datastream:v1/MongodbSslConfig/clientKey": client_key
 "/datastream:v1/MongodbSslConfig/clientKeySet": client_key_set
 "/datastream:v1/MongodbSslConfig/secretManagerStoredClientKey": secret_manager_stored_client_key
+"/datastream:v1/MongodbSslConfig/serverCertificateHostname": server_certificate_hostname
 "/datastream:v1/MostRecentStartPosition": most_recent_start_position
 "/datastream:v1/MysqlColumn": mysql_column
 "/datastream:v1/MysqlColumn/collation": collation
