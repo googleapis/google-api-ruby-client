@@ -94161,6 +94161,12 @@
 "/cloudidentity:v1beta1/cloudidentity.devices.deviceUsers.clientStates.get": get_device_device_user_client_state
 "/cloudidentity:v1beta1/cloudidentity.devices.deviceUsers.clientStates.get/customer": customer
 "/cloudidentity:v1beta1/cloudidentity.devices.deviceUsers.clientStates.get/name": name
+"/cloudidentity:v1beta1/cloudidentity.devices.deviceUsers.clientStates.list": list_device_device_user_client_states
+"/cloudidentity:v1beta1/cloudidentity.devices.deviceUsers.clientStates.list/customer": customer
+"/cloudidentity:v1beta1/cloudidentity.devices.deviceUsers.clientStates.list/filter": filter
+"/cloudidentity:v1beta1/cloudidentity.devices.deviceUsers.clientStates.list/orderBy": order_by
+"/cloudidentity:v1beta1/cloudidentity.devices.deviceUsers.clientStates.list/pageToken": page_token
+"/cloudidentity:v1beta1/cloudidentity.devices.deviceUsers.clientStates.list/parent": parent
 "/cloudidentity:v1beta1/cloudidentity.devices.deviceUsers.clientStates.patch": patch_device_device_user_client_state
 "/cloudidentity:v1beta1/cloudidentity.devices.deviceUsers.clientStates.patch/customer": customer
 "/cloudidentity:v1beta1/cloudidentity.devices.deviceUsers.clientStates.patch/name": name
