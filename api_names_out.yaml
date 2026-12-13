@@ -374704,6 +374704,7 @@
 "/ondemandscanning:v1beta1/PackageData/projectId": project_id
 "/ondemandscanning:v1beta1/PackageData/sourceVersion": source_version
 "/ondemandscanning:v1beta1/PackageData/unused": unused
+"/ondemandscanning:v1beta1/PackageData/vendor": vendor
 "/ondemandscanning:v1beta1/PackageData/version": version
 "/ondemandscanning:v1beta1/PackageIssue": package_issue
 "/ondemandscanning:v1beta1/PackageIssue/affectedCpeUri": affected_cpe_uri

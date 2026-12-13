@@ -1,5 +1,9 @@
 # Release history for google-apis-ondemandscanning_v1beta1
 
+### v0.76.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261204
+
 ### v0.75.0 (2026-12-06)
 
 * Unspecified changes
