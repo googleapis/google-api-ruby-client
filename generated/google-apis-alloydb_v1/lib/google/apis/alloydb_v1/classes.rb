@@ -81,7 +81,9 @@ module Google
         # @return [String]
         attr_accessor :backup_window
       
-        # Whether automated automated backups are enabled. If not set, defaults to true.
+        # Whether automated backups are enabled. Automated backups are disabled by
+        # default; if not set, defaults to false. Must be explicitly set to true to
+        # enable automated backups.
         # Corresponds to the JSON property `enabled`
         # @return [Boolean]
         attr_accessor :enabled
@@ -2636,7 +2638,7 @@ module Google
         alias_method :preserve_comments?, :preserve_comments
       
         # Number of query execution plans captured by Insights per minute for all
-        # queries combined. The default value is 200. Any integer between 0 to 200 is
+        # queries combined. The default value is 20. Any integer between 0 to 200 is
         # considered valid.
         # Corresponds to the JSON property `queryPlansPerMinute`
         # @return [Fixnum]
@@ -5758,15 +5760,18 @@ module Google
       class WeeklySchedule
         include Google::Apis::Core::Hashable
       
-        # The days of the week to perform a backup. If this field is left empty, the
-        # default of every day of the week is used.
+        # The days of the week to perform a backup. At least one day of the week is
+        # required when automated backups are enabled and `weekly_schedule` is set.
+        # Every day of the week is used by default only when `weekly_schedule` is
+        # omitted.
         # Corresponds to the JSON property `daysOfWeek`
         # @return [Array<String>]
         attr_accessor :days_of_week
       
         # The times during the day to start a backup. The start times are assumed to be
-        # in UTC and to be an exact hour (e.g., 04:00:00). If no start times are
-        # provided, a single fixed start time is chosen arbitrarily.
+        # in UTC and to be an exact hour (e.g., 04:00:00). At least one start time is
+        # required when automated backups are enabled and `weekly_schedule` is set. An
+        # arbitrary start time is chosen only when `weekly_schedule` is omitted.
         # Corresponds to the JSON property `startTimes`
         # @return [Array<Google::Apis::AlloydbV1::GoogleTypeTimeOfDay>]
         attr_accessor :start_times
