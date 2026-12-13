@@ -853,6 +853,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :algorithm, as: 'algorithm'
           property :cloud_kms_key_version, as: 'cloudKmsKeyVersion'
+          property :protection_level, as: 'protectionLevel'
         end
       end
       

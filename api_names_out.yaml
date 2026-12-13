@@ -390530,6 +390530,7 @@
 "/privateca:v1/KeyVersionSpec": key_version_spec
 "/privateca:v1/KeyVersionSpec/algorithm": algorithm
 "/privateca:v1/KeyVersionSpec/cloudKmsKeyVersion": cloud_kms_key_version
+"/privateca:v1/KeyVersionSpec/protectionLevel": protection_level
 "/privateca:v1/ListCaPoolsResponse": list_ca_pools_response
 "/privateca:v1/ListCaPoolsResponse/caPools": ca_pools
 "/privateca:v1/ListCaPoolsResponse/caPools/ca_pool": ca_pool
