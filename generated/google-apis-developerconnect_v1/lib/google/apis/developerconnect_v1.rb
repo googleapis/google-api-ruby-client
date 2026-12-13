@@ -31,6 +31,12 @@ module Google
 
       # See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.
       AUTH_CLOUD_PLATFORM = 'https://www.googleapis.com/auth/cloud-platform'
+
+      # See your Google Cloud Developer Connect data and the email address of your Google Account
+      AUTH_DEVELOPERCONNECT_READ_ONLY = 'https://www.googleapis.com/auth/developerconnect.read-only'
+
+      # See, edit, configure, and delete your Google Cloud Developer Connect data and see the email address for your Google Account
+      AUTH_DEVELOPERCONNECT_READ_WRITE = 'https://www.googleapis.com/auth/developerconnect.read-write'
     end
   end
 end

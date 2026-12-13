@@ -211619,6 +211619,7 @@
 "/developerconnect:v1/PullRequest/id": id
 "/developerconnect:v1/PullRequest/mergeTime": merge_time
 "/developerconnect:v1/PullRequest/mergeability": mergeability
+"/developerconnect:v1/PullRequest/sourceBranchDeletionPolicy": source_branch_deletion_policy
 "/developerconnect:v1/PullRequest/state": state
 "/developerconnect:v1/PullRequest/title": title
 "/developerconnect:v1/PullRequest/updateTime": update_time

@@ -1345,6 +1345,7 @@ module Google
           property :id, as: 'id'
           property :merge_time, as: 'mergeTime'
           property :mergeability, as: 'mergeability'
+          property :source_branch_deletion_policy, as: 'sourceBranchDeletionPolicy'
           property :state, as: 'state'
           property :title, as: 'title'
           property :update_time, as: 'updateTime'
