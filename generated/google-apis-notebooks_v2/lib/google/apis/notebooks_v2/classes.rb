@@ -73,6 +73,114 @@ module Google
         end
       end
       
+      # An AI agent session started on the instance.
+      class AgentSessionStart
+        include Google::Apis::Core::Hashable
+      
+        # Required. The agent.
+        # Corresponds to the JSON property `agent`
+        # @return [String]
+        attr_accessor :agent
+      
+        # Required. Where the user started the session.
+        # Corresponds to the JSON property `surface`
+        # @return [String]
+        attr_accessor :surface
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @agent = args[:agent] if args.key?(:agent)
+          @surface = args[:surface] if args.key?(:surface)
+        end
+      end
+      
+      # A use of a feature of the BigQuery JupyterLab plugin.
+      class BigQueryFeatureUse
+        include Google::Apis::Core::Hashable
+      
+        # Required. The feature that was used.
+        # Corresponds to the JSON property `feature`
+        # @return [String]
+        attr_accessor :feature
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @feature = args[:feature] if args.key?(:feature)
+        end
+      end
+      
+      # A query that the BigQuery JupyterLab plugin ran.
+      class BigQueryJob
+        include Google::Apis::Core::Hashable
+      
+        # Whether BigQuery answered from its cache of query results.
+        # Corresponds to the JSON property `cacheHit`
+        # @return [Boolean]
+        attr_accessor :cache_hit
+        alias_method :cache_hit?, :cache_hit
+      
+        # Optional. Time from submitting the query until it ended, in milliseconds.
+        # Corresponds to the JSON property `durationMs`
+        # @return [Fixnum]
+        attr_accessor :duration_ms
+      
+        # Optional. Why the query failed. Set only when it failed.
+        # Corresponds to the JSON property `failureReason`
+        # @return [String]
+        attr_accessor :failure_reason
+      
+        # Required. How the query ended.
+        # Corresponds to the JSON property `outcome`
+        # @return [String]
+        attr_accessor :outcome
+      
+        # Bytes that BigQuery reported as processed.
+        # Corresponds to the JSON property `processedBytes`
+        # @return [Fixnum]
+        attr_accessor :processed_bytes
+      
+        # Whether the query editor ran only the selected text.
+        # Corresponds to the JSON property `ranSelection`
+        # @return [Boolean]
+        attr_accessor :ran_selection
+        alias_method :ran_selection?, :ran_selection
+      
+        # Optional. The kind of statement. Set whatever the outcome when the kind is
+        # known.
+        # Corresponds to the JSON property `statementKind`
+        # @return [String]
+        attr_accessor :statement_kind
+      
+        # Required. Where in the plugin the query ran.
+        # Corresponds to the JSON property `surface`
+        # @return [String]
+        attr_accessor :surface
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cache_hit = args[:cache_hit] if args.key?(:cache_hit)
+          @duration_ms = args[:duration_ms] if args.key?(:duration_ms)
+          @failure_reason = args[:failure_reason] if args.key?(:failure_reason)
+          @outcome = args[:outcome] if args.key?(:outcome)
+          @processed_bytes = args[:processed_bytes] if args.key?(:processed_bytes)
+          @ran_selection = args[:ran_selection] if args.key?(:ran_selection)
+          @statement_kind = args[:statement_kind] if args.key?(:statement_kind)
+          @surface = args[:surface] if args.key?(:surface)
+        end
+      end
+      
       # Associates `members`, or principals, with a `role`.
       class Binding
         include Google::Apis::Core::Hashable
@@ -227,6 +335,32 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+        end
+      end
+      
+      # A notebook cell finished running.
+      class CellExecution
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Tags on the cell that are on a Google-maintained allowlist.
+        # Corresponds to the JSON property `cellTags`
+        # @return [Array<String>]
+        attr_accessor :cell_tags
+      
+        # Optional. Packages that the cell imports and that are on a Google-maintained
+        # allowlist.
+        # Corresponds to the JSON property `importedPackages`
+        # @return [Array<String>]
+        attr_accessor :imported_packages
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cell_tags = args[:cell_tags] if args.key?(:cell_tags)
+          @imported_packages = args[:imported_packages] if args.key?(:imported_packages)
         end
       end
       
@@ -559,6 +693,25 @@ module Google
         end
       end
       
+      # A notebook was open in JupyterLab until the user closed it or left it idle.
+      class EditingSession
+        include Google::Apis::Core::Hashable
+      
+        # Optional. How long the notebook was open, in milliseconds.
+        # Corresponds to the JSON property `durationMs`
+        # @return [Fixnum]
+        attr_accessor :duration_ms
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @duration_ms = args[:duration_ms] if args.key?(:duration_ms)
+        end
+      end
+      
       # A generic empty message that you can re-use to avoid defining duplicated empty
       # messages in your APIs. A typical example is to use it as the request or the
       # response type of an API method. For instance: service Foo ` rpc Bar(google.
@@ -657,6 +810,33 @@ module Google
           @expression = args[:expression] if args.key?(:expression)
           @location = args[:location] if args.key?(:location)
           @title = args[:title] if args.key?(:title)
+        end
+      end
+      
+      # The user used a JupyterLab extension.
+      class ExtensionUsage
+        include Google::Apis::Core::Hashable
+      
+        # Optional. How long the user worked in a panel that the extension adds, in
+        # milliseconds. Unset when the use was a command.
+        # Corresponds to the JSON property `durationMs`
+        # @return [Fixnum]
+        attr_accessor :duration_ms
+      
+        # Optional. Package name of the extension, when it is on a Google-maintained
+        # allowlist.
+        # Corresponds to the JSON property `extensionName`
+        # @return [String]
+        attr_accessor :extension_name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @duration_ms = args[:duration_ms] if args.key?(:duration_ms)
+          @extension_name = args[:extension_name] if args.key?(:extension_name)
         end
       end
       
@@ -933,6 +1113,56 @@ module Google
         end
       end
       
+      # An installed package.
+      class InstalledPackage
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The package manager that installed the package.
+        # Corresponds to the JSON property `manager`
+        # @return [String]
+        attr_accessor :manager
+      
+        # Optional. The package name.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Optional. The public release version.
+        # Corresponds to the JSON property `version`
+        # @return [String]
+        attr_accessor :version
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @manager = args[:manager] if args.key?(:manager)
+          @name = args[:name] if args.key?(:name)
+          @version = args[:version] if args.key?(:version)
+        end
+      end
+      
+      # The packages installed in one kernel environment on the instance.
+      class InstalledPackages
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Packages whose names are on a Google-maintained allowlist.
+        # Corresponds to the JSON property `packages`
+        # @return [Array<Google::Apis::NotebooksV2::InstalledPackage>]
+        attr_accessor :packages
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @packages = args[:packages] if args.key?(:packages)
+        end
+      end
+      
       # The definition of a notebook instance.
       class Instance
         include Google::Apis::Core::Hashable
@@ -1084,6 +1314,31 @@ module Google
         end
       end
       
+      # A kernel.
+      class Kernel
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The kernel's language.
+        # Corresponds to the JSON property `language`
+        # @return [String]
+        attr_accessor :language
+      
+        # Optional. Where the kernel spec comes from.
+        # Corresponds to the JSON property `origin`
+        # @return [String]
+        attr_accessor :origin
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @language = args[:language] if args.key?(:language)
+          @origin = args[:origin] if args.key?(:origin)
+        end
+      end
+      
       # Response for listing notebook instances.
       class ListInstancesResponse
         include Google::Apis::Core::Hashable
@@ -1099,10 +1354,9 @@ module Google
         # @return [String]
         attr_accessor :next_page_token
       
-        # Unordered list. Locations that could not be reached. For example, ['projects/`
-        # project_id`/locations/us-west1-a', 'projects/`project_id`/locations/us-
-        # central1-b']. A ListInstancesResponse will only contain either instances or
-        # unreachables,
+        # Unordered list. Locations that could not be reached. For example, ['us-west1-a'
+        # , 'us-central1-b']. A ListInstancesResponse will only contain either instances
+        # or unreachables,
         # Corresponds to the JSON property `unreachable`
         # @return [Array<String>]
         attr_accessor :unreachable
@@ -1273,6 +1527,44 @@ module Google
           @network = args[:network] if args.key?(:network)
           @nic_type = args[:nic_type] if args.key?(:nic_type)
           @subnet = args[:subnet] if args.key?(:subnet)
+        end
+      end
+      
+      # A file operation on a notebook (.ipynb) file in JupyterLab.
+      class NotebookFileAction
+        include Google::Apis::Core::Hashable
+      
+        # Required. The operation.
+        # Corresponds to the JSON property `action`
+        # @return [String]
+        attr_accessor :action
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @action = args[:action] if args.key?(:action)
+        end
+      end
+      
+      # Number of notebooks on the instance.
+      class NotebookInventory
+        include Google::Apis::Core::Hashable
+      
+        # Notebook (.ipynb) files under the Jupyter root directory.
+        # Corresponds to the JSON property `notebookCount`
+        # @return [Fixnum]
+        attr_accessor :notebook_count
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @notebook_count = args[:notebook_count] if args.key?(:notebook_count)
         end
       end
       
@@ -1518,6 +1810,52 @@ module Google
         end
       end
       
+      # Request for a Workbench instance to report usage events.
+      class ReportInstanceTelemetryRequest
+        include Google::Apis::Core::Hashable
+      
+        # Required. The events to report, in the order they happened. At most 1,000 per
+        # request.
+        # Corresponds to the JSON property `events`
+        # @return [Array<Google::Apis::NotebooksV2::UsageEvent>]
+        attr_accessor :events
+      
+        # Required. The VM identity token (a JWT) for authenticating the VM. https://
+        # cloud.google.com/compute/docs/instances/verifying-instance-identity
+        # Corresponds to the JSON property `vmId`
+        # @return [String]
+        attr_accessor :vm_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @events = args[:events] if args.key?(:events)
+          @vm_id = args[:vm_id] if args.key?(:vm_id)
+        end
+      end
+      
+      # Response for a Workbench instance's report of usage events.
+      class ReportInstanceTelemetryResponse
+        include Google::Apis::Core::Hashable
+      
+        # How long the instance should wait before its next report.
+        # Corresponds to the JSON property `nextReportDelay`
+        # @return [String]
+        attr_accessor :next_report_delay
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @next_report_delay = args[:next_report_delay] if args.key?(:next_report_delay)
+        end
+      end
+      
       # A reservation that an instance can consume from.
       class ReservationAffinity
         include Google::Apis::Core::Hashable
@@ -1594,6 +1932,80 @@ module Google
         end
       end
       
+      # CPU, GPU and disk use on the instance over a window of time. Percentages are
+      # rounded to whole numbers.
+      class ResourceUsage
+        include Google::Apis::Core::Hashable
+      
+        # Size of the boot disk's filesystem, in bytes.
+        # Corresponds to the JSON property `bootDiskTotalBytes`
+        # @return [Fixnum]
+        attr_accessor :boot_disk_total_bytes
+      
+        # Highest share of the boot disk's space in use, from 0 to 100.
+        # Corresponds to the JSON property `bootDiskUsedPercent`
+        # @return [Fixnum]
+        attr_accessor :boot_disk_used_percent
+      
+        # The highest CPU utilization over a single sample, from 0 to 100.
+        # Corresponds to the JSON property `cpuUtilizationMaxPercent`
+        # @return [Fixnum]
+        attr_accessor :cpu_utilization_max_percent
+      
+        # Share of the time that the vCPUs were busy, from 0 to 100.
+        # Corresponds to the JSON property `cpuUtilizationPercent`
+        # @return [Fixnum]
+        attr_accessor :cpu_utilization_percent
+      
+        # Size of the data disk's filesystem, in bytes.
+        # Corresponds to the JSON property `dataDiskTotalBytes`
+        # @return [Fixnum]
+        attr_accessor :data_disk_total_bytes
+      
+        # Highest share of the data disk's space in use, from 0 to 100.
+        # Corresponds to the JSON property `dataDiskUsedPercent`
+        # @return [Fixnum]
+        attr_accessor :data_disk_used_percent
+      
+        # Number of GPUs sampled. Unset when there are none.
+        # Corresponds to the JSON property `gpuCount`
+        # @return [Fixnum]
+        attr_accessor :gpu_count
+      
+        # Share of GPU memory in use, from 0 to 100, averaged over the GPUs.
+        # Corresponds to the JSON property `gpuMemoryUsedPercent`
+        # @return [Fixnum]
+        attr_accessor :gpu_memory_used_percent
+      
+        # GPU utilization, from 0 to 100, averaged over the GPUs.
+        # Corresponds to the JSON property `gpuUtilizationPercent`
+        # @return [Fixnum]
+        attr_accessor :gpu_utilization_percent
+      
+        # Optional. Length of the window, in milliseconds.
+        # Corresponds to the JSON property `windowMs`
+        # @return [Fixnum]
+        attr_accessor :window_ms
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @boot_disk_total_bytes = args[:boot_disk_total_bytes] if args.key?(:boot_disk_total_bytes)
+          @boot_disk_used_percent = args[:boot_disk_used_percent] if args.key?(:boot_disk_used_percent)
+          @cpu_utilization_max_percent = args[:cpu_utilization_max_percent] if args.key?(:cpu_utilization_max_percent)
+          @cpu_utilization_percent = args[:cpu_utilization_percent] if args.key?(:cpu_utilization_percent)
+          @data_disk_total_bytes = args[:data_disk_total_bytes] if args.key?(:data_disk_total_bytes)
+          @data_disk_used_percent = args[:data_disk_used_percent] if args.key?(:data_disk_used_percent)
+          @gpu_count = args[:gpu_count] if args.key?(:gpu_count)
+          @gpu_memory_used_percent = args[:gpu_memory_used_percent] if args.key?(:gpu_memory_used_percent)
+          @gpu_utilization_percent = args[:gpu_utilization_percent] if args.key?(:gpu_utilization_percent)
+          @window_ms = args[:window_ms] if args.key?(:window_ms)
+        end
+      end
+      
       # Request for restoring the notebook instance from a BackupSource.
       class RestoreInstanceRequest
         include Google::Apis::Core::Hashable
@@ -1638,6 +2050,82 @@ module Google
         def update!(**args)
           @revision_id = args[:revision_id] if args.key?(:revision_id)
           @target_snapshot = args[:target_snapshot] if args.key?(:target_snapshot)
+        end
+      end
+      
+      # A Jupyter Server session ended.
+      class RuntimeSession
+        include Google::Apis::Core::Hashable
+      
+        # Optional. How long the session lasted, in milliseconds.
+        # Corresponds to the JSON property `durationMs`
+        # @return [Fixnum]
+        attr_accessor :duration_ms
+      
+        # Optional. Why the session ended.
+        # Corresponds to the JSON property `endReason`
+        # @return [String]
+        attr_accessor :end_reason
+      
+        # A kernel.
+        # Corresponds to the JSON property `kernel`
+        # @return [Google::Apis::NotebooksV2::Kernel]
+        attr_accessor :kernel
+      
+        # Optional. What the session connects to the kernel.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @duration_ms = args[:duration_ms] if args.key?(:duration_ms)
+          @end_reason = args[:end_reason] if args.key?(:end_reason)
+          @kernel = args[:kernel] if args.key?(:kernel)
+          @type = args[:type] if args.key?(:type)
+        end
+      end
+      
+      # JupyterLab tried to save a notebook.
+      class SaveAttempt
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Time from the save request until Jupyter Server responded or the
+        # request failed, in milliseconds.
+        # Corresponds to the JSON property `durationMs`
+        # @return [Fixnum]
+        attr_accessor :duration_ms
+      
+        # Optional. Why the save failed. Set only when it failed.
+        # Corresponds to the JSON property `failureReason`
+        # @return [String]
+        attr_accessor :failure_reason
+      
+        # Optional. Where the notebook is stored.
+        # Corresponds to the JSON property `storageType`
+        # @return [String]
+        attr_accessor :storage_type
+      
+        # Whether the save succeeded.
+        # Corresponds to the JSON property `succeeded`
+        # @return [Boolean]
+        attr_accessor :succeeded
+        alias_method :succeeded?, :succeeded
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @duration_ms = args[:duration_ms] if args.key?(:duration_ms)
+          @failure_reason = args[:failure_reason] if args.key?(:failure_reason)
+          @storage_type = args[:storage_type] if args.key?(:storage_type)
+          @succeeded = args[:succeeded] if args.key?(:succeeded)
         end
       end
       
@@ -2020,6 +2508,98 @@ module Google
         # Update properties of this object
         def update!(**args)
           @vm_id = args[:vm_id] if args.key?(:vm_id)
+        end
+      end
+      
+      # A usage event from a Workbench instance.
+      class UsageEvent
+        include Google::Apis::Core::Hashable
+      
+        # An AI agent session started on the instance.
+        # Corresponds to the JSON property `agentSessionStart`
+        # @return [Google::Apis::NotebooksV2::AgentSessionStart]
+        attr_accessor :agent_session_start
+      
+        # A use of a feature of the BigQuery JupyterLab plugin.
+        # Corresponds to the JSON property `bigqueryFeatureUse`
+        # @return [Google::Apis::NotebooksV2::BigQueryFeatureUse]
+        attr_accessor :bigquery_feature_use
+      
+        # A query that the BigQuery JupyterLab plugin ran.
+        # Corresponds to the JSON property `bigqueryJob`
+        # @return [Google::Apis::NotebooksV2::BigQueryJob]
+        attr_accessor :bigquery_job
+      
+        # A notebook cell finished running.
+        # Corresponds to the JSON property `cellExecution`
+        # @return [Google::Apis::NotebooksV2::CellExecution]
+        attr_accessor :cell_execution
+      
+        # A notebook was open in JupyterLab until the user closed it or left it idle.
+        # Corresponds to the JSON property `editingSession`
+        # @return [Google::Apis::NotebooksV2::EditingSession]
+        attr_accessor :editing_session
+      
+        # Required. When the event happened on the instance.
+        # Corresponds to the JSON property `eventTime`
+        # @return [String]
+        attr_accessor :event_time
+      
+        # The user used a JupyterLab extension.
+        # Corresponds to the JSON property `extensionUsage`
+        # @return [Google::Apis::NotebooksV2::ExtensionUsage]
+        attr_accessor :extension_usage
+      
+        # The packages installed in one kernel environment on the instance.
+        # Corresponds to the JSON property `installedPackages`
+        # @return [Google::Apis::NotebooksV2::InstalledPackages]
+        attr_accessor :installed_packages
+      
+        # A file operation on a notebook (.ipynb) file in JupyterLab.
+        # Corresponds to the JSON property `notebookFileAction`
+        # @return [Google::Apis::NotebooksV2::NotebookFileAction]
+        attr_accessor :notebook_file_action
+      
+        # Number of notebooks on the instance.
+        # Corresponds to the JSON property `notebookInventory`
+        # @return [Google::Apis::NotebooksV2::NotebookInventory]
+        attr_accessor :notebook_inventory
+      
+        # CPU, GPU and disk use on the instance over a window of time. Percentages are
+        # rounded to whole numbers.
+        # Corresponds to the JSON property `resourceUsage`
+        # @return [Google::Apis::NotebooksV2::ResourceUsage]
+        attr_accessor :resource_usage
+      
+        # A Jupyter Server session ended.
+        # Corresponds to the JSON property `runtimeSession`
+        # @return [Google::Apis::NotebooksV2::RuntimeSession]
+        attr_accessor :runtime_session
+      
+        # JupyterLab tried to save a notebook.
+        # Corresponds to the JSON property `saveAttempt`
+        # @return [Google::Apis::NotebooksV2::SaveAttempt]
+        attr_accessor :save_attempt
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @agent_session_start = args[:agent_session_start] if args.key?(:agent_session_start)
+          @bigquery_feature_use = args[:bigquery_feature_use] if args.key?(:bigquery_feature_use)
+          @bigquery_job = args[:bigquery_job] if args.key?(:bigquery_job)
+          @cell_execution = args[:cell_execution] if args.key?(:cell_execution)
+          @editing_session = args[:editing_session] if args.key?(:editing_session)
+          @event_time = args[:event_time] if args.key?(:event_time)
+          @extension_usage = args[:extension_usage] if args.key?(:extension_usage)
+          @installed_packages = args[:installed_packages] if args.key?(:installed_packages)
+          @notebook_file_action = args[:notebook_file_action] if args.key?(:notebook_file_action)
+          @notebook_inventory = args[:notebook_inventory] if args.key?(:notebook_inventory)
+          @resource_usage = args[:resource_usage] if args.key?(:resource_usage)
+          @runtime_session = args[:runtime_session] if args.key?(:runtime_session)
+          @save_attempt = args[:save_attempt] if args.key?(:save_attempt)
         end
       end
       
