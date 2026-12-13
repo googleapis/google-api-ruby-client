@@ -1648,6 +1648,7 @@ module Google
       class GoogleApiServiceusageV2alphaEnableRule
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          collection :catalogs, as: 'catalogs'
           collection :services, as: 'services'
         end
       end
