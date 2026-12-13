@@ -94,6 +94,25 @@ module Google
         end
       end
       
+      # Represents the metadata for an installed app.
+      class AppMetadata
+        include Google::Apis::Core::Hashable
+      
+        # Required. Immutable. The OAuth client ID of the app to be installed.
+        # Corresponds to the JSON property `clientId`
+        # @return [String]
+        attr_accessor :client_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @client_id = args[:client_id] if args.key?(:client_id)
+        end
+      end
+      
       # Defines which workloads can receive an identity within a pool. When an
       # AttestationRule is defined under a managed identity, matching workloads may
       # receive that identity.
@@ -1351,6 +1370,32 @@ module Google
         def update!(**args)
           @accounts = args[:accounts] if args.key?(:accounts)
           @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+        end
+      end
+      
+      # Response message for ListWorkforcePoolInstalledApps.
+      class ListWorkforcePoolInstalledAppsResponse
+        include Google::Apis::Core::Hashable
+      
+        # Optional. A token, which can be sent as `page_token` to retrieve the next page.
+        # If this field is omitted, there are no subsequent pages.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # Output only. A list of workforce pool installed apps.
+        # Corresponds to the JSON property `workforcePoolInstalledApps`
+        # @return [Array<Google::Apis::IamV1::WorkforcePoolInstalledApp>]
+        attr_accessor :workforce_pool_installed_apps
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @workforce_pool_installed_apps = args[:workforce_pool_installed_apps] if args.key?(:workforce_pool_installed_apps)
         end
       end
       
@@ -3147,6 +3192,19 @@ module Google
         end
       end
       
+      # Request message for UndeleteWorkforcePoolInstalledApp.
+      class UndeleteWorkforcePoolInstalledAppRequest
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
       # Request message for UndeleteWorkforcePoolProviderKey.
       class UndeleteWorkforcePoolProviderKeyRequest
         include Google::Apis::Core::Hashable
@@ -3375,6 +3433,71 @@ module Google
           @name = args[:name] if args.key?(:name)
           @parent = args[:parent] if args.key?(:parent)
           @session_duration = args[:session_duration] if args.key?(:session_duration)
+          @state = args[:state] if args.key?(:state)
+        end
+      end
+      
+      # Represents a workforce pool installed app. Used to indicate that a workforce
+      # pool administrator has completed the installation process, thereby giving
+      # consent for the installed app, that is, OAuth Client, to access workforce pool
+      # users' information and resources.
+      class WorkforcePoolInstalledApp
+        include Google::Apis::Core::Hashable
+      
+        # All scopes supported by Workforce Identity Federation are granted for the
+        # installed application.
+        # Corresponds to the JSON property `allScopesGranted`
+        # @return [Boolean]
+        attr_accessor :all_scopes_granted
+        alias_method :all_scopes_granted?, :all_scopes_granted
+      
+        # Represents the metadata for an installed app.
+        # Corresponds to the JSON property `appMetadata`
+        # @return [Google::Apis::IamV1::AppMetadata]
+        attr_accessor :app_metadata
+      
+        # Optional. A description of the workforce pool installed app. Cannot exceed 256
+        # characters.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Optional. A display name of the workforce pool installed app Cannot exceed 32
+        # characters.
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # Output only. Time after which the workforce pool installed app will be
+        # permanently purged and cannot be recovered.
+        # Corresponds to the JSON property `expireTime`
+        # @return [String]
+        attr_accessor :expire_time
+      
+        # Identifier. The resource name of the workforce pool installed app. Format: `
+        # locations/`location`/workforcePools/`workforce_pool`/installedApps/`
+        # installed_app``
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Output only. The state of the workforce pool installed app.
+        # Corresponds to the JSON property `state`
+        # @return [String]
+        attr_accessor :state
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @all_scopes_granted = args[:all_scopes_granted] if args.key?(:all_scopes_granted)
+          @app_metadata = args[:app_metadata] if args.key?(:app_metadata)
+          @description = args[:description] if args.key?(:description)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @expire_time = args[:expire_time] if args.key?(:expire_time)
+          @name = args[:name] if args.key?(:name)
           @state = args[:state] if args.key?(:state)
         end
       end

@@ -40,6 +40,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class AppMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class AttestationRule
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -275,6 +281,12 @@ module Google
       end
       
       class ListServiceAccountsResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ListWorkforcePoolInstalledAppsResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -580,6 +592,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class UndeleteWorkforcePoolInstalledAppRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class UndeleteWorkforcePoolProviderKeyRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -647,6 +665,12 @@ module Google
       end
       
       class WorkforcePool
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class WorkforcePoolInstalledApp
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -740,6 +764,13 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :permission_delta, as: 'permissionDelta', class: Google::Apis::IamV1::PermissionDelta, decorator: Google::Apis::IamV1::PermissionDelta::Representation
       
+        end
+      end
+      
+      class AppMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :client_id, as: 'clientId'
         end
       end
       
@@ -1079,6 +1110,15 @@ module Google
           collection :accounts, as: 'accounts', class: Google::Apis::IamV1::ServiceAccount, decorator: Google::Apis::IamV1::ServiceAccount::Representation
       
           property :next_page_token, as: 'nextPageToken'
+        end
+      end
+      
+      class ListWorkforcePoolInstalledAppsResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :next_page_token, as: 'nextPageToken'
+          collection :workforce_pool_installed_apps, as: 'workforcePoolInstalledApps', class: Google::Apis::IamV1::WorkforcePoolInstalledApp, decorator: Google::Apis::IamV1::WorkforcePoolInstalledApp::Representation
+      
         end
       end
       
@@ -1542,6 +1582,12 @@ module Google
         end
       end
       
+      class UndeleteWorkforcePoolInstalledAppRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
       class UndeleteWorkforcePoolProviderKeyRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1621,6 +1667,20 @@ module Google
           property :name, as: 'name'
           property :parent, as: 'parent'
           property :session_duration, as: 'sessionDuration'
+          property :state, as: 'state'
+        end
+      end
+      
+      class WorkforcePoolInstalledApp
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :all_scopes_granted, as: 'allScopesGranted'
+          property :app_metadata, as: 'appMetadata', class: Google::Apis::IamV1::AppMetadata, decorator: Google::Apis::IamV1::AppMetadata::Representation
+      
+          property :description, as: 'description'
+          property :display_name, as: 'displayName'
+          property :expire_time, as: 'expireTime'
+          property :name, as: 'name'
           property :state, as: 'state'
         end
       end
