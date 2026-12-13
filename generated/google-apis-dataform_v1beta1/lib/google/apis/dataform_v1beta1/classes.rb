@@ -1023,6 +1023,13 @@ module Google
         # @return [Google::Apis::DataformV1beta1::Operations]
         attr_accessor :operations
       
+        # Represents a BigQuery property graph action. Defines a graph schema over one
+        # or more source tables (node tables) joined by relationship tables (edge tables)
+        # , rendered as a CREATE PROPERTY GRAPH DDL statement.
+        # Corresponds to the JSON property `propertyGraph`
+        # @return [Google::Apis::DataformV1beta1::PropertyGraph]
+        attr_accessor :property_graph
+      
         # Represents a database relation.
         # Corresponds to the JSON property `relation`
         # @return [Google::Apis::DataformV1beta1::Relation]
@@ -1049,6 +1056,7 @@ module Google
           @internal_metadata = args[:internal_metadata] if args.key?(:internal_metadata)
           @notebook = args[:notebook] if args.key?(:notebook)
           @operations = args[:operations] if args.key?(:operations)
+          @property_graph = args[:property_graph] if args.key?(:property_graph)
           @relation = args[:relation] if args.key?(:relation)
           @target = args[:target] if args.key?(:target)
         end
@@ -2025,6 +2033,219 @@ module Google
         end
       end
       
+      # An edge table entry in the property graph schema.
+      class GraphEdgeTable
+        include Google::Apis::Core::Hashable
+      
+        # Represents an action identifier. If the action writes output, the output will
+        # be written to the referenced database object.
+        # Corresponds to the JSON property `dataSource`
+        # @return [Google::Apis::DataformV1beta1::Target]
+        attr_accessor :data_source
+      
+        # Join specification linking an edge table to a node table.
+        # Corresponds to the JSON property `destination`
+        # @return [Google::Apis::DataformV1beta1::GraphEndpoint]
+        attr_accessor :destination
+      
+        # Edge table name.
+        # Corresponds to the JSON property `edgeName`
+        # @return [String]
+        attr_accessor :edge_name
+      
+        # Key columns.
+        # Corresponds to the JSON property `keys`
+        # @return [Array<String>]
+        attr_accessor :keys
+      
+        # Attached labels.
+        # Corresponds to the JSON property `labels`
+        # @return [Array<Google::Apis::DataformV1beta1::GraphLabel>]
+        attr_accessor :labels
+      
+        # Join specification linking an edge table to a node table.
+        # Corresponds to the JSON property `source`
+        # @return [Google::Apis::DataformV1beta1::GraphEndpoint]
+        attr_accessor :source
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @data_source = args[:data_source] if args.key?(:data_source)
+          @destination = args[:destination] if args.key?(:destination)
+          @edge_name = args[:edge_name] if args.key?(:edge_name)
+          @keys = args[:keys] if args.key?(:keys)
+          @labels = args[:labels] if args.key?(:labels)
+          @source = args[:source] if args.key?(:source)
+        end
+      end
+      
+      # Join specification linking an edge table to a node table.
+      class GraphEndpoint
+        include Google::Apis::Core::Hashable
+      
+        # Join columns on the edge table.
+        # Corresponds to the JSON property `edgeColumns`
+        # @return [Array<String>]
+        attr_accessor :edge_columns
+      
+        # Referenced node table name.
+        # Corresponds to the JSON property `node`
+        # @return [String]
+        attr_accessor :node
+      
+        # Join columns on the node table.
+        # Corresponds to the JSON property `nodeColumns`
+        # @return [Array<String>]
+        attr_accessor :node_columns
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @edge_columns = args[:edge_columns] if args.key?(:edge_columns)
+          @node = args[:node] if args.key?(:node)
+          @node_columns = args[:node_columns] if args.key?(:node_columns)
+        end
+      end
+      
+      # A field exposed by a label.
+      class GraphField
+        include Google::Apis::Core::Hashable
+      
+        # Human-readable description of the field.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Optional SQL expression. If empty, maps to a source column.
+        # Corresponds to the JSON property `expression`
+        # @return [String]
+        attr_accessor :expression
+      
+        # Field name.
+        # Corresponds to the JSON property `fieldName`
+        # @return [String]
+        attr_accessor :field_name
+      
+        # Alternative names for the field.
+        # Corresponds to the JSON property `synonyms`
+        # @return [Array<String>]
+        attr_accessor :synonyms
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @description = args[:description] if args.key?(:description)
+          @expression = args[:expression] if args.key?(:expression)
+          @field_name = args[:field_name] if args.key?(:field_name)
+          @synonyms = args[:synonyms] if args.key?(:synonyms)
+        end
+      end
+      
+      # A label attached to a node table or edge table.
+      class GraphLabel
+        include Google::Apis::Core::Hashable
+      
+        # If true, expose all source columns as fields.
+        # Corresponds to the JSON property `allColumns`
+        # @return [Boolean]
+        attr_accessor :all_columns
+        alias_method :all_columns?, :all_columns
+      
+        # Human-readable description of the label.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Columns to exclude when all_columns is true.
+        # Corresponds to the JSON property `excludedColumns`
+        # @return [Array<String>]
+        attr_accessor :excluded_columns
+      
+        # Fields exposed by this label.
+        # Corresponds to the JSON property `fields`
+        # @return [Array<Google::Apis::DataformV1beta1::GraphField>]
+        attr_accessor :fields
+      
+        # Whether this is the default label for its container.
+        # Corresponds to the JSON property `isDefault`
+        # @return [Boolean]
+        attr_accessor :is_default
+        alias_method :is_default?, :is_default
+      
+        # Label name.
+        # Corresponds to the JSON property `labelName`
+        # @return [String]
+        attr_accessor :label_name
+      
+        # Alternative names for the label.
+        # Corresponds to the JSON property `synonyms`
+        # @return [Array<String>]
+        attr_accessor :synonyms
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @all_columns = args[:all_columns] if args.key?(:all_columns)
+          @description = args[:description] if args.key?(:description)
+          @excluded_columns = args[:excluded_columns] if args.key?(:excluded_columns)
+          @fields = args[:fields] if args.key?(:fields)
+          @is_default = args[:is_default] if args.key?(:is_default)
+          @label_name = args[:label_name] if args.key?(:label_name)
+          @synonyms = args[:synonyms] if args.key?(:synonyms)
+        end
+      end
+      
+      # A node table entry in the property graph schema.
+      class GraphNodeTable
+        include Google::Apis::Core::Hashable
+      
+        # Represents an action identifier. If the action writes output, the output will
+        # be written to the referenced database object.
+        # Corresponds to the JSON property `dataSource`
+        # @return [Google::Apis::DataformV1beta1::Target]
+        attr_accessor :data_source
+      
+        # Key columns.
+        # Corresponds to the JSON property `keys`
+        # @return [Array<String>]
+        attr_accessor :keys
+      
+        # Attached labels.
+        # Corresponds to the JSON property `labels`
+        # @return [Array<Google::Apis::DataformV1beta1::GraphLabel>]
+        attr_accessor :labels
+      
+        # Node table name.
+        # Corresponds to the JSON property `nodeName`
+        # @return [String]
+        attr_accessor :node_name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @data_source = args[:data_source] if args.key?(:data_source)
+          @keys = args[:keys] if args.key?(:keys)
+          @labels = args[:labels] if args.key?(:labels)
+          @node_name = args[:node_name] if args.key?(:node_name)
+        end
+      end
+      
       # Contains metadata about the IAM policy override for a given Dataform resource.
       # If is_active is true, this the policy encoded in iam_policy_name is the source
       # of truth for this resource. Will be provided in internal ESV2 views for:
@@ -2202,6 +2423,13 @@ module Google
         # @return [Fixnum]
         attr_accessor :concurrent_actions_limit
       
+        # Output only. Indicates whether OpenLineage events are emitted for actions in
+        # this workflow invocation. Reflects the resolved emission state (from `
+        # workflow_settings.yaml` and `lineage_emission_mode`).
+        # Corresponds to the JSON property `effectiveLineageEmissionMode`
+        # @return [String]
+        attr_accessor :effective_lineage_emission_mode
+      
         # Includes configuration options for end user authentication.
         # Corresponds to the JSON property `endUserAuthConfig`
         # @return [Google::Apis::DataformV1beta1::EndUserAuthenticationConfig]
@@ -2227,6 +2455,12 @@ module Google
         # Corresponds to the JSON property `includedTargets`
         # @return [Array<Google::Apis::DataformV1beta1::Target>]
         attr_accessor :included_targets
+      
+        # Optional. Override for OpenLineage emission (set on an invocation or a
+        # WorkflowConfig).
+        # Corresponds to the JSON property `lineageEmissionMode`
+        # @return [String]
+        attr_accessor :lineage_emission_mode
       
         # Optional. Specifies the priority for query execution in BigQuery. More
         # information can be found at https://cloud.google.com/bigquery/docs/running-
@@ -2261,11 +2495,13 @@ module Google
         # Update properties of this object
         def update!(**args)
           @concurrent_actions_limit = args[:concurrent_actions_limit] if args.key?(:concurrent_actions_limit)
+          @effective_lineage_emission_mode = args[:effective_lineage_emission_mode] if args.key?(:effective_lineage_emission_mode)
           @end_user_auth_config = args[:end_user_auth_config] if args.key?(:end_user_auth_config)
           @execution_mode = args[:execution_mode] if args.key?(:execution_mode)
           @fully_refresh_incremental_tables_enabled = args[:fully_refresh_incremental_tables_enabled] if args.key?(:fully_refresh_incremental_tables_enabled)
           @included_tags = args[:included_tags] if args.key?(:included_tags)
           @included_targets = args[:included_targets] if args.key?(:included_targets)
+          @lineage_emission_mode = args[:lineage_emission_mode] if args.key?(:lineage_emission_mode)
           @query_priority = args[:query_priority] if args.key?(:query_priority)
           @service_account = args[:service_account] if args.key?(:service_account)
           @transitive_dependencies_included = args[:transitive_dependencies_included] if args.key?(:transitive_dependencies_included)
@@ -3235,6 +3471,58 @@ module Google
         # Update properties of this object
         def update!(**args)
           @user_scoped = args[:user_scoped] if args.key?(:user_scoped)
+        end
+      end
+      
+      # Represents a BigQuery property graph action. Defines a graph schema over one
+      # or more source tables (node tables) joined by relationship tables (edge tables)
+      # , rendered as a CREATE PROPERTY GRAPH DDL statement.
+      class PropertyGraph
+        include Google::Apis::Core::Hashable
+      
+        # A list of actions that this action depends on.
+        # Corresponds to the JSON property `dependencyTargets`
+        # @return [Array<Google::Apis::DataformV1beta1::Target>]
+        attr_accessor :dependency_targets
+      
+        # Human-readable description of the property graph.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Whether this action is disabled (i.e. should not be run).
+        # Corresponds to the JSON property `disabled`
+        # @return [Boolean]
+        attr_accessor :disabled
+        alias_method :disabled?, :disabled
+      
+        # Edge tables in the property graph.
+        # Corresponds to the JSON property `edges`
+        # @return [Array<Google::Apis::DataformV1beta1::GraphEdgeTable>]
+        attr_accessor :edges
+      
+        # Rendered CREATE PROPERTY GRAPH DDL body.
+        # Corresponds to the JSON property `graphBody`
+        # @return [String]
+        attr_accessor :graph_body
+      
+        # Node tables in the property graph.
+        # Corresponds to the JSON property `nodes`
+        # @return [Array<Google::Apis::DataformV1beta1::GraphNodeTable>]
+        attr_accessor :nodes
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @dependency_targets = args[:dependency_targets] if args.key?(:dependency_targets)
+          @description = args[:description] if args.key?(:description)
+          @disabled = args[:disabled] if args.key?(:disabled)
+          @edges = args[:edges] if args.key?(:edges)
+          @graph_body = args[:graph_body] if args.key?(:graph_body)
+          @nodes = args[:nodes] if args.key?(:nodes)
         end
       end
       

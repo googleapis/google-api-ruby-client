@@ -1,5 +1,9 @@
 # Release history for google-apis-dataform_v1beta1
 
+### v0.70.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261206
+
 ### v0.69.0 (2026-12-06)
 
 * Unspecified changes
