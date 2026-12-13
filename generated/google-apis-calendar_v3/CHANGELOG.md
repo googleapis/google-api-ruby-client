@@ -1,5 +1,9 @@
 # Release history for google-apis-calendar_v3
 
+### v0.60.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261207
+
 ### v0.59.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261030
