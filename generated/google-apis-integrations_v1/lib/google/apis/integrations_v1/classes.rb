@@ -5662,7 +5662,7 @@ module Google
         # @return [Google::Apis::IntegrationsV1::GoogleCloudConnectorsV1LogConfig]
         attr_accessor :log_config
       
-        # Output only. Resource name of the Connection. Format: projects/`project`/
+        # Identifier. Resource name of the Connection. Format: projects/`project`/
         # locations/`location`/connections/`connection`
         # Corresponds to the JSON property `name`
         # @return [String]
@@ -6958,7 +6958,8 @@ module Google
         # @return [String]
         attr_accessor :certificate_status
       
-        # Immutable. Credential id that will be used to register with trawler
+        # Output only. Server-generated credential ID used to register the certificate
+        # with trawler. Caller-supplied values are ignored.
         # Corresponds to the JSON property `credentialId`
         # @return [String]
         attr_accessor :credential_id
@@ -6983,7 +6984,8 @@ module Google
         # @return [Google::Apis::IntegrationsV1::GoogleCloudIntegrationsV1alphaClientCertificate]
         attr_accessor :raw_certificate
       
-        # Immutable. Requestor ID to be used to register certificate with trawler
+        # Output only. Server-generated requestor ID used to register the certificate
+        # with trawler. Caller-supplied values are ignored.
         # Corresponds to the JSON property `requestorId`
         # @return [String]
         attr_accessor :requestor_id

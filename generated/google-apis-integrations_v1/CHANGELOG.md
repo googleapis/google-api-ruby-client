@@ -1,5 +1,9 @@
 # Release history for google-apis-integrations_v1
 
+### v0.22.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261210
+
 ### v0.21.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261106
