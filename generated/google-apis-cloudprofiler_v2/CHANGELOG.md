@@ -1,5 +1,9 @@
 # Release history for google-apis-cloudprofiler_v2
 
+### v0.29.0 (2026-12-13)
+
+* Unspecified changes
+
 ### v0.28.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3
