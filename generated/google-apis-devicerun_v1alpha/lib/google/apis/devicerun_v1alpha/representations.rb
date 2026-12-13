@@ -82,6 +82,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class AndroidPerformanceMonitorDeviceAction
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class AndroidPullFilesDeviceAction
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -113,6 +119,12 @@ module Google
       end
       
       class BatchGetSessionsResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class BillingReport
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -590,6 +602,13 @@ module Google
         end
       end
       
+      class AndroidPerformanceMonitorDeviceAction
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :target_package, as: 'targetPackage'
+        end
+      end
+      
       class AndroidPullFilesDeviceAction
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -633,6 +652,14 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :sessions, as: 'sessions', class: Google::Apis::DevicerunV1alpha::Session, decorator: Google::Apis::DevicerunV1alpha::Session::Representation
       
+        end
+      end
+      
+      class BillingReport
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :physical_device_duration, as: 'physicalDeviceDuration'
+          property :virtual_device_duration, as: 'virtualDeviceDuration'
         end
       end
       
@@ -830,6 +857,8 @@ module Google
       
           property :android_orientation, as: 'androidOrientation', class: Google::Apis::DevicerunV1alpha::AndroidOrientationDeviceAction, decorator: Google::Apis::DevicerunV1alpha::AndroidOrientationDeviceAction::Representation
       
+          property :android_performance_monitor, as: 'androidPerformanceMonitor', class: Google::Apis::DevicerunV1alpha::AndroidPerformanceMonitorDeviceAction, decorator: Google::Apis::DevicerunV1alpha::AndroidPerformanceMonitorDeviceAction::Representation
+      
           property :android_pull_files, as: 'androidPullFiles', class: Google::Apis::DevicerunV1alpha::AndroidPullFilesDeviceAction, decorator: Google::Apis::DevicerunV1alpha::AndroidPullFilesDeviceAction::Representation
       
           property :android_push_files, as: 'androidPushFiles', class: Google::Apis::DevicerunV1alpha::AndroidPushFilesDeviceAction, decorator: Google::Apis::DevicerunV1alpha::AndroidPushFilesDeviceAction::Representation
@@ -879,6 +908,8 @@ module Google
       class ExecutionReport
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :billing_report, as: 'billingReport', class: Google::Apis::DevicerunV1alpha::BillingReport, decorator: Google::Apis::DevicerunV1alpha::BillingReport::Representation
+      
           property :display_name, as: 'displayName'
           property :end_time, as: 'endTime'
           property :id, as: 'id'
@@ -1063,6 +1094,8 @@ module Google
       class JobReport
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :billing_report, as: 'billingReport', class: Google::Apis::DevicerunV1alpha::BillingReport, decorator: Google::Apis::DevicerunV1alpha::BillingReport::Representation
+      
           property :display_name, as: 'displayName'
           property :end_time, as: 'endTime'
           collection :execution_reports, as: 'executionReports', class: Google::Apis::DevicerunV1alpha::ExecutionReport, decorator: Google::Apis::DevicerunV1alpha::ExecutionReport::Representation
@@ -1228,6 +1261,8 @@ module Google
       class SessionReport
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :billing_report, as: 'billingReport', class: Google::Apis::DevicerunV1alpha::BillingReport, decorator: Google::Apis::DevicerunV1alpha::BillingReport::Representation
+      
           property :end_time, as: 'endTime'
           property :id, as: 'id'
           collection :job_reports, as: 'jobReports', class: Google::Apis::DevicerunV1alpha::JobReport, decorator: Google::Apis::DevicerunV1alpha::JobReport::Representation
