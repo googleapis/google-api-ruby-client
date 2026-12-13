@@ -1883,6 +1883,16 @@ module Google
         # @return [String]
         attr_accessor :name
       
+        # Creates a one-way mapping of terms in search query to synonyms. The specified
+        # synonyms will act as synonyms for each of the specified search terms. The
+        # search terms will not act as synonyms for each other. Example: With term "
+        # sandals" and synonyms "flip-flops" and "slides", a query with "sandals" will
+        # also be considered as a query with "flip-flops" and "slides", but a query with
+        # "flip-flops" will not be considered as a query with "sandals" or "slides".
+        # Corresponds to the JSON property `onewaySynonymsAction`
+        # @return [Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1ControlOnewaySynonymsAction]
+        attr_accessor :oneway_synonyms_action
+      
         # Promote certain links based on some trigger queries. Example: Promote shoe
         # store link when searching for `shoe` keyword. The link can be outside of
         # associated data store.
@@ -1928,6 +1938,7 @@ module Google
           @display_name = args[:display_name] if args.key?(:display_name)
           @filter_action = args[:filter_action] if args.key?(:filter_action)
           @name = args[:name] if args.key?(:name)
+          @oneway_synonyms_action = args[:oneway_synonyms_action] if args.key?(:oneway_synonyms_action)
           @promote_action = args[:promote_action] if args.key?(:promote_action)
           @redirect_action = args[:redirect_action] if args.key?(:redirect_action)
           @solution_type = args[:solution_type] if args.key?(:solution_type)
@@ -2092,6 +2103,38 @@ module Google
         def update!(**args)
           @data_store = args[:data_store] if args.key?(:data_store)
           @filter = args[:filter] if args.key?(:filter)
+        end
+      end
+      
+      # Creates a one-way mapping of terms in search query to synonyms. The specified
+      # synonyms will act as synonyms for each of the specified search terms. The
+      # search terms will not act as synonyms for each other. Example: With term "
+      # sandals" and synonyms "flip-flops" and "slides", a query with "sandals" will
+      # also be considered as a query with "flip-flops" and "slides", but a query with
+      # "flip-flops" will not be considered as a query with "sandals" or "slides".
+      class GoogleCloudDiscoveryengineV1ControlOnewaySynonymsAction
+        include Google::Apis::Core::Hashable
+      
+        # Required. Defines a set of synonyms. Cannot contain duplicates. Can specify up
+        # to 100 synonyms.
+        # Corresponds to the JSON property `synonyms`
+        # @return [Array<String>]
+        attr_accessor :synonyms
+      
+        # Required. Terms from the search query. Will treat synonyms as their synonyms.
+        # Not themselves synonyms of the synonyms. Can specify up to 100 terms.
+        # Corresponds to the JSON property `terms`
+        # @return [Array<String>]
+        attr_accessor :terms
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @synonyms = args[:synonyms] if args.key?(:synonyms)
+          @terms = args[:terms] if args.key?(:terms)
         end
       end
       
@@ -2333,6 +2376,17 @@ module Google
         # Corresponds to the JSON property `alertPolicyConfigs`
         # @return [Array<Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1AlertPolicyConfig>]
         attr_accessor :alert_policy_configs
+      
+        # Optional. Existing Agent Identity `AuthProvider` resource name bound to this
+        # connector's MCP server instead of a Gemini Enterprise-managed provider.
+        # Supported only when `data_source` is `"custom_mcp"`. The `AuthProvider` must
+        # be in the same project and location as the `DataConnector` and in the `ENABLED`
+        # state. Its lifecycle is owned by the caller; Discovery Engine never mutates
+        # or deletes it. Format: `projects/`project`/locations/`location`/authProviders/`
+        # auth_provider``
+        # Corresponds to the JSON property `authProvider`
+        # @return [String]
+        attr_accessor :auth_provider
       
         # Optional. Indicates whether the connector is disabled for auto run. It can be
         # used to pause periodical and real time sync. Update: with the introduction of
@@ -2644,6 +2698,7 @@ module Google
           @action_config = args[:action_config] if args.key?(:action_config)
           @action_state = args[:action_state] if args.key?(:action_state)
           @alert_policy_configs = args[:alert_policy_configs] if args.key?(:alert_policy_configs)
+          @auth_provider = args[:auth_provider] if args.key?(:auth_provider)
           @auto_run_disabled = args[:auto_run_disabled] if args.key?(:auto_run_disabled)
           @bap_config = args[:bap_config] if args.key?(:bap_config)
           @blocking_reasons = args[:blocking_reasons] if args.key?(:blocking_reasons)
@@ -4006,7 +4061,9 @@ module Google
         # @return [String]
         attr_accessor :display_name
       
-        # Optional. Whether the tool is enabled.
+        # Optional. Whether the tool is enabled. Because this is a proto3 `bool`,
+        # omitting it defaults to `false` (disabled), so callers declaring tools must
+        # pass `enabled: true` explicitly for the tool to be active.
         # Corresponds to the JSON property `enabled`
         # @return [Boolean]
         attr_accessor :enabled
@@ -4191,18 +4248,19 @@ module Google
         # settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-
         # gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-
         # org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-
-        # sharing` * `personalization-memory` * `personalization-suggested-highlights` *
+        # sharing` * `personalization-memory` * `personalization-memory-inferred` * `
+        # personalization-memory-user-defined` * `personalization-suggested-highlights` *
         # `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `
         # disable-video-generation` * `music-generation` * `speech-generation` * `
         # disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-
         # upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `
         # canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-
-        # admin-approval` * `skill-security-scan` * `disable-projects` * `sobi` * `
-        # enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-
-        # agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-
-        # app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `
-        # canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-
-        # agents` * `plugins`
+        # admin-approval` * `skill-security-scan` * `skill-upload` * `disable-projects` *
+        # `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration`
+        # * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-
+        # agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-
+        # tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` *
+        # `preview-agents` * `plugins` * `mcp-apps`
         # Corresponds to the JSON property `features`
         # @return [Hash<String,String>]
         attr_accessor :features
@@ -4466,7 +4524,9 @@ module Google
         # @return [Array<Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1EngineFeaturePolicyMember>]
         attr_accessor :allowed_members
       
-        # Optional. Access for users who match neither list.
+        # Optional. Access for users who match neither list. If unset, a policy with `
+        # allowed_members` denies everyone else, and a policy with only `denied_members`
+        # allows everyone else.
         # Corresponds to the JSON property `defaultAccess`
         # @return [String]
         attr_accessor :default_access
@@ -8207,6 +8267,14 @@ module Google
         # @return [Array<String>]
         attr_accessor :parent_programs
       
+        # Output only. Position of the program in its experiment's creation order,
+        # starting at 1 and unique within the experiment. Zero for programs created
+        # before the service assigned sequence numbers, and unset on `AcquirePrograms`
+        # responses.
+        # Corresponds to the JSON property `sequenceNumber`
+        # @return [Fixnum]
+        attr_accessor :sequence_number
+      
         # Output only. State of the program.
         # Corresponds to the JSON property `state`
         # @return [String]
@@ -8224,6 +8292,7 @@ module Google
           @lock_token = args[:lock_token] if args.key?(:lock_token)
           @name = args[:name] if args.key?(:name)
           @parent_programs = args[:parent_programs] if args.key?(:parent_programs)
+          @sequence_number = args[:sequence_number] if args.key?(:sequence_number)
           @state = args[:state] if args.key?(:state)
         end
       end
@@ -10425,6 +10494,16 @@ module Google
         # @return [String]
         attr_accessor :name
       
+        # Creates a one-way mapping of terms in search query to synonyms. The specified
+        # synonyms will act as synonyms for each of the specified search terms. The
+        # search terms will not act as synonyms for each other. Example: With term "
+        # sandals" and synonyms "flip-flops" and "slides", a query with "sandals" will
+        # also be considered as a query with "flip-flops" and "slides", but a query with
+        # "flip-flops" will not be considered as a query with "sandals" or "slides".
+        # Corresponds to the JSON property `onewaySynonymsAction`
+        # @return [Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaControlOnewaySynonymsAction]
+        attr_accessor :oneway_synonyms_action
+      
         # Promote certain links based on some trigger queries. Example: Promote shoe
         # store link when searching for `shoe` keyword. The link can be outside of
         # associated data store.
@@ -10470,6 +10549,7 @@ module Google
           @display_name = args[:display_name] if args.key?(:display_name)
           @filter_action = args[:filter_action] if args.key?(:filter_action)
           @name = args[:name] if args.key?(:name)
+          @oneway_synonyms_action = args[:oneway_synonyms_action] if args.key?(:oneway_synonyms_action)
           @promote_action = args[:promote_action] if args.key?(:promote_action)
           @redirect_action = args[:redirect_action] if args.key?(:redirect_action)
           @solution_type = args[:solution_type] if args.key?(:solution_type)
@@ -10634,6 +10714,38 @@ module Google
         def update!(**args)
           @data_store = args[:data_store] if args.key?(:data_store)
           @filter = args[:filter] if args.key?(:filter)
+        end
+      end
+      
+      # Creates a one-way mapping of terms in search query to synonyms. The specified
+      # synonyms will act as synonyms for each of the specified search terms. The
+      # search terms will not act as synonyms for each other. Example: With term "
+      # sandals" and synonyms "flip-flops" and "slides", a query with "sandals" will
+      # also be considered as a query with "flip-flops" and "slides", but a query with
+      # "flip-flops" will not be considered as a query with "sandals" or "slides".
+      class GoogleCloudDiscoveryengineV1alphaControlOnewaySynonymsAction
+        include Google::Apis::Core::Hashable
+      
+        # Required. Defines a set of synonyms. Cannot contain duplicates. Can specify up
+        # to 100 synonyms.
+        # Corresponds to the JSON property `synonyms`
+        # @return [Array<String>]
+        attr_accessor :synonyms
+      
+        # Required. Terms from the search query. Will treat synonyms as their synonyms.
+        # Not themselves synonyms of the synonyms. Can specify up to 100 terms.
+        # Corresponds to the JSON property `terms`
+        # @return [Array<String>]
+        attr_accessor :terms
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @synonyms = args[:synonyms] if args.key?(:synonyms)
+          @terms = args[:terms] if args.key?(:terms)
         end
       end
       
@@ -10930,6 +11042,17 @@ module Google
         # Corresponds to the JSON property `alertPolicyConfigs`
         # @return [Array<Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaAlertPolicyConfig>]
         attr_accessor :alert_policy_configs
+      
+        # Optional. Existing Agent Identity `AuthProvider` resource name bound to this
+        # connector's MCP server instead of a Gemini Enterprise-managed provider.
+        # Supported only when `data_source` is `"custom_mcp"`. The `AuthProvider` must
+        # be in the same project and location as the `DataConnector` and in the `ENABLED`
+        # state. Its lifecycle is owned by the caller; Discovery Engine never mutates
+        # or deletes it. Format: `projects/`project`/locations/`location`/authProviders/`
+        # auth_provider``
+        # Corresponds to the JSON property `authProvider`
+        # @return [String]
+        attr_accessor :auth_provider
       
         # Optional. Indicates whether the connector is disabled for auto run. It can be
         # used to pause periodical and real time sync. Update: with the introduction of
@@ -11241,6 +11364,7 @@ module Google
           @action_config = args[:action_config] if args.key?(:action_config)
           @action_state = args[:action_state] if args.key?(:action_state)
           @alert_policy_configs = args[:alert_policy_configs] if args.key?(:alert_policy_configs)
+          @auth_provider = args[:auth_provider] if args.key?(:auth_provider)
           @auto_run_disabled = args[:auto_run_disabled] if args.key?(:auto_run_disabled)
           @bap_config = args[:bap_config] if args.key?(:bap_config)
           @blocking_reasons = args[:blocking_reasons] if args.key?(:blocking_reasons)
@@ -12774,7 +12898,9 @@ module Google
         # @return [String]
         attr_accessor :display_name
       
-        # Optional. Whether the tool is enabled.
+        # Optional. Whether the tool is enabled. Because this is a proto3 `bool`,
+        # omitting it defaults to `false` (disabled), so callers declaring tools must
+        # pass `enabled: true` explicitly for the tool to be active.
         # Corresponds to the JSON property `enabled`
         # @return [Boolean]
         attr_accessor :enabled
@@ -12920,6 +13046,22 @@ module Google
         # @return [Array<String>]
         attr_accessor :data_store_ids
       
+        # Optional. Fully qualified resource names of associated data stores. Data
+        # stores may be in different collections, but must be in the same project and
+        # location as the engine. Supported for SOLUTION_TYPE_SEARCH,
+        # SOLUTION_TYPE_AI_MODE, and SOLUTION_TYPE_GENERATIVE_CHAT engines.
+        # SOLUTION_TYPE_CHAT and SOLUTION_TYPE_RECOMMENDATION do not support `
+        # data_stores`; use data_store_ids instead. Format: `projects/`project_number`/
+        # locations/`location`/collections/`collection`/dataStores/`data_store`` A
+        # numeric ``project_number`` and the full collection-qualified resource name are
+        # required; project IDs and collection-less `DataStore` names are rejected. Note
+        # this field is a superset of data_store_ids. If both `data_stores` and `
+        # data_store_ids` are set, they are merged and deduplicated, and data stores in `
+        # default_collection` are also returned in `data_store_ids`.
+        # Corresponds to the JSON property `dataStores`
+        # @return [Array<String>]
+        attr_accessor :data_stores
+      
         # Output only. Whether the project is allowed to set `
         # global_feature_toggle_state` to `DELAYED`.
         # Corresponds to the JSON property `delayedGlobalFeatureToggleStateAllowed`
@@ -12959,18 +13101,19 @@ module Google
         # settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-
         # gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-
         # org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-
-        # sharing` * `personalization-memory` * `personalization-suggested-highlights` *
+        # sharing` * `personalization-memory` * `personalization-memory-inferred` * `
+        # personalization-memory-user-defined` * `personalization-suggested-highlights` *
         # `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `
         # disable-video-generation` * `music-generation` * `speech-generation` * `
         # disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-
         # upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `
         # canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-
-        # admin-approval` * `skill-security-scan` * `disable-projects` * `sobi` * `
-        # enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-
-        # agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-
-        # app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `
-        # canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-
-        # agents` * `plugins`
+        # admin-approval` * `skill-security-scan` * `skill-upload` * `disable-projects` *
+        # `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration`
+        # * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-
+        # agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-
+        # tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` *
+        # `preview-agents` * `plugins` * `mcp-apps`
         # Corresponds to the JSON property `features`
         # @return [Hash<String,String>]
         attr_accessor :features
@@ -13079,6 +13222,7 @@ module Google
           @connector_tenant_info = args[:connector_tenant_info] if args.key?(:connector_tenant_info)
           @create_time = args[:create_time] if args.key?(:create_time)
           @data_store_ids = args[:data_store_ids] if args.key?(:data_store_ids)
+          @data_stores = args[:data_stores] if args.key?(:data_stores)
           @delayed_global_feature_toggle_state_allowed = args[:delayed_global_feature_toggle_state_allowed] if args.key?(:delayed_global_feature_toggle_state_allowed)
           @disable_analytics = args[:disable_analytics] if args.key?(:disable_analytics)
           @display_name = args[:display_name] if args.key?(:display_name)
@@ -13246,7 +13390,9 @@ module Google
         # @return [Array<Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicyMember>]
         attr_accessor :allowed_members
       
-        # Optional. Access for users who match neither list.
+        # Optional. Access for users who match neither list. If unset, a policy with `
+        # allowed_members` denies everyone else, and a policy with only `denied_members`
+        # allows everyone else.
         # Corresponds to the JSON property `defaultAccess`
         # @return [String]
         attr_accessor :default_access
@@ -15174,6 +15320,25 @@ module Google
         # @return [String]
         attr_accessor :name
       
+        # Output only. Obfuscated Cloud Identity customer ID of the organization that
+        # owns this project, for example `C01abc23d`. This is the `directoryCustomerId`
+        # form used by organization policies (distinct from a decimal Google Workspace
+        # customer ID). Populated on `GetProject` responses; empty if not populated, if
+        # the organization has none, or if it cannot be resolved.
+        # Corresponds to the JSON property `ownerDirectoryCustomerId`
+        # @return [String]
+        attr_accessor :owner_directory_customer_id
+      
+        # Output only. Numeric ID of the Google Cloud organization that owns this
+        # project, for example `123456789012`. Administrators of another organization
+        # need it to permit this project's principals under the Domain Restricted
+        # Sharing constraint, as `is:principalSet://iam.googleapis.com/organizations/`id`
+        # `. Populated on `GetProject` responses; empty if not populated or if the
+        # organization cannot be resolved.
+        # Corresponds to the JSON property `ownerOrganizationId`
+        # @return [String]
+        attr_accessor :owner_organization_id
+      
         # Output only. The timestamp when this project is successfully provisioned.
         # Empty value means this project is still provisioning and is not ready for use.
         # Corresponds to the JSON property `provisionCompletionTime`
@@ -15196,6 +15361,8 @@ module Google
           @customer_provided_config = args[:customer_provided_config] if args.key?(:customer_provided_config)
           @experience_state = args[:experience_state] if args.key?(:experience_state)
           @name = args[:name] if args.key?(:name)
+          @owner_directory_customer_id = args[:owner_directory_customer_id] if args.key?(:owner_directory_customer_id)
+          @owner_organization_id = args[:owner_organization_id] if args.key?(:owner_organization_id)
           @provision_completion_time = args[:provision_completion_time] if args.key?(:provision_completion_time)
           @service_terms_map = args[:service_terms_map] if args.key?(:service_terms_map)
         end
@@ -16918,6 +17085,12 @@ module Google
         # @return [Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaSearchRequestQueryExpansionSpec]
         attr_accessor :query_expansion_spec
       
+        # Optional. Selects the category of KG knowledge used to enhance the query
+        # before retrieval. Defaults to UNSPECIFIED, which disables enhancement.
+        # Corresponds to the JSON property `queryKnowledgeEnhancement`
+        # @return [String]
+        attr_accessor :query_knowledge_enhancement
+      
         # Optional. The ranking expression controls the customized ranking on retrieval
         # documents. This overrides ServingConfig.ranking_expression. The syntax and
         # supported features depend on the `ranking_expression_backend` value. If `
@@ -17138,6 +17311,7 @@ module Google
           @personalization_spec = args[:personalization_spec] if args.key?(:personalization_spec)
           @query = args[:query] if args.key?(:query)
           @query_expansion_spec = args[:query_expansion_spec] if args.key?(:query_expansion_spec)
+          @query_knowledge_enhancement = args[:query_knowledge_enhancement] if args.key?(:query_knowledge_enhancement)
           @ranking_expression = args[:ranking_expression] if args.key?(:ranking_expression)
           @ranking_expression_backend = args[:ranking_expression_backend] if args.key?(:ranking_expression_backend)
           @region_code = args[:region_code] if args.key?(:region_code)
@@ -20324,6 +20498,11 @@ module Google
         # @return [String]
         attr_accessor :session
       
+        # Information of an end user.
+        # Corresponds to the JSON property `userInfo`
+        # @return [Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaUserInfo]
+        attr_accessor :user_info
+      
         # The user labels applied to a resource must meet the following requirements: *
         # Each resource can have multiple labels, up to a maximum of 64. * Each label
         # must be a key-value pair. * Keys have a minimum length of 1 character and a
@@ -20339,9 +20518,9 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :user_labels
       
-        # A unique identifier for tracking visitors. For example, this could be
-        # implemented with an HTTP cookie, which should be able to uniquely identify a
-        # visitor on a single device. This unique identifier should not change if the
+        # Optional. A unique identifier for tracking visitors. For example, this could
+        # be implemented with an HTTP cookie, which should be able to uniquely identify
+        # a visitor on a single device. This unique identifier should not change if the
         # visitor logs in or out of the website. This field should NOT have a fixed
         # value such as `unknown_visitor`. The field must be a UTF-8 encoded string with
         # a length limit of 128 characters. Otherwise, an `INVALID_ARGUMENT` error is
@@ -20366,6 +20545,7 @@ module Google
           @safety_spec = args[:safety_spec] if args.key?(:safety_spec)
           @search_spec = args[:search_spec] if args.key?(:search_spec)
           @session = args[:session] if args.key?(:session)
+          @user_info = args[:user_info] if args.key?(:user_info)
           @user_labels = args[:user_labels] if args.key?(:user_labels)
           @user_pseudo_id = args[:user_pseudo_id] if args.key?(:user_pseudo_id)
         end
@@ -24031,6 +24211,16 @@ module Google
         # @return [String]
         attr_accessor :name
       
+        # Creates a one-way mapping of terms in search query to synonyms. The specified
+        # synonyms will act as synonyms for each of the specified search terms. The
+        # search terms will not act as synonyms for each other. Example: With term "
+        # sandals" and synonyms "flip-flops" and "slides", a query with "sandals" will
+        # also be considered as a query with "flip-flops" and "slides", but a query with
+        # "flip-flops" will not be considered as a query with "sandals" or "slides".
+        # Corresponds to the JSON property `onewaySynonymsAction`
+        # @return [Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaControlOnewaySynonymsAction]
+        attr_accessor :oneway_synonyms_action
+      
         # Promote certain links based on some trigger queries. Example: Promote shoe
         # store link when searching for `shoe` keyword. The link can be outside of
         # associated data store.
@@ -24076,6 +24266,7 @@ module Google
           @display_name = args[:display_name] if args.key?(:display_name)
           @filter_action = args[:filter_action] if args.key?(:filter_action)
           @name = args[:name] if args.key?(:name)
+          @oneway_synonyms_action = args[:oneway_synonyms_action] if args.key?(:oneway_synonyms_action)
           @promote_action = args[:promote_action] if args.key?(:promote_action)
           @redirect_action = args[:redirect_action] if args.key?(:redirect_action)
           @solution_type = args[:solution_type] if args.key?(:solution_type)
@@ -24240,6 +24431,38 @@ module Google
         def update!(**args)
           @data_store = args[:data_store] if args.key?(:data_store)
           @filter = args[:filter] if args.key?(:filter)
+        end
+      end
+      
+      # Creates a one-way mapping of terms in search query to synonyms. The specified
+      # synonyms will act as synonyms for each of the specified search terms. The
+      # search terms will not act as synonyms for each other. Example: With term "
+      # sandals" and synonyms "flip-flops" and "slides", a query with "sandals" will
+      # also be considered as a query with "flip-flops" and "slides", but a query with
+      # "flip-flops" will not be considered as a query with "sandals" or "slides".
+      class GoogleCloudDiscoveryengineV1betaControlOnewaySynonymsAction
+        include Google::Apis::Core::Hashable
+      
+        # Required. Defines a set of synonyms. Cannot contain duplicates. Can specify up
+        # to 100 synonyms.
+        # Corresponds to the JSON property `synonyms`
+        # @return [Array<String>]
+        attr_accessor :synonyms
+      
+        # Required. Terms from the search query. Will treat synonyms as their synonyms.
+        # Not themselves synonyms of the synonyms. Can specify up to 100 terms.
+        # Corresponds to the JSON property `terms`
+        # @return [Array<String>]
+        attr_accessor :terms
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @synonyms = args[:synonyms] if args.key?(:synonyms)
+          @terms = args[:terms] if args.key?(:terms)
         end
       end
       
@@ -26389,18 +26612,19 @@ module Google
         # settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-
         # gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-
         # org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-
-        # sharing` * `personalization-memory` * `personalization-suggested-highlights` *
+        # sharing` * `personalization-memory` * `personalization-memory-inferred` * `
+        # personalization-memory-user-defined` * `personalization-suggested-highlights` *
         # `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `
         # disable-video-generation` * `music-generation` * `speech-generation` * `
         # disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-
         # upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `
         # canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-
-        # admin-approval` * `skill-security-scan` * `disable-projects` * `sobi` * `
-        # enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-
-        # agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-
-        # app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `
-        # canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-
-        # agents` * `plugins`
+        # admin-approval` * `skill-security-scan` * `skill-upload` * `disable-projects` *
+        # `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration`
+        # * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-
+        # agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-
+        # tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` *
+        # `preview-agents` * `plugins` * `mcp-apps`
         # Corresponds to the JSON property `features`
         # @return [Hash<String,String>]
         attr_accessor :features
@@ -26664,7 +26888,9 @@ module Google
         # @return [Array<Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaEngineFeaturePolicyMember>]
         attr_accessor :allowed_members
       
-        # Optional. Access for users who match neither list.
+        # Optional. Access for users who match neither list. If unset, a policy with `
+        # allowed_members` denies everyone else, and a policy with only `denied_members`
+        # allows everyone else.
         # Corresponds to the JSON property `defaultAccess`
         # @return [String]
         attr_accessor :default_access
@@ -30162,14 +30388,17 @@ module Google
         # @return [Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaIdpConfig]
         attr_accessor :idp_config
       
-        # Optional. Runs only the common project-level pre-provisioning steps (service
-        # agents, agent identity pools, project-scoped extension bindings, App Hub
-        # registry, Sobi agent default identity, and Sobi default Model Armor template)
-        # without reading or writing the Customer, Collection, or UserStore tables,
-        # CapabilityConfig, tenant project, default engine, or trial licenses when `true`
-        # . Assumes no customer exists yet. Customer-level or non-SOBI fields (`
-        # accept_data_use_terms`, `data_use_terms_version`, `saas_params`, `idp_config`,
-        # and `PROVISION_INTENT_LEGACY`) are rejected with `INVALID_ARGUMENT`, and the
+        # Optional. Runs only the common project-level pre-provisioning steps (agent
+        # identity pools, project-scoped extension bindings, App Hub registry, and Sobi
+        # agent default identity) without reading or writing the Customer, Collection,
+        # or UserStore tables, CapabilityConfig, tenant project, default engine, or
+        # trial licenses when `true`. Assumes no customer exists yet unless `
+        # provision_intent` is `PROVISION_INTENT_AGENT_INFRA`, which also runs when a
+        # Customer row already exists and ensures the project's `AGENT_MANAGEMENT` `
+        # CapabilityConfig`, service agents, and Sobi default Model Armor template.
+        # Customer-level or non-SOBI fields (`accept_data_use_terms`, `
+        # data_use_terms_version`, `saas_params`, `idp_config`, and `
+        # PROVISION_INTENT_LEGACY`) are rejected with `INVALID_ARGUMENT`, and the
         # returned completed `Operation` has an empty response.
         # Corresponds to the JSON property `preProvisionMode`
         # @return [Boolean]
@@ -31820,6 +32049,12 @@ module Google
         # @return [Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaSearchRequestQueryExpansionSpec]
         attr_accessor :query_expansion_spec
       
+        # Optional. Selects the category of KG knowledge used to enhance the query
+        # before retrieval. Defaults to UNSPECIFIED, which disables enhancement.
+        # Corresponds to the JSON property `queryKnowledgeEnhancement`
+        # @return [String]
+        attr_accessor :query_knowledge_enhancement
+      
         # Optional. The ranking expression controls the customized ranking on retrieval
         # documents. This overrides ServingConfig.ranking_expression. The syntax and
         # supported features depend on the `ranking_expression_backend` value. If `
@@ -32030,6 +32265,7 @@ module Google
           @personalization_spec = args[:personalization_spec] if args.key?(:personalization_spec)
           @query = args[:query] if args.key?(:query)
           @query_expansion_spec = args[:query_expansion_spec] if args.key?(:query_expansion_spec)
+          @query_knowledge_enhancement = args[:query_knowledge_enhancement] if args.key?(:query_knowledge_enhancement)
           @ranking_expression = args[:ranking_expression] if args.key?(:ranking_expression)
           @ranking_expression_backend = args[:ranking_expression_backend] if args.key?(:ranking_expression_backend)
           @region_code = args[:region_code] if args.key?(:region_code)
@@ -33306,6 +33542,14 @@ module Google
         # @return [Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1betaSearchResponseQueryExpansionInfo]
         attr_accessor :query_expansion_info
       
+        # Output only. Whether the query was enhanced with Google's knowledge graph
+        # before retrieval (see SearchRequest.query_knowledge_enhancement). True only if
+        # enhancement was actually applied to this request.
+        # Corresponds to the JSON property `queryKnowledgeEnhanced`
+        # @return [Boolean]
+        attr_accessor :query_knowledge_enhanced
+        alias_method :query_knowledge_enhanced?, :query_knowledge_enhanced
+      
         # The URI of a customer-defined redirect page. If redirect action is triggered,
         # no search is performed, and only redirect_uri and attribution_token are set in
         # the response.
@@ -33370,6 +33614,7 @@ module Google
           @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
           @one_box_results = args[:one_box_results] if args.key?(:one_box_results)
           @query_expansion_info = args[:query_expansion_info] if args.key?(:query_expansion_info)
+          @query_knowledge_enhanced = args[:query_knowledge_enhanced] if args.key?(:query_knowledge_enhanced)
           @redirect_uri = args[:redirect_uri] if args.key?(:redirect_uri)
           @results = args[:results] if args.key?(:results)
           @search_link_promotions = args[:search_link_promotions] if args.key?(:search_link_promotions)
