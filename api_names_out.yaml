@@ -400618,6 +400618,7 @@
 "/run:v1/GoogleDevtoolsCloudbuildV1BuildOptions/logStreamingOption": log_streaming_option
 "/run:v1/GoogleDevtoolsCloudbuildV1BuildOptions/logging": logging
 "/run:v1/GoogleDevtoolsCloudbuildV1BuildOptions/machineType": machine_type
+"/run:v1/GoogleDevtoolsCloudbuildV1BuildOptions/metrics": metrics
 "/run:v1/GoogleDevtoolsCloudbuildV1BuildOptions/pool": pool
 "/run:v1/GoogleDevtoolsCloudbuildV1BuildOptions/pubsubTopic": pubsub_topic
 "/run:v1/GoogleDevtoolsCloudbuildV1BuildOptions/rankedMachineSeries": ranked_machine_series
@@ -400743,6 +400744,8 @@
 "/run:v1/GoogleDevtoolsCloudbuildV1MavenArtifact/path": path
 "/run:v1/GoogleDevtoolsCloudbuildV1MavenArtifact/repository": repository
 "/run:v1/GoogleDevtoolsCloudbuildV1MavenArtifact/version": version
+"/run:v1/GoogleDevtoolsCloudbuildV1Metrics": google_devtools_cloudbuild_v1_metrics
+"/run:v1/GoogleDevtoolsCloudbuildV1Metrics/samplingInterval": sampling_interval
 "/run:v1/GoogleDevtoolsCloudbuildV1NpmPackage": google_devtools_cloudbuild_v1_npm_package
 "/run:v1/GoogleDevtoolsCloudbuildV1NpmPackage/packagePath": package_path
 "/run:v1/GoogleDevtoolsCloudbuildV1NpmPackage/repository": repository

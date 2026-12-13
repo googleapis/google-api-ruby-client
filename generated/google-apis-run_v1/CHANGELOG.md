@@ -1,5 +1,9 @@
 # Release history for google-apis-run_v1
 
+### v0.119.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261204
+
 ### v0.118.0 (2026-12-06)
 
 * Unspecified changes
