@@ -16,7 +16,7 @@ module Google
   module Apis
     module MetastoreV1
       # Version of the google-apis-metastore_v1 gem
-      GEM_VERSION = "0.50.0"
+      GEM_VERSION = "0.51.0"
 
       # Version of the code generator used to generate this client
       GENERATOR_VERSION = "0.19.3"
