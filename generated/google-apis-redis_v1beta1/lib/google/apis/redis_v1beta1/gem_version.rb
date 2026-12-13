@@ -16,13 +16,13 @@ module Google
   module Apis
     module RedisV1beta1
       # Version of the google-apis-redis_v1beta1 gem
-      GEM_VERSION = "0.89.0"
+      GEM_VERSION = "0.90.0"
 
       # Version of the code generator used to generate this client
       GENERATOR_VERSION = "0.19.3"
 
       # Revision of the discovery document this client was generated from
-      REVISION = "20261123"
+      REVISION = "20261203"
     end
   end
 end
