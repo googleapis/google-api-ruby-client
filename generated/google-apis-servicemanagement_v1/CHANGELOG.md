@@ -1,5 +1,9 @@
 # Release history for google-apis-servicemanagement_v1
 
+### v0.81.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261202
+
 ### v0.80.0 (2026-12-06)
 
 * Unspecified changes
