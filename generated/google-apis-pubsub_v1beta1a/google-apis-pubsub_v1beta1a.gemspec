@@ -1,9 +1,8 @@
-require File.expand_path("lib/google/apis/pubsub_v1beta1a/gem_version", __dir__)
-gem_version = Google::Apis::PubsubV1beta1a::GEM_VERSION
+require_relative "lib/google/apis/pubsub_v1beta1a/gem_version"
 
 Gem::Specification.new do |gem|
   gem.name = "google-apis-pubsub_v1beta1a"
-  gem.version = gem_version
+  gem.version = Google::Apis::PubsubV1beta1a::GEM_VERSION
   gem.authors = ["Google LLC"]
   gem.email = "googleapis-packages@google.com"
   gem.summary = "Simple REST client for Cloud Pub/Sub API V1beta1a"
@@ -21,7 +20,7 @@ Gem::Specification.new do |gem|
   gem.metadata = {
     "bug_tracker_uri" => "https://github.com/googleapis/google-api-ruby-client/issues",
     "changelog_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/main/generated/google-apis-pubsub_v1beta1a/CHANGELOG.md",
-    "documentation_uri" => "https://googleapis.dev/ruby/google-apis-pubsub_v1beta1a/v#{gem_version}",
+    "documentation_uri" => "https://googleapis.dev/ruby/google-apis-pubsub_v1beta1a/v#{gem.version}",
     "source_code_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/main/generated/google-apis-pubsub_v1beta1a"
   }
 
