@@ -1,5 +1,9 @@
 # Release history for google-apis-drivelabels_v2beta
 
+### v0.21.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261206
+
 ### v0.20.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20260628
