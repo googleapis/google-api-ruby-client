@@ -1,5 +1,9 @@
 # Release history for google-apis-artifactregistry_v1beta1
 
+### v0.60.0 (2026-12-13)
+
+* Unspecified changes
+
 ### v0.59.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3
