@@ -81,7 +81,9 @@ module Google
         # @return [String]
         attr_accessor :backup_window
       
-        # Whether automated automated backups are enabled. If not set, defaults to true.
+        # Whether automated backups are enabled. Automated backups are disabled by
+        # default; if not set, defaults to false. Must be explicitly set to true to
+        # enable automated backups.
         # Corresponds to the JSON property `enabled`
         # @return [Boolean]
         attr_accessor :enabled
@@ -1390,13 +1392,13 @@ module Google
       class DnsConfig
         include Google::Apis::Core::Hashable
       
-        # The fully qualified domain name (FQDN) of the DNS record, e.g., ".location.
-        # alloydb-psa.goog".
+        # Output only. The fully qualified domain name (FQDN) of the DNS record, e.g., ".
+        # location.alloydb-psa.goog".
         # Corresponds to the JSON property `dnsName`
         # @return [String]
         attr_accessor :dns_name
       
-        # The type of the DNS record, e.g., "A", "AAAA", "CNAME".
+        # Output only. The type of the DNS record, e.g., "A", "AAAA", "CNAME".
         # Corresponds to the JSON property `dnsRecordType`
         # @return [String]
         attr_accessor :dns_record_type
@@ -1580,8 +1582,8 @@ module Google
       class Endpoint
         include Google::Apis::Core::Hashable
       
-        # Annotations to allow client tools to store small amount of arbitrary data.
-        # This is distinct from labels. https://google.aip.dev/128
+        # Optional. Annotations to allow client tools to store small amount of arbitrary
+        # data. This is distinct from labels. https://google.aip.dev/128
         # Corresponds to the JSON property `annotations`
         # @return [Hash<String,String>]
         attr_accessor :annotations
@@ -1596,7 +1598,7 @@ module Google
         # @return [String]
         attr_accessor :delete_time
       
-        # User-settable and human-readable display name for the Endpoint.
+        # Optional. User-settable and human-readable display name for the Endpoint.
         # Corresponds to the JSON property `displayName`
         # @return [String]
         attr_accessor :display_name
@@ -1620,7 +1622,7 @@ module Google
         # @return [Array<String>]
         attr_accessor :effective_target_instances
       
-        # The type of the endpoint, either write or read.
+        # Required. Immutable. The type of the endpoint, either write or read.
         # Corresponds to the JSON property `endpointType`
         # @return [String]
         attr_accessor :endpoint_type
@@ -1655,14 +1657,14 @@ module Google
         # @return [String]
         attr_accessor :state
       
-        # The names of the target instances for the endpoint, should be of format
-        # projects/`project`/locations/`region`/clusters/`cluster`/instances/`instance`.
-        # For write endpoint, there is only one target instance which has to be a
-        # primary instance. For read endpoint, there can be multiple target instances
-        # which can be read or secondary instances. After a cross-region failover or
-        # switchover operation, the endpoint will be associated with a different target
-        # instance. This change will be reflected in the effective_target_instances
-        # field.
+        # Required. The names of the target instances for the endpoint, should be of
+        # format projects/`project`/locations/`region`/clusters/`cluster`/instances/`
+        # instance`. For write endpoint, there is only one target instance which has to
+        # be a primary instance. For read endpoint, there can be multiple target
+        # instances which can be read or secondary instances. After a cross-region
+        # failover or switchover operation, the endpoint will be associated with a
+        # different target instance. This change will be reflected in the
+        # effective_target_instances field.
         # Corresponds to the JSON property `targetInstances`
         # @return [Array<String>]
         attr_accessor :target_instances
@@ -3038,7 +3040,7 @@ module Google
         alias_method :preserve_comments?, :preserve_comments
       
         # Number of query execution plans captured by Insights per minute for all
-        # queries combined. The default value is 200. Any integer between 0 to 200 is
+        # queries combined. The default value is 20. Any integer between 0 to 200 is
         # considered valid.
         # Corresponds to the JSON property `queryPlansPerMinute`
         # @return [Fixnum]
@@ -6229,15 +6231,18 @@ module Google
       class WeeklySchedule
         include Google::Apis::Core::Hashable
       
-        # The days of the week to perform a backup. If this field is left empty, the
-        # default of every day of the week is used.
+        # The days of the week to perform a backup. At least one day of the week is
+        # required when automated backups are enabled and `weekly_schedule` is set.
+        # Every day of the week is used by default only when `weekly_schedule` is
+        # omitted.
         # Corresponds to the JSON property `daysOfWeek`
         # @return [Array<String>]
         attr_accessor :days_of_week
       
         # The times during the day to start a backup. The start times are assumed to be
-        # in UTC and to be an exact hour (e.g., 04:00:00). If no start times are
-        # provided, a single fixed start time is chosen arbitrarily.
+        # in UTC and to be an exact hour (e.g., 04:00:00). At least one start time is
+        # required when automated backups are enabled and `weekly_schedule` is set. An
+        # arbitrary start time is chosen only when `weekly_schedule` is omitted.
         # Corresponds to the JSON property `startTimes`
         # @return [Array<Google::Apis::AlloydbV1alpha::GoogleTypeTimeOfDay>]
         attr_accessor :start_times
