@@ -1347,7 +1347,10 @@ module Google
         #   TERRAFORM`, `BICEP`, and `CLOUD_FORMATION`, respectively. Leave it unspecified
         #   for other types.
         # @param [String] hostname
-        #   Required. The hostname of the MonitoringPoint, e.g. "test-vm"
+        #   Required. The hostname of the MonitoringPoint, for example `test-vm`. Must
+        #   contain only ASCII letters, digits, and hyphens. When `monitoring_point_type`
+        #   is `GCE_VM`, it must also be 1-40 characters long, start with a lowercase
+        #   letter, end with a lowercase letter or digit, and contain no uppercase letters.
         # @param [String] monitoring_point_type
         #   Required. The type of the monitoring point.
         # @param [String] ntp_server_address
@@ -1424,7 +1427,9 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Downloads an install script for a specific Container MonitoringPoint.
+        # Downloads an install script for a specific Container MonitoringPoint. Only
+        # MonitoringPoints whose `connection_status` isn't `ONLINE` can be recreated;
+        # otherwise, the request fails with `FAILED_PRECONDITION`.
         # @param [String] name
         #   Required. Resource name of the MonitoringPoint. Format: projects/`project`/
         #   locations/`location`/networkMonitoringProviders/`network_monitoring_provider`/

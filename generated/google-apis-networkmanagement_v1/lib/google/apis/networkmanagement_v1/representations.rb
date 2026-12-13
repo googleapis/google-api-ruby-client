@@ -118,6 +118,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class DirectVpcIngressConnectionInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class DropInfo
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -215,6 +221,12 @@ module Google
       end
       
       class GkePodInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleManagedServiceInfo
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -466,6 +478,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ServerlessEndpointInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ServerlessExternalConnectionInfo
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -659,6 +677,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :service_uri, as: 'serviceUri'
           property :uri, as: 'uri'
+          property :worker_pool_uri, as: 'workerPoolUri'
         end
       end
       
@@ -727,6 +746,18 @@ module Google
       class DirectVpcEgressConnectionInfo
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :network_uri, as: 'networkUri'
+          property :region, as: 'region'
+          property :selected_ip_address, as: 'selectedIpAddress'
+          property :selected_ip_range, as: 'selectedIpRange'
+          property :subnetwork_uri, as: 'subnetworkUri'
+        end
+      end
+      
+      class DirectVpcIngressConnectionInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :endpoint_uri, as: 'endpointUri'
           property :network_uri, as: 'networkUri'
           property :region, as: 'region'
           property :selected_ip_address, as: 'selectedIpAddress'
@@ -938,6 +969,16 @@ module Google
           property :ip_address, as: 'ipAddress'
           property :network_uri, as: 'networkUri'
           property :pod_uri, as: 'podUri'
+        end
+      end
+      
+      class GoogleManagedServiceInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :ip_address, as: 'ipAddress'
+          property :network_uri, as: 'networkUri'
+          property :service_type, as: 'serviceType'
+          property :service_uri, as: 'serviceUri'
         end
       end
       
@@ -1451,6 +1492,17 @@ module Google
         end
       end
       
+      class ServerlessEndpointInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :endpoint_type, as: 'endpointType'
+          property :ip_address, as: 'ipAddress'
+          property :network_uri, as: 'networkUri'
+          property :uri, as: 'uri'
+          property :worker_pool_uri, as: 'workerPoolUri'
+        end
+      end
+      
       class ServerlessExternalConnectionInfo
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1530,6 +1582,8 @@ module Google
           property :description, as: 'description'
           property :direct_vpc_egress_connection, as: 'directVpcEgressConnection', class: Google::Apis::NetworkmanagementV1::DirectVpcEgressConnectionInfo, decorator: Google::Apis::NetworkmanagementV1::DirectVpcEgressConnectionInfo::Representation
       
+          property :direct_vpc_ingress_connection, as: 'directVpcIngressConnection', class: Google::Apis::NetworkmanagementV1::DirectVpcIngressConnectionInfo, decorator: Google::Apis::NetworkmanagementV1::DirectVpcIngressConnectionInfo::Representation
+      
           property :dms_private_connection, as: 'dmsPrivateConnection', class: Google::Apis::NetworkmanagementV1::PrivateConnectionInfo, decorator: Google::Apis::NetworkmanagementV1::PrivateConnectionInfo::Representation
       
           property :drop, as: 'drop', class: Google::Apis::NetworkmanagementV1::DropInfo, decorator: Google::Apis::NetworkmanagementV1::DropInfo::Representation
@@ -1549,6 +1603,8 @@ module Google
           property :gke_network_policy_skipped, as: 'gkeNetworkPolicySkipped', class: Google::Apis::NetworkmanagementV1::GkeNetworkPolicySkippedInfo, decorator: Google::Apis::NetworkmanagementV1::GkeNetworkPolicySkippedInfo::Representation
       
           property :gke_pod, as: 'gkePod', class: Google::Apis::NetworkmanagementV1::GkePodInfo, decorator: Google::Apis::NetworkmanagementV1::GkePodInfo::Representation
+      
+          property :google_managed_service, as: 'googleManagedService', class: Google::Apis::NetworkmanagementV1::GoogleManagedServiceInfo, decorator: Google::Apis::NetworkmanagementV1::GoogleManagedServiceInfo::Representation
       
           property :google_service, as: 'googleService', class: Google::Apis::NetworkmanagementV1::GoogleServiceInfo, decorator: Google::Apis::NetworkmanagementV1::GoogleServiceInfo::Representation
       
@@ -1578,6 +1634,8 @@ module Google
           property :redis_instance, as: 'redisInstance', class: Google::Apis::NetworkmanagementV1::RedisInstanceInfo, decorator: Google::Apis::NetworkmanagementV1::RedisInstanceInfo::Representation
       
           property :route, as: 'route', class: Google::Apis::NetworkmanagementV1::RouteInfo, decorator: Google::Apis::NetworkmanagementV1::RouteInfo::Representation
+      
+          property :serverless_endpoint, as: 'serverlessEndpoint', class: Google::Apis::NetworkmanagementV1::ServerlessEndpointInfo, decorator: Google::Apis::NetworkmanagementV1::ServerlessEndpointInfo::Representation
       
           property :serverless_external_connection, as: 'serverlessExternalConnection', class: Google::Apis::NetworkmanagementV1::ServerlessExternalConnectionInfo, decorator: Google::Apis::NetworkmanagementV1::ServerlessExternalConnectionInfo::Representation
       
