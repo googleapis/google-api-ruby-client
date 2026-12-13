@@ -42840,6 +42840,7 @@
 "/analyticshub:v1/DataProvider/name": name
 "/analyticshub:v1/DataProvider/primaryContact": primary_contact
 "/analyticshub:v1/DcrExchangeConfig": dcr_exchange_config
+"/analyticshub:v1/DcrExchangeConfig/secureDcrEnabled": secure_dcr_enabled
 "/analyticshub:v1/DcrExchangeConfig/singleLinkedDatasetPerCleanroom": single_linked_dataset_per_cleanroom
 "/analyticshub:v1/DcrExchangeConfig/singleSelectedResourceSharingRestriction": single_selected_resource_sharing_restriction
 "/analyticshub:v1/DeadLetterPolicy": dead_letter_policy
