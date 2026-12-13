@@ -67568,6 +67568,7 @@
 "/bigquery:v2/BigLakeConfiguration/metadataExportMode": metadata_export_mode
 "/bigquery:v2/BigLakeConfiguration/storageUri": storage_uri
 "/bigquery:v2/BigLakeConfiguration/tableFormat": table_format
+"/bigquery:v2/BigLakeConfiguration/tableFormatVersion": table_format_version
 "/bigquery:v2/BigQueryModelTraining": big_query_model_training
 "/bigquery:v2/BigQueryModelTraining/currentIteration": current_iteration
 "/bigquery:v2/BigQueryModelTraining/expectedTotalIterations": expected_total_iterations
@@ -67814,6 +67815,16 @@
 "/bigquery:v2/DoubleRange/min": min
 "/bigquery:v2/EncryptionConfiguration": encryption_configuration
 "/bigquery:v2/EncryptionConfiguration/kmsKeyName": kms_key_name
+"/bigquery:v2/EndpointGenAiStats": endpoint_gen_ai_stats
+"/bigquery:v2/EndpointGenAiStats/cacheTokensDetails": cache_tokens_details
+"/bigquery:v2/EndpointGenAiStats/cacheTokensDetails/cache_tokens_detail": cache_tokens_detail
+"/bigquery:v2/EndpointGenAiStats/candidatesTokensDetails": candidates_tokens_details
+"/bigquery:v2/EndpointGenAiStats/candidatesTokensDetails/candidates_tokens_detail": candidates_tokens_detail
+"/bigquery:v2/EndpointGenAiStats/endpoint": endpoint
+"/bigquery:v2/EndpointGenAiStats/promptTokensDetails": prompt_tokens_details
+"/bigquery:v2/EndpointGenAiStats/promptTokensDetails/prompt_tokens_detail": prompt_tokens_detail
+"/bigquery:v2/EndpointGenAiStats/thoughtsTokenCount": thoughts_token_count
+"/bigquery:v2/EndpointGenAiStats/trafficType": traffic_type
 "/bigquery:v2/Entry": entry
 "/bigquery:v2/Entry/itemCount": item_count
 "/bigquery:v2/Entry/predictedLabel": predicted_label
@@ -67971,6 +67982,8 @@
 "/bigquery:v2/GenAiFunctionStats/numProcessedRows": num_processed_rows
 "/bigquery:v2/GenAiFunctionStats/prompt": prompt
 "/bigquery:v2/GenAiStats": gen_ai_stats
+"/bigquery:v2/GenAiStats/endpointStats": endpoint_stats
+"/bigquery:v2/GenAiStats/endpointStats/endpoint_stat": endpoint_stat
 "/bigquery:v2/GenAiStats/errorStats": error_stats
 "/bigquery:v2/GenAiStats/functionStats": function_stats
 "/bigquery:v2/GenAiStats/functionStats/function_stat": function_stat
@@ -68247,6 +68260,7 @@
 "/bigquery:v2/JobConfigurationTableCopy/destinationExpirationTime": destination_expiration_time
 "/bigquery:v2/JobConfigurationTableCopy/destinationTable": destination_table
 "/bigquery:v2/JobConfigurationTableCopy/operationType": operation_type
+"/bigquery:v2/JobConfigurationTableCopy/recoverFromFailsafeStorage": recover_from_failsafe_storage
 "/bigquery:v2/JobConfigurationTableCopy/sourceTable": source_table
 "/bigquery:v2/JobConfigurationTableCopy/sourceTables": source_tables
 "/bigquery:v2/JobConfigurationTableCopy/sourceTables/source_table": source_table
@@ -68467,6 +68481,9 @@
 "/bigquery:v2/MlStatistics/maxIterations": max_iterations
 "/bigquery:v2/MlStatistics/modelType": model_type
 "/bigquery:v2/MlStatistics/trainingType": training_type
+"/bigquery:v2/ModalityTokenCount": modality_token_count
+"/bigquery:v2/ModalityTokenCount/modality": modality
+"/bigquery:v2/ModalityTokenCount/tokenCount": token_count
 "/bigquery:v2/Model": model
 "/bigquery:v2/Model/bestTrialId": best_trial_id
 "/bigquery:v2/Model/creationTime": creation_time

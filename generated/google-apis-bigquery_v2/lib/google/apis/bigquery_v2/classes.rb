@@ -803,6 +803,12 @@ module Google
         # @return [String]
         attr_accessor :table_format
       
+        # Optional. The format version of the table. ICEBERG supported format versions: "
+        # 2" (Default), "3".
+        # Corresponds to the JSON property `tableFormatVersion`
+        # @return [String]
+        attr_accessor :table_format_version
+      
         def initialize(**args)
            update!(**args)
         end
@@ -814,6 +820,7 @@ module Google
           @metadata_export_mode = args[:metadata_export_mode] if args.key?(:metadata_export_mode)
           @storage_uri = args[:storage_uri] if args.key?(:storage_uri)
           @table_format = args[:table_format] if args.key?(:table_format)
+          @table_format_version = args[:table_format_version] if args.key?(:table_format_version)
         end
       end
       
@@ -2052,9 +2059,10 @@ module Google
         # @return [Google::Apis::BigqueryV2::ExternalDatasetReference]
         attr_accessor :external_dataset_reference
       
-        # Optional. The failover reservation associated with the dataset in the
-        # regionless format. Example: .. To learn about about failover reservations see:
-        # https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery#overview
+        # Optional. The failover reservation associated with the dataset, in regionless
+        # format. For example, ``admin_project`.`failover_reservation``. To learn about
+        # failover reservations, see [Managed disaster recovery overview](https://cloud.
+        # google.com/bigquery/docs/managed-disaster-recovery#overview).
         # Corresponds to the JSON property `failoverReservationId`
         # @return [String]
         attr_accessor :failover_reservation_id
@@ -2844,6 +2852,63 @@ module Google
         # Update properties of this object
         def update!(**args)
           @kms_key_name = args[:kms_key_name] if args.key?(:kms_key_name)
+        end
+      end
+      
+      # GenAi stats for a single model endpoint and traffic type.
+      class EndpointGenAiStats
+        include Google::Apis::Core::Hashable
+      
+        # List of modalities that were cached in the request input. There will be one
+        # ModalityTokenCount per modality and hence cache_tokens_details will be at most
+        # size N where N is the number of supported modalities.
+        # Corresponds to the JSON property `cacheTokensDetails`
+        # @return [Array<Google::Apis::BigqueryV2::ModalityTokenCount>]
+        attr_accessor :cache_tokens_details
+      
+        # List of modalities that were returned in the response. There will be one
+        # ModalityTokenCount per modality and hence candidates_tokens_details will be at
+        # most size N where N is the number of supported modalities.
+        # Corresponds to the JSON property `candidatesTokensDetails`
+        # @return [Array<Google::Apis::BigqueryV2::ModalityTokenCount>]
+        attr_accessor :candidates_tokens_details
+      
+        # Name of model endpoint that returns token information. e.g. gemini-2.0-flash,
+        # text-embedding-004, etc
+        # Corresponds to the JSON property `endpoint`
+        # @return [String]
+        attr_accessor :endpoint
+      
+        # List of modalities that were processed in the request input. There will be one
+        # ModalityTokenCount per modality and hence prompt_tokens_details will be at
+        # most size N where N is the number of supported modalities.
+        # Corresponds to the JSON property `promptTokensDetails`
+        # @return [Array<Google::Apis::BigqueryV2::ModalityTokenCount>]
+        attr_accessor :prompt_tokens_details
+      
+        # Total number of tokens present in thoughts output.
+        # Corresponds to the JSON property `thoughtsTokenCount`
+        # @return [Fixnum]
+        attr_accessor :thoughts_token_count
+      
+        # Traffic type. This shows whether a request consumes Pay-As-You-Go or
+        # Provisioned Throughput quota.
+        # Corresponds to the JSON property `trafficType`
+        # @return [String]
+        attr_accessor :traffic_type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cache_tokens_details = args[:cache_tokens_details] if args.key?(:cache_tokens_details)
+          @candidates_tokens_details = args[:candidates_tokens_details] if args.key?(:candidates_tokens_details)
+          @endpoint = args[:endpoint] if args.key?(:endpoint)
+          @prompt_tokens_details = args[:prompt_tokens_details] if args.key?(:prompt_tokens_details)
+          @thoughts_token_count = args[:thoughts_token_count] if args.key?(:thoughts_token_count)
+          @traffic_type = args[:traffic_type] if args.key?(:traffic_type)
         end
       end
       
@@ -4028,6 +4093,13 @@ module Google
       class GenAiStats
         include Google::Apis::Core::Hashable
       
+        # List of GenAiStats for the query job. Each item in the list represents the
+        # token consumption for each model endpoint and traffic type that the query was
+        # inferencing against. We only reports up to 50 items.
+        # Corresponds to the JSON property `endpointStats`
+        # @return [Array<Google::Apis::BigqueryV2::EndpointGenAiStats>]
+        attr_accessor :endpoint_stats
+      
         # Provides error statistics for the query job across all AI function calls.
         # Corresponds to the JSON property `errorStats`
         # @return [Google::Apis::BigqueryV2::GenAiErrorStats]
@@ -4046,6 +4118,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @endpoint_stats = args[:endpoint_stats] if args.key?(:endpoint_stats)
           @error_stats = args[:error_stats] if args.key?(:error_stats)
           @function_stats = args[:function_stats] if args.key?(:function_stats)
         end
@@ -6105,6 +6178,15 @@ module Google
         # @return [String]
         attr_accessor :operation_type
       
+        # Optional. Optional. Indicates whether to recover a table from fail-safe
+        # storage when copying from a source table with a time-travel decorator (`table@`
+        # ). Only supported for single-region `COPY` operations (`operation_type` is `
+        # COPY` or `OPERATION_TYPE_UNSPECIFIED`).
+        # Corresponds to the JSON property `recoverFromFailsafeStorage`
+        # @return [Boolean]
+        attr_accessor :recover_from_failsafe_storage
+        alias_method :recover_from_failsafe_storage?, :recover_from_failsafe_storage
+      
         # [Pick one] Source table to copy.
         # Corresponds to the JSON property `sourceTable`
         # @return [Google::Apis::BigqueryV2::TableReference]
@@ -6139,6 +6221,7 @@ module Google
           @destination_expiration_time = args[:destination_expiration_time] if args.key?(:destination_expiration_time)
           @destination_table = args[:destination_table] if args.key?(:destination_table)
           @operation_type = args[:operation_type] if args.key?(:operation_type)
+          @recover_from_failsafe_storage = args[:recover_from_failsafe_storage] if args.key?(:recover_from_failsafe_storage)
           @source_table = args[:source_table] if args.key?(:source_table)
           @source_tables = args[:source_tables] if args.key?(:source_tables)
           @write_disposition = args[:write_disposition] if args.key?(:write_disposition)
@@ -7738,6 +7821,31 @@ module Google
           @max_iterations = args[:max_iterations] if args.key?(:max_iterations)
           @model_type = args[:model_type] if args.key?(:model_type)
           @training_type = args[:training_type] if args.key?(:training_type)
+        end
+      end
+      
+      # Modality token count for a single modality.
+      class ModalityTokenCount
+        include Google::Apis::Core::Hashable
+      
+        # The modality associated with this token count.
+        # Corresponds to the JSON property `modality`
+        # @return [String]
+        attr_accessor :modality
+      
+        # Number of tokens.
+        # Corresponds to the JSON property `tokenCount`
+        # @return [Fixnum]
+        attr_accessor :token_count
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @modality = args[:modality] if args.key?(:modality)
+          @token_count = args[:token_count] if args.key?(:token_count)
         end
       end
       
@@ -9749,53 +9857,54 @@ module Google
       end
       
       # The replica metadata of the dataset. If the dataset has two or more replicas,
-      # it's considered a cross region replicated (CRR) dataset.
+      # it's considered a cross-region replicated (CRR) dataset.
       class Replica
         include Google::Apis::Core::Hashable
       
-        # Output only. The time when the backfill was completed and replica is ready to
-        # use.
+        # Output only. The time when the backfill was completed and the replica is ready
+        # to use.
         # Corresponds to the JSON property `backfillCompletionTime`
         # @return [String]
         attr_accessor :backfill_completion_time
       
         # Output only. The timestamp when the replica was created. For any dataset's
-        # first replica, this should be set to the dataset's creation_time.
+        # first replica, this matches the dataset's `creation_time`.
         # Corresponds to the JSON property `creationTime`
         # @return [String]
         attr_accessor :creation_time
       
-        # Output only. Failover reservation ID for the replica's region if this replica
-        # is used for DR. Fully-qualified format, e.g. "projects/some-project/locations/
-        # US/reservations/some-reservation" The location portion of the format is upper
-        # case if "US" or "EU", otherwise a lower case cloud region like "asia-
-        # northeast1".
+        # Output only. The failover reservation resource name for the replica's region
+        # if this replica is used for disaster recovery (DR). Fully-qualified format,
+        # for example: "projects/`project`/locations/`location`/reservations/`
+        # reservation`". The location portion of the format is uppercase if "US" or "EU",
+        # otherwise a lowercase cloud region like "asia-northeast1".
         # Corresponds to the JSON property `failoverReservationUri`
         # @return [String]
         attr_accessor :failover_reservation_uri
       
-        # Required. The user-visible string identifier for this dataset replica. This is
-        # generally named after the region.
+        # Required. The user-visible string identifier for this dataset replica. For
+        # example, `us-east4-replica`.
         # Corresponds to the JSON property `id`
         # @return [String]
         attr_accessor :id
       
-        # Required. The logical bigquery region where this replica is located. This is
-        # upper case if "US" or "EU", otherwise a lower case cloud region like "asia-
-        # northeast1".
+        # Required. The logical BigQuery region where this replica is located. This is
+        # uppercase if "US" or "EU", otherwise a lowercase cloud region like "asia-
+        # northeast1". For more information, see [Dataset locations](https://cloud.
+        # google.com/bigquery/docs/locations).
         # Corresponds to the JSON property `location`
         # @return [String]
         attr_accessor :location
       
         # Output only. After a new primary assignment is made, this is the time that the
         # dataset's data has been fully replicated to the replica, and after which the
-        # system will use current reads in the new primary replica.
+        # system uses current reads in the new primary replica.
         # Corresponds to the JSON property `primaryAssignmentCompletionTime`
         # @return [String]
         attr_accessor :primary_assignment_completion_time
       
         # Output only. The time at which the replica was assigned primary. Only one
-        # replica will have this field populated at any point.
+        # replica has this field populated at any point.
         # Corresponds to the JSON property `primaryAssignmentTime`
         # @return [String]
         attr_accessor :primary_assignment_time
@@ -9808,7 +9917,7 @@ module Google
         # @return [Google::Apis::BigqueryV2::ReplicaOptions]
         attr_accessor :replica_options
       
-        # Output only. Gives an explicit indicator of the replica primary state.
+        # Output only. The current replication state of the replica.
         # Corresponds to the JSON property `replicaState`
         # @return [String]
         attr_accessor :replica_state
@@ -9838,7 +9947,7 @@ module Google
       class ReplicaOptions
         include Google::Apis::Core::Hashable
       
-        # Optional. Default KMS encryption key name.
+        # Optional. The default Cloud KMS encryption key resource name for the replica.
         # Corresponds to the JSON property `defaultKmsKeyName`
         # @return [String]
         attr_accessor :default_kms_key_name
