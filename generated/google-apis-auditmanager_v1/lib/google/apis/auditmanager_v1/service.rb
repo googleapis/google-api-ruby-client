@@ -205,11 +205,13 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Creates a new audit schedule in a given project and location.
+        # Creates a new audit schedule in a given location for an organization, folder,
+        # or project.
         # @param [String] parent
-        #   Required. Project or folder that this audit schedule is for, in one of the
-        #   following formats: * `projects/`project`/locations/`location`` * `folders/`
-        #   folder`/locations/`location``
+        #   Required. Project, folder, or organization that this audit schedule is for, in
+        #   one of the following formats: * `projects/`project`/locations/`location`` * `
+        #   folders/`folder`/locations/`location`` * `organizations/`organization`/
+        #   locations/`location``
         # @param [Google::Apis::AuditmanagerV1::AuditSchedule] audit_schedule_object
         # @param [String] audit_schedule_id
         #   Required. ID to use for the audit schedule, which becomes the final component
@@ -289,7 +291,8 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Lists audit schedules in a given project and location.
+        # Lists audit schedules in a given location for an organization, folder, or
+        # project.
         # @param [String] parent
         #   Required. Parent for the audit schedule, in one of the following formats: * `
         #   projects/`project`/locations/`location`` * `folders/`folder`/locations/`
@@ -756,11 +759,13 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Creates a new audit schedule in a given project and location.
+        # Creates a new audit schedule in a given location for an organization, folder,
+        # or project.
         # @param [String] parent
-        #   Required. Project or folder that this audit schedule is for, in one of the
-        #   following formats: * `projects/`project`/locations/`location`` * `folders/`
-        #   folder`/locations/`location``
+        #   Required. Project, folder, or organization that this audit schedule is for, in
+        #   one of the following formats: * `projects/`project`/locations/`location`` * `
+        #   folders/`folder`/locations/`location`` * `organizations/`organization`/
+        #   locations/`location``
         # @param [Google::Apis::AuditmanagerV1::AuditSchedule] audit_schedule_object
         # @param [String] audit_schedule_id
         #   Required. ID to use for the audit schedule, which becomes the final component
@@ -840,7 +845,8 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Lists audit schedules in a given project and location.
+        # Lists audit schedules in a given location for an organization, folder, or
+        # project.
         # @param [String] parent
         #   Required. Parent for the audit schedule, in one of the following formats: * `
         #   projects/`project`/locations/`location`` * `folders/`folder`/locations/`
@@ -1546,11 +1552,13 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Creates a new audit schedule in a given project and location.
+        # Creates a new audit schedule in a given location for an organization, folder,
+        # or project.
         # @param [String] parent
-        #   Required. Project or folder that this audit schedule is for, in one of the
-        #   following formats: * `projects/`project`/locations/`location`` * `folders/`
-        #   folder`/locations/`location``
+        #   Required. Project, folder, or organization that this audit schedule is for, in
+        #   one of the following formats: * `projects/`project`/locations/`location`` * `
+        #   folders/`folder`/locations/`location`` * `organizations/`organization`/
+        #   locations/`location``
         # @param [Google::Apis::AuditmanagerV1::AuditSchedule] audit_schedule_object
         # @param [String] audit_schedule_id
         #   Required. ID to use for the audit schedule, which becomes the final component
@@ -1630,7 +1638,8 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Lists audit schedules in a given project and location.
+        # Lists audit schedules in a given location for an organization, folder, or
+        # project.
         # @param [String] parent
         #   Required. Parent for the audit schedule, in one of the following formats: * `
         #   projects/`project`/locations/`location`` * `folders/`folder`/locations/`
