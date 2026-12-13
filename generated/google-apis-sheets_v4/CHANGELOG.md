@@ -1,5 +1,9 @@
 # Release history for google-apis-sheets_v4
 
+### v0.53.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261202
+
 ### v0.52.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261109

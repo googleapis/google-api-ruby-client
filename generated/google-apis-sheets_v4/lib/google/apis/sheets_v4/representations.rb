@@ -856,6 +856,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class Drawing
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class DuplicateFilterViewRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -887,6 +893,12 @@ module Google
       end
       
       class EmbeddedChart
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class EmbeddedImage
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -3122,6 +3134,15 @@ module Google
         end
       end
       
+      class Drawing
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :drawing_id, as: 'drawingId'
+          property :position, as: 'position', class: Google::Apis::SheetsV4::EmbeddedObjectPosition, decorator: Google::Apis::SheetsV4::EmbeddedObjectPosition::Representation
+      
+        end
+      end
+      
       class DuplicateFilterViewRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -3173,6 +3194,15 @@ module Google
           property :position, as: 'position', class: Google::Apis::SheetsV4::EmbeddedObjectPosition, decorator: Google::Apis::SheetsV4::EmbeddedObjectPosition::Representation
       
           property :spec, as: 'spec', class: Google::Apis::SheetsV4::ChartSpec, decorator: Google::Apis::SheetsV4::ChartSpec::Representation
+      
+        end
+      end
+      
+      class EmbeddedImage
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :embedded_image_id, as: 'embeddedImageId'
+          property :position, as: 'position', class: Google::Apis::SheetsV4::EmbeddedObjectPosition, decorator: Google::Apis::SheetsV4::EmbeddedObjectPosition::Representation
       
         end
       end
@@ -4168,6 +4198,10 @@ module Google
           collection :data, as: 'data', class: Google::Apis::SheetsV4::GridData, decorator: Google::Apis::SheetsV4::GridData::Representation
       
           collection :developer_metadata, as: 'developerMetadata', class: Google::Apis::SheetsV4::DeveloperMetadata, decorator: Google::Apis::SheetsV4::DeveloperMetadata::Representation
+      
+          collection :drawings, as: 'drawings', class: Google::Apis::SheetsV4::Drawing, decorator: Google::Apis::SheetsV4::Drawing::Representation
+      
+          collection :embedded_images, as: 'embeddedImages', class: Google::Apis::SheetsV4::EmbeddedImage, decorator: Google::Apis::SheetsV4::EmbeddedImage::Representation
       
           collection :filter_views, as: 'filterViews', class: Google::Apis::SheetsV4::FilterView, decorator: Google::Apis::SheetsV4::FilterView::Representation
       

@@ -434123,6 +434123,9 @@
 "/sheets:v4/DimensionRange/endIndex": end_index
 "/sheets:v4/DimensionRange/sheetId": sheet_id
 "/sheets:v4/DimensionRange/startIndex": start_index
+"/sheets:v4/Drawing": drawing
+"/sheets:v4/Drawing/drawingId": drawing_id
+"/sheets:v4/Drawing/position": position
 "/sheets:v4/DuplicateFilterViewRequest": duplicate_filter_view_request
 "/sheets:v4/DuplicateFilterViewRequest/filterId": filter_id
 "/sheets:v4/DuplicateFilterViewResponse": duplicate_filter_view_response
@@ -434145,6 +434148,9 @@
 "/sheets:v4/EmbeddedChart/chartId": chart_id
 "/sheets:v4/EmbeddedChart/position": position
 "/sheets:v4/EmbeddedChart/spec": spec
+"/sheets:v4/EmbeddedImage": embedded_image
+"/sheets:v4/EmbeddedImage/embeddedImageId": embedded_image_id
+"/sheets:v4/EmbeddedImage/position": position
 "/sheets:v4/EmbeddedObjectBorder": embedded_object_border
 "/sheets:v4/EmbeddedObjectBorder/color": color
 "/sheets:v4/EmbeddedObjectBorder/colorStyle": color_style
@@ -434605,6 +434611,10 @@
 "/sheets:v4/Sheet/data/datum": datum
 "/sheets:v4/Sheet/developerMetadata": developer_metadata
 "/sheets:v4/Sheet/developerMetadata/developer_metadatum": developer_metadatum
+"/sheets:v4/Sheet/drawings": drawings
+"/sheets:v4/Sheet/drawings/drawing": drawing
+"/sheets:v4/Sheet/embeddedImages": embedded_images
+"/sheets:v4/Sheet/embeddedImages/embedded_image": embedded_image
 "/sheets:v4/Sheet/filterViews": filter_views
 "/sheets:v4/Sheet/filterViews/filter_view": filter_view
 "/sheets:v4/Sheet/merges": merges
