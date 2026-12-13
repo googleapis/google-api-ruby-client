@@ -1,5 +1,9 @@
 # Release history for google-apis-containeranalysis_v1alpha1
 
+### v0.95.0 (2026-12-13)
+
+* Unspecified changes
+
 ### v0.94.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261002
