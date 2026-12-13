@@ -181,6 +181,80 @@ module Google
         end
       end
       
+      # A Backup of a Secret. Backups are regional resources.
+      class Backup
+        include Google::Apis::Core::Hashable
+      
+        # Output only. Time at which the backup resource was created.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Optional. Used for optimistic concurrency control as a way to help prevent
+        # simultaneous updates of a backup from overwriting each other.
+        # Corresponds to the JSON property `etag`
+        # @return [String]
+        attr_accessor :etag
+      
+        # Optional. Labels with user-defined metadata.
+        # Corresponds to the JSON property `labels`
+        # @return [Hash<String,String>]
+        attr_accessor :labels
+      
+        # Identifier. Resource name of the backup. Format: `projects/`project`/locations/
+        # `location`/backups/`backup``
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Required. Immutable. Resource name of the Secret that this backup is for. The
+        # source Secret can be in a different region than the Backup. This field is
+        # immutable after creation. Formats: - `projects/`project`/locations/`location`/
+        # secrets/`secret`` (for regional secrets) - `projects/`project`/secrets/`secret`
+        # ` (for global secrets)
+        # Corresponds to the JSON property `sourceSecret`
+        # @return [String]
+        attr_accessor :source_secret
+      
+        # Output only. Creation time of the source Secret at the moment the backup was
+        # initiated.
+        # Corresponds to the JSON property `sourceSecretCreateTime`
+        # @return [String]
+        attr_accessor :source_secret_create_time
+      
+        # Output only. Current state of the Backup.
+        # Corresponds to the JSON property `state`
+        # @return [String]
+        attr_accessor :state
+      
+        # Output only. Time at which the backup resource was last updated.
+        # Corresponds to the JSON property `updateTime`
+        # @return [String]
+        attr_accessor :update_time
+      
+        # Output only. Number of non-destroyed secret versions contained in this backup.
+        # Corresponds to the JSON property `versionCount`
+        # @return [Fixnum]
+        attr_accessor :version_count
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @etag = args[:etag] if args.key?(:etag)
+          @labels = args[:labels] if args.key?(:labels)
+          @name = args[:name] if args.key?(:name)
+          @source_secret = args[:source_secret] if args.key?(:source_secret)
+          @source_secret_create_time = args[:source_secret_create_time] if args.key?(:source_secret_create_time)
+          @state = args[:state] if args.key?(:state)
+          @update_time = args[:update_time] if args.key?(:update_time)
+          @version_count = args[:version_count] if args.key?(:version_count)
+        end
+      end
+      
       # Associates `members`, or principals, with a `role`.
       class Binding
         include Google::Apis::Core::Hashable
@@ -514,6 +588,38 @@ module Google
         end
       end
       
+      # Response message for SecretOperationsService.ListBackups.
+      class ListBackupsResponse
+        include Google::Apis::Core::Hashable
+      
+        # The list of Backups in the location.
+        # Corresponds to the JSON property `backups`
+        # @return [Array<Google::Apis::SecretmanagerV1::Backup>]
+        attr_accessor :backups
+      
+        # A token identifying a page of results the server should return.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # Unordered list. Resource names of the unreachable locations. Format: `projects/
+        # `project`/locations/`location``
+        # Corresponds to the JSON property `unreachable`
+        # @return [Array<String>]
+        attr_accessor :unreachable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @backups = args[:backups] if args.key?(:backups)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @unreachable = args[:unreachable] if args.key?(:unreachable)
+        end
+      end
+      
       # The response message for Locations.ListLocations.
       class ListLocationsResponse
         include Google::Apis::Core::Hashable
@@ -536,6 +642,40 @@ module Google
         def update!(**args)
           @locations = args[:locations] if args.key?(:locations)
           @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+        end
+      end
+      
+      # The response message for Operations.ListOperations.
+      class ListOperationsResponse
+        include Google::Apis::Core::Hashable
+      
+        # The standard List next-page token.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # A list of operations that matches the specified filter in the request.
+        # Corresponds to the JSON property `operations`
+        # @return [Array<Google::Apis::SecretmanagerV1::Operation>]
+        attr_accessor :operations
+      
+        # Unordered list. Unreachable resources. Populated when the request sets `
+        # ListOperationsRequest.return_partial_success` and reads across collections.
+        # For example, when attempting to list all resources across all supported
+        # locations.
+        # Corresponds to the JSON property `unreachable`
+        # @return [Array<String>]
+        attr_accessor :unreachable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @operations = args[:operations] if args.key?(:operations)
+          @unreachable = args[:unreachable] if args.key?(:unreachable)
         end
       end
       
@@ -1081,6 +1221,44 @@ module Google
         end
       end
       
+      # Request message for SecretOperationsService.RestoreBackup.
+      class RestoreBackupRequest
+        include Google::Apis::Core::Hashable
+      
+        # Required. ID of the new Secret to be created from this backup. This must be
+        # unique within the project. A secret ID is a string with a maximum length of
+        # 255 characters and can contain uppercase and lowercase letters, numerals, and
+        # the hyphen (`-`) and underscore (`_`) characters.
+        # Corresponds to the JSON property `destinationSecretId`
+        # @return [String]
+        attr_accessor :destination_secret_id
+      
+        # Required. Parent of the new Secret to be created from this backup. Formats: - `
+        # projects/`project`/locations/`location`` (for regional secrets) - `projects/`
+        # project`` (for global secrets)
+        # Corresponds to the JSON property `destinationSecretParent`
+        # @return [String]
+        attr_accessor :destination_secret_parent
+      
+        # Optional. The resource name of the Cloud KMS CryptoKey to be used to encrypt
+        # the Secret. Format: `projects/`project`/locations/`location`/keyRings/`
+        # key_ring`/cryptoKeys/`crypto_key``
+        # Corresponds to the JSON property `kmsKeyName`
+        # @return [String]
+        attr_accessor :kms_key_name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @destination_secret_id = args[:destination_secret_id] if args.key?(:destination_secret_id)
+          @destination_secret_parent = args[:destination_secret_parent] if args.key?(:destination_secret_parent)
+          @kms_key_name = args[:kms_key_name] if args.key?(:kms_key_name)
+        end
+      end
+      
       # Request message for SecretManagerService.RotateSecret.
       class RotateSecretRequest
         include Google::Apis::Core::Hashable
@@ -1215,6 +1393,11 @@ module Google
         # @return [String]
         attr_accessor :secret_type
       
+        # Output only. The current state of the Secret.
+        # Corresponds to the JSON property `state`
+        # @return [String]
+        attr_accessor :state
+      
         # Optional. Input only. Immutable. Mapping of Tag keys/values directly bound to
         # this resource. For example: "123/environment": "production", "123/costCenter":
         # "marketing" Tags are used to organize and group resources. Tags can be used to
@@ -1271,6 +1454,7 @@ module Google
           @replication = args[:replication] if args.key?(:replication)
           @rotation = args[:rotation] if args.key?(:rotation)
           @secret_type = args[:secret_type] if args.key?(:secret_type)
+          @state = args[:state] if args.key?(:state)
           @tags = args[:tags] if args.key?(:tags)
           @topics = args[:topics] if args.key?(:topics)
           @ttl = args[:ttl] if args.key?(:ttl)

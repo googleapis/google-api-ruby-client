@@ -1,5 +1,9 @@
 # Release history for google-apis-secretmanager_v1
 
+### v0.58.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261204
+
 ### v0.57.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261021
