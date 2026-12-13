@@ -240,6 +240,35 @@ module Google
         end
       end
       
+      # A BucketSpan defines a number of consecutive buckets with their offset.
+      # Logically, it would be more straightforward to include the bucket counts in
+      # the Span. However, the protobuf representation is more compact in the way the
+      # data is structured here (with all the buckets in a single array separate from
+      # the Spans).
+      class BucketSpan
+        include Google::Apis::Core::Hashable
+      
+        # Length of consecutive buckets.
+        # Corresponds to the JSON property `length`
+        # @return [Fixnum]
+        attr_accessor :length
+      
+        # Gap to previous span, or starting point for 1st span (which can be negative).
+        # Corresponds to the JSON property `offset`
+        # @return [Fixnum]
+        attr_accessor :offset
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @length = args[:length] if args.key?(:length)
+          @offset = args[:offset] if args.key?(:offset)
+        end
+      end
+      
       # Options to control visual rendering of a chart.
       class ChartOptions
         include Google::Apis::Core::Hashable
@@ -896,6 +925,47 @@ module Google
         end
       end
       
+      # Exemplar is an additional information attached to some series' samples. It is
+      # typically used to attach an example trace or request ID associated with the
+      # metric changes.
+      class Exemplar
+        include Google::Apis::Core::Hashable
+      
+        # labels_refs is an optional list of label name-value pair references, encoded
+        # as indices to the Request.symbols array. This list's len is always a multiple
+        # of 2, and the underlying labels should be sorted lexicographically. If the
+        # exemplar references a trace it should use the trace_id label name, as a best
+        # practice.
+        # Corresponds to the JSON property `labelsRefs`
+        # @return [Array<Fixnum>]
+        attr_accessor :labels_refs
+      
+        # timestamp represents the timestamp of the exemplar in ms.For Go, see github.
+        # com/prometheus/prometheus/model/timestamp/timestamp.go for conversion from/to
+        # time.Time to Prometheus timestamp.
+        # Corresponds to the JSON property `timestamp`
+        # @return [Fixnum]
+        attr_accessor :timestamp
+      
+        # value represents an exact example value. This can be useful when the exemplar
+        # is attached to a histogram, which only gives an estimated value through
+        # buckets.
+        # Corresponds to the JSON property `value`
+        # @return [Float]
+        attr_accessor :value
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @labels_refs = args[:labels_refs] if args.key?(:labels_refs)
+          @timestamp = args[:timestamp] if args.key?(:timestamp)
+          @value = args[:value] if args.key?(:value)
+        end
+      end
+      
       # A single field of a message type.New usages of this message as an alternative
       # to FieldDescriptorProto are strongly discouraged. This message does not
       # reliability preserve all information necessary to model the schema and
@@ -1049,6 +1119,170 @@ module Google
         def update!(**args)
           @columns = args[:columns] if args.key?(:columns)
           @widgets = args[:widgets] if args.key?(:widgets)
+        end
+      end
+      
+      # A native histogram message, supporting * sparse exponential bucketing, custom
+      # bucketing. * float or integer histograms.See the full spec: https://prometheus.
+      # io/docs/specs/native_histograms/
+      class Histogram
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `countFloat`
+        # @return [Float]
+        attr_accessor :count_float
+      
+        # 
+        # Corresponds to the JSON property `countInt`
+        # @return [Fixnum]
+        attr_accessor :count_int
+      
+        # custom_values is an additional field used by non-exponential bucketing layouts.
+        # For custom buckets (-53 schema value) custom_values specify monotonically
+        # increasing upper inclusive boundaries for the bucket counts with arbitrary
+        # widths for this histogram. In other words, custom_values represents custom,
+        # explicit bucketing that could have been converted from the classic histograms.
+        # Those bounds are then referenced by spans in positive_spans with corresponding
+        # positive counts of deltas (refer to positive_spans for more details). This way
+        # we can have encode sparse histograms with custom bucketing (many buckets are
+        # often not used).Note that for custom bounds, even negative observations are
+        # placed in the positive counts to simplify the implementation and avoid
+        # ambiguity of where to place an underflow bucket, e.g. (-2, 1]. Therefore
+        # negative buckets and the zero bucket are unused, if the schema indicates
+        # custom bucketing.For each upper boundary the previous boundary represent the
+        # lower exclusive boundary for that bucket. The first element is the upper
+        # inclusive boundary for the first bucket, which implicitly has a lower
+        # inclusive bound of -Inf. This is similar to "le" label semantics on classic
+        # histograms. You may add a bucket with an upper bound of 0 to make sure that
+        # you really have no negative observations, but in practice, native histogram
+        # rendering will show both with or without first upper boundary 0 and no
+        # negative counts as the same case.The last element is not only the upper
+        # inclusive bound of the last regular bucket, but implicitly the lower exclusive
+        # bound of the +Inf bucket.
+        # Corresponds to the JSON property `customValues`
+        # @return [Array<Float>]
+        attr_accessor :custom_values
+      
+        # Absolute count of each bucket.
+        # Corresponds to the JSON property `negativeCounts`
+        # @return [Array<Float>]
+        attr_accessor :negative_counts
+      
+        # Use either "negative_deltas" or "negative_counts", the former for regular
+        # histograms with integer counts, the latter for float histograms. Count delta
+        # of each bucket compared to previous one (or to zero for 1st bucket).
+        # Corresponds to the JSON property `negativeDeltas`
+        # @return [Array<Fixnum>]
+        attr_accessor :negative_deltas
+      
+        # Negative Buckets.
+        # Corresponds to the JSON property `negativeSpans`
+        # @return [Array<Google::Apis::MonitoringV1::BucketSpan>]
+        attr_accessor :negative_spans
+      
+        # Absolute count of each bucket.
+        # Corresponds to the JSON property `positiveCounts`
+        # @return [Array<Float>]
+        attr_accessor :positive_counts
+      
+        # Use either "positive_deltas" or "positive_counts", the former for regular
+        # histograms with integer counts, the latter for float histograms. Count delta
+        # of each bucket compared to previous one (or to zero for 1st bucket).
+        # Corresponds to the JSON property `positiveDeltas`
+        # @return [Array<Fixnum>]
+        attr_accessor :positive_deltas
+      
+        # Positive Buckets.In case of custom buckets (-53 schema value) the positive
+        # buckets are interpreted as follows: * The span offset+length points to an the
+        # index of the custom_values array or +Inf if pointing to the len of the array. *
+        # The counts and deltas have the same meaning as for exponential histograms.
+        # Corresponds to the JSON property `positiveSpans`
+        # @return [Array<Google::Apis::MonitoringV1::BucketSpan>]
+        attr_accessor :positive_spans
+      
+        # 
+        # Corresponds to the JSON property `resetHint`
+        # @return [String]
+        attr_accessor :reset_hint
+      
+        # The schema defines the bucket schema. Currently, valid numbers are -53 and
+        # numbers in range of -4 <= n <= 8. More valid numbers might be added in future
+        # for new bucketing layouts.The schema equal to -53 means custom buckets. See
+        # custom_values field description for more details.Values between -4 and 8
+        # represent base-2 bucket schema, where 1 is a bucket boundary in each case, and
+        # then each power of two is divided into 2^n (n is schema value) logarithmic
+        # buckets. Or in other words, each bucket boundary is the previous boundary
+        # times 2^(2^-n).
+        # Corresponds to the JSON property `schema`
+        # @return [Fixnum]
+        attr_accessor :schema
+      
+        # start_timestamp represents an optional start timestamp for the histogram
+        # sample, in ms format. The start timestamp represents the time when the
+        # histogram started counting, which can increase the accuracy of certain
+        # processing and query semantics (e.g. rates).Note: * That some receivers might
+        # require start timestamps for certain metric types; rejecting such samples
+        # within the Request as a result. * start timestamp is the same as "created
+        # timestamp" name Prometheus used in the past.For Go, see github.com/prometheus/
+        # prometheus/model/timestamp/timestamp.go for conversion from/to time.Time to
+        # Prometheus timestamp.Note that the "optional" keyword is omitted due to
+        # efficiency and consistency. Zero value means value not set. If you need to use
+        # exactly zero value for the timestamp, use 1 millisecond before or after.
+        # Corresponds to the JSON property `startTimestamp`
+        # @return [Fixnum]
+        attr_accessor :start_timestamp
+      
+        # Sum of observations in the histogram.
+        # Corresponds to the JSON property `sum`
+        # @return [Float]
+        attr_accessor :sum
+      
+        # timestamp represents timestamp of the sample in ms.For Go, see github.com/
+        # prometheus/prometheus/model/timestamp/timestamp.go for conversion from/to time.
+        # Time to Prometheus timestamp.
+        # Corresponds to the JSON property `timestamp`
+        # @return [Fixnum]
+        attr_accessor :timestamp
+      
+        # 
+        # Corresponds to the JSON property `zeroCountFloat`
+        # @return [Float]
+        attr_accessor :zero_count_float
+      
+        # 
+        # Corresponds to the JSON property `zeroCountInt`
+        # @return [Fixnum]
+        attr_accessor :zero_count_int
+      
+        # Breadth of the zero bucket.
+        # Corresponds to the JSON property `zeroThreshold`
+        # @return [Float]
+        attr_accessor :zero_threshold
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @count_float = args[:count_float] if args.key?(:count_float)
+          @count_int = args[:count_int] if args.key?(:count_int)
+          @custom_values = args[:custom_values] if args.key?(:custom_values)
+          @negative_counts = args[:negative_counts] if args.key?(:negative_counts)
+          @negative_deltas = args[:negative_deltas] if args.key?(:negative_deltas)
+          @negative_spans = args[:negative_spans] if args.key?(:negative_spans)
+          @positive_counts = args[:positive_counts] if args.key?(:positive_counts)
+          @positive_deltas = args[:positive_deltas] if args.key?(:positive_deltas)
+          @positive_spans = args[:positive_spans] if args.key?(:positive_spans)
+          @reset_hint = args[:reset_hint] if args.key?(:reset_hint)
+          @schema = args[:schema] if args.key?(:schema)
+          @start_timestamp = args[:start_timestamp] if args.key?(:start_timestamp)
+          @sum = args[:sum] if args.key?(:sum)
+          @timestamp = args[:timestamp] if args.key?(:timestamp)
+          @zero_count_float = args[:zero_count_float] if args.key?(:zero_count_float)
+          @zero_count_int = args[:zero_count_int] if args.key?(:zero_count_int)
+          @zero_threshold = args[:zero_threshold] if args.key?(:zero_threshold)
         end
       end
       
@@ -1262,6 +1496,41 @@ module Google
         def update!(**args)
           @aggregation_function = args[:aggregation_function] if args.key?(:aggregation_function)
           @column = args[:column] if args.key?(:column)
+        end
+      end
+      
+      # Metadata represents the metadata associated with the given series' samples.
+      class Metadata
+        include Google::Apis::Core::Hashable
+      
+        # help_ref is a reference to the Request.symbols array representing help text
+        # for the metric. Help is optional, reference should point to an empty string in
+        # such a case.
+        # Corresponds to the JSON property `helpRef`
+        # @return [Fixnum]
+        attr_accessor :help_ref
+      
+        # 
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        # unit_ref is a reference to the Request.symbols array representing a unit for
+        # the metric. Unit is optional, reference should point to an empty string in
+        # such a case.
+        # Corresponds to the JSON property `unitRef`
+        # @return [Fixnum]
+        attr_accessor :unit_ref
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @help_ref = args[:help_ref] if args.key?(:help_ref)
+          @type = args[:type] if args.key?(:type)
+          @unit_ref = args[:unit_ref] if args.key?(:unit_ref)
         end
       end
       
@@ -1955,6 +2224,37 @@ module Google
         end
       end
       
+      # 
+      class Request
+        include Google::Apis::Core::Hashable
+      
+        # symbols contains a de-duplicated array of string elements used for various
+        # items in a Request message, like labels and metadata items. For the sender's
+        # convenience around empty values for optional fields like unit_ref, symbols
+        # array MUST start with empty string.To decode each of the symbolized strings,
+        # referenced, by "ref(s)" suffix, you need to lookup the actual string by index
+        # from symbols array. The order of strings is up to the sender. The receiver
+        # should not assume any particular encoding.
+        # Corresponds to the JSON property `symbols`
+        # @return [Array<String>]
+        attr_accessor :symbols
+      
+        # timeseries represents an array of distinct series with 0 or more samples.
+        # Corresponds to the JSON property `timeseries`
+        # @return [Array<Google::Apis::MonitoringV1::TimeSeries>]
+        attr_accessor :timeseries
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @symbols = args[:symbols] if args.key?(:symbols)
+          @timeseries = args[:timeseries] if args.key?(:timeseries)
+        end
+      end
+      
       # Defines the layout properties and content for a row.
       class Row
         include Google::Apis::Core::Hashable
@@ -2000,6 +2300,51 @@ module Google
         # Update properties of this object
         def update!(**args)
           @rows = args[:rows] if args.key?(:rows)
+        end
+      end
+      
+      # Sample represents series sample.
+      class Sample
+        include Google::Apis::Core::Hashable
+      
+        # start_timestamp represents an optional start timestamp for the sample, in ms
+        # format. This information is typically used for counter, histogram (cumulative)
+        # or delta type metrics.For cumulative metrics, the start timestamp represents
+        # the time when the counter started counting (sometimes referred to as start
+        # timestamp), which can increase the accuracy of certain processing and query
+        # semantics (e.g. rates).Note: * That some receivers might require start
+        # timestamps for certain metric types; rejecting such samples within the Request
+        # as a result. * start timestamp is the same as "created timestamp" name
+        # Prometheus used in the past.For Go, see github.com/prometheus/prometheus/model/
+        # timestamp/timestamp.go for conversion from/to time.Time to Prometheus
+        # timestamp.Note that the "optional" keyword is omitted due to efficiency and
+        # consistency. Zero value means value not set. If you need to use exactly zero
+        # value for the timestamp, use 1 millisecond before or after.
+        # Corresponds to the JSON property `startTimestamp`
+        # @return [Fixnum]
+        attr_accessor :start_timestamp
+      
+        # timestamp represents timestamp of the sample in ms.For Go, see github.com/
+        # prometheus/prometheus/model/timestamp/timestamp.go for conversion from/to time.
+        # Time to Prometheus timestamp.
+        # Corresponds to the JSON property `timestamp`
+        # @return [Fixnum]
+        attr_accessor :timestamp
+      
+        # value of the sample.
+        # Corresponds to the JSON property `value`
+        # @return [Float]
+        attr_accessor :value
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @start_timestamp = args[:start_timestamp] if args.key?(:start_timestamp)
+          @timestamp = args[:timestamp] if args.key?(:timestamp)
+          @value = args[:value] if args.key?(:value)
         end
       end
       
@@ -2730,6 +3075,57 @@ module Google
         def update!(**args)
           @absolute_window = args[:absolute_window] if args.key?(:absolute_window)
           @relative_duration = args[:relative_duration] if args.key?(:relative_duration)
+        end
+      end
+      
+      # TimeSeries represents a single series.
+      class TimeSeries
+        include Google::Apis::Core::Hashable
+      
+        # exemplars represents an optional set of exemplars attached to this series'
+        # samples.
+        # Corresponds to the JSON property `exemplars`
+        # @return [Array<Google::Apis::MonitoringV1::Exemplar>]
+        attr_accessor :exemplars
+      
+        # 
+        # Corresponds to the JSON property `histograms`
+        # @return [Array<Google::Apis::MonitoringV1::Histogram>]
+        attr_accessor :histograms
+      
+        # labels_refs is a list of label name-value pair references, encoded as indices
+        # to the Request.symbols array. This list's length is always a multiple of two,
+        # and the underlying labels should be sorted lexicographically.Note that there
+        # might be multiple TimeSeries objects in the same Requests with the same labels
+        # e.g. for different exemplars, metadata or start timestamp.
+        # Corresponds to the JSON property `labelsRefs`
+        # @return [Array<Fixnum>]
+        attr_accessor :labels_refs
+      
+        # Metadata represents the metadata associated with the given series' samples.
+        # Corresponds to the JSON property `metadata`
+        # @return [Google::Apis::MonitoringV1::Metadata]
+        attr_accessor :metadata
+      
+        # Timeseries messages can either specify samples or (native) histogram samples (
+        # histogram field), but not both. For a typical sender (real-time metric
+        # streaming), in healthy cases, there will be only one sample or histogram.
+        # Samples and histograms are sorted by timestamp (older first).
+        # Corresponds to the JSON property `samples`
+        # @return [Array<Google::Apis::MonitoringV1::Sample>]
+        attr_accessor :samples
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @exemplars = args[:exemplars] if args.key?(:exemplars)
+          @histograms = args[:histograms] if args.key?(:histograms)
+          @labels_refs = args[:labels_refs] if args.key?(:labels_refs)
+          @metadata = args[:metadata] if args.key?(:metadata)
+          @samples = args[:samples] if args.key?(:samples)
         end
       end
       
