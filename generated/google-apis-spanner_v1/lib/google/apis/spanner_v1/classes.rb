@@ -3849,6 +3849,11 @@ module Google
         # @return [String]
         attr_accessor :location
       
+        # Optional. The type of replica.
+        # Corresponds to the JSON property `replicaType`
+        # @return [String]
+        attr_accessor :replica_type
+      
         def initialize(**args)
            update!(**args)
         end
@@ -3856,6 +3861,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @location = args[:location] if args.key?(:location)
+          @replica_type = args[:replica_type] if args.key?(:replica_type)
         end
       end
       

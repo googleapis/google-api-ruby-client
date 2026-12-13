@@ -440370,6 +440370,7 @@
 "/spanner:v1/InstancePartition/updateTime": update_time
 "/spanner:v1/InstanceReplicaSelection": instance_replica_selection
 "/spanner:v1/InstanceReplicaSelection/location": location
+"/spanner:v1/InstanceReplicaSelection/replicaType": replica_type
 "/spanner:v1/Key": key
 "/spanner:v1/Key/keyParts": key_parts
 "/spanner:v1/Key/keyParts/key_part": key_part
