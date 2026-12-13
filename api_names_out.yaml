@@ -175972,6 +175972,7 @@
 "/container:v1/ClusterAutoscaling/enableNodeAutoprovisioning": enable_node_autoprovisioning
 "/container:v1/ClusterAutoscaling/resourceLimits": resource_limits
 "/container:v1/ClusterAutoscaling/resourceLimits/resource_limit": resource_limit
+"/container:v1/ClusterAutoscaling/scaleToZeroConfig": scale_to_zero_config
 "/container:v1/ClusterNetworkPerformanceConfig": cluster_network_performance_config
 "/container:v1/ClusterNetworkPerformanceConfig/totalEgressBandwidthTier": total_egress_bandwidth_tier
 "/container:v1/ClusterPolicyConfig": cluster_policy_config
@@ -176012,6 +176013,7 @@
 "/container:v1/ClusterUpdate/desiredFleet": desired_fleet
 "/container:v1/ClusterUpdate/desiredGatewayApiConfig": desired_gateway_api_config
 "/container:v1/ClusterUpdate/desiredGcfsConfig": desired_gcfs_config
+"/container:v1/ClusterUpdate/desiredGranularNatConfig": desired_granular_nat_config
 "/container:v1/ClusterUpdate/desiredIdentityServiceConfig": desired_identity_service_config
 "/container:v1/ClusterUpdate/desiredImage": desired_image
 "/container:v1/ClusterUpdate/desiredImageProject": desired_image_project
@@ -176032,6 +176034,7 @@
 "/container:v1/ClusterUpdate/desiredMonitoringConfig": desired_monitoring_config
 "/container:v1/ClusterUpdate/desiredMonitoringService": desired_monitoring_service
 "/container:v1/ClusterUpdate/desiredNetworkPerformanceConfig": desired_network_performance_config
+"/container:v1/ClusterUpdate/desiredNetworkSuite": desired_network_suite
 "/container:v1/ClusterUpdate/desiredNetworkTierConfig": desired_network_tier_config
 "/container:v1/ClusterUpdate/desiredNodeCreationConfig": desired_node_creation_config
 "/container:v1/ClusterUpdate/desiredNodeKubeletConfig": desired_node_kubelet_config
@@ -176163,6 +176166,7 @@
 "/container:v1/DedicatedLocalSsdProfile": dedicated_local_ssd_profile
 "/container:v1/DedicatedLocalSsdProfile/diskCount": disk_count
 "/container:v1/DefaultComputeClassConfig": default_compute_class_config
+"/container:v1/DefaultComputeClassConfig/computeClass": compute_class
 "/container:v1/DefaultComputeClassConfig/enabled": enabled
 "/container:v1/DefaultSnatStatus": default_snat_status
 "/container:v1/DefaultSnatStatus/disabled": disabled
@@ -176280,6 +176284,8 @@
 "/container:v1/GkeAutoUpgradeConfig/patchMode": patch_mode
 "/container:v1/GkeBackupAgentConfig": gke_backup_agent_config
 "/container:v1/GkeBackupAgentConfig/enabled": enabled
+"/container:v1/GranularNATConfig": granular_nat_config
+"/container:v1/GranularNATConfig/enabled": enabled
 "/container:v1/HighScaleCheckpointingConfig": high_scale_checkpointing_config
 "/container:v1/HighScaleCheckpointingConfig/enabled": enabled
 "/container:v1/HorizontalPodAutoscaling": horizontal_pod_autoscaling
@@ -176495,9 +176501,11 @@
 "/container:v1/NetworkConfig/enableL4ilbSubsetting": enable_l4ilb_subsetting
 "/container:v1/NetworkConfig/enableMultiNetworking": enable_multi_networking
 "/container:v1/NetworkConfig/gatewayApiConfig": gateway_api_config
+"/container:v1/NetworkConfig/granularNatConfig": granular_nat_config
 "/container:v1/NetworkConfig/inTransitEncryptionConfig": in_transit_encryption_config
 "/container:v1/NetworkConfig/network": network
 "/container:v1/NetworkConfig/networkPerformanceConfig": network_performance_config
+"/container:v1/NetworkConfig/networkSuite": network_suite
 "/container:v1/NetworkConfig/privateIpv6GoogleAccess": private_ipv6_google_access
 "/container:v1/NetworkConfig/serviceExternalIpsConfig": service_external_ips_config
 "/container:v1/NetworkConfig/subnetwork": subnetwork
@@ -176876,6 +176884,9 @@
 "/container:v1/RotationConfig/rotationInterval": rotation_interval
 "/container:v1/SandboxConfig": sandbox_config
 "/container:v1/SandboxConfig/type": type
+"/container:v1/ScaleToZeroConfig": scale_to_zero_config
+"/container:v1/ScaleToZeroConfig/delay": delay
+"/container:v1/ScaleToZeroConfig/enabled": enabled
 "/container:v1/ScheduleUpgradeConfig": schedule_upgrade_config
 "/container:v1/ScheduleUpgradeConfig/enabled": enabled
 "/container:v1/SecondaryBootDisk": secondary_boot_disk
@@ -177193,9 +177204,12 @@
 "/container:v1/WindowsNodeConfig/osVersion": os_version
 "/container:v1/WizSensorConfig": wiz_sensor_config
 "/container:v1/WizSensorConfig/apiKeySecretUri": api_key_secret_uri
+"/container:v1/WizSensorConfig/effectiveImageTag": effective_image_tag
 "/container:v1/WizSensorConfig/enabled": enabled
+"/container:v1/WizSensorConfig/imageTag": image_tag
 "/container:v1/WizSensorConfig/proxySecretUri": proxy_secret_uri
 "/container:v1/WizSensorConfig/registrySecretUri": registry_secret_uri
+"/container:v1/WizSensorConfig/systemCriticalPriorityEnabled": system_critical_priority_enabled
 "/container:v1/WorkloadIdentityConfig": workload_identity_config
 "/container:v1/WorkloadIdentityConfig/workloadPool": workload_pool
 "/container:v1/WorkloadMetadataConfig": workload_metadata_config
