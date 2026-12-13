@@ -1,5 +1,9 @@
 # Release history for google-apis-apigateway_v1beta
 
+### v0.49.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261207
+
 ### v0.48.0 (2026-12-06)
 
 * Unspecified changes
