@@ -1,5 +1,9 @@
 # Release history for google-apis-developerknowledge_v1alpha
 
+### v0.12.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261206
+
 ### v0.11.0 (2026-12-06)
 
 * Unspecified changes
