@@ -1,5 +1,9 @@
 # Release history for google-apis-securitycenter_v1beta1
 
+### v0.115.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261202
+
 ### v0.114.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261110
