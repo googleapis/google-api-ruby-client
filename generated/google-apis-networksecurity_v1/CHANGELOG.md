@@ -1,5 +1,9 @@
 # Release history for google-apis-networksecurity_v1
 
+### v0.63.0 (2026-12-13)
+
+* Unspecified changes
+
 ### v0.62.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261104
