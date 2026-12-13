@@ -2530,10 +2530,10 @@ module Google
         # This field cannot be set on a batch workload. Minimum value is 10 minutes;
         # maximum value is 14 days (see JSON representation of Duration (https://
         # developers.google.com/protocol-buffers/docs/proto3#json)). Defaults to 1 hour
-        # if not set. If both ttl and idle_ttl are specified for an interactive session,
-        # the conditions are treated as OR conditions: the workload will be terminated
-        # when it has been idle for idle_ttl or when ttl has been exceeded, whichever
-        # occurs first.
+        # if not set. For an interactive session, both ttl and idle_ttl (including their
+        # default values when omitted) apply as OR conditions: the workload will be
+        # terminated when it has been idle for idle_ttl or when ttl has been exceeded,
+        # whichever occurs first.
         # Corresponds to the JSON property `idleTtl`
         # @return [String]
         attr_accessor :idle_ttl
@@ -2582,18 +2582,21 @@ module Google
         # @return [String]
         attr_accessor :subnetwork_uri
       
-        # Optional. The duration after which the workload will be terminated, specified
-        # as the JSON representation for Duration (https://protobuf.dev/programming-
-        # guides/proto3/#json). When the workload exceeds this duration, it will be
-        # unconditionally terminated without waiting for ongoing work to finish. If ttl
-        # is not specified for a batch workload, the workload will be allowed to run
-        # until it exits naturally (or run forever without exiting). If ttl is not
-        # specified for an interactive session, it defaults to 24 hours. If ttl is not
-        # specified for a batch that uses 2.1+ runtime version, it defaults to 4 hours.
-        # Minimum value is 10 minutes; maximum value is 14 days. If both ttl and
-        # idle_ttl are specified (for an interactive session), the conditions are
-        # treated as OR conditions: the workload will be terminated when it has been
-        # idle for idle_ttl or when ttl has been exceeded, whichever occurs first.
+        # Optional. The duration after which the workload will be terminated, measured
+        # from workload creation (including provisioning and any queue wait time),
+        # specified as the JSON representation for Duration (https://protobuf.dev/
+        # programming-guides/proto3/#json). When the workload exceeds this duration, it
+        # will be unconditionally terminated without waiting for ongoing work to finish.
+        # If ttl is not specified for an interactive session, it defaults to 1 hour for
+        # 4.0+ runtime versions, or 24 hours for earlier runtime versions. If ttl is not
+        # specified for a batch workload, it defaults to 1 hour for 4.0+ runtime
+        # versions, or 4 hours for earlier runtime versions (except Spark 1.0, 1.1, and
+        # 2.0 runtime versions, where the workload is allowed to run until it exits
+        # naturally, or run forever without exiting). Minimum value is 10 minutes;
+        # maximum value is 14 days. For an interactive session, both ttl and idle_ttl (
+        # including their default values when omitted) apply as OR conditions: the
+        # workload will be terminated when it has been idle for idle_ttl or when ttl has
+        # been exceeded, whichever occurs first.
         # Corresponds to the JSON property `ttl`
         # @return [String]
         attr_accessor :ttl
@@ -5204,6 +5207,67 @@ module Google
           @gke_cluster_config = args[:gke_cluster_config] if args.key?(:gke_cluster_config)
           @kubernetes_namespace = args[:kubernetes_namespace] if args.key?(:kubernetes_namespace)
           @kubernetes_software_config = args[:kubernetes_software_config] if args.key?(:kubernetes_software_config)
+        end
+      end
+      
+      # Metadata describing the KubernetesJob operation.
+      class KubernetesJobOperationMetadata
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The time when the operation was created.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Output only. Short description of the operation.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Output only. The time when the operation finished.
+        # Corresponds to the JSON property `doneTime`
+        # @return [String]
+        attr_accessor :done_time
+      
+        # Output only. Name of the kubernetes job for the operation.
+        # Corresponds to the JSON property `kubernetesJob`
+        # @return [String]
+        attr_accessor :kubernetes_job
+      
+        # Output only. KubernetesJob UUID for the operation.
+        # Corresponds to the JSON property `kubernetesJobUuid`
+        # @return [String]
+        attr_accessor :kubernetes_job_uuid
+      
+        # Output only. Labels associated with the operation.
+        # Corresponds to the JSON property `labels`
+        # @return [Hash<String,String>]
+        attr_accessor :labels
+      
+        # Output only. The operation type.
+        # Corresponds to the JSON property `operationType`
+        # @return [String]
+        attr_accessor :operation_type
+      
+        # Output only. Warnings encountered during operation execution.
+        # Corresponds to the JSON property `warnings`
+        # @return [Array<String>]
+        attr_accessor :warnings
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @description = args[:description] if args.key?(:description)
+          @done_time = args[:done_time] if args.key?(:done_time)
+          @kubernetes_job = args[:kubernetes_job] if args.key?(:kubernetes_job)
+          @kubernetes_job_uuid = args[:kubernetes_job_uuid] if args.key?(:kubernetes_job_uuid)
+          @labels = args[:labels] if args.key?(:labels)
+          @operation_type = args[:operation_type] if args.key?(:operation_type)
+          @warnings = args[:warnings] if args.key?(:warnings)
         end
       end
       

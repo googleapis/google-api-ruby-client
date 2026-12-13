@@ -682,6 +682,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class KubernetesJobOperationMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class KubernetesSoftwareConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -3006,6 +3012,20 @@ module Google
           property :kubernetes_namespace, as: 'kubernetesNamespace'
           property :kubernetes_software_config, as: 'kubernetesSoftwareConfig', class: Google::Apis::DataprocV1::KubernetesSoftwareConfig, decorator: Google::Apis::DataprocV1::KubernetesSoftwareConfig::Representation
       
+        end
+      end
+      
+      class KubernetesJobOperationMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :create_time, as: 'createTime'
+          property :description, as: 'description'
+          property :done_time, as: 'doneTime'
+          property :kubernetes_job, as: 'kubernetesJob'
+          property :kubernetes_job_uuid, as: 'kubernetesJobUuid'
+          hash :labels, as: 'labels'
+          property :operation_type, as: 'operationType'
+          collection :warnings, as: 'warnings'
         end
       end
       
