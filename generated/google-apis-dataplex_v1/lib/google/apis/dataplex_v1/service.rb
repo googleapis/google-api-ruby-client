@@ -607,7 +607,11 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Looks up LLM Context for the specified resources.
+        # Looks up LLM Context for the specified resources.Note: For each resource,
+        # LookupContext retrieves up to 5 linked Business Glossary terms (definition
+        # entry links) and includes up to 25 top-level schema fields by default (when
+        # all_schema_fields is false, subject to context_budget). On wide tables with
+        # many column-level glossary terms, some linked terms may not be returned.
         # @param [String] name
         #   Required. The project to which the request should be attributed in the
         #   following form: projects/`project`/locations/`location`.
@@ -4332,6 +4336,57 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Lists Entry Links within an Entry Group.
+        # @param [String] parent
+        #   Required. The resource name of the EntryGroup, of the form: projects/`
+        #   project_number`/locations/`location_id`/entryGroups/`entry_group_id`.
+        # @param [String] filter
+        #   A filter on the entry links to return. Filters are case-sensitive. You can
+        #   filter the request by the following fields: entry_link_type: Filters all the
+        #   entry links of the specified entry link type. entry_references.name: Filters
+        #   all the entry links that have the specified entry as a reference.Example
+        #   filter expressions: entry_link_type="projects/`project_number`/locations/`
+        #   location_id`/entryLinkTypes/`entry_link_type`" entry_references.name="projects/
+        #   `project_number`/locations/`location_id`/entryGroups/`entry_group_id`/entries/`
+        #   entry_id`"Note that filter supports only project number in the filter
+        #   expression. Project ID is not supported.
+        # @param [Fixnum] page_size
+        #   Maximum number of EntryLinks to return. The service may return fewer than this
+        #   value. If unspecified, at most 10 EntryLinks will be returned. The maximum
+        #   value is 1000; values above 1000 will be coerced to 1000.
+        # @param [String] page_token
+        #   Page token received from a previous ListEntryLinks call. Provide this to
+        #   retrieve the subsequent page.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::DataplexV1::GoogleCloudDataplexV1ListEntryLinksResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1ListEntryLinksResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_entry_group_entry_links(parent, filter: nil, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/entryLinks', options)
+          command.response_representation = Google::Apis::DataplexV1::GoogleCloudDataplexV1ListEntryLinksResponse::Representation
+          command.response_class = Google::Apis::DataplexV1::GoogleCloudDataplexV1ListEntryLinksResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['filter'] = filter unless filter.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Updates an Entry Link.
         # @param [String] name
         #   Output only. Immutable. Identifier. The relative resource name of the Entry
@@ -4377,6 +4432,117 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Creates an EntryLinkType
+        # @param [String] parent
+        #   Required. The resource name of the parent Location, of the form: projects/`
+        #   project_number`/locations/`location_id` where location_id refers to a Google
+        #   Cloud region.
+        # @param [Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkType] google_cloud_dataplex_v1_entry_link_type_object
+        # @param [String] entry_link_type_id
+        #   Required. EntryLinkType identifier. * Must contain only lowercase letters,
+        #   numbers and hyphens. * Must start with a letter. * Must be between 1-63
+        #   characters. * Must end with a number or a letter. * Must be unique within the
+        #   Project.
+        # @param [Boolean] validate_only
+        #   Optional. The service validates the request without performing any mutations.
+        #   The default is false.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::DataplexV1::GoogleLongrunningOperation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::DataplexV1::GoogleLongrunningOperation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def create_project_location_entry_link_type(parent, google_cloud_dataplex_v1_entry_link_type_object = nil, entry_link_type_id: nil, validate_only: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+parent}/entryLinkTypes', options)
+          command.request_representation = Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkType::Representation
+          command.request_object = google_cloud_dataplex_v1_entry_link_type_object
+          command.response_representation = Google::Apis::DataplexV1::GoogleLongrunningOperation::Representation
+          command.response_class = Google::Apis::DataplexV1::GoogleLongrunningOperation
+          command.params['parent'] = parent unless parent.nil?
+          command.query['entryLinkTypeId'] = entry_link_type_id unless entry_link_type_id.nil?
+          command.query['validateOnly'] = validate_only unless validate_only.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Deletes an EntryLinkType resource.
+        # @param [String] name
+        #   Required. The resource name of the EntryLinkType: projects/`project_number`/
+        #   locations/`location_id`/entryLinkTypes/`entry_link_type`
+        # @param [String] etag
+        #   Optional. If the client provided etag value does not match the current etag
+        #   value, the DeleteEntryLinkType method returns an ABORTED error response.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::DataplexV1::GoogleLongrunningOperation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::DataplexV1::GoogleLongrunningOperation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def delete_project_location_entry_link_type(name, etag: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:delete, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::DataplexV1::GoogleLongrunningOperation::Representation
+          command.response_class = Google::Apis::DataplexV1::GoogleLongrunningOperation
+          command.params['name'] = name unless name.nil?
+          command.query['etag'] = etag unless etag.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Retrieves an EntryLinkType resource.
+        # @param [String] name
+        #   Required. The resource name of the EntryLinkType: projects/`project_number`/
+        #   locations/`location_id`/entryLinkTypes/`entry_link_type`.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkType] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkType]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def get_project_location_entry_link_type(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkType::Representation
+          command.response_class = Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkType
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Gets the access control policy for a resource. Returns an empty policy if the
         # resource exists and does not have a policy set.
         # @param [String] resource
@@ -4417,6 +4583,102 @@ module Google
           command.response_class = Google::Apis::DataplexV1::GoogleIamV1Policy
           command.params['resource'] = resource unless resource.nil?
           command.query['options.requestedPolicyVersion'] = options_requested_policy_version unless options_requested_policy_version.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Lists EntryLinkType resources in a project and location.
+        # @param [String] parent
+        #   Required. The resource name of the EntryLinkType location, of the form:
+        #   projects/`project_number`/locations/`location_id` where location_id refers to
+        #   a Google Cloud region.
+        # @param [String] filter
+        #   Optional. Filter request. Filters are case-sensitive. The service supports the
+        #   following formats: labels.key1 = "value1" labels:key1 name = "value"These
+        #   restrictions can be combined using logical operators AND and OR, and negation
+        #   operators NOT and -.
+        # @param [String] order_by
+        #   Optional. Orders the result by name or create_time fields. If not specified,
+        #   the ordering is undefined.
+        # @param [Fixnum] page_size
+        #   Optional. Maximum number of EntryLinkTypes to return. The service may return
+        #   fewer than this value. If unspecified, the service returns at most 10
+        #   EntryLinkTypes. The maximum value is 1000; values above 1000 will be coerced
+        #   to 1000.
+        # @param [String] page_token
+        #   Optional. Page token received from a previous ListEntryLinkTypes call. Provide
+        #   this to retrieve the subsequent page. When paginating, all other parameters
+        #   you provided to ListEntryLinkTypes must match the call that provided the page
+        #   token.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::DataplexV1::GoogleCloudDataplexV1ListEntryLinkTypesResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1ListEntryLinkTypesResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_entry_link_types(parent, filter: nil, order_by: nil, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/entryLinkTypes', options)
+          command.response_representation = Google::Apis::DataplexV1::GoogleCloudDataplexV1ListEntryLinkTypesResponse::Representation
+          command.response_class = Google::Apis::DataplexV1::GoogleCloudDataplexV1ListEntryLinkTypesResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['filter'] = filter unless filter.nil?
+          command.query['orderBy'] = order_by unless order_by.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Updates an EntryLinkType resource.
+        # @param [String] name
+        #   Output only. Immutable. Identifier. The relative resource name of
+        #   EntryLinkType, of the form: projects/`project_number`/locations/`location_id`/
+        #   entryLinkTypes/`entry_link_type`.
+        # @param [Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkType] google_cloud_dataplex_v1_entry_link_type_object
+        # @param [String] update_mask
+        #   Required. Mask of fields to update.
+        # @param [Boolean] validate_only
+        #   Optional. Only validate the request, but do not perform mutations. The default
+        #   is false.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::DataplexV1::GoogleLongrunningOperation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::DataplexV1::GoogleLongrunningOperation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def patch_project_location_entry_link_type(name, google_cloud_dataplex_v1_entry_link_type_object = nil, update_mask: nil, validate_only: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:patch, 'v1/{+name}', options)
+          command.request_representation = Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkType::Representation
+          command.request_object = google_cloud_dataplex_v1_entry_link_type_object
+          command.response_representation = Google::Apis::DataplexV1::GoogleLongrunningOperation::Representation
+          command.response_class = Google::Apis::DataplexV1::GoogleLongrunningOperation
+          command.params['name'] = name unless name.nil?
+          command.query['updateMask'] = update_mask unless update_mask.nil?
+          command.query['validateOnly'] = validate_only unless validate_only.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
