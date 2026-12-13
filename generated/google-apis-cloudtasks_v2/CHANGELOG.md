@@ -1,5 +1,9 @@
 # Release history for google-apis-cloudtasks_v2
 
+### v0.53.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261201
+
 ### v0.52.0 (2026-12-06)
 
 * Unspecified changes
