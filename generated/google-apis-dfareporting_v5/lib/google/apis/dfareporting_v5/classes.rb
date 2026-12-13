@@ -313,7 +313,7 @@ module Google
         attr_accessor :account_permission_groups
       
         # Identifies what kind of resource this is. Value: the fixed string "
-        # dfareporting#accountPermissionGroupGroupsListResponse".
+        # dfareporting#accountPermissionGroupsListResponse".
         # Corresponds to the JSON property `kind`
         # @return [String]
         attr_accessor :kind
@@ -9427,7 +9427,7 @@ module Google
         # TabMo Hawk * `13`, The Trade Desk * `14`, Xandr Invest DSP * `15`, Yahoo DSP *
         # `16`, Zeta Global * `17`, Scaleout * `18`, Bidtellect * `19`, Unicorn * `20`,
         # Teads * `21`, Quantcast * `22`, Cognitiv * `23`, AdTheorent * `24`, DeepIntent
-        # * `25`, Pulsepoint
+        # * `25`, Pulsepoint * `26`, PubMatic * `27`, TikTok
         # Corresponds to the JSON property `adServingPlatformId`
         # @return [Fixnum]
         attr_accessor :ad_serving_platform_id
@@ -11913,7 +11913,7 @@ module Google
         # The Trade Desk * `14`, Xandr Invest DSP * `15`, Yahoo DSP * `16`, Zeta Global *
         # `17`, Scaleout * `18`, Bidtellect * `19`, Unicorn * `20`, Teads * `21`,
         # Quantcast * `22`, Cognitiv * `23`, AdTheorent * `24`, DeepIntent * `25`,
-        # Pulsepoint
+        # Pulsepoint * `26`, PubMatic * `27`, TikTok
         # Corresponds to the JSON property `adServingPlatformId`
         # @return [Fixnum]
         attr_accessor :ad_serving_platform_id
