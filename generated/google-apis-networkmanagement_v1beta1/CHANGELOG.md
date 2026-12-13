@@ -1,8 +1,8 @@
 # Release history for google-apis-networkmanagement_v1beta1
 
-### v0.90.0 (2026-12-06)
+### v0.90.0 (2026-12-13)
 
-* Regenerated from discovery document revision 20261130
+* Regenerated from discovery document revision 20261202
 
 ### v0.89.0 (2026-11-29)
 
