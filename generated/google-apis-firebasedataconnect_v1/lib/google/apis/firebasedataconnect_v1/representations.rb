@@ -22,6 +22,12 @@ module Google
   module Apis
     module FirebasedataconnectV1
       
+      class AlloyDbInstance
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class CancelOperationRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -302,6 +308,14 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class AlloyDbInstance
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :edition, as: 'edition'
+          property :instance, as: 'instance'
+        end
       end
       
       class CancelOperationRequest
@@ -684,6 +698,8 @@ module Google
       class PostgreSql
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :alloydb, as: 'alloydb', class: Google::Apis::FirebasedataconnectV1::AlloyDbInstance, decorator: Google::Apis::FirebasedataconnectV1::AlloyDbInstance::Representation
+      
           property :cloud_sql, as: 'cloudSql', class: Google::Apis::FirebasedataconnectV1::CloudSqlInstance, decorator: Google::Apis::FirebasedataconnectV1::CloudSqlInstance::Representation
       
           property :database, as: 'database'
