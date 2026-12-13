@@ -1,5 +1,9 @@
 # Release history for google-apis-iap_v1
 
+### v0.61.0 (2026-12-13)
+
+* Unspecified changes
+
 ### v0.60.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261106
