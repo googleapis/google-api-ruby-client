@@ -16,7 +16,7 @@ module Google
   module Apis
     module FirebasehostingV1
       # Version of the google-apis-firebasehosting_v1 gem
-      GEM_VERSION = "0.27.0"
+      GEM_VERSION = "0.28.0"
 
       # Version of the code generator used to generate this client
       GENERATOR_VERSION = "0.19.3"
