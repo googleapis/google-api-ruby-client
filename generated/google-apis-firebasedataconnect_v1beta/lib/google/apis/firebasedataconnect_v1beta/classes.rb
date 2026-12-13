@@ -22,6 +22,32 @@ module Google
   module Apis
     module FirebasedataconnectV1beta
       
+      # Settings for AlloyDB instance configuration.
+      class AlloyDbInstance
+        include Google::Apis::Core::Hashable
+      
+        # Output only. [Output only] The AlloyDB instance edition.
+        # Corresponds to the JSON property `edition`
+        # @return [String]
+        attr_accessor :edition
+      
+        # Required. Name of the AlloyDB instance, in the format: ``` projects/`project`/
+        # locations/`location`/clusters/`cluster`/instances/`instance` ```
+        # Corresponds to the JSON property `instance`
+        # @return [String]
+        attr_accessor :instance
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @edition = args[:edition] if args.key?(:edition)
+          @instance = args[:instance] if args.key?(:instance)
+        end
+      end
+      
       # The request message for Operations.CancelOperation.
       class CancelOperationRequest
         include Google::Apis::Core::Hashable
@@ -1382,6 +1408,11 @@ module Google
       class PostgreSql
         include Google::Apis::Core::Hashable
       
+        # Settings for AlloyDB instance configuration.
+        # Corresponds to the JSON property `alloydb`
+        # @return [Google::Apis::FirebasedataconnectV1beta::AlloyDbInstance]
+        attr_accessor :alloydb
+      
         # Settings for CloudSQL instance configuration.
         # Corresponds to the JSON property `cloudSql`
         # @return [Google::Apis::FirebasedataconnectV1beta::CloudSqlInstance]
@@ -1438,6 +1469,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @alloydb = args[:alloydb] if args.key?(:alloydb)
           @cloud_sql = args[:cloud_sql] if args.key?(:cloud_sql)
           @database = args[:database] if args.key?(:database)
           @ephemeral = args[:ephemeral] if args.key?(:ephemeral)
