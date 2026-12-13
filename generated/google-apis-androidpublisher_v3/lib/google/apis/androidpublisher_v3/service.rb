@@ -2260,7 +2260,9 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Creates a new external transaction.
+        # Creates a new external transaction. See [Configure Play Console permissions](
+        # https://developer.android.com/google/play/billing/outside-gpb-backend#
+        # configure-permissions) for required Play Console permissions to use this API.
         # @param [String] parent
         #   Required. The parent resource where this external transaction will be created.
         #   Format: applications/`package_name`
@@ -2301,7 +2303,9 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Gets an existing external transaction.
+        # Gets an existing external transaction. See [Configure Play Console permissions]
+        # (https://developer.android.com/google/play/billing/outside-gpb-backend#
+        # configure-permissions) for required Play Console permissions to use this API.
         # @param [String] name
         #   Required. The name of the external transaction to retrieve. Format:
         #   applications/`package_name`/externalTransactions/`external_transaction`
@@ -2332,7 +2336,10 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Refunds or partially refunds an existing external transaction.
+        # Refunds or partially refunds an existing external transaction. See [Configure
+        # Play Console permissions](https://developer.android.com/google/play/billing/
+        # outside-gpb-backend#configure-permissions) for required Play Console
+        # permissions to use this API.
         # @param [String] name
         #   Required. The name of the external transaction that will be refunded. Format:
         #   applications/`package_name`/externalTransactions/`external_transaction`
