@@ -324602,6 +324602,7 @@
 "/gkeonprem:v1/BareMetalNodePool/uid": uid
 "/gkeonprem:v1/BareMetalNodePool/updateTime": update_time
 "/gkeonprem:v1/BareMetalNodePool/upgradePolicy": upgrade_policy
+"/gkeonprem:v1/BareMetalNodePool/validationCheck": validation_check
 "/gkeonprem:v1/BareMetalNodePoolConfig": bare_metal_node_pool_config
 "/gkeonprem:v1/BareMetalNodePoolConfig/kubeletConfig": kubelet_config
 "/gkeonprem:v1/BareMetalNodePoolConfig/labels": labels
