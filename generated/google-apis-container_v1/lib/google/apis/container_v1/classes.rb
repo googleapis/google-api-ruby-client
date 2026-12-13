@@ -1544,8 +1544,11 @@ module Google
         # and routes quota. For requests, this field should only be used in lieu of a "
         # node_pool" object, since this configuration (along with the "node_config")
         # will be used to create a "NodePool" object with an auto-generated name. Do not
-        # use this and a node_pool at the same time. This field is deprecated, use
-        # node_pool.initial_node_count instead.
+        # use this and a node_pool at the same time. If this field is unset or 0 and no "
+        # node_pool" is specified, the cluster is created without any node pool on GKE
+        # versions that support it. On earlier versions, the request is rejected with an
+        # INVALID_ARGUMENT error. This field is deprecated, use node_pool.
+        # initial_node_count instead.
         # Corresponds to the JSON property `initialNodeCount`
         # @return [Fixnum]
         attr_accessor :initial_node_count
@@ -1716,7 +1719,9 @@ module Google
         attr_accessor :node_pool_defaults
       
         # The node pools associated with this cluster. This field should not be set if "
-        # node_config" or "initial_node_count" are specified.
+        # node_config" or "initial_node_count" are specified. This list can be empty,
+        # for example for a cluster created without a node pool (see "initial_node_count"
+        # ).
         # Corresponds to the JSON property `nodePools`
         # @return [Array<Google::Apis::ContainerV1::NodePool>]
         attr_accessor :node_pools
@@ -2023,6 +2028,11 @@ module Google
         # @return [Array<Google::Apis::ContainerV1::ResourceLimit>]
         attr_accessor :resource_limits
       
+        # ScaleToZeroConfig contains configuration for cluster scale-to-zero.
+        # Corresponds to the JSON property `scaleToZeroConfig`
+        # @return [Google::Apis::ContainerV1::ScaleToZeroConfig]
+        attr_accessor :scale_to_zero_config
+      
         def initialize(**args)
            update!(**args)
         end
@@ -2037,6 +2047,7 @@ module Google
           @default_compute_class_config = args[:default_compute_class_config] if args.key?(:default_compute_class_config)
           @enable_node_autoprovisioning = args[:enable_node_autoprovisioning] if args.key?(:enable_node_autoprovisioning)
           @resource_limits = args[:resource_limits] if args.key?(:resource_limits)
+          @scale_to_zero_config = args[:scale_to_zero_config] if args.key?(:scale_to_zero_config)
         end
       end
       
@@ -2287,6 +2298,11 @@ module Google
         # @return [Google::Apis::ContainerV1::GcfsConfig]
         attr_accessor :desired_gcfs_config
       
+        # GranularNATConfig contains the configuration of Granular NAT for the cluster.
+        # Corresponds to the JSON property `desiredGranularNatConfig`
+        # @return [Google::Apis::ContainerV1::GranularNatConfig]
+        attr_accessor :desired_granular_nat_config
+      
         # IdentityServiceConfig is configuration for Identity Service which allows
         # customers to use external identity providers with the K8S API
         # Corresponds to the JSON property `desiredIdentityServiceConfig`
@@ -2415,6 +2431,11 @@ module Google
         # Corresponds to the JSON property `desiredNetworkPerformanceConfig`
         # @return [Google::Apis::ContainerV1::ClusterNetworkPerformanceConfig]
         attr_accessor :desired_network_performance_config
+      
+        # Optional. The desired network suite tier for the cluster.
+        # Corresponds to the JSON property `desiredNetworkSuite`
+        # @return [String]
+        attr_accessor :desired_network_suite
       
         # NetworkTierConfig contains network tier information.
         # Corresponds to the JSON property `desiredNetworkTierConfig`
@@ -2660,6 +2681,7 @@ module Google
           @desired_fleet = args[:desired_fleet] if args.key?(:desired_fleet)
           @desired_gateway_api_config = args[:desired_gateway_api_config] if args.key?(:desired_gateway_api_config)
           @desired_gcfs_config = args[:desired_gcfs_config] if args.key?(:desired_gcfs_config)
+          @desired_granular_nat_config = args[:desired_granular_nat_config] if args.key?(:desired_granular_nat_config)
           @desired_identity_service_config = args[:desired_identity_service_config] if args.key?(:desired_identity_service_config)
           @desired_image = args[:desired_image] if args.key?(:desired_image)
           @desired_image_project = args[:desired_image_project] if args.key?(:desired_image_project)
@@ -2679,6 +2701,7 @@ module Google
           @desired_monitoring_config = args[:desired_monitoring_config] if args.key?(:desired_monitoring_config)
           @desired_monitoring_service = args[:desired_monitoring_service] if args.key?(:desired_monitoring_service)
           @desired_network_performance_config = args[:desired_network_performance_config] if args.key?(:desired_network_performance_config)
+          @desired_network_suite = args[:desired_network_suite] if args.key?(:desired_network_suite)
           @desired_network_tier_config = args[:desired_network_tier_config] if args.key?(:desired_network_tier_config)
           @desired_node_creation_config = args[:desired_node_creation_config] if args.key?(:desired_node_creation_config)
           @desired_node_kubelet_config = args[:desired_node_kubelet_config] if args.key?(:desired_node_kubelet_config)
@@ -3492,6 +3515,11 @@ module Google
       class DefaultComputeClassConfig
         include Google::Apis::Core::Hashable
       
+        # Optional. Name of the default compute class.
+        # Corresponds to the JSON property `computeClass`
+        # @return [String]
+        attr_accessor :compute_class
+      
         # Enables default compute class.
         # Corresponds to the JSON property `enabled`
         # @return [Boolean]
@@ -3504,6 +3532,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @compute_class = args[:compute_class] if args.key?(:compute_class)
           @enabled = args[:enabled] if args.key?(:enabled)
         end
       end
@@ -4496,6 +4525,26 @@ module Google
         include Google::Apis::Core::Hashable
       
         # Whether the Backup for GKE agent is enabled for this cluster.
+        # Corresponds to the JSON property `enabled`
+        # @return [Boolean]
+        attr_accessor :enabled
+        alias_method :enabled?, :enabled
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @enabled = args[:enabled] if args.key?(:enabled)
+        end
+      end
+      
+      # GranularNATConfig contains the configuration of Granular NAT for the cluster.
+      class GranularNatConfig
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Enables Granular NAT for this cluster if true.
         # Corresponds to the JSON property `enabled`
         # @return [Boolean]
         attr_accessor :enabled
@@ -6205,6 +6254,11 @@ module Google
         # @return [Google::Apis::ContainerV1::GatewayApiConfig]
         attr_accessor :gateway_api_config
       
+        # GranularNATConfig contains the configuration of Granular NAT for the cluster.
+        # Corresponds to the JSON property `granularNatConfig`
+        # @return [Google::Apis::ContainerV1::GranularNatConfig]
+        attr_accessor :granular_nat_config
+      
         # Specify the details of in-transit encryption. Now named inter-node transparent
         # encryption.
         # Corresponds to the JSON property `inTransitEncryptionConfig`
@@ -6222,6 +6276,11 @@ module Google
         # Corresponds to the JSON property `networkPerformanceConfig`
         # @return [Google::Apis::ContainerV1::ClusterNetworkPerformanceConfig]
         attr_accessor :network_performance_config
+      
+        # Optional. The network suite tier for this cluster.
+        # Corresponds to the JSON property `networkSuite`
+        # @return [String]
+        attr_accessor :network_suite
       
         # The desired state of IPv6 connectivity to Google Services. By default, no
         # private IPv6 access to or from Google Services (all access will be via IPv4)
@@ -6260,9 +6319,11 @@ module Google
           @enable_l4ilb_subsetting = args[:enable_l4ilb_subsetting] if args.key?(:enable_l4ilb_subsetting)
           @enable_multi_networking = args[:enable_multi_networking] if args.key?(:enable_multi_networking)
           @gateway_api_config = args[:gateway_api_config] if args.key?(:gateway_api_config)
+          @granular_nat_config = args[:granular_nat_config] if args.key?(:granular_nat_config)
           @in_transit_encryption_config = args[:in_transit_encryption_config] if args.key?(:in_transit_encryption_config)
           @network = args[:network] if args.key?(:network)
           @network_performance_config = args[:network_performance_config] if args.key?(:network_performance_config)
+          @network_suite = args[:network_suite] if args.key?(:network_suite)
           @private_ipv6_google_access = args[:private_ipv6_google_access] if args.key?(:private_ipv6_google_access)
           @service_external_ips_config = args[:service_external_ips_config] if args.key?(:service_external_ips_config)
           @subnetwork = args[:subnetwork] if args.key?(:subnetwork)
@@ -9241,6 +9302,37 @@ module Google
         end
       end
       
+      # ScaleToZeroConfig contains configuration for cluster scale-to-zero.
+      class ScaleToZeroConfig
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Delay before cluster is scaled down to 0 nodes by Cluster Autoscaler.
+        # Must be between `0` seconds and `3` hours, inclusive. Default value is `3`
+        # hours. On Standard clusters, `delay` can only be set when `enabled` is `true`.
+        # Corresponds to the JSON property `delay`
+        # @return [String]
+        attr_accessor :delay
+      
+        # Optional. Specifies whether Cluster Autoscaler should scale down the cluster
+        # to 0 nodes when there are no non-system workloads running. Defaults to `false`
+        # on Standard clusters. On Autopilot clusters, scale-to-zero is always enabled
+        # and `enabled` can't be set to `false`.
+        # Corresponds to the JSON property `enabled`
+        # @return [Boolean]
+        attr_accessor :enabled
+        alias_method :enabled?, :enabled
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @delay = args[:delay] if args.key?(:delay)
+          @enabled = args[:enabled] if args.key?(:enabled)
+        end
+      end
+      
       # Configuration for scheduled upgrades on the cluster.
       class ScheduleUpgradeConfig
         include Google::Apis::Core::Hashable
@@ -11755,11 +11847,27 @@ module Google
         # @return [String]
         attr_accessor :api_key_secret_uri
       
+        # Output only. The image tag GKE runs for the Wiz Sensor: "v1" when `image_tag`
+        # is unset, otherwise `image_tag`, unless a pinned version is below GKE's
+        # minimum supported sensor version, in which case it is that minimum.
+        # Corresponds to the JSON property `effectiveImageTag`
+        # @return [String]
+        attr_accessor :effective_image_tag
+      
         # Optional. Whether the Wiz Sensor add-on is enabled for this cluster.
         # Corresponds to the JSON property `enabled`
         # @return [Boolean]
         attr_accessor :enabled
         alias_method :enabled?, :enabled
+      
+        # Optional. The Wiz Sensor image tag to run. Use "v1" or "v1-prev" to follow Wiz'
+        # s auto-update tags, or a sensor version such as "1.0.12603" to pin the sensor
+        # to that release. If unset, the sensor runs the "v1" tag; GKE doesn't fill in
+        # this field. If a pinned version is below GKE's minimum supported sensor
+        # version, GKE runs the minimum instead and reports it in `effective_image_tag`.
+        # Corresponds to the JSON property `imageTag`
+        # @return [String]
+        attr_accessor :image_tag
       
         # Optional. The GCP Secret Manager URI for the Wiz proxy configuration. Format: "
         # projects/`project_id`/secrets/`secret_name`/versions/`version`" or Format: "
@@ -11777,6 +11885,15 @@ module Google
         # @return [String]
         attr_accessor :registry_secret_uri
       
+        # Optional. When true, the Wiz Sensor DaemonSet runs with the system-node-
+        # critical priority class, so it can preempt lower-priority pods to get
+        # scheduled and is among the last pods evicted under node pressure. Defaults to
+        # false.
+        # Corresponds to the JSON property `systemCriticalPriorityEnabled`
+        # @return [Boolean]
+        attr_accessor :system_critical_priority_enabled
+        alias_method :system_critical_priority_enabled?, :system_critical_priority_enabled
+      
         def initialize(**args)
            update!(**args)
         end
@@ -11784,9 +11901,12 @@ module Google
         # Update properties of this object
         def update!(**args)
           @api_key_secret_uri = args[:api_key_secret_uri] if args.key?(:api_key_secret_uri)
+          @effective_image_tag = args[:effective_image_tag] if args.key?(:effective_image_tag)
           @enabled = args[:enabled] if args.key?(:enabled)
+          @image_tag = args[:image_tag] if args.key?(:image_tag)
           @proxy_secret_uri = args[:proxy_secret_uri] if args.key?(:proxy_secret_uri)
           @registry_secret_uri = args[:registry_secret_uri] if args.key?(:registry_secret_uri)
+          @system_critical_priority_enabled = args[:system_critical_priority_enabled] if args.key?(:system_critical_priority_enabled)
         end
       end
       
