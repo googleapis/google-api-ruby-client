@@ -1438,7 +1438,6 @@ module Google
       class GoogleBigtableAdminV2MemoryLayerMemoryConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
-          property :storage_size_gib, as: 'storageSizeGib'
         end
       end
       

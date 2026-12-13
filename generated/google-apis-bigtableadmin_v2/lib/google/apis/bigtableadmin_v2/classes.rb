@@ -248,8 +248,9 @@ module Google
         # @return [Array<String>]
         attr_accessor :locations
       
-        # Required. How long the automated backups should be retained. Values must be at
-        # least 3 days and at most 90 days.
+        # Optional. How long the automated backups should be retained. Values must be at
+        # least 3 days and at most 90 days. Required unless automated backups are
+        # disabled.
         # Corresponds to the JSON property `retentionPeriod`
         # @return [String]
         attr_accessor :retention_period
@@ -1895,18 +1896,12 @@ module Google
       class GoogleBigtableAdminV2MemoryLayerMemoryConfig
         include Google::Apis::Core::Hashable
       
-        # Output only. Reporting the current size of the memory layer in GiB.
-        # Corresponds to the JSON property `storageSizeGib`
-        # @return [Fixnum]
-        attr_accessor :storage_size_gib
-      
         def initialize(**args)
            update!(**args)
         end
       
         # Update properties of this object
         def update!(**args)
-          @storage_size_gib = args[:storage_size_gib] if args.key?(:storage_size_gib)
         end
       end
       
