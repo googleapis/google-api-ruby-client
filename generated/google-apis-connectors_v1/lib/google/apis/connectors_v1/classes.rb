@@ -931,7 +931,7 @@ module Google
         # @return [Google::Apis::ConnectorsV1::ConnectorsLogConfig]
         attr_accessor :log_config
       
-        # Output only. Resource name of the Connection. Format: projects/`project`/
+        # Identifier. Resource name of the Connection. Format: projects/`project`/
         # locations/`location`/connections/`connection`
         # Corresponds to the JSON property `name`
         # @return [String]
@@ -2942,7 +2942,7 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :labels
       
-        # Output only. Resource name of the Endpoint Attachment. Format: projects/`
+        # Identifier. Resource name of the Endpoint Attachment. Format: projects/`
         # project`/locations/`location`/endpointAttachments/`endpoint_attachment`
         # Corresponds to the JSON property `name`
         # @return [String]
@@ -5413,7 +5413,7 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :labels
       
-        # Output only. Resource name of the Managed Zone. Format: projects/`project`/
+        # Identifier. Resource name of the Managed Zone. Format: projects/`project`/
         # locations/global/managedZones/`managed_zone`
         # Corresponds to the JSON property `name`
         # @return [String]
@@ -6527,7 +6527,7 @@ module Google
         # @return [Google::Apis::ConnectorsV1::EncryptionConfig]
         attr_accessor :encryption_config
       
-        # Output only. Resource name of the Connection. Format: projects/`project`/
+        # Identifier. Resource name of the Connection. Format: projects/`project`/
         # locations/`location`/regionalSettings
         # Corresponds to the JSON property `name`
         # @return [String]
