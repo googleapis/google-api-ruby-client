@@ -312704,6 +312704,9 @@
 "/firebasedatabase:v1beta/firebasedatabase.projects.locations.instances.undelete/name": name
 "/firebasedatabase:v1beta/key": key
 "/firebasedatabase:v1beta/quotaUser": quota_user
+"/firebasedataconnect:v1/AlloyDbInstance": alloy_db_instance
+"/firebasedataconnect:v1/AlloyDbInstance/edition": edition
+"/firebasedataconnect:v1/AlloyDbInstance/instance": instance
 "/firebasedataconnect:v1/CancelOperationRequest": cancel_operation_request
 "/firebasedataconnect:v1/ClientCache": client_cache
 "/firebasedataconnect:v1/ClientCache/entityIdIncluded": entity_id_included
@@ -312893,6 +312896,7 @@
 "/firebasedataconnect:v1/Part/codeChunk": code_chunk
 "/firebasedataconnect:v1/Part/textChunk": text_chunk
 "/firebasedataconnect:v1/PostgreSql": postgre_sql
+"/firebasedataconnect:v1/PostgreSql/alloydb": alloydb
 "/firebasedataconnect:v1/PostgreSql/cloudSql": cloud_sql
 "/firebasedataconnect:v1/PostgreSql/database": database
 "/firebasedataconnect:v1/PostgreSql/ephemeral": ephemeral
