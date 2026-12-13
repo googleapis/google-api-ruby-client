@@ -202,7 +202,7 @@ module Google
         
         # Update the settings of a region.
         # @param [String] name
-        #   Output only. Resource name of the Connection. Format: projects/`project`/
+        #   Identifier. Resource name of the Connection. Format: projects/`project`/
         #   locations/`location`/regionalSettings
         # @param [Google::Apis::ConnectorsV1::RegionalSettings] regional_settings_object
         # @param [String] update_mask
@@ -610,7 +610,7 @@ module Google
         
         # Updates the parameters of a single Connection.
         # @param [String] name
-        #   Output only. Resource name of the Connection. Format: projects/`project`/
+        #   Identifier. Resource name of the Connection. Format: projects/`project`/
         #   locations/`location`/connections/`connection`
         # @param [Google::Apis::ConnectorsV1::Connection] connection_object
         # @param [String] update_mask
@@ -1841,7 +1841,7 @@ module Google
         
         # Updates the parameters of a single EndpointAttachment.
         # @param [String] name
-        #   Output only. Resource name of the Endpoint Attachment. Format: projects/`
+        #   Identifier. Resource name of the Endpoint Attachment. Format: projects/`
         #   project`/locations/`location`/endpointAttachments/`endpoint_attachment`
         # @param [Google::Apis::ConnectorsV1::EndpointAttachment] endpoint_attachment_object
         # @param [String] update_mask
@@ -2051,7 +2051,7 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # List CustomConnectorVersions in a given project
+        # List CustomConnectors in a given project
         # @param [String] parent
         #   Required. Parent resource of the custom connectors, of the form: `projects/*/
         #   locations/*` Only global location is supported for CustomConnector resource.
@@ -2387,7 +2387,7 @@ module Google
         
         # Updates the parameters of a single ManagedZone.
         # @param [String] name
-        #   Output only. Resource name of the Managed Zone. Format: projects/`project`/
+        #   Identifier. Resource name of the Managed Zone. Format: projects/`project`/
         #   locations/global/managedZones/`managed_zone`
         # @param [Google::Apis::ConnectorsV1::ManagedZone] managed_zone_object
         # @param [String] update_mask
