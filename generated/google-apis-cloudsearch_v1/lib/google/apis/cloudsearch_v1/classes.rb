@@ -7151,7 +7151,7 @@ module Google
         end
       end
       
-      # The search API response. NEXT ID: 21
+      # The search API response. NEXT ID: 22
       class SearchResponse
         include Google::Apis::Core::Hashable
       
