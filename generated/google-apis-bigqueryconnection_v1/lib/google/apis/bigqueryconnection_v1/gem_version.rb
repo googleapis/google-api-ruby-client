@@ -16,13 +16,13 @@ module Google
   module Apis
     module BigqueryconnectionV1
       # Version of the google-apis-bigqueryconnection_v1 gem
-      GEM_VERSION = "0.13.0"
+      GEM_VERSION = "0.14.0"
 
       # Version of the code generator used to generate this client
       GENERATOR_VERSION = "0.19.3"
 
       # Revision of the discovery document this client was generated from
-      REVISION = "20261107"
+      REVISION = "20261130"
     end
   end
 end

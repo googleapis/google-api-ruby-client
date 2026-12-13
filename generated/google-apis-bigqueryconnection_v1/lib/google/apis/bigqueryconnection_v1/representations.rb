@@ -196,7 +196,19 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class McpProperties
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class MetastoreServiceConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class OAuthConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -368,6 +380,8 @@ module Google
           property :has_credential, as: 'hasCredential'
           property :kms_key_name, as: 'kmsKeyName'
           property :last_modified_time, :numeric_string => true, as: 'lastModifiedTime'
+          property :mcp, as: 'mcp', class: Google::Apis::BigqueryconnectionV1::McpProperties, decorator: Google::Apis::BigqueryconnectionV1::McpProperties::Representation
+      
           property :name, as: 'name'
           property :salesforce_data_cloud, as: 'salesforceDataCloud', class: Google::Apis::BigqueryconnectionV1::SalesforceDataCloudProperties, decorator: Google::Apis::BigqueryconnectionV1::SalesforceDataCloudProperties::Representation
       
@@ -536,10 +550,36 @@ module Google
         end
       end
       
+      class McpProperties
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :allowed_tools, as: 'allowedTools'
+          property :oauth_config, as: 'oauthConfig', class: Google::Apis::BigqueryconnectionV1::OAuthConfig, decorator: Google::Apis::BigqueryconnectionV1::OAuthConfig::Representation
+      
+          property :server_url, as: 'serverUrl'
+        end
+      end
+      
       class MetastoreServiceConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :metastore_service, as: 'metastoreService'
+        end
+      end
+      
+      class OAuthConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :authorization_url, as: 'authorizationUrl'
+          property :client_id, as: 'clientId'
+          property :client_secret, as: 'clientSecret'
+          property :client_secret_set, as: 'clientSecretSet'
+          property :client_secret_version, as: 'clientSecretVersion'
+          property :consent_url, as: 'consentUrl'
+          property :grant_type, as: 'grantType'
+          property :redirect_url, as: 'redirectUrl'
+          collection :scopes, as: 'scopes'
+          property :token_url, as: 'tokenUrl'
         end
       end
       
