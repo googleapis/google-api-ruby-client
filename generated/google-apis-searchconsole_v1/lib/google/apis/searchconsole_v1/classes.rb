@@ -765,6 +765,31 @@ module Google
         end
       end
       
+      # Information about a platform property.
+      class ScPlatformProperty
+        include Google::Apis::Core::Hashable
+      
+        # The profile handle. May be unset.
+        # Corresponds to the JSON property `handle`
+        # @return [String]
+        attr_accessor :handle
+      
+        # The content platform.
+        # Corresponds to the JSON property `platform`
+        # @return [String]
+        attr_accessor :platform
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @handle = args[:handle] if args.key?(:handle)
+          @platform = args[:platform] if args.key?(:platform)
+        end
+      end
+      
       # 
       class SearchAnalyticsQueryRequest
         include Google::Apis::Core::Hashable
@@ -818,6 +843,12 @@ module Google
         # @return [Fixnum]
         attr_accessor :row_limit
       
+        # Optional. [Optional] The performance scope within the requested `type`:
+        # overall performance (default), or performance in generative AI features only.
+        # Corresponds to the JSON property `scope`
+        # @return [String]
+        attr_accessor :scope
+      
         # [Optional; Default is \"web\"] The search type to filter for.
         # Corresponds to the JSON property `searchType`
         # @return [String]
@@ -854,6 +885,7 @@ module Google
           @dimensions = args[:dimensions] if args.key?(:dimensions)
           @end_date = args[:end_date] if args.key?(:end_date)
           @row_limit = args[:row_limit] if args.key?(:row_limit)
+          @scope = args[:scope] if args.key?(:scope)
           @search_type = args[:search_type] if args.key?(:search_type)
           @start_date = args[:start_date] if args.key?(:start_date)
           @start_row = args[:start_row] if args.key?(:start_row)
@@ -1025,6 +1057,11 @@ module Google
         # @return [String]
         attr_accessor :permission_level
       
+        # Information about a platform property.
+        # Corresponds to the JSON property `platformProperty`
+        # @return [Google::Apis::SearchconsoleV1::ScPlatformProperty]
+        attr_accessor :platform_property
+      
         # The URL of the site.
         # Corresponds to the JSON property `siteUrl`
         # @return [String]
@@ -1037,6 +1074,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @permission_level = args[:permission_level] if args.key?(:permission_level)
+          @platform_property = args[:platform_property] if args.key?(:platform_property)
           @site_url = args[:site_url] if args.key?(:site_url)
         end
       end

@@ -416966,6 +416966,9 @@
 "/searchconsole:v1/RunMobileFriendlyTestResponse/resourceIssues/resource_issue": resource_issue
 "/searchconsole:v1/RunMobileFriendlyTestResponse/screenshot": screenshot
 "/searchconsole:v1/RunMobileFriendlyTestResponse/testStatus": test_status
+"/searchconsole:v1/ScPlatformProperty": sc_platform_property
+"/searchconsole:v1/ScPlatformProperty/handle": handle
+"/searchconsole:v1/ScPlatformProperty/platform": platform
 "/searchconsole:v1/SearchAnalyticsQueryRequest": search_analytics_query_request
 "/searchconsole:v1/SearchAnalyticsQueryRequest/aggregationType": aggregation_type
 "/searchconsole:v1/SearchAnalyticsQueryRequest/dataState": data_state
@@ -416975,6 +416978,7 @@
 "/searchconsole:v1/SearchAnalyticsQueryRequest/dimensions/dimension": dimension
 "/searchconsole:v1/SearchAnalyticsQueryRequest/endDate": end_date
 "/searchconsole:v1/SearchAnalyticsQueryRequest/rowLimit": row_limit
+"/searchconsole:v1/SearchAnalyticsQueryRequest/scope": scope
 "/searchconsole:v1/SearchAnalyticsQueryRequest/searchType": search_type
 "/searchconsole:v1/SearchAnalyticsQueryRequest/startDate": start_date
 "/searchconsole:v1/SearchAnalyticsQueryRequest/startRow": start_row
@@ -417001,6 +417005,7 @@
 "/searchconsole:v1/UrlInspectionResult/richResultsResult": rich_results_result
 "/searchconsole:v1/WmxSite": wmx_site
 "/searchconsole:v1/WmxSite/permissionLevel": permission_level
+"/searchconsole:v1/WmxSite/platformProperty": platform_property
 "/searchconsole:v1/WmxSite/siteUrl": site_url
 "/searchconsole:v1/WmxSitemap": wmx_sitemap
 "/searchconsole:v1/WmxSitemap/contents": contents
