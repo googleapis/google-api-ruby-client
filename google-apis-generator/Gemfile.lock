@@ -1,7 +1,7 @@
 PATH
   remote: ../google-apis-core
   specs:
-    google-apis-core (1.4.1)
+    google-apis-core (1.4.4)
       addressable (~> 2.9)
       faraday (~> 2.13)
       faraday-follow_redirects (~> 0.3)
@@ -279,7 +279,7 @@ CHECKSUMS
   fiddle (1.1.8) sha256=7fa8ee3627271497f3add5503acdbc3f40b32f610fc1cf49634f083ef3f32eee
   gems (1.3.1) sha256=049ecb959e9cb22853a03997a82fcfd7fc2ab718485c80b64efcff0dfc4da5b4
   github-markup (1.7.0) sha256=97eb27c70662d9cc1d5997cd6c99832026fae5d4913b5dce1ce6c9f65078e69d
-  google-apis-core (1.4.1)
+  google-apis-core (1.4.4)
   google-apis-discovery_v1 (0.22.0) sha256=5d79d4c7caa85c1019c9fe5220af78b1aceb36a18d2048da74176e421827da1e
   google-apis-generator (0.19.3)
   google-cloud-env (2.4.3) sha256=e135d0701a6c9b8622e966a2ac98c55907819ef7be5196aa192e1836bf2d699a
