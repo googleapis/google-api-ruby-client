@@ -38,6 +38,89 @@ module Google
         end
       end
       
+      # A distinct capability or function that an agent can perform, as declared in an
+      # A2A Agent Card.
+      class GoogleCloudApihubV1A2AAgentSkill
+        include Google::Apis::Core::Hashable
+      
+        # Required. A detailed description of what the skill does.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Optional. Example prompts or scenarios the skill can handle.
+        # Corresponds to the JSON property `examples`
+        # @return [Array<String>]
+        attr_accessor :examples
+      
+        # Required. A unique identifier for the skill within the agent card.
+        # Corresponds to the JSON property `id`
+        # @return [String]
+        attr_accessor :id
+      
+        # Optional. Supported input media types for this skill.
+        # Corresponds to the JSON property `inputModes`
+        # @return [Array<String>]
+        attr_accessor :input_modes
+      
+        # Required. A human-readable name for the skill.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Optional. Supported output media types for this skill.
+        # Corresponds to the JSON property `outputModes`
+        # @return [Array<String>]
+        attr_accessor :output_modes
+      
+        # Optional. Security schemes required to invoke this skill.
+        # Corresponds to the JSON property `securityRequirements`
+        # @return [Array<Google::Apis::ApihubV1::GoogleCloudApihubV1A2ASecurityRequirement>]
+        attr_accessor :security_requirements
+      
+        # Required. Keywords describing the skill's capabilities.
+        # Corresponds to the JSON property `tags`
+        # @return [Array<String>]
+        attr_accessor :tags
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @description = args[:description] if args.key?(:description)
+          @examples = args[:examples] if args.key?(:examples)
+          @id = args[:id] if args.key?(:id)
+          @input_modes = args[:input_modes] if args.key?(:input_modes)
+          @name = args[:name] if args.key?(:name)
+          @output_modes = args[:output_modes] if args.key?(:output_modes)
+          @security_requirements = args[:security_requirements] if args.key?(:security_requirements)
+          @tags = args[:tags] if args.key?(:tags)
+        end
+      end
+      
+      # A set of security schemes and their required scopes that must be satisfied to
+      # invoke a skill.
+      class GoogleCloudApihubV1A2ASecurityRequirement
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Map of security scheme name to the list of required scopes for that
+        # scheme.
+        # Corresponds to the JSON property `schemes`
+        # @return [Hash<String,Google::Apis::ApihubV1::GoogleCloudApihubV1StringList>]
+        attr_accessor :schemes
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @schemes = args[:schemes] if args.key?(:schemes)
+        end
+      end
+      
       # The API metadata.
       class GoogleCloudApihubV1ApiMetadata
         include Google::Apis::Core::Hashable
@@ -255,8 +338,8 @@ module Google
       class GoogleCloudApihubV1AgentRegistrySyncConfig
         include Google::Apis::Core::Hashable
       
-        # Optional. If true, the MCP data sync to the Agent Registry will be disabled.
-        # The default value is false.
+        # Optional. If true, agents and MCP servers in the API Hub instance do not sync
+        # to the Agent Registry. The default value is false.
         # Corresponds to the JSON property `disabled`
         # @return [Boolean]
         attr_accessor :disabled
@@ -2590,7 +2673,7 @@ module Google
       
         # Required. The name of the gateway plugin instance for which the config is to
         # be specified. Format: projects/`project`/locations/`location`/plugins/`plugin`/
-        # pluginInstances/`plugin_instance`
+        # instances/`instance`
         # Corresponds to the JSON property `pluginInstance`
         # @return [String]
         attr_accessor :plugin_instance
@@ -3758,6 +3841,46 @@ module Google
         end
       end
       
+      # An icon an MCP server provides for a tool. API Hub does not fetch `uri`.
+      class GoogleCloudApihubV1McpIcon
+        include Google::Apis::Core::Hashable
+      
+        # Optional. IANA media type of the icon, for example `image/png`. See https://
+        # www.iana.org/assignments/media-types/media-types.xhtml.
+        # Corresponds to the JSON property `mimeType`
+        # @return [String]
+        attr_accessor :mime_type
+      
+        # Optional. Sizes the icon is available in, each `WIDTHxHEIGHT` in pixels (for
+        # example `48x48`) or `any` for scalable formats such as `image/svg+xml`.
+        # Corresponds to the JSON property `sizes`
+        # @return [Array<String>]
+        attr_accessor :sizes
+      
+        # Optional. Theme the icon is designed for.
+        # Corresponds to the JSON property `theme`
+        # @return [String]
+        attr_accessor :theme
+      
+        # Required. URI of the icon. Must use the `https` (with a host) or `data` scheme,
+        # at most 50,000 bytes.
+        # Corresponds to the JSON property `uri`
+        # @return [String]
+        attr_accessor :uri
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @mime_type = args[:mime_type] if args.key?(:mime_type)
+          @sizes = args[:sizes] if args.key?(:sizes)
+          @theme = args[:theme] if args.key?(:theme)
+          @uri = args[:uri] if args.key?(:uri)
+        end
+      end
+      
       # MCP-specific server configuration.
       class GoogleCloudApihubV1McpServerConfig
         include Google::Apis::Core::Hashable
@@ -3799,10 +3922,21 @@ module Google
         # @return [String]
         attr_accessor :description
       
+        # Optional. Icons for the tool. Order is preserved.
+        # Corresponds to the JSON property `icons`
+        # @return [Array<Google::Apis::ApihubV1::GoogleCloudApihubV1McpIcon>]
+        attr_accessor :icons
+      
         # The operation schema needed for an operation.
         # Corresponds to the JSON property `inputSchema`
         # @return [Google::Apis::ApihubV1::GoogleCloudApihubV1OperationSchema]
         attr_accessor :input_schema
+      
+        # Optional. Free-form `_meta` object from the MCP tool definition. An empty
+        # object is returned as absent.
+        # Corresponds to the JSON property `meta`
+        # @return [Hash<String,Object>]
+        attr_accessor :meta
       
         # Required. The name of the tool, unique within its parent scope (version).
         # Corresponds to the JSON property `name`
@@ -3827,7 +3961,9 @@ module Google
         def update!(**args)
           @annotations = args[:annotations] if args.key?(:annotations)
           @description = args[:description] if args.key?(:description)
+          @icons = args[:icons] if args.key?(:icons)
           @input_schema = args[:input_schema] if args.key?(:input_schema)
+          @meta = args[:meta] if args.key?(:meta)
           @name = args[:name] if args.key?(:name)
           @output_schema = args[:output_schema] if args.key?(:output_schema)
           @title = args[:title] if args.key?(:title)
@@ -3838,6 +3974,14 @@ module Google
       # operation under a caller-supplied identifier.
       class GoogleCloudApihubV1McpToolConfig
         include Google::Apis::Core::Hashable
+      
+        # Optional. The reverse-proxy base path to serve this tool from. For Apigee X,
+        # must be a base path of an Apigee deployment of the tool's spec in `
+        # target_project`, in the same environment group as the target environment. If
+        # unset, the first base path of the oldest such deployment is used.
+        # Corresponds to the JSON property `basePath`
+        # @return [String]
+        attr_accessor :base_path
       
         # Required. Description of what the tool does and how it is used. Description
         # serves as key reference for the agent to know about the tool capabilities.
@@ -3863,6 +4007,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @base_path = args[:base_path] if args.key?(:base_path)
           @description = args[:description] if args.key?(:description)
           @operation = args[:operation] if args.key?(:operation)
           @tool_id = args[:tool_id] if args.key?(:tool_id)
@@ -4043,6 +4188,12 @@ module Google
       class GoogleCloudApihubV1OperationDetails
         include Google::Apis::Core::Hashable
       
+        # A distinct capability or function that an agent can perform, as declared in an
+        # A2A Agent Card.
+        # Corresponds to the JSON property `a2aAgentSkill`
+        # @return [Google::Apis::ApihubV1::GoogleCloudApihubV1A2AAgentSkill]
+        attr_accessor :a2a_agent_skill
+      
         # Optional. For OpenAPI spec, this will be set if `operation.deprecated`is
         # marked as `true` in the spec.
         # Corresponds to the JSON property `deprecated`
@@ -4078,6 +4229,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @a2a_agent_skill = args[:a2a_agent_skill] if args.key?(:a2a_agent_skill)
           @deprecated = args[:deprecated] if args.key?(:deprecated)
           @description = args[:description] if args.key?(:description)
           @documentation = args[:documentation] if args.key?(:documentation)
@@ -5129,9 +5281,8 @@ module Google
       class GoogleCloudApihubV1SpecContents
         include Google::Apis::Core::Hashable
       
-        # Required. The contents of the spec. The contents should be base64 encoded
-        # while calling the OnePlatform APIs like CreateSpec, UpdateSpec and
-        # CollectApiData.
+        # Required. The contents of the spec. The contents should be base64 encoded when
+        # calling methods such as CreateSpec, UpdateSpec and CollectApiData.
         # Corresponds to the JSON property `contents`
         # NOTE: Values are automatically base64 encoded/decoded in the client library.
         # @return [String]
@@ -5236,6 +5387,25 @@ module Google
         include Google::Apis::Core::Hashable
       
         # Required. The attribute values in case attribute data type is string or JSON.
+        # Corresponds to the JSON property `values`
+        # @return [Array<String>]
+        attr_accessor :values
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @values = args[:values] if args.key?(:values)
+        end
+      end
+      
+      # A list of strings.
+      class GoogleCloudApihubV1StringList
+        include Google::Apis::Core::Hashable
+      
+        # The string values.
         # Corresponds to the JSON property `values`
         # @return [Array<String>]
         attr_accessor :values
