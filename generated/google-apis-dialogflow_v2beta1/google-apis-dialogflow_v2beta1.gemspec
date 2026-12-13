@@ -1,9 +1,8 @@
-require File.expand_path("lib/google/apis/dialogflow_v2beta1/gem_version", __dir__)
-gem_version = Google::Apis::DialogflowV2beta1::GEM_VERSION
+require_relative "lib/google/apis/dialogflow_v2beta1/gem_version"
 
 Gem::Specification.new do |gem|
   gem.name = "google-apis-dialogflow_v2beta1"
-  gem.version = gem_version
+  gem.version = Google::Apis::DialogflowV2beta1::GEM_VERSION
   gem.authors = ["Google LLC"]
   gem.email = "googleapis-packages@google.com"
   gem.summary = "Simple REST client for Dialogflow API V2beta1"
@@ -21,7 +20,7 @@ Gem::Specification.new do |gem|
   gem.metadata = {
     "bug_tracker_uri" => "https://github.com/googleapis/google-api-ruby-client/issues",
     "changelog_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/main/generated/google-apis-dialogflow_v2beta1/CHANGELOG.md",
-    "documentation_uri" => "https://googleapis.dev/ruby/google-apis-dialogflow_v2beta1/v#{gem_version}",
+    "documentation_uri" => "https://googleapis.dev/ruby/google-apis-dialogflow_v2beta1/v#{gem.version}",
     "source_code_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/main/generated/google-apis-dialogflow_v2beta1"
   }
 
