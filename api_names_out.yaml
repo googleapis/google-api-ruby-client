@@ -200241,6 +200241,7 @@
 "/datamigration:v1/PostgresHomogeneousConfig": postgres_homogeneous_config
 "/datamigration:v1/PostgresHomogeneousConfig/isNativeLogical": is_native_logical
 "/datamigration:v1/PostgresHomogeneousConfig/maxAdditionalSubscriptions": max_additional_subscriptions
+"/datamigration:v1/PostgresHomogeneousConfig/skipBinaryReplication": skip_binary_replication
 "/datamigration:v1/PostgresSourceConfig": postgres_source_config
 "/datamigration:v1/PostgresSourceConfig/skipFullDump": skip_full_dump
 "/datamigration:v1/PostgresToSqlServerConfig": postgres_to_sql_server_config
@@ -200449,6 +200450,7 @@
 "/datamigration:v1/SqlServerDagConfig": sql_server_dag_config
 "/datamigration:v1/SqlServerDagConfig/linkedServer": linked_server
 "/datamigration:v1/SqlServerDagConfig/sourceAg": source_ag
+"/datamigration:v1/SqlServerDagConfig/useManualSeeding": use_manual_seeding
 "/datamigration:v1/SqlServerDatabaseBackup": sql_server_database_backup
 "/datamigration:v1/SqlServerDatabaseBackup/database": database
 "/datamigration:v1/SqlServerDatabaseBackup/encryptionOptions": encryption_options

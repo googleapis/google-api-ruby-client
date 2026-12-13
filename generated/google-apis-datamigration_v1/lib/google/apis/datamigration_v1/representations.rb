@@ -2387,6 +2387,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :is_native_logical, as: 'isNativeLogical'
           property :max_additional_subscriptions, as: 'maxAdditionalSubscriptions'
+          property :skip_binary_replication, as: 'skipBinaryReplication'
         end
       end
       
@@ -2828,6 +2829,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :linked_server, as: 'linkedServer'
           property :source_ag, as: 'sourceAg'
+          property :use_manual_seeding, as: 'useManualSeeding'
         end
       end
       
