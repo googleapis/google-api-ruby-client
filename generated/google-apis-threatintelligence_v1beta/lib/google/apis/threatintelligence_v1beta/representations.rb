@@ -472,6 +472,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ProfileMatch
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class PublicExploit
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1389,6 +1395,14 @@ module Google
         end
       end
       
+      class ProfileMatch
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :post_indicator, as: 'postIndicator'
+          property :profile_entry, as: 'profileEntry'
+        end
+      end
+      
       class PublicExploit
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1415,6 +1429,8 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :confidence, as: 'confidence'
           property :evidence, as: 'evidence', class: Google::Apis::ThreatintelligenceV1beta::Evidence, decorator: Google::Apis::ThreatintelligenceV1beta::Evidence::Representation
+      
+          property :profile_match, as: 'profileMatch', class: Google::Apis::ThreatintelligenceV1beta::ProfileMatch, decorator: Google::Apis::ThreatintelligenceV1beta::ProfileMatch::Representation
       
           property :reasoning, as: 'reasoning'
           property :relevance_level, as: 'relevanceLevel'
