@@ -591,7 +591,7 @@ module Google
         attr_accessor :approval_id
       
         # The revision ID of the file when the approval completed successfully. This is
-        # only set when the approval status is APPROVED.
+        # only set when the approval status is `APPROVED`.
         # Corresponds to the JSON property `approvedRevisionId`
         # @return [String]
         attr_accessor :approved_revision_id
