@@ -3089,7 +3089,7 @@ module Google
         end
       end
       
-      # Response message that is returned in LRO result of ListClientStates Operation.
+      # Response message that is returned in ListClientStates.
       class ListClientStatesResponse
         include Google::Apis::Core::Hashable
       

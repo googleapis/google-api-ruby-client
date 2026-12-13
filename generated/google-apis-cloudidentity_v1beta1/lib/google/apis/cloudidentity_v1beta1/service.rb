@@ -1033,6 +1033,57 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Lists the client states for the given search query.
+        # @param [String] parent
+        #   Required. To list all ClientStates, set this to "devices/-/deviceUsers/-". To
+        #   list all ClientStates owned by a DeviceUser, set this to the resource name of
+        #   the DeviceUser. Format: devices/`device`/deviceUsers/`deviceUser`
+        # @param [String] customer
+        #   Optional. [Resource name](https://cloud.google.com/apis/design/resource_names)
+        #   of the customer. If you're using this API for your own organization, use `
+        #   customers/my_customer` If you're using this API to manage another organization,
+        #   use `customers/`customer_id``, where customer_id is the customer to whom the
+        #   device belongs.
+        # @param [String] filter
+        #   Optional. Additional restrictions when fetching list of client states.
+        # @param [String] order_by
+        #   Optional. Order specification for client states in the response.
+        # @param [String] page_token
+        #   Optional. A page token, received from a previous `ListClientStates` call.
+        #   Provide this to retrieve the subsequent page. When paginating, all other
+        #   parameters provided to `ListClientStates` must match the call that provided
+        #   the page token.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::CloudidentityV1beta1::ListClientStatesResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::CloudidentityV1beta1::ListClientStatesResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_device_device_user_client_states(parent, customer: nil, filter: nil, order_by: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1beta1/{+parent}/clientStates', options)
+          command.response_representation = Google::Apis::CloudidentityV1beta1::ListClientStatesResponse::Representation
+          command.response_class = Google::Apis::CloudidentityV1beta1::ListClientStatesResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['customer'] = customer unless customer.nil?
+          command.query['filter'] = filter unless filter.nil?
+          command.query['orderBy'] = order_by unless order_by.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Updates the client state for the device user **Note**: This method is
         # available only to customers who have one of the following SKUs: Enterprise
         # Standard, Enterprise Plus, Enterprise for Education, and Cloud Identity

@@ -1,5 +1,9 @@
 # Release history for google-apis-cloudidentity_v1beta1
 
+### v0.74.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261207
+
 ### v0.73.0 (2026-12-06)
 
 * Unspecified changes
