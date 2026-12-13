@@ -171,6 +171,150 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Creates a new AcceleratorNetworkProfile. The name of the profile must be
+        # unique within the specified location, even across different clusters.
+        # @param [String] parent
+        #   Required. The parent resource in which this profile will be created. Format:
+        #   projects/`project`/locations/`location`
+        # @param [Google::Apis::ContainerV1beta1::AcceleratorNetworkProfile] accelerator_network_profile_object
+        # @param [String] accelerator_network_profile_id
+        #   Required. The ID to use for the AcceleratorNetworkProfile, which will become
+        #   the final component of the profile's resource name. This ID must be unique
+        #   within the project and location across all clusters.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ContainerV1beta1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ContainerV1beta1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def create_project_location_accelerator_network_profile(parent, accelerator_network_profile_object = nil, accelerator_network_profile_id: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1beta1/{+parent}/acceleratorNetworkProfiles', options)
+          command.request_representation = Google::Apis::ContainerV1beta1::AcceleratorNetworkProfile::Representation
+          command.request_object = accelerator_network_profile_object
+          command.response_representation = Google::Apis::ContainerV1beta1::Operation::Representation
+          command.response_class = Google::Apis::ContainerV1beta1::Operation
+          command.params['parent'] = parent unless parent.nil?
+          command.query['acceleratorNetworkProfileId'] = accelerator_network_profile_id unless accelerator_network_profile_id.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Deletes a specific AcceleratorNetworkProfile.
+        # @param [String] name
+        #   Required. The name of the AcceleratorNetworkProfile to delete. Format:
+        #   projects/`project`/locations/`location`/acceleratorNetworkProfiles/`
+        #   accelerator_network_profile`
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ContainerV1beta1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ContainerV1beta1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def delete_project_location_accelerator_network_profile(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:delete, 'v1beta1/{+name}', options)
+          command.response_representation = Google::Apis::ContainerV1beta1::Operation::Representation
+          command.response_class = Google::Apis::ContainerV1beta1::Operation
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Gets the details of a specific AcceleratorNetworkProfile.
+        # @param [String] name
+        #   Required. The name of the AcceleratorNetworkProfile to retrieve. Format:
+        #   projects/`project`/locations/`location`/acceleratorNetworkProfiles/`
+        #   accelerator_network_profile`
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ContainerV1beta1::AcceleratorNetworkProfile] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ContainerV1beta1::AcceleratorNetworkProfile]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def get_project_location_accelerator_network_profile(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1beta1/{+name}', options)
+          command.response_representation = Google::Apis::ContainerV1beta1::AcceleratorNetworkProfile::Representation
+          command.response_class = Google::Apis::ContainerV1beta1::AcceleratorNetworkProfile
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Lists all AcceleratorNetworkProfiles in a given project and location.
+        # @param [String] parent
+        #   Required. The parent resource in which to list the profiles. Format: projects/`
+        #   project`/locations/`location`
+        # @param [Fixnum] page_size
+        #   Optional. The maximum number of profiles to return. The service may return
+        #   fewer than this value. If unspecified, at most 50 profiles will be returned.
+        #   The maximum value is 1000; values above 1000 will be coerced to 1000.
+        # @param [String] page_token
+        #   Optional. A page token, received from a previous `
+        #   ListAcceleratorNetworkProfiles` call.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ContainerV1beta1::ListAcceleratorNetworkProfilesResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ContainerV1beta1::ListAcceleratorNetworkProfilesResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_accelerator_network_profiles(parent, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1beta1/{+parent}/acceleratorNetworkProfiles', options)
+          command.response_representation = Google::Apis::ContainerV1beta1::ListAcceleratorNetworkProfilesResponse::Representation
+          command.response_class = Google::Apis::ContainerV1beta1::ListAcceleratorNetworkProfilesResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Checks the cluster compatibility with Autopilot mode, and returns a list of
         # compatibility issues.
         # @param [String] name

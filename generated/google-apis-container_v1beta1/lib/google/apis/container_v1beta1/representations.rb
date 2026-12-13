@@ -22,7 +22,19 @@ module Google
   module Apis
     module ContainerV1beta1
       
+      class AcceleratorAutoConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class AcceleratorConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class AcceleratorNetworkProfile
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -664,6 +676,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GranularNatConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class HighScaleCheckpointingConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -803,6 +821,12 @@ module Google
       end
       
       class LinuxNodeConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ListAcceleratorNetworkProfilesResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -995,6 +1019,12 @@ module Google
       end
       
       class NetworkTierConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class NicConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1396,6 +1426,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ScaleToZeroConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ScheduleUpgradeConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1774,6 +1810,17 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class AcceleratorAutoConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :auto_create_local_mrdma_network, as: 'autoCreateLocalMrdmaNetwork'
+          property :host_nic_same_vpc, as: 'hostNicSameVpc'
+          property :machine_type, as: 'machineType'
+          property :mrdma_network, as: 'mrdmaNetwork'
+          property :mrdma_network_profile, as: 'mrdmaNetworkProfile'
+        end
+      end
+      
       class AcceleratorConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1785,6 +1832,28 @@ module Google
           property :gpu_sharing_config, as: 'gpuSharingConfig', class: Google::Apis::ContainerV1beta1::GpuSharingConfig, decorator: Google::Apis::ContainerV1beta1::GpuSharingConfig::Representation
       
           property :max_time_shared_clients_per_gpu, :numeric_string => true, as: 'maxTimeSharedClientsPerGpu'
+        end
+      end
+      
+      class AcceleratorNetworkProfile
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          hash :annotations, as: 'annotations'
+          property :auto_config, as: 'autoConfig', class: Google::Apis::ContainerV1beta1::AcceleratorAutoConfig, decorator: Google::Apis::ContainerV1beta1::AcceleratorAutoConfig::Representation
+      
+          property :cluster, as: 'cluster'
+          property :create_time, as: 'createTime'
+          property :description, as: 'description'
+          property :error_message, as: 'errorMessage'
+          property :id, as: 'id'
+          hash :labels, as: 'labels'
+          property :lifecycle_state, as: 'lifecycleState'
+          property :max_node_count, as: 'maxNodeCount'
+          property :name, as: 'name'
+          collection :nic_configs, as: 'nicConfigs', class: Google::Apis::ContainerV1beta1::NicConfig, decorator: Google::Apis::ContainerV1beta1::NicConfig::Representation
+      
+          collection :rdma_locations, as: 'rdmaLocations'
+          property :update_time, as: 'updateTime'
         end
       end
       
@@ -2350,7 +2419,10 @@ module Google
           property :default_compute_class_config, as: 'defaultComputeClassConfig', class: Google::Apis::ContainerV1beta1::DefaultComputeClassConfig, decorator: Google::Apis::ContainerV1beta1::DefaultComputeClassConfig::Representation
       
           property :enable_node_autoprovisioning, as: 'enableNodeAutoprovisioning'
+          property :managed_autoscaling_disabled, as: 'managedAutoscalingDisabled'
           collection :resource_limits, as: 'resourceLimits', class: Google::Apis::ContainerV1beta1::ResourceLimit, decorator: Google::Apis::ContainerV1beta1::ResourceLimit::Representation
+      
+          property :scale_to_zero_config, as: 'scaleToZeroConfig', class: Google::Apis::ContainerV1beta1::ScaleToZeroConfig, decorator: Google::Apis::ContainerV1beta1::ScaleToZeroConfig::Representation
       
         end
       end
@@ -2438,6 +2510,8 @@ module Google
       
           property :desired_gcfs_config, as: 'desiredGcfsConfig', class: Google::Apis::ContainerV1beta1::GcfsConfig, decorator: Google::Apis::ContainerV1beta1::GcfsConfig::Representation
       
+          property :desired_granular_nat_config, as: 'desiredGranularNatConfig', class: Google::Apis::ContainerV1beta1::GranularNatConfig, decorator: Google::Apis::ContainerV1beta1::GranularNatConfig::Representation
+      
           property :desired_host_maintenance_policy, as: 'desiredHostMaintenancePolicy', class: Google::Apis::ContainerV1beta1::HostMaintenancePolicy, decorator: Google::Apis::ContainerV1beta1::HostMaintenancePolicy::Representation
       
           property :desired_identity_service_config, as: 'desiredIdentityServiceConfig', class: Google::Apis::ContainerV1beta1::IdentityServiceConfig, decorator: Google::Apis::ContainerV1beta1::IdentityServiceConfig::Representation
@@ -2472,6 +2546,7 @@ module Google
           property :desired_monitoring_service, as: 'desiredMonitoringService'
           property :desired_network_performance_config, as: 'desiredNetworkPerformanceConfig', class: Google::Apis::ContainerV1beta1::ClusterNetworkPerformanceConfig, decorator: Google::Apis::ContainerV1beta1::ClusterNetworkPerformanceConfig::Representation
       
+          property :desired_network_suite, as: 'desiredNetworkSuite'
           property :desired_network_tier_config, as: 'desiredNetworkTierConfig', class: Google::Apis::ContainerV1beta1::NetworkTierConfig, decorator: Google::Apis::ContainerV1beta1::NetworkTierConfig::Representation
       
           property :desired_node_creation_config, as: 'desiredNodeCreationConfig', class: Google::Apis::ContainerV1beta1::NodeCreationConfig, decorator: Google::Apis::ContainerV1beta1::NodeCreationConfig::Representation
@@ -2796,6 +2871,7 @@ module Google
       class DefaultComputeClassConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :compute_class, as: 'computeClass'
           property :enabled, as: 'enabled'
         end
       end
@@ -3084,6 +3160,13 @@ module Google
         end
       end
       
+      class GranularNatConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :enabled, as: 'enabled'
+        end
+      end
+      
       class HighScaleCheckpointingConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -3345,6 +3428,15 @@ module Google
         end
       end
       
+      class ListAcceleratorNetworkProfilesResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :accelerator_network_profiles, as: 'acceleratorNetworkProfiles', class: Google::Apis::ContainerV1beta1::AcceleratorNetworkProfile, decorator: Google::Apis::ContainerV1beta1::AcceleratorNetworkProfile::Representation
+      
+          property :next_page_token, as: 'nextPageToken'
+        end
+      end
+      
       class ListClustersResponse
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -3595,10 +3687,13 @@ module Google
           property :enable_multi_networking, as: 'enableMultiNetworking'
           property :gateway_api_config, as: 'gatewayApiConfig', class: Google::Apis::ContainerV1beta1::GatewayApiConfig, decorator: Google::Apis::ContainerV1beta1::GatewayApiConfig::Representation
       
+          property :granular_nat_config, as: 'granularNatConfig', class: Google::Apis::ContainerV1beta1::GranularNatConfig, decorator: Google::Apis::ContainerV1beta1::GranularNatConfig::Representation
+      
           property :in_transit_encryption_config, as: 'inTransitEncryptionConfig'
           property :network, as: 'network'
           property :network_performance_config, as: 'networkPerformanceConfig', class: Google::Apis::ContainerV1beta1::ClusterNetworkPerformanceConfig, decorator: Google::Apis::ContainerV1beta1::ClusterNetworkPerformanceConfig::Representation
       
+          property :network_suite, as: 'networkSuite'
           property :private_ipv6_google_access, as: 'privateIpv6GoogleAccess'
           property :service_external_ips_config, as: 'serviceExternalIpsConfig', class: Google::Apis::ContainerV1beta1::ServiceExternalIPsConfig, decorator: Google::Apis::ContainerV1beta1::ServiceExternalIPsConfig::Representation
       
@@ -3640,6 +3735,19 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :network_tier, as: 'networkTier'
+        end
+      end
+      
+      class NicConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :internal_range, as: 'internalRange'
+          property :mtu, as: 'mtu'
+          property :network, as: 'network'
+          property :network_profile, as: 'networkProfile'
+          property :stack_type, as: 'stackType'
+          property :subnetwork, as: 'subnetwork'
+          property :type, as: 'type'
         end
       end
       
@@ -4408,6 +4516,14 @@ module Google
         end
       end
       
+      class ScaleToZeroConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :delay, as: 'delay'
+          property :enabled, as: 'enabled'
+        end
+      end
+      
       class ScheduleUpgradeConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -5043,9 +5159,12 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :api_key_secret_uri, as: 'apiKeySecretUri'
+          property :effective_image_tag, as: 'effectiveImageTag'
           property :enabled, as: 'enabled'
+          property :image_tag, as: 'imageTag'
           property :proxy_secret_uri, as: 'proxySecretUri'
           property :registry_secret_uri, as: 'registrySecretUri'
+          property :system_critical_priority_enabled, as: 'systemCriticalPriorityEnabled'
         end
       end
       
