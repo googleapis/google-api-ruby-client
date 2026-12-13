@@ -1,5 +1,9 @@
 # Release history for google-apis-healthcare_v1beta1
 
+### v0.104.0 (2026-12-13)
+
+* Unspecified changes
+
 ### v0.103.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3
