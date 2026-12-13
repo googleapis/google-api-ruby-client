@@ -1,5 +1,9 @@
 # Release history for google-apis-deploymentmanager_alpha
 
+### v0.45.0 (2026-12-13)
+
+* Unspecified changes
+
 ### v0.44.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261119
