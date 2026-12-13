@@ -76,6 +76,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class FailoverEvent
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class FailoverReservationRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -161,6 +167,12 @@ module Google
       end
       
       class SetIamPolicyRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class SoftFailoverStatus
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -311,6 +323,14 @@ module Google
         end
       end
       
+      class FailoverEvent
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :soft_failover_status, as: 'softFailoverStatus', class: Google::Apis::BigqueryreservationV1::SoftFailoverStatus, decorator: Google::Apis::BigqueryreservationV1::SoftFailoverStatus::Representation
+      
+        end
+      end
+      
       class FailoverReservationRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -401,6 +421,8 @@ module Google
           property :concurrency, :numeric_string => true, as: 'concurrency'
           property :creation_time, as: 'creationTime'
           property :edition, as: 'edition'
+          property :failover_event, as: 'failoverEvent', class: Google::Apis::BigqueryreservationV1::FailoverEvent, decorator: Google::Apis::BigqueryreservationV1::FailoverEvent::Representation
+      
           property :ignore_idle_slots, as: 'ignoreIdleSlots'
           hash :labels, as: 'labels'
           property :max_slots, :numeric_string => true, as: 'maxSlots'
@@ -463,6 +485,14 @@ module Google
           property :policy, as: 'policy', class: Google::Apis::BigqueryreservationV1::Policy, decorator: Google::Apis::BigqueryreservationV1::Policy::Representation
       
           property :update_mask, as: 'updateMask'
+        end
+      end
+      
+      class SoftFailoverStatus
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :current_state, as: 'currentState'
+          property :last_state_change_time, as: 'lastStateChangeTime'
         end
       end
       

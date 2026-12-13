@@ -70169,6 +70169,8 @@
 "/bigqueryreservation:v1/Expr/expression": expression
 "/bigqueryreservation:v1/Expr/location": location
 "/bigqueryreservation:v1/Expr/title": title
+"/bigqueryreservation:v1/FailoverEvent": failover_event
+"/bigqueryreservation:v1/FailoverEvent/softFailoverStatus": soft_failover_status
 "/bigqueryreservation:v1/FailoverReservationRequest": failover_reservation_request
 "/bigqueryreservation:v1/FailoverReservationRequest/failoverMode": failover_mode
 "/bigqueryreservation:v1/ListAssignmentsResponse": list_assignments_response
@@ -70223,6 +70225,7 @@
 "/bigqueryreservation:v1/Reservation/concurrency": concurrency
 "/bigqueryreservation:v1/Reservation/creationTime": creation_time
 "/bigqueryreservation:v1/Reservation/edition": edition
+"/bigqueryreservation:v1/Reservation/failoverEvent": failover_event
 "/bigqueryreservation:v1/Reservation/ignoreIdleSlots": ignore_idle_slots
 "/bigqueryreservation:v1/Reservation/labels": labels
 "/bigqueryreservation:v1/Reservation/labels/label": label
@@ -70259,6 +70262,9 @@
 "/bigqueryreservation:v1/SetIamPolicyRequest": set_iam_policy_request
 "/bigqueryreservation:v1/SetIamPolicyRequest/policy": policy
 "/bigqueryreservation:v1/SetIamPolicyRequest/updateMask": update_mask
+"/bigqueryreservation:v1/SoftFailoverStatus": soft_failover_status
+"/bigqueryreservation:v1/SoftFailoverStatus/currentState": current_state
+"/bigqueryreservation:v1/SoftFailoverStatus/lastStateChangeTime": last_state_change_time
 "/bigqueryreservation:v1/SplitCapacityCommitmentRequest": split_capacity_commitment_request
 "/bigqueryreservation:v1/SplitCapacityCommitmentRequest/slotCount": slot_count
 "/bigqueryreservation:v1/SplitCapacityCommitmentResponse": split_capacity_commitment_response

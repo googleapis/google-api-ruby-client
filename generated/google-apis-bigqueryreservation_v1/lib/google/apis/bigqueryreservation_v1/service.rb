@@ -1287,7 +1287,8 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Updates an existing assignment. Only the `priority` field can be updated.
+        # Updates an existing assignment. You can update only the `scheduling_policy`
+        # field on scheduling policy assignments.
         # @param [String] name
         #   Output only. Name of the resource. E.g.: `projects/myproject/locations/US/
         #   reservations/team1-prod/assignments/123`. The assignment_id must only contain
