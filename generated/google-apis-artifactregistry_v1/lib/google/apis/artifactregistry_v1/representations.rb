@@ -1645,6 +1645,7 @@ module Google
           hash :labels, as: 'labels'
           property :maven_config, as: 'mavenConfig', class: Google::Apis::ArtifactregistryV1::MavenRepositoryConfig, decorator: Google::Apis::ArtifactregistryV1::MavenRepositoryConfig::Representation
       
+          property :max_size_bytes, :numeric_string => true, as: 'maxSizeBytes'
           property :mode, as: 'mode'
           property :name, as: 'name'
           property :platform_logs_config, as: 'platformLogsConfig', class: Google::Apis::ArtifactregistryV1::PlatformLogsConfig, decorator: Google::Apis::ArtifactregistryV1::PlatformLogsConfig::Representation
