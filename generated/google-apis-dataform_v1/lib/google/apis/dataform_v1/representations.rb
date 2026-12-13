@@ -346,6 +346,36 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GraphEdgeTable
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GraphEndpoint
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GraphField
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GraphLabel
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GraphNodeTable
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class IamPolicyOverrideView
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -557,6 +587,12 @@ module Google
       end
       
       class PrivateResourceMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class PropertyGraph
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1123,6 +1159,8 @@ module Google
       
           property :operations, as: 'operations', class: Google::Apis::DataformV1::Operations, decorator: Google::Apis::DataformV1::Operations::Representation
       
+          property :property_graph, as: 'propertyGraph', class: Google::Apis::DataformV1::PropertyGraph, decorator: Google::Apis::DataformV1::PropertyGraph::Representation
+      
           property :relation, as: 'relation', class: Google::Apis::DataformV1::Relation, decorator: Google::Apis::DataformV1::Relation::Representation
       
           property :target, as: 'target', class: Google::Apis::DataformV1::Target, decorator: Google::Apis::DataformV1::Target::Representation
@@ -1382,6 +1420,67 @@ module Google
         end
       end
       
+      class GraphEdgeTable
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :data_source, as: 'dataSource', class: Google::Apis::DataformV1::Target, decorator: Google::Apis::DataformV1::Target::Representation
+      
+          property :destination, as: 'destination', class: Google::Apis::DataformV1::GraphEndpoint, decorator: Google::Apis::DataformV1::GraphEndpoint::Representation
+      
+          property :edge_name, as: 'edgeName'
+          collection :keys, as: 'keys'
+          collection :labels, as: 'labels', class: Google::Apis::DataformV1::GraphLabel, decorator: Google::Apis::DataformV1::GraphLabel::Representation
+      
+          property :source, as: 'source', class: Google::Apis::DataformV1::GraphEndpoint, decorator: Google::Apis::DataformV1::GraphEndpoint::Representation
+      
+        end
+      end
+      
+      class GraphEndpoint
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :edge_columns, as: 'edgeColumns'
+          property :node, as: 'node'
+          collection :node_columns, as: 'nodeColumns'
+        end
+      end
+      
+      class GraphField
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :description, as: 'description'
+          property :expression, as: 'expression'
+          property :field_name, as: 'fieldName'
+          collection :synonyms, as: 'synonyms'
+        end
+      end
+      
+      class GraphLabel
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :all_columns, as: 'allColumns'
+          property :description, as: 'description'
+          collection :excluded_columns, as: 'excludedColumns'
+          collection :fields, as: 'fields', class: Google::Apis::DataformV1::GraphField, decorator: Google::Apis::DataformV1::GraphField::Representation
+      
+          property :is_default, as: 'isDefault'
+          property :label_name, as: 'labelName'
+          collection :synonyms, as: 'synonyms'
+        end
+      end
+      
+      class GraphNodeTable
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :data_source, as: 'dataSource', class: Google::Apis::DataformV1::Target, decorator: Google::Apis::DataformV1::Target::Representation
+      
+          collection :keys, as: 'keys'
+          collection :labels, as: 'labels', class: Google::Apis::DataformV1::GraphLabel, decorator: Google::Apis::DataformV1::GraphLabel::Representation
+      
+          property :node_name, as: 'nodeName'
+        end
+      end
+      
       class IamPolicyOverrideView
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1436,6 +1535,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :concurrent_actions_limit, as: 'concurrentActionsLimit'
+          property :effective_lineage_emission_mode, as: 'effectiveLineageEmissionMode'
           property :end_user_auth_config, as: 'endUserAuthConfig', class: Google::Apis::DataformV1::EndUserAuthenticationConfig, decorator: Google::Apis::DataformV1::EndUserAuthenticationConfig::Representation
       
           property :execution_mode, as: 'executionMode'
@@ -1443,6 +1543,7 @@ module Google
           collection :included_tags, as: 'includedTags'
           collection :included_targets, as: 'includedTargets', class: Google::Apis::DataformV1::Target, decorator: Google::Apis::DataformV1::Target::Representation
       
+          property :lineage_emission_mode, as: 'lineageEmissionMode'
           property :query_priority, as: 'queryPriority'
           property :service_account, as: 'serviceAccount'
           property :transitive_dependencies_included, as: 'transitiveDependenciesIncluded'
@@ -1716,6 +1817,21 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :user_scoped, as: 'userScoped'
+        end
+      end
+      
+      class PropertyGraph
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :dependency_targets, as: 'dependencyTargets', class: Google::Apis::DataformV1::Target, decorator: Google::Apis::DataformV1::Target::Representation
+      
+          property :description, as: 'description'
+          property :disabled, as: 'disabled'
+          collection :edges, as: 'edges', class: Google::Apis::DataformV1::GraphEdgeTable, decorator: Google::Apis::DataformV1::GraphEdgeTable::Representation
+      
+          property :graph_body, as: 'graphBody'
+          collection :nodes, as: 'nodes', class: Google::Apis::DataformV1::GraphNodeTable, decorator: Google::Apis::DataformV1::GraphNodeTable::Representation
+      
         end
       end
       
