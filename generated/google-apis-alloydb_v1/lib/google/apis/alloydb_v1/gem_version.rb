@@ -16,13 +16,13 @@ module Google
   module Apis
     module AlloydbV1
       # Version of the google-apis-alloydb_v1 gem
-      GEM_VERSION = "0.71.0"
+      GEM_VERSION = "0.72.0"
 
       # Version of the code generator used to generate this client
       GENERATOR_VERSION = "0.19.3"
 
       # Revision of the discovery document this client was generated from
-      REVISION = "20261026"
+      REVISION = "20261201"
     end
   end
 end
