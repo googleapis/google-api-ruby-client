@@ -1,5 +1,9 @@
 # Release history for google-apis-developerconnect_v1
 
+### v0.32.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261208
+
 ### v0.31.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261109
