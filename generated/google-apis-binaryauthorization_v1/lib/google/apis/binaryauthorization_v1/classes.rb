@@ -1305,7 +1305,7 @@ module Google
         # @return [Hash<String,Google::Apis::BinaryauthorizationV1::AdmissionRule>]
         attr_accessor :kubernetes_service_account_admission_rules
       
-        # Output only. The resource name, in the format `projects/*/policy`. There is at
+        # Identifier. The resource name, in the format `projects/*/policy`. There is at
         # most one policy per project.
         # Corresponds to the JSON property `name`
         # @return [String]
