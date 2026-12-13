@@ -2167,6 +2167,14 @@ module Google
         # @return [String]
         attr_accessor :secret_manager_stored_client_key
       
+        # Optional. The hostname mentioned in the Subject or SAN extension of the server
+        # certificate. If not provided, the server certificate is verified against the
+        # configured host address. For multi-host or SRV clusters, this single value
+        # applies to all discovered members, which must present a shared or wildcard SAN.
+        # Corresponds to the JSON property `serverCertificateHostname`
+        # @return [String]
+        attr_accessor :server_certificate_hostname
+      
         def initialize(**args)
            update!(**args)
         end
@@ -2180,6 +2188,7 @@ module Google
           @client_key = args[:client_key] if args.key?(:client_key)
           @client_key_set = args[:client_key_set] if args.key?(:client_key_set)
           @secret_manager_stored_client_key = args[:secret_manager_stored_client_key] if args.key?(:secret_manager_stored_client_key)
+          @server_certificate_hostname = args[:server_certificate_hostname] if args.key?(:server_certificate_hostname)
         end
       end
       
