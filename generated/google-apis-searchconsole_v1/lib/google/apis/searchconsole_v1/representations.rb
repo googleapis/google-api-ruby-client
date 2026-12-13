@@ -154,6 +154,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ScPlatformProperty
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class SearchAnalyticsQueryRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -418,6 +424,14 @@ module Google
         end
       end
       
+      class ScPlatformProperty
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :handle, as: 'handle'
+          property :platform, as: 'platform'
+        end
+      end
+      
       class SearchAnalyticsQueryRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -428,6 +442,7 @@ module Google
           collection :dimensions, as: 'dimensions'
           property :end_date, as: 'endDate'
           property :row_limit, as: 'rowLimit'
+          property :scope, as: 'scope'
           property :search_type, as: 'searchType'
           property :start_date, as: 'startDate'
           property :start_row, as: 'startRow'
@@ -489,6 +504,8 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :permission_level, as: 'permissionLevel'
+          property :platform_property, as: 'platformProperty', class: Google::Apis::SearchconsoleV1::ScPlatformProperty, decorator: Google::Apis::SearchconsoleV1::ScPlatformProperty::Representation
+      
           property :site_url, as: 'siteUrl'
         end
       end
