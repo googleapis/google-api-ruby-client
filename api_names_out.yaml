@@ -447096,6 +447096,9 @@
 "/threatintelligence:v1beta/ProductFix/publishTime": publish_time
 "/threatintelligence:v1beta/ProductFix/sourceId": source_id
 "/threatintelligence:v1beta/ProductFix/uri": uri
+"/threatintelligence:v1beta/ProfileMatch": profile_match
+"/threatintelligence:v1beta/ProfileMatch/postIndicator": post_indicator
+"/threatintelligence:v1beta/ProfileMatch/profileEntry": profile_entry
 "/threatintelligence:v1beta/PublicExploit": public_exploit
 "/threatintelligence:v1beta/PublicExploit/exploitGrade": exploit_grade
 "/threatintelligence:v1beta/PublicExploit/exploitName": exploit_name
@@ -447116,6 +447119,7 @@
 "/threatintelligence:v1beta/RelevanceAnalysis": relevance_analysis
 "/threatintelligence:v1beta/RelevanceAnalysis/confidence": confidence
 "/threatintelligence:v1beta/RelevanceAnalysis/evidence": evidence
+"/threatintelligence:v1beta/RelevanceAnalysis/profileMatch": profile_match
 "/threatintelligence:v1beta/RelevanceAnalysis/reasoning": reasoning
 "/threatintelligence:v1beta/RelevanceAnalysis/relevanceLevel": relevance_level
 "/threatintelligence:v1beta/RelevanceAnalysis/relevant": relevant

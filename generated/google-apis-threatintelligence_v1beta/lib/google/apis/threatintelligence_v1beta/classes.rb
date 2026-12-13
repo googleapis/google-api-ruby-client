@@ -2870,6 +2870,31 @@ module Google
         end
       end
       
+      # Verified match against the organization profile.
+      class ProfileMatch
+        include Google::Apis::Core::Hashable
+      
+        # Verbatim threat text that matched profile_entry.
+        # Corresponds to the JSON property `postIndicator`
+        # @return [String]
+        attr_accessor :post_indicator
+      
+        # Matched organization profile entry.
+        # Corresponds to the JSON property `profileEntry`
+        # @return [String]
+        attr_accessor :profile_entry
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @post_indicator = args[:post_indicator] if args.key?(:post_indicator)
+          @profile_entry = args[:profile_entry] if args.key?(:profile_entry)
+        end
+      end
+      
       # Contains details about a public exploit.
       class PublicExploit
         include Google::Apis::Core::Hashable
@@ -2964,6 +2989,11 @@ module Google
         # @return [Google::Apis::ThreatintelligenceV1beta::Evidence]
         attr_accessor :evidence
       
+        # Verified match against the organization profile.
+        # Corresponds to the JSON property `profileMatch`
+        # @return [Google::Apis::ThreatintelligenceV1beta::ProfileMatch]
+        attr_accessor :profile_match
+      
         # Human-readable explanation from the matcher, detailing why a particular result
         # is considered relevant or not relevant.
         # Corresponds to the JSON property `reasoning`
@@ -2989,6 +3019,7 @@ module Google
         def update!(**args)
           @confidence = args[:confidence] if args.key?(:confidence)
           @evidence = args[:evidence] if args.key?(:evidence)
+          @profile_match = args[:profile_match] if args.key?(:profile_match)
           @reasoning = args[:reasoning] if args.key?(:reasoning)
           @relevance_level = args[:relevance_level] if args.key?(:relevance_level)
           @relevant = args[:relevant] if args.key?(:relevant)
