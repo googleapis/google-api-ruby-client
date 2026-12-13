@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    google-apis-networkconnectivity_v1 (0.83.0)
+    google-apis-networkconnectivity_v1 (0.84.0)
       google-apis-core (>= 0.15.0, < 2.a)
 
 GEM
@@ -110,7 +110,7 @@ CHECKSUMS
   faraday-follow_redirects (0.5.0) sha256=5cde93c894b30943a5d2b93c2fe9284216a6b756f7af406a1e55f211d97d10ad
   faraday-net_http (3.5.0) sha256=2e7094c34e38754ee048cc3df47376f8657005d9375f8473bce1c3b526a22e36
   google-apis-core (1.4.3) sha256=439f4695cf3df9220d3f761e4f8f66d96ec6f91356063c21172127d1f47f74ed
-  google-apis-networkconnectivity_v1 (0.83.0)
+  google-apis-networkconnectivity_v1 (0.84.0)
   google-cloud-env (2.4.3) sha256=e135d0701a6c9b8622e966a2ac98c55907819ef7be5196aa192e1836bf2d699a
   google-logging-utils (0.2.2) sha256=ad2436ef22e918e2b1c3ad2bbaf5949f42f5389d49fd37e41b43bbdd3068e27c
   googleauth (1.17.10) sha256=c5b546ae7de156e32d6bc7830505c4fa7ccdad11c65ecf078d617f6c30f047b9
