@@ -758,6 +758,17 @@ module Google
       class DcrExchangeConfig
         include Google::Apis::Core::Hashable
       
+        # Optional. If true, this DCR is a secure DCR: every listing in this DCR is
+        # hidden in the subscriber's linked dataset (`Listing.
+        # allow_only_metadata_sharing` is set to true and cannot be changed), so the
+        # shared tables and views can only be queried through approved query templates.
+        # If false, listings follow the regular DCR behavior. If not specified when the
+        # DCR is created, defaults to true. This field cannot be updated.
+        # Corresponds to the JSON property `secureDcrEnabled`
+        # @return [Boolean]
+        attr_accessor :secure_dcr_enabled
+        alias_method :secure_dcr_enabled?, :secure_dcr_enabled
+      
         # Output only. If True, when subscribing to this DCR, it will create only one
         # linked dataset containing all resources shared within the cleanroom. If False,
         # when subscribing to this DCR, it will create 1 linked dataset per listing.
@@ -785,6 +796,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @secure_dcr_enabled = args[:secure_dcr_enabled] if args.key?(:secure_dcr_enabled)
           @single_linked_dataset_per_cleanroom = args[:single_linked_dataset_per_cleanroom] if args.key?(:single_linked_dataset_per_cleanroom)
           @single_selected_resource_sharing_restriction = args[:single_selected_resource_sharing_restriction] if args.key?(:single_selected_resource_sharing_restriction)
         end
