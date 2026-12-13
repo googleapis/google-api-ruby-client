@@ -34,6 +34,24 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class AgentSessionStart
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class BigQueryFeatureUse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class BigQueryJob
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Binding
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -47,6 +65,12 @@ module Google
       end
       
       class CancelOperationRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class CellExecution
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -112,6 +136,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class EditingSession
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Empty
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -125,6 +155,12 @@ module Google
       end
       
       class Expr
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ExtensionUsage
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -160,7 +196,25 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class InstalledPackage
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class InstalledPackages
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Instance
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class Kernel
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -196,6 +250,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class NotebookFileAction
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class NotebookInventory
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Operation
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -220,6 +286,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ReportInstanceTelemetryRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ReportInstanceTelemetryResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ReservationAffinity
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -238,6 +316,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ResourceUsage
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class RestoreInstanceRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -245,6 +329,18 @@ module Google
       end
       
       class RollbackInstanceRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class RuntimeSession
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class SaveAttempt
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -328,6 +424,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class UsageEvent
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class VmImage
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -346,6 +448,35 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :external_ip, as: 'externalIp'
+        end
+      end
+      
+      class AgentSessionStart
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :agent, as: 'agent'
+          property :surface, as: 'surface'
+        end
+      end
+      
+      class BigQueryFeatureUse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :feature, as: 'feature'
+        end
+      end
+      
+      class BigQueryJob
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :cache_hit, as: 'cacheHit'
+          property :duration_ms, :numeric_string => true, as: 'durationMs'
+          property :failure_reason, as: 'failureReason'
+          property :outcome, as: 'outcome'
+          property :processed_bytes, :numeric_string => true, as: 'processedBytes'
+          property :ran_selection, as: 'ranSelection'
+          property :statement_kind, as: 'statementKind'
+          property :surface, as: 'surface'
         end
       end
       
@@ -372,6 +503,14 @@ module Google
       class CancelOperationRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class CellExecution
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :cell_tags, as: 'cellTags'
+          collection :imported_packages, as: 'importedPackages'
         end
       end
       
@@ -467,6 +606,13 @@ module Google
         end
       end
       
+      class EditingSession
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :duration_ms, :numeric_string => true, as: 'durationMs'
+        end
+      end
+      
       class Empty
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -489,6 +635,14 @@ module Google
           property :expression, as: 'expression'
           property :location, as: 'location'
           property :title, as: 'title'
+        end
+      end
+      
+      class ExtensionUsage
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :duration_ms, :numeric_string => true, as: 'durationMs'
+          property :extension_name, as: 'extensionName'
         end
       end
       
@@ -563,6 +717,23 @@ module Google
         end
       end
       
+      class InstalledPackage
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :manager, as: 'manager'
+          property :name, as: 'name'
+          property :version, as: 'version'
+        end
+      end
+      
+      class InstalledPackages
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :packages, as: 'packages', class: Google::Apis::NotebooksV2::InstalledPackage, decorator: Google::Apis::NotebooksV2::InstalledPackage::Representation
+      
+        end
+      end
+      
       class Instance
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -588,6 +759,14 @@ module Google
           property :update_time, as: 'updateTime'
           collection :upgrade_history, as: 'upgradeHistory', class: Google::Apis::NotebooksV2::UpgradeHistoryEntry, decorator: Google::Apis::NotebooksV2::UpgradeHistoryEntry::Representation
       
+        end
+      end
+      
+      class Kernel
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :language, as: 'language'
+          property :origin, as: 'origin'
         end
       end
       
@@ -643,6 +822,20 @@ module Google
         end
       end
       
+      class NotebookFileAction
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :action, as: 'action'
+        end
+      end
+      
+      class NotebookInventory
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :notebook_count, as: 'notebookCount'
+        end
+      end
+      
       class Operation
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -688,6 +881,22 @@ module Google
         end
       end
       
+      class ReportInstanceTelemetryRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :events, as: 'events', class: Google::Apis::NotebooksV2::UsageEvent, decorator: Google::Apis::NotebooksV2::UsageEvent::Representation
+      
+          property :vm_id, as: 'vmId'
+        end
+      end
+      
+      class ReportInstanceTelemetryResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :next_report_delay, as: 'nextReportDelay'
+        end
+      end
+      
       class ReservationAffinity
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -713,6 +922,22 @@ module Google
         end
       end
       
+      class ResourceUsage
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :boot_disk_total_bytes, :numeric_string => true, as: 'bootDiskTotalBytes'
+          property :boot_disk_used_percent, as: 'bootDiskUsedPercent'
+          property :cpu_utilization_max_percent, as: 'cpuUtilizationMaxPercent'
+          property :cpu_utilization_percent, as: 'cpuUtilizationPercent'
+          property :data_disk_total_bytes, :numeric_string => true, as: 'dataDiskTotalBytes'
+          property :data_disk_used_percent, as: 'dataDiskUsedPercent'
+          property :gpu_count, as: 'gpuCount'
+          property :gpu_memory_used_percent, as: 'gpuMemoryUsedPercent'
+          property :gpu_utilization_percent, as: 'gpuUtilizationPercent'
+          property :window_ms, :numeric_string => true, as: 'windowMs'
+        end
+      end
+      
       class RestoreInstanceRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -726,6 +951,27 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :revision_id, as: 'revisionId'
           property :target_snapshot, as: 'targetSnapshot'
+        end
+      end
+      
+      class RuntimeSession
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :duration_ms, :numeric_string => true, as: 'durationMs'
+          property :end_reason, as: 'endReason'
+          property :kernel, as: 'kernel', class: Google::Apis::NotebooksV2::Kernel, decorator: Google::Apis::NotebooksV2::Kernel::Representation
+      
+          property :type, as: 'type'
+        end
+      end
+      
+      class SaveAttempt
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :duration_ms, :numeric_string => true, as: 'durationMs'
+          property :failure_reason, as: 'failureReason'
+          property :storage_type, as: 'storageType'
+          property :succeeded, as: 'succeeded'
         end
       end
       
@@ -831,6 +1077,37 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :vm_id, as: 'vmId'
+        end
+      end
+      
+      class UsageEvent
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :agent_session_start, as: 'agentSessionStart', class: Google::Apis::NotebooksV2::AgentSessionStart, decorator: Google::Apis::NotebooksV2::AgentSessionStart::Representation
+      
+          property :bigquery_feature_use, as: 'bigqueryFeatureUse', class: Google::Apis::NotebooksV2::BigQueryFeatureUse, decorator: Google::Apis::NotebooksV2::BigQueryFeatureUse::Representation
+      
+          property :bigquery_job, as: 'bigqueryJob', class: Google::Apis::NotebooksV2::BigQueryJob, decorator: Google::Apis::NotebooksV2::BigQueryJob::Representation
+      
+          property :cell_execution, as: 'cellExecution', class: Google::Apis::NotebooksV2::CellExecution, decorator: Google::Apis::NotebooksV2::CellExecution::Representation
+      
+          property :editing_session, as: 'editingSession', class: Google::Apis::NotebooksV2::EditingSession, decorator: Google::Apis::NotebooksV2::EditingSession::Representation
+      
+          property :event_time, as: 'eventTime'
+          property :extension_usage, as: 'extensionUsage', class: Google::Apis::NotebooksV2::ExtensionUsage, decorator: Google::Apis::NotebooksV2::ExtensionUsage::Representation
+      
+          property :installed_packages, as: 'installedPackages', class: Google::Apis::NotebooksV2::InstalledPackages, decorator: Google::Apis::NotebooksV2::InstalledPackages::Representation
+      
+          property :notebook_file_action, as: 'notebookFileAction', class: Google::Apis::NotebooksV2::NotebookFileAction, decorator: Google::Apis::NotebooksV2::NotebookFileAction::Representation
+      
+          property :notebook_inventory, as: 'notebookInventory', class: Google::Apis::NotebooksV2::NotebookInventory, decorator: Google::Apis::NotebooksV2::NotebookInventory::Representation
+      
+          property :resource_usage, as: 'resourceUsage', class: Google::Apis::NotebooksV2::ResourceUsage, decorator: Google::Apis::NotebooksV2::ResourceUsage::Representation
+      
+          property :runtime_session, as: 'runtimeSession', class: Google::Apis::NotebooksV2::RuntimeSession, decorator: Google::Apis::NotebooksV2::RuntimeSession::Representation
+      
+          property :save_attempt, as: 'saveAttempt', class: Google::Apis::NotebooksV2::SaveAttempt, decorator: Google::Apis::NotebooksV2::SaveAttempt::Representation
+      
         end
       end
       
