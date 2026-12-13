@@ -1333,6 +1333,19 @@ module Google
       class InstanceSelection
         include Google::Apis::Core::Hashable
       
+        # A new persistent disk or a local ssd. A VM can only have one local SSD setting
+        # but multiple local SSD partitions. See https://cloud.google.com/compute/docs/
+        # disks#pdspecs and https://cloud.google.com/compute/docs/disks#localssds.
+        # Corresponds to the JSON property `bootDisk`
+        # @return [Google::Apis::BatchV1::Disk]
+        attr_accessor :boot_disk
+      
+        # Optional. List of disks to be attached to instances created from this
+        # selection. They override the disks specified in the instance properties.
+        # Corresponds to the JSON property `disks`
+        # @return [Array<Google::Apis::BatchV1::AttachedDisk>]
+        attr_accessor :disks
+      
         # Required. The Compute Engine machine type IDs. Only the machine type ID is
         # supported, such as `n1-standard-16`. Full or partial URLs are not accepted.
         # The total maximum number of machine types across all instance selections is
@@ -1356,6 +1369,8 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @boot_disk = args[:boot_disk] if args.key?(:boot_disk)
+          @disks = args[:disks] if args.key?(:disks)
           @machine_types = args[:machine_types] if args.key?(:machine_types)
           @rank = args[:rank] if args.key?(:rank)
         end

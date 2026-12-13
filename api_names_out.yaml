@@ -64722,6 +64722,9 @@
 "/batch:v1/InstancePolicyOrTemplate/instanceTemplate": instance_template
 "/batch:v1/InstancePolicyOrTemplate/policy": policy
 "/batch:v1/InstanceSelection": instance_selection
+"/batch:v1/InstanceSelection/bootDisk": boot_disk
+"/batch:v1/InstanceSelection/disks": disks
+"/batch:v1/InstanceSelection/disks/disk": disk
 "/batch:v1/InstanceSelection/machineTypes": machine_types
 "/batch:v1/InstanceSelection/machineTypes/machine_type": machine_type
 "/batch:v1/InstanceSelection/rank": rank
