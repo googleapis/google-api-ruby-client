@@ -1,5 +1,9 @@
 # Release history for google-apis-config_v1
 
+### v0.26.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261202
+
 ### v0.25.0 (2026-12-06)
 
 * Unspecified changes
