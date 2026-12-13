@@ -1598,6 +1598,7 @@ module Google
           property :source_version, as: 'sourceVersion', class: Google::Apis::OndemandscanningV1beta1::PackageVersion, decorator: Google::Apis::OndemandscanningV1beta1::PackageVersion::Representation
       
           property :unused, as: 'unused'
+          property :vendor, as: 'vendor'
           property :version, as: 'version'
         end
       end
