@@ -1,5 +1,9 @@
 # Release history for google-apis-cloudasset_v1p1beta1
 
+### v0.55.0 (2026-12-13)
+
+* Unspecified changes
+
 ### v0.54.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3
