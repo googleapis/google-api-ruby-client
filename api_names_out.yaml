@@ -58656,6 +58656,7 @@
 "/artifactregistry:v1/Repository/labels": labels
 "/artifactregistry:v1/Repository/labels/label": label
 "/artifactregistry:v1/Repository/mavenConfig": maven_config
+"/artifactregistry:v1/Repository/maxSizeBytes": max_size_bytes
 "/artifactregistry:v1/Repository/mode": mode
 "/artifactregistry:v1/Repository/name": name
 "/artifactregistry:v1/Repository/platformLogsConfig": platform_logs_config

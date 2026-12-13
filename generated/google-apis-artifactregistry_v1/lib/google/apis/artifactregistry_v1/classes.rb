@@ -3054,6 +3054,14 @@ module Google
         # @return [Google::Apis::ArtifactregistryV1::MavenRepositoryConfig]
         attr_accessor :maven_config
       
+        # Optional. The maximum allowed size of the repository in bytes. If set to a
+        # positive value, pushes and uploads to the repository will be rejected once the
+        # repository size reaches or exceeds this limit. If `0`, no size limit is
+        # enforced. Only supported for `STANDARD_REPOSITORY`.
+        # Corresponds to the JSON property `maxSizeBytes`
+        # @return [Fixnum]
+        attr_accessor :max_size_bytes
+      
         # Optional. The mode of the repository.
         # Corresponds to the JSON property `mode`
         # @return [String]
@@ -3133,6 +3141,7 @@ module Google
           @kms_key_name = args[:kms_key_name] if args.key?(:kms_key_name)
           @labels = args[:labels] if args.key?(:labels)
           @maven_config = args[:maven_config] if args.key?(:maven_config)
+          @max_size_bytes = args[:max_size_bytes] if args.key?(:max_size_bytes)
           @mode = args[:mode] if args.key?(:mode)
           @name = args[:name] if args.key?(:name)
           @platform_logs_config = args[:platform_logs_config] if args.key?(:platform_logs_config)
