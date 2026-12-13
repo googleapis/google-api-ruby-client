@@ -1,5 +1,9 @@
 # Release history for google-apis-recommender_v1beta1
 
+### v0.53.0 (2026-12-13)
+
+* Unspecified changes
+
 ### v0.52.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261101
