@@ -364725,6 +364725,7 @@
 "/networkmanagement:v1/DirectVpcEgressConnectionInfo/selectedIpRange": selected_ip_range
 "/networkmanagement:v1/DirectVpcEgressConnectionInfo/subnetworkUri": subnetwork_uri
 "/networkmanagement:v1/DirectVpcIngressConnectionInfo": direct_vpc_ingress_connection_info
+"/networkmanagement:v1/DirectVpcIngressConnectionInfo/endpointUri": endpoint_uri
 "/networkmanagement:v1/DirectVpcIngressConnectionInfo/networkUri": network_uri
 "/networkmanagement:v1/DirectVpcIngressConnectionInfo/region": region
 "/networkmanagement:v1/DirectVpcIngressConnectionInfo/selectedIpAddress": selected_ip_address
@@ -365177,6 +365178,12 @@
 "/networkmanagement:v1/RouteInfo/srcPortRanges": src_port_ranges
 "/networkmanagement:v1/RouteInfo/srcPortRanges/src_port_range": src_port_range
 "/networkmanagement:v1/RouteInfo/uri": uri
+"/networkmanagement:v1/ServerlessEndpointInfo": serverless_endpoint_info
+"/networkmanagement:v1/ServerlessEndpointInfo/endpointType": endpoint_type
+"/networkmanagement:v1/ServerlessEndpointInfo/ipAddress": ip_address
+"/networkmanagement:v1/ServerlessEndpointInfo/networkUri": network_uri
+"/networkmanagement:v1/ServerlessEndpointInfo/uri": uri
+"/networkmanagement:v1/ServerlessEndpointInfo/workerPoolUri": worker_pool_uri
 "/networkmanagement:v1/ServerlessExternalConnectionInfo": serverless_external_connection_info
 "/networkmanagement:v1/ServerlessExternalConnectionInfo/selectedIpAddress": selected_ip_address
 "/networkmanagement:v1/ServerlessNegInfo": serverless_neg_info
@@ -365242,6 +365249,7 @@
 "/networkmanagement:v1/Step/redisCluster": redis_cluster
 "/networkmanagement:v1/Step/redisInstance": redis_instance
 "/networkmanagement:v1/Step/route": route
+"/networkmanagement:v1/Step/serverlessEndpoint": serverless_endpoint
 "/networkmanagement:v1/Step/serverlessExternalConnection": serverless_external_connection
 "/networkmanagement:v1/Step/serverlessNeg": serverless_neg
 "/networkmanagement:v1/Step/state": state
