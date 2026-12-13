@@ -1,5 +1,9 @@
 # Release history for google-apis-marketingplatformadmin_v1alpha
 
+### v0.12.0 (2026-12-13)
+
+* Unspecified changes
+
 ### v0.11.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3
