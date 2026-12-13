@@ -2082,7 +2082,7 @@ module Google
         attr_accessor :lifecycle_state
       
         # Optional. Whether the bucket is locked.The retention period on a locked bucket
-        # cannot be changed. Locked buckets may only be deleted if they are empty.
+        # cannot be changed. Locked buckets cannot be deleted.
         # Corresponds to the JSON property `locked`
         # @return [Boolean]
         attr_accessor :locked
