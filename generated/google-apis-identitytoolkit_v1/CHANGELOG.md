@@ -1,5 +1,9 @@
 # Release history for google-apis-identitytoolkit_v1
 
+### v0.25.0 (2026-12-13)
+
+* Unspecified changes
+
 ### v0.24.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261026
