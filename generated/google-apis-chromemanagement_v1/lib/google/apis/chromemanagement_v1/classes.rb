@@ -113,6 +113,8 @@ module Google
         attr_accessor :homepage_uri
       
         # Output only. A link to an image that can be used as an icon for the product.
+        # For Chrome Web Store items, the link is temporary and may stop working after
+        # some time. Don't store it; get the app details again for a current link.
         # Corresponds to the JSON property `iconUri`
         # @return [String]
         attr_accessor :icon_uri
@@ -789,6 +791,8 @@ module Google
         attr_accessor :display_name
       
         # Output only. A link to an image that can be used as an icon for the product.
+        # The link is temporary and may stop working after some time. Don't store it;
+        # request the data again for a current link.
         # Corresponds to the JSON property `iconUri`
         # @return [String]
         attr_accessor :icon_uri
