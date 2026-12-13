@@ -1024,7 +1024,49 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudDataplexV1EntryLinkType
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDataplexV1EntryLinkTypeAspectInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDataplexV1EntryLinkTypeAuthorization
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDataplexV1EntryLinkTypeDirectedConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDataplexV1EntryLinkTypeEntryConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDataplexV1EntryLinkTypeEntryConfigEntryTypeList
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudDataplexV1EntryLinkTypeEvent
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDataplexV1EntryLinkTypeUndirectedConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1241,6 +1283,18 @@ module Google
       end
       
       class GoogleCloudDataplexV1ListEntryGroupsResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDataplexV1ListEntryLinkTypesResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDataplexV1ListEntryLinksResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -3640,12 +3694,84 @@ module Google
         end
       end
       
+      class GoogleCloudDataplexV1EntryLinkType
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :authorization, as: 'authorization', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeAuthorization, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeAuthorization::Representation
+      
+          property :create_time, as: 'createTime'
+          property :description, as: 'description'
+          property :directed, as: 'directed', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeDirectedConfig, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeDirectedConfig::Representation
+      
+          property :display_name, as: 'displayName'
+          property :etag, as: 'etag'
+          hash :labels, as: 'labels'
+          property :name, as: 'name'
+          collection :required_aspects, as: 'requiredAspects', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeAspectInfo, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeAspectInfo::Representation
+      
+          property :uid, as: 'uid'
+          property :undirected, as: 'undirected', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeUndirectedConfig, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeUndirectedConfig::Representation
+      
+          property :update_time, as: 'updateTime'
+        end
+      end
+      
+      class GoogleCloudDataplexV1EntryLinkTypeAspectInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :type, as: 'type'
+        end
+      end
+      
+      class GoogleCloudDataplexV1EntryLinkTypeAuthorization
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :alternate_use_permission, as: 'alternateUsePermission'
+        end
+      end
+      
+      class GoogleCloudDataplexV1EntryLinkTypeDirectedConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :source, as: 'source', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeEntryConfig, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeEntryConfig::Representation
+      
+          property :target, as: 'target', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeEntryConfig, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeEntryConfig::Representation
+      
+        end
+      end
+      
+      class GoogleCloudDataplexV1EntryLinkTypeEntryConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :allow_all_types, as: 'allowAllTypes'
+          property :allowed_types, as: 'allowedTypes', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeEntryConfigEntryTypeList, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeEntryConfigEntryTypeList::Representation
+      
+          property :disable_authorized_retrieval, as: 'disableAuthorizedRetrieval'
+          property :disable_permission_check, as: 'disablePermissionCheck'
+        end
+      end
+      
+      class GoogleCloudDataplexV1EntryLinkTypeEntryConfigEntryTypeList
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :names, as: 'names'
+        end
+      end
+      
       class GoogleCloudDataplexV1EntryLinkTypeEvent
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :entry_link_type_id, as: 'entryLinkTypeId'
           property :event_type, as: 'eventType'
           property :message, as: 'message'
+        end
+      end
+      
+      class GoogleCloudDataplexV1EntryLinkTypeUndirectedConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :entries, as: 'entries', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeEntryConfig, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeEntryConfig::Representation
+      
         end
       end
       
@@ -4030,6 +4156,25 @@ module Google
       
           property :next_page_token, as: 'nextPageToken'
           collection :unreachable_locations, as: 'unreachableLocations'
+        end
+      end
+      
+      class GoogleCloudDataplexV1ListEntryLinkTypesResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :entry_link_types, as: 'entryLinkTypes', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkType, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkType::Representation
+      
+          property :next_page_token, as: 'nextPageToken'
+          collection :unreachable_locations, as: 'unreachableLocations'
+        end
+      end
+      
+      class GoogleCloudDataplexV1ListEntryLinksResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :entry_links, as: 'entryLinks', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLink, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLink::Representation
+      
+          property :next_page_token, as: 'nextPageToken'
         end
       end
       

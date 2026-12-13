@@ -1325,8 +1325,8 @@ module Google
         include Google::Apis::Core::Hashable
       
         # Optional. The name of the job that created the batch change. For example:
-        # projects/`project_number`/locations/`location_id`/enrichmentTasks/`
-        # enrichment_task_id`/runs/`enrichment_run_id`
+        # projects/`project_number`/locations/`location_id`/agentTasks/`agent_task_id`/
+        # runs/`agent_run_id`
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name
@@ -6837,6 +6837,235 @@ module Google
         end
       end
       
+      # Entry Link Type is a template for creating Entry Links.
+      class GoogleCloudDataplexV1EntryLinkType
+        include Google::Apis::Core::Hashable
+      
+        # Authorization for an EntryLinkType.
+        # Corresponds to the JSON property `authorization`
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeAuthorization]
+        attr_accessor :authorization
+      
+        # Output only. The time when the EntryLinkType was created.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Optional. Description of the EntryLinkType.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Defines the configuration of a directional EntryLinkType.
+        # Corresponds to the JSON property `directed`
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeDirectedConfig]
+        attr_accessor :directed
+      
+        # Optional. The display name of the EntryLinkType.
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # This checksum is computed by the service, and might be sent on update and
+        # delete requests to ensure the client has an up-to-date value before proceeding.
+        # Corresponds to the JSON property `etag`
+        # @return [String]
+        attr_accessor :etag
+      
+        # Optional. User-defined labels for the EntryLinkType.
+        # Corresponds to the JSON property `labels`
+        # @return [Hash<String,String>]
+        attr_accessor :labels
+      
+        # Output only. Immutable. Identifier. The relative resource name of
+        # EntryLinkType, of the form: projects/`project_number`/locations/`location_id`/
+        # entryLinkTypes/`entry_link_type`.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # List of AspectInfo containing the resource names of Aspect Types that are
+        # considered required for entry links of this type. Currently, only a single
+        # Dataplex-owned Aspect Type is allowed.
+        # Corresponds to the JSON property `requiredAspects`
+        # @return [Array<Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeAspectInfo>]
+        attr_accessor :required_aspects
+      
+        # Output only. System generated globally unique ID for the EntryLinkType. This
+        # ID will be different if the EntryLinkType is deleted and re-created with the
+        # same name.
+        # Corresponds to the JSON property `uid`
+        # @return [String]
+        attr_accessor :uid
+      
+        # Defines the configuration of a non-directional EntryLinkType.
+        # Corresponds to the JSON property `undirected`
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeUndirectedConfig]
+        attr_accessor :undirected
+      
+        # Output only. The time when the EntryLinkType was last updated.
+        # Corresponds to the JSON property `updateTime`
+        # @return [String]
+        attr_accessor :update_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @authorization = args[:authorization] if args.key?(:authorization)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @description = args[:description] if args.key?(:description)
+          @directed = args[:directed] if args.key?(:directed)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @etag = args[:etag] if args.key?(:etag)
+          @labels = args[:labels] if args.key?(:labels)
+          @name = args[:name] if args.key?(:name)
+          @required_aspects = args[:required_aspects] if args.key?(:required_aspects)
+          @uid = args[:uid] if args.key?(:uid)
+          @undirected = args[:undirected] if args.key?(:undirected)
+          @update_time = args[:update_time] if args.key?(:update_time)
+        end
+      end
+      
+      # Defines the information about an aspect that is required for the entry link
+      # type.
+      class GoogleCloudDataplexV1EntryLinkTypeAspectInfo
+        include Google::Apis::Core::Hashable
+      
+        # Required. Resource name of the aspect type that is required for the entry link
+        # type.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @type = args[:type] if args.key?(:type)
+        end
+      end
+      
+      # Authorization for an EntryLinkType.
+      class GoogleCloudDataplexV1EntryLinkTypeAuthorization
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Immutable. The IAM permission grantable on the EntryGroup to allow
+        # access to instantiate EntryLinks of Knowledge Catalog owned EntryLinkTypes,
+        # only settable for Knowledge Catalog owned Types.
+        # Corresponds to the JSON property `alternateUsePermission`
+        # @return [String]
+        attr_accessor :alternate_use_permission
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @alternate_use_permission = args[:alternate_use_permission] if args.key?(:alternate_use_permission)
+        end
+      end
+      
+      # Defines the configuration of a directional EntryLinkType.
+      class GoogleCloudDataplexV1EntryLinkTypeDirectedConfig
+        include Google::Apis::Core::Hashable
+      
+        # Defines the type of entries that are allowed to be referenced in the entry
+        # links.
+        # Corresponds to the JSON property `source`
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeEntryConfig]
+        attr_accessor :source
+      
+        # Defines the type of entries that are allowed to be referenced in the entry
+        # links.
+        # Corresponds to the JSON property `target`
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeEntryConfig]
+        attr_accessor :target
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @source = args[:source] if args.key?(:source)
+          @target = args[:target] if args.key?(:target)
+        end
+      end
+      
+      # Defines the type of entries that are allowed to be referenced in the entry
+      # links.
+      class GoogleCloudDataplexV1EntryLinkTypeEntryConfig
+        include Google::Apis::Core::Hashable
+      
+        # Optional. If true, all Entry Types are allowed. Explicitly setting this to
+        # false is not supported.
+        # Corresponds to the JSON property `allowAllTypes`
+        # @return [Boolean]
+        attr_accessor :allow_all_types
+        alias_method :allow_all_types?, :allow_all_types
+      
+        # List of Entry Types.
+        # Corresponds to the JSON property `allowedTypes`
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeEntryConfigEntryTypeList]
+        attr_accessor :allowed_types
+      
+        # Optional. Immutable. If set to true, source system read permission check is
+        # skipped on the underlying source system resource represented by the Entry when
+        # looking up EntryLinks.
+        # Corresponds to the JSON property `disableAuthorizedRetrieval`
+        # @return [Boolean]
+        attr_accessor :disable_authorized_retrieval
+        alias_method :disable_authorized_retrieval?, :disable_authorized_retrieval
+      
+        # Optional. Immutable. If set to true, IAM permission validation on the
+        # authorizing target is bypassed when creating an EntryLink.
+        # Corresponds to the JSON property `disablePermissionCheck`
+        # @return [Boolean]
+        attr_accessor :disable_permission_check
+        alias_method :disable_permission_check?, :disable_permission_check
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @allow_all_types = args[:allow_all_types] if args.key?(:allow_all_types)
+          @allowed_types = args[:allowed_types] if args.key?(:allowed_types)
+          @disable_authorized_retrieval = args[:disable_authorized_retrieval] if args.key?(:disable_authorized_retrieval)
+          @disable_permission_check = args[:disable_permission_check] if args.key?(:disable_permission_check)
+        end
+      end
+      
+      # List of Entry Types.
+      class GoogleCloudDataplexV1EntryLinkTypeEntryConfigEntryTypeList
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The list of Entry Types. Must be non-empty on create, with a maximum
+        # of 100 elements. Each referenced EntryType must be in global or in the same
+        # location as the EntryLinkType. Updates are additive-only (existing EntryTypes
+        # cannot be removed). The EntryTypes must be specified in the format: "projects/`
+        # project_id_or_number`/locations/`location_id`/entryTypes/`entry_type_id`".
+        # Corresponds to the JSON property `names`
+        # @return [Array<String>]
+        attr_accessor :names
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @names = args[:names] if args.key?(:names)
+        end
+      end
+      
       # Payload associated with EntryLinkType related log events.
       class GoogleCloudDataplexV1EntryLinkTypeEvent
         include Google::Apis::Core::Hashable
@@ -6865,6 +7094,26 @@ module Google
           @entry_link_type_id = args[:entry_link_type_id] if args.key?(:entry_link_type_id)
           @event_type = args[:event_type] if args.key?(:event_type)
           @message = args[:message] if args.key?(:message)
+        end
+      end
+      
+      # Defines the configuration of a non-directional EntryLinkType.
+      class GoogleCloudDataplexV1EntryLinkTypeUndirectedConfig
+        include Google::Apis::Core::Hashable
+      
+        # Defines the type of entries that are allowed to be referenced in the entry
+        # links.
+        # Corresponds to the JSON property `entries`
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkTypeEntryConfig]
+        attr_accessor :entries
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @entries = args[:entries] if args.key?(:entries)
         end
       end
       
@@ -8283,6 +8532,64 @@ module Google
           @entry_groups = args[:entry_groups] if args.key?(:entry_groups)
           @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
           @unreachable_locations = args[:unreachable_locations] if args.key?(:unreachable_locations)
+        end
+      end
+      
+      # List EntryLinkTypes response.
+      class GoogleCloudDataplexV1ListEntryLinkTypesResponse
+        include Google::Apis::Core::Hashable
+      
+        # EntryLinkTypes under the given parent location.
+        # Corresponds to the JSON property `entryLinkTypes`
+        # @return [Array<Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLinkType>]
+        attr_accessor :entry_link_types
+      
+        # Token to retrieve the next page of results, or empty if there are no more
+        # results in the list.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # Unordered list. Locations that the service couldn't reach.
+        # Corresponds to the JSON property `unreachableLocations`
+        # @return [Array<String>]
+        attr_accessor :unreachable_locations
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @entry_link_types = args[:entry_link_types] if args.key?(:entry_link_types)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @unreachable_locations = args[:unreachable_locations] if args.key?(:unreachable_locations)
+        end
+      end
+      
+      # Response message for ListEntryLinks.
+      class GoogleCloudDataplexV1ListEntryLinksResponse
+        include Google::Apis::Core::Hashable
+      
+        # List of entry links under the specified parent.
+        # Corresponds to the JSON property `entryLinks`
+        # @return [Array<Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLink>]
+        attr_accessor :entry_links
+      
+        # Token to retrieve the next page of results, or empty if there are no more
+        # results in the list.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @entry_links = args[:entry_links] if args.key?(:entry_links)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
         end
       end
       
