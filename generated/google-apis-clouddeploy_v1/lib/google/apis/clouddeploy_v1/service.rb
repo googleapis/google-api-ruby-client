@@ -1225,8 +1225,8 @@ module Google
         
         # Updates the parameters of a single Automation resource.
         # @param [String] name
-        #   Output only. Name of the `Automation`. Format is `projects/`project`/locations/
-        #   `location`/deliveryPipelines/`delivery_pipeline`/automations/`automation``.
+        #   Identifier. Name of the `Automation`. Format is `projects/`project`/locations/`
+        #   location`/deliveryPipelines/`delivery_pipeline`/automations/`automation``.
         # @param [Google::Apis::ClouddeployV1::Automation] automation_object
         # @param [Boolean] allow_missing
         #   Optional. If set to true, updating a `Automation` that does not exist will
