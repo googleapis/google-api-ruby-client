@@ -64,6 +64,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class AdminPasswordResetEvent
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Alert
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -569,6 +575,13 @@ module Google
           property :trigger_source, as: 'triggerSource'
           property :update_time, as: 'updateTime'
           property :window_size, as: 'windowSize'
+        end
+      end
+      
+      class AdminPasswordResetEvent
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :user_email, as: 'userEmail'
         end
       end
       
@@ -1095,6 +1108,8 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :actor_email, as: 'actorEmail'
+          property :admin_password_reset_event, as: 'adminPasswordResetEvent', class: Google::Apis::AlertcenterV1beta1::AdminPasswordResetEvent, decorator: Google::Apis::AlertcenterV1beta1::AdminPasswordResetEvent::Representation
+      
           property :event_time, as: 'eventTime'
           property :primary_admin_changed_event, as: 'primaryAdminChangedEvent', class: Google::Apis::AlertcenterV1beta1::PrimaryAdminChangedEvent, decorator: Google::Apis::AlertcenterV1beta1::PrimaryAdminChangedEvent::Representation
       
