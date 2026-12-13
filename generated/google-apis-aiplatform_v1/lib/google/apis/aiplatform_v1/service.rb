@@ -9039,6 +9039,37 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Deletes an interaction.
+        # @param [String] name
+        #   Required. The name of the interaction to delete. Format: interactions/`
+        #   interaction`
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GenaiVertexV1DeleteInteractionResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1DeleteInteractionResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def delete_project_location_agent_interaction(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:delete, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::AiplatformV1::GenaiVertexV1DeleteInteractionResponse::Representation
+          command.response_class = Google::Apis::AiplatformV1::GenaiVertexV1DeleteInteractionResponse
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Cancels a BatchPredictionJob. Starts asynchronous cancellation on the
         # BatchPredictionJob. The server makes the best effort to cancel the job, but
         # success is not guaranteed. Clients can use JobService.GetBatchPredictionJob or
@@ -24934,9 +24965,8 @@ module Google
         # for the name field: `projects/`project`/locations/`location`/monitoredAgents/-`
         # This is the on-demand data-deletion path for customers who have deleted the
         # underlying logs / observability data a model was trained on. It deletes only
-        # the derived model artifacts in the tenant project (it does NOT delete the
-        # scope, tenant project, or monitoring). To stop monitoring an agent entirely,
-        # disable it via DisableMonitoredAgent. See go/aad-clear-training-data.
+        # the derived model artifacts (it does NOT delete the scope or stop monitoring).
+        # To stop monitoring an agent entirely, disable it via DisableMonitoredAgent.
         # @param [String] name
         #   Required. The MonitoredAgent whose trained model artifacts to purge. Use the `-
         #   ` wildcard agent segment to purge every MonitoredAgent in the scope. Format: `
@@ -28521,6 +28551,43 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Uploads a file that can be referenced by ID from subsequent Claude model
+        # requests.
+        # @param [String] parent
+        #   Required. The location to create the file under. Format: `projects/`project`/
+        #   locations/`location``
+        # @param [String] publishers_id
+        # @param [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CreateFileRequest] google_cloud_aiplatform_v1_create_file_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ClaudeFile] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ClaudeFile]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def create_project_location_publisher_file(parent, publishers_id, google_cloud_aiplatform_v1_create_file_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+parent}/publishers/{publishersId}/files', options)
+          command.request_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CreateFileRequest::Representation
+          command.request_object = google_cloud_aiplatform_v1_create_file_request_object
+          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ClaudeFile::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ClaudeFile
+          command.params['parent'] = parent unless parent.nil?
+          command.params['publishersId'] = publishers_id unless publishers_id.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Deletes the given file. Returns the deleted file's ID rather than an empty
         # body. See `DeleteFileResponse`.
         # @param [String] name
@@ -28666,53 +28733,6 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Uploads a file that can be referenced by ID from subsequent Claude model
-        # requests.
-        # @param [String] parent
-        #   Required. The location to create the file under. Format: `projects/`project`/
-        #   locations/`location``
-        # @param [String] publishers_id
-        # @param [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CreateFileRequest] google_cloud_aiplatform_v1_create_file_request_object
-        # @param [String] fields
-        #   Selector specifying which fields to include in a partial response.
-        # @param [String] quota_user
-        #   Available to use for quota purposes for server-side applications. Can be any
-        #   arbitrary string assigned to a user, but should not exceed 40 characters.
-        # @param [IO, String] upload_source
-        #   IO stream or filename containing content to upload
-        # @param [String] content_type
-        #   Content type of the uploaded content.
-        # @param [Google::Apis::RequestOptions] options
-        #   Request-specific options
-        #
-        # @yield [result, err] Result & error if block supplied
-        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ClaudeFile] parsed result object
-        # @yieldparam err [StandardError] error object if request failed
-        #
-        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ClaudeFile]
-        #
-        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
-        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
-        # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def upload_project_location_publisher_file(parent, publishers_id, google_cloud_aiplatform_v1_create_file_request_object = nil, fields: nil, quota_user: nil, upload_source: nil, content_type: nil, options: nil, &block)
-          if upload_source.nil?
-            command = make_simple_command(:post, 'v1/{+parent}/publishers/{publishersId}/files', options)
-          else
-            command = make_upload_command(:post, 'v1/{+parent}/publishers/{publishersId}/files', options)
-            command.upload_source = upload_source
-            command.upload_content_type = content_type
-          end
-          command.request_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CreateFileRequest::Representation
-          command.request_object = google_cloud_aiplatform_v1_create_file_request_object
-          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ClaudeFile::Representation
-          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ClaudeFile
-          command.params['parent'] = parent unless parent.nil?
-          command.params['publishersId'] = publishers_id unless publishers_id.nil?
-          command.query['fields'] = fields unless fields.nil?
-          command.query['quotaUser'] = quota_user unless quota_user.nil?
-          execute_or_queue_command(command, &block)
-        end
-        
         # Generates embeddings directly from multiple contents.
         # @param [String] model
         #   Required. The name of the publisher model requested to serve the prediction.
@@ -28811,6 +28831,41 @@ module Google
           command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CountTokensResponse::Representation
           command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CountTokensResponse
           command.params['endpoint'] = endpoint unless endpoint.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Detects AI-generated content and C2PA Content Credentials in media inputs.
+        # @param [String] model
+        #   Required. The name of the publisher model requested to serve the prediction.
+        #   Format: `projects/`project`/locations/`location`/publishers/*/models/*` or `
+        #   projects/`project`/locations/`location`/publishers/*/models/*@`version``
+        # @param [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DetectContentRequest] google_cloud_aiplatform_v1_detect_content_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DetectContentResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DetectContentResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def detect_project_location_publisher_model_content(model, google_cloud_aiplatform_v1_detect_content_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+model}:detectContent', options)
+          command.request_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DetectContentRequest::Representation
+          command.request_object = google_cloud_aiplatform_v1_detect_content_request_object
+          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DetectContentResponse::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DetectContentResponse
+          command.params['model'] = model unless model.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
@@ -33562,6 +33617,12 @@ module Google
         #   Required. The resource name of the Location into which to create the
         #   SemanticGovernancePolicy. Format: `projects/`project`/locations/`location``
         # @param [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SemanticGovernancePolicy] google_cloud_aiplatform_v1_semantic_governance_policy_object
+        # @param [Boolean] ignore_conflicts
+        #   Optional. Optional. If true, the policy is saved without running the conflict
+        #   check, even if it conflicts with other policies on its agent. `policy_analysis.
+        #   state` is then SKIPPED, because the check didn't run. If false, the check runs
+        #   when it's enabled for the project, and a conflict fails the operation. Set it
+        #   after an operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
         # @param [String] semantic_governance_policy_id
         #   Required. The ID to use for the SemanticGovernancePolicy, which will become
         #   the final component of the SemanticGovernancePolicy's resource name. This
@@ -33585,13 +33646,14 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def create_project_location_semantic_governance_policy(parent, google_cloud_aiplatform_v1_semantic_governance_policy_object = nil, semantic_governance_policy_id: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def create_project_location_semantic_governance_policy(parent, google_cloud_aiplatform_v1_semantic_governance_policy_object = nil, ignore_conflicts: nil, semantic_governance_policy_id: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:post, 'v1/{+parent}/semanticGovernancePolicies', options)
           command.request_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SemanticGovernancePolicy::Representation
           command.request_object = google_cloud_aiplatform_v1_semantic_governance_policy_object
           command.response_representation = Google::Apis::AiplatformV1::GoogleLongrunningOperation::Representation
           command.response_class = Google::Apis::AiplatformV1::GoogleLongrunningOperation
           command.params['parent'] = parent unless parent.nil?
+          command.query['ignoreConflicts'] = ignore_conflicts unless ignore_conflicts.nil?
           command.query['semanticGovernancePolicyId'] = semantic_governance_policy_id unless semantic_governance_policy_id.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
@@ -33708,6 +33770,14 @@ module Google
         # @param [String] name
         #   Identifier. Resource name of the SemanticGovernancePolicy.
         # @param [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SemanticGovernancePolicy] google_cloud_aiplatform_v1_semantic_governance_policy_object
+        # @param [Boolean] ignore_conflicts
+        #   Optional. Optional. If true, the policy is updated without running the
+        #   conflict check, even if the result conflicts with other policies on its agent.
+        #   `policy_analysis.state` is then SKIPPED, because the check didn't run. If
+        #   false, the check runs when it's enabled for the project and the update changes
+        #   `natural_language_constraint`, `mcp_tools` or `agent`, and a conflict fails
+        #   the operation. Set it after an operation failed with
+        #   SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
         # @param [String] update_mask
         #   Optional. `update_mask` is used to specify the fields to be overwritten in the
         #   SemanticGovernancePolicy resource by the update. The fields specified in the `
@@ -33732,13 +33802,14 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def patch_project_location_semantic_governance_policy(name, google_cloud_aiplatform_v1_semantic_governance_policy_object = nil, update_mask: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def patch_project_location_semantic_governance_policy(name, google_cloud_aiplatform_v1_semantic_governance_policy_object = nil, ignore_conflicts: nil, update_mask: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:patch, 'v1/{+name}', options)
           command.request_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SemanticGovernancePolicy::Representation
           command.request_object = google_cloud_aiplatform_v1_semantic_governance_policy_object
           command.response_representation = Google::Apis::AiplatformV1::GoogleLongrunningOperation::Representation
           command.response_class = Google::Apis::AiplatformV1::GoogleLongrunningOperation
           command.params['name'] = name unless name.nil?
+          command.query['ignoreConflicts'] = ignore_conflicts unless ignore_conflicts.nil?
           command.query['updateMask'] = update_mask unless update_mask.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
@@ -38665,6 +38736,195 @@ module Google
           command.response_class = Google::Apis::AiplatformV1::GoogleLongrunningOperation
           command.params['name'] = name unless name.nil?
           command.query['timeout'] = timeout unless timeout.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Creates a custom voice from a natural-language prompt (`VOICE_TYPE_PROMPTED`)
+        # or from reference and consent audio recordings (`VOICE_TYPE_REPLICATED`).
+        # @param [String] parent
+        #   Required. The parent resource where this voice will be created. Format: `
+        #   projects/`project`/locations/`location`` Supported only by the Vertex API.
+        # @param [Google::Apis::AiplatformV1::GoogleLearningVertexApiInteractionsV1CreateVoiceRequest] google_learning_vertex_api_interactions_v1_create_voice_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GenaiVertexV1Voice] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1Voice]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def create_project_location_voice(parent, google_learning_vertex_api_interactions_v1_create_voice_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+parent}/voices:create', options)
+          command.request_representation = Google::Apis::AiplatformV1::GoogleLearningVertexApiInteractionsV1CreateVoiceRequest::Representation
+          command.request_object = google_learning_vertex_api_interactions_v1_create_voice_request_object
+          command.response_representation = Google::Apis::AiplatformV1::GenaiVertexV1Voice::Representation
+          command.response_class = Google::Apis::AiplatformV1::GenaiVertexV1Voice
+          command.params['parent'] = parent unless parent.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Deletes a custom stored voice (`store = true`) by resource name. Prebuilt
+        # catalog voices (`"prebuilt"`) cannot be deleted.
+        # @param [String] name
+        #   Required. The resource name of the custom stored voice to delete (for example,
+        #   `voices/voice_abc123def456`).
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleLearningVertexApiInteractionsV1DeleteVoiceResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleLearningVertexApiInteractionsV1DeleteVoiceResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def delete_project_location_voice(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:delete, 'v1/{+name}:delete', options)
+          command.response_representation = Google::Apis::AiplatformV1::GoogleLearningVertexApiInteractionsV1DeleteVoiceResponse::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleLearningVertexApiInteractionsV1DeleteVoiceResponse
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Gets a custom stored voice (`store = true`) by resource name. Prebuilt catalog
+        # voices (`VOICE_TYPE_PREBUILT`) can't be retrieved this way; list voices
+        # instead.
+        # @param [String] name
+        #   Required. The resource name of the custom stored voice to retrieve (for
+        #   example, `voices/voice_abc123def456`).
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GenaiVertexV1Voice] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1Voice]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def get_project_location_voice(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+name}:get', options)
+          command.response_representation = Google::Apis::AiplatformV1::GenaiVertexV1Voice::Representation
+          command.response_class = Google::Apis::AiplatformV1::GenaiVertexV1Voice
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Lists custom stored voices owned by the caller as well as prebuilt system
+        # voices from Google's voice catalog.
+        # @param [String] parent
+        #   Required. The parent that owns this collection of voices. Format: `projects/`
+        #   project`/locations/`location`` Supported only by the Vertex API.
+        # @param [Array<String>, String] accent
+        #   Optional. Filter by accent description (e.g. "American", "British"). Case-
+        #   insensitive exact match. If multiple values are specified, matches voices with
+        #   any of the specified accents (OR).
+        # @param [Array<String>, String] context
+        #   Optional. Filter by intended context or domain (e.g. "News, Commercial"). Case-
+        #   insensitive exact match. If multiple values are specified, matches voices with
+        #   any of the specified contexts (OR).
+        # @param [Array<String>, String] gender
+        #   Optional. Filter by gender presentation (e.g. "female", "male", "neutral").
+        #   Case-insensitive exact match. If multiple values are specified, matches voices
+        #   with any of the specified genders (OR).
+        # @param [Array<String>, String] language_code
+        #   Optional. Filter by BCP-47 language code (e.g. "en-US"). Case-insensitive
+        #   exact match. If multiple values are specified, matches voices with any of the
+        #   specified language codes (OR).
+        # @param [Fixnum] page_size
+        #   Optional. The maximum number of voices to return per page. The service may
+        #   return fewer than this value. If unspecified, at most 50 voices are returned.
+        #   The maximum value is 1000; values above 1000 are coerced to 1000.
+        # @param [String] page_token
+        #   A page token, received from a previous call to list voices. Provide this to
+        #   retrieve the subsequent page. When paginating, all filter query parameters (`
+        #   language_code`, `region_code`, `accent`, `persona`, `context`, `gender`, `
+        #   pitch`, `type`, and `search`) must match the call that returned this token;
+        #   otherwise the request fails with `INVALID_ARGUMENT`. `page_size` may change
+        #   between pages.
+        # @param [Array<String>, String] persona
+        #   Optional. Filter by vocal persona (e.g. "Warm, Friendly"). Case-insensitive
+        #   exact match. If multiple values are specified, matches voices with any of the
+        #   specified personas (OR).
+        # @param [Array<String>, String] pitch
+        #   Optional. Filter by vocal pitch. Accepts `"low"`, `"medium"`, `"high"` (case-
+        #   insensitive). If multiple values are specified, matches voices with any of the
+        #   specified pitches (OR).
+        # @param [Array<String>, String] region_code
+        #   Optional. Filter by ISO 3166-1 alpha-2 or UN M.49 region code (e.g. "US", "001"
+        #   ). Case-insensitive exact match. If multiple values are specified, matches
+        #   voices with any of the specified region codes (OR).
+        # @param [String] search
+        #   Optional. Free-text substring search query matched case-insensitively against
+        #   both `display_name` and `description`. Maximum 2048 bytes.
+        # @param [Array<String>, String] type
+        #   Optional. Filter by voice type. Accepts `"prebuilt"`, `"replicated"`, `"
+        #   prompted"` (case-insensitive). If multiple values are specified, matches
+        #   voices with any of the specified types (OR).
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleLearningVertexApiInteractionsV1ListVoicesResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleLearningVertexApiInteractionsV1ListVoicesResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_voices(parent, accent: nil, context: nil, gender: nil, language_code: nil, page_size: nil, page_token: nil, persona: nil, pitch: nil, region_code: nil, search: nil, type: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/voices:list', options)
+          command.response_representation = Google::Apis::AiplatformV1::GoogleLearningVertexApiInteractionsV1ListVoicesResponse::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleLearningVertexApiInteractionsV1ListVoicesResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['accent'] = accent unless accent.nil?
+          command.query['context'] = context unless context.nil?
+          command.query['gender'] = gender unless gender.nil?
+          command.query['languageCode'] = language_code unless language_code.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['persona'] = persona unless persona.nil?
+          command.query['pitch'] = pitch unless pitch.nil?
+          command.query['regionCode'] = region_code unless region_code.nil?
+          command.query['search'] = search unless search.nil?
+          command.query['type'] = type unless type.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)

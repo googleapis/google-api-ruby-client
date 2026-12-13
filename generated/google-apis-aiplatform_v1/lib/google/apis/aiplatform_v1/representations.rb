@@ -286,6 +286,24 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GenaiVertexV1AudioContentAudioMediaProcessing
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GenaiVertexV1AudioContentAudioStaticMediaProcessing
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GenaiVertexV1AudioData
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GenaiVertexV1AudioDelta
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -413,6 +431,30 @@ module Google
       end
       
       class GenaiVertexV1DocumentContent
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GenaiVertexV1DocumentContentDocumentMediaProcessing
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GenaiVertexV1DocumentContentDocumentStaticMediaProcessing
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GenaiVertexV1DocumentContentPageProcessingOptions
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GenaiVertexV1DocumentContentSpreadsheetProcessingOptions
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1156,6 +1198,24 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GenaiVertexV1Voice
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GenaiVertexV1VoicePromptedVoice
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GenaiVertexV1VoiceReplicatedVoice
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GenaiVertexV1WordInfo
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1439,6 +1499,12 @@ module Google
       end
       
       class GoogleCloudAiplatformV1Attribution
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudAiplatformV1AudioMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -2704,6 +2770,30 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudAiplatformV1DetectContentRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudAiplatformV1DetectContentResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudAiplatformV1DetectContentResponseC2paResult
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudAiplatformV1DetectContentResponseC2paResultManifest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudAiplatformV1DirectPredictRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -2747,6 +2837,12 @@ module Google
       end
       
       class GoogleCloudAiplatformV1DnsPeeringConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudAiplatformV1DocumentMediaMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -3922,7 +4018,19 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudAiplatformV1FunctionResponseMediaResolution
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudAiplatformV1FunctionResponsePart
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudAiplatformV1FunctionResponseVideoMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -8842,6 +8950,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudAiplatformV1SpreadsheetMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudAiplatformV1StartNotebookRuntimeOperationMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -10144,6 +10258,30 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleLearningVertexApiInteractionsV1CreateVoiceHttpTranscoderRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleLearningVertexApiInteractionsV1CreateVoiceRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleLearningVertexApiInteractionsV1DeleteVoiceResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleLearningVertexApiInteractionsV1ListVoicesResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleLongrunningListOperationsResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -10674,8 +10812,35 @@ module Google
           property :channels, as: 'channels'
           property :data, :base64 => true, as: 'data'
           property :mime_type_string, as: 'mimeTypeString'
+          property :processing_config, as: 'processingConfig', class: Google::Apis::AiplatformV1::GenaiVertexV1AudioContentAudioMediaProcessing, decorator: Google::Apis::AiplatformV1::GenaiVertexV1AudioContentAudioMediaProcessing::Representation
+      
+          property :processing_type, as: 'processingType'
           property :sample_rate, as: 'sampleRate'
           property :uri, as: 'uri'
+        end
+      end
+      
+      class GenaiVertexV1AudioContentAudioMediaProcessing
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :static, as: 'static', class: Google::Apis::AiplatformV1::GenaiVertexV1AudioContentAudioStaticMediaProcessing, decorator: Google::Apis::AiplatformV1::GenaiVertexV1AudioContentAudioStaticMediaProcessing::Representation
+      
+        end
+      end
+      
+      class GenaiVertexV1AudioContentAudioStaticMediaProcessing
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :end_offset, as: 'endOffset'
+          property :start_offset, as: 'startOffset'
+        end
+      end
+      
+      class GenaiVertexV1AudioData
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :data, :base64 => true, as: 'data'
+          property :mime_type, as: 'mimeType'
         end
       end
       
@@ -10880,7 +11045,47 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :data, :base64 => true, as: 'data'
           property :mime_type_string, as: 'mimeTypeString'
+          property :processing_config, as: 'processingConfig', class: Google::Apis::AiplatformV1::GenaiVertexV1DocumentContentDocumentMediaProcessing, decorator: Google::Apis::AiplatformV1::GenaiVertexV1DocumentContentDocumentMediaProcessing::Representation
+      
+          property :processing_type, as: 'processingType'
+          property :resolution, as: 'resolution'
           property :uri, as: 'uri'
+        end
+      end
+      
+      class GenaiVertexV1DocumentContentDocumentMediaProcessing
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :static, as: 'static', class: Google::Apis::AiplatformV1::GenaiVertexV1DocumentContentDocumentStaticMediaProcessing, decorator: Google::Apis::AiplatformV1::GenaiVertexV1DocumentContentDocumentStaticMediaProcessing::Representation
+      
+        end
+      end
+      
+      class GenaiVertexV1DocumentContentDocumentStaticMediaProcessing
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :page_options, as: 'pageOptions', class: Google::Apis::AiplatformV1::GenaiVertexV1DocumentContentPageProcessingOptions, decorator: Google::Apis::AiplatformV1::GenaiVertexV1DocumentContentPageProcessingOptions::Representation
+      
+          property :spreadsheet_options, as: 'spreadsheetOptions', class: Google::Apis::AiplatformV1::GenaiVertexV1DocumentContentSpreadsheetProcessingOptions, decorator: Google::Apis::AiplatformV1::GenaiVertexV1DocumentContentSpreadsheetProcessingOptions::Representation
+      
+        end
+      end
+      
+      class GenaiVertexV1DocumentContentPageProcessingOptions
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :content_layers, as: 'contentLayers'
+          property :end_page, as: 'endPage'
+          property :start_page, as: 'startPage'
+        end
+      end
+      
+      class GenaiVertexV1DocumentContentSpreadsheetProcessingOptions
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :content_layers, as: 'contentLayers'
+          property :sheet_index, as: 'sheetIndex'
+          property :visible_cells, as: 'visibleCells'
         end
       end
       
@@ -12104,6 +12309,7 @@ module Google
       class GenaiVertexV1VideoContentStaticMediaProcessing
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          collection :content_layers, as: 'contentLayers'
           property :end_offset, as: 'endOffset'
           property :fps, as: 'fps'
           property :start_offset, as: 'startOffset'
@@ -12128,6 +12334,52 @@ module Google
           property :duration, as: 'duration'
           property :gcs_uri, as: 'gcsUri'
           property :resolution, as: 'resolution'
+        end
+      end
+      
+      class GenaiVertexV1Voice
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :accent, as: 'accent'
+          property :context, as: 'context'
+          property :description, as: 'description'
+          property :display_name, as: 'displayName'
+          property :expire_time, as: 'expireTime'
+          property :gender, as: 'gender'
+          property :id, as: 'id'
+          property :key, as: 'key'
+          property :language_code, as: 'languageCode'
+          property :model, as: 'model'
+          property :persona, as: 'persona'
+          property :pitch, as: 'pitch'
+          property :prompted, as: 'prompted', class: Google::Apis::AiplatformV1::GenaiVertexV1VoicePromptedVoice, decorator: Google::Apis::AiplatformV1::GenaiVertexV1VoicePromptedVoice::Representation
+      
+          property :region_code, as: 'regionCode'
+          property :replicated, as: 'replicated', class: Google::Apis::AiplatformV1::GenaiVertexV1VoiceReplicatedVoice, decorator: Google::Apis::AiplatformV1::GenaiVertexV1VoiceReplicatedVoice::Representation
+      
+          property :sample_audio, as: 'sampleAudio', class: Google::Apis::AiplatformV1::GenaiVertexV1AudioData, decorator: Google::Apis::AiplatformV1::GenaiVertexV1AudioData::Representation
+      
+          property :type, as: 'type'
+          property :usage, as: 'usage', class: Google::Apis::AiplatformV1::GenaiVertexV1InteractionUsage, decorator: Google::Apis::AiplatformV1::GenaiVertexV1InteractionUsage::Representation
+      
+        end
+      end
+      
+      class GenaiVertexV1VoicePromptedVoice
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :base_voice, as: 'baseVoice'
+          property :input, as: 'input'
+        end
+      end
+      
+      class GenaiVertexV1VoiceReplicatedVoice
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :consent_audio, as: 'consentAudio', class: Google::Apis::AiplatformV1::GenaiVertexV1AudioData, decorator: Google::Apis::AiplatformV1::GenaiVertexV1AudioData::Representation
+      
+          property :source_audio, as: 'sourceAudio', class: Google::Apis::AiplatformV1::GenaiVertexV1AudioData, decorator: Google::Apis::AiplatformV1::GenaiVertexV1AudioData::Representation
+      
         end
       end
       
@@ -12641,6 +12893,14 @@ module Google
           property :output_display_name, as: 'outputDisplayName'
           collection :output_index, as: 'outputIndex'
           property :output_name, as: 'outputName'
+        end
+      end
+      
+      class GoogleCloudAiplatformV1AudioMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :end_offset, as: 'endOffset'
+          property :start_offset, as: 'startOffset'
         end
       end
       
@@ -14701,6 +14961,46 @@ module Google
         end
       end
       
+      class GoogleCloudAiplatformV1DetectContentRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :content, as: 'content', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Content, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Content::Representation
+      
+        end
+      end
+      
+      class GoogleCloudAiplatformV1DetectContentResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :ai_generated_likelihood, as: 'aiGeneratedLikelihood'
+          collection :c2pa, as: 'c2pa', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DetectContentResponseC2paResult, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DetectContentResponseC2paResult::Representation
+      
+          property :model_version, as: 'modelVersion'
+          property :response_id, as: 'responseId'
+        end
+      end
+      
+      class GoogleCloudAiplatformV1DetectContentResponseC2paResult
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :manifest, as: 'manifest', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DetectContentResponseC2paResultManifest, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DetectContentResponseC2paResultManifest::Representation
+      
+          property :outcome, as: 'outcome'
+        end
+      end
+      
+      class GoogleCloudAiplatformV1DetectContentResponseC2paResultManifest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :actions, as: 'actions'
+          property :claim_generator, as: 'claimGenerator'
+          collection :creation_types, as: 'creationTypes'
+          property :sign_time, as: 'signTime'
+          property :signer_common_name, as: 'signerCommonName'
+          property :signer_organization, as: 'signerOrganization'
+        end
+      end
+      
       class GoogleCloudAiplatformV1DirectPredictRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -14765,6 +15065,15 @@ module Google
         end
       end
       
+      class GoogleCloudAiplatformV1DocumentMediaMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :content_layers, as: 'contentLayers'
+          property :end_page, as: 'endPage'
+          property :start_page, as: 'startPage'
+        end
+      end
+      
       class GoogleCloudAiplatformV1DoubleArray
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -14794,6 +15103,7 @@ module Google
       
           property :embed_content_config, as: 'embedContentConfig', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1EmbedContentRequestEmbedContentConfig, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1EmbedContentRequestEmbedContentConfig::Representation
       
+          hash :labels, as: 'labels'
           property :model, as: 'model'
           property :output_dimensionality, as: 'outputDimensionality'
           property :task_type, as: 'taskType'
@@ -16994,13 +17304,41 @@ module Google
         end
       end
       
+      class GoogleCloudAiplatformV1FunctionResponseMediaResolution
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :level, as: 'level'
+        end
+      end
+      
       class GoogleCloudAiplatformV1FunctionResponsePart
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :audio_metadata, as: 'audioMetadata', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AudioMetadata, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AudioMetadata::Representation
+      
+          property :document_metadata, as: 'documentMetadata', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DocumentMediaMetadata, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DocumentMediaMetadata::Representation
+      
           property :file_data, as: 'fileData', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FunctionResponseFileData, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FunctionResponseFileData::Representation
       
           property :inline_data, as: 'inlineData', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FunctionResponseBlob, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FunctionResponseBlob::Representation
       
+          property :media_processing, as: 'mediaProcessing'
+          property :media_resolution, as: 'mediaResolution', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FunctionResponseMediaResolution, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FunctionResponseMediaResolution::Representation
+      
+          property :spreadsheet_metadata, as: 'spreadsheetMetadata', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SpreadsheetMetadata, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SpreadsheetMetadata::Representation
+      
+          property :video_metadata, as: 'videoMetadata', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FunctionResponseVideoMetadata, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FunctionResponseVideoMetadata::Representation
+      
+        end
+      end
+      
+      class GoogleCloudAiplatformV1FunctionResponseVideoMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :content_layers, as: 'contentLayers'
+          property :end_offset, as: 'endOffset'
+          property :fps, as: 'fps'
+          property :start_offset, as: 'startOffset'
         end
       end
       
@@ -17177,6 +17515,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :agent_config, as: 'agentConfig', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentConfig, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentConfig::Representation
       
+          property :allow_cross_region_model, as: 'allowCrossRegionModel'
           collection :contents, as: 'contents', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Content, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Content::Representation
       
           property :location, as: 'location'
@@ -20725,9 +21064,13 @@ module Google
       class GoogleCloudAiplatformV1Part
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :audio_metadata, as: 'audioMetadata', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AudioMetadata, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AudioMetadata::Representation
+      
           property :audio_transcription, as: 'audioTranscription', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AudioTranscription, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AudioTranscription::Representation
       
           property :code_execution_result, as: 'codeExecutionResult', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CodeExecutionResult, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CodeExecutionResult::Representation
+      
+          property :document_metadata, as: 'documentMetadata', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DocumentMediaMetadata, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DocumentMediaMetadata::Representation
       
           property :executable_code, as: 'executableCode', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ExecutableCode, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ExecutableCode::Representation
       
@@ -20739,9 +21082,12 @@ module Google
       
           property :inline_data, as: 'inlineData', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Blob, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Blob::Representation
       
+          property :media_processing, as: 'mediaProcessing'
           property :media_resolution, as: 'mediaResolution', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1PartMediaResolution, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1PartMediaResolution::Representation
       
           property :speech_metadata, as: 'speechMetadata', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SpeechMetadata, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SpeechMetadata::Representation
+      
+          property :spreadsheet_metadata, as: 'spreadsheetMetadata', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SpreadsheetMetadata, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SpreadsheetMetadata::Representation
       
           property :text, as: 'text'
           property :thought, as: 'thought'
@@ -25446,6 +25792,15 @@ module Google
         end
       end
       
+      class GoogleCloudAiplatformV1SpreadsheetMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :content_layers, as: 'contentLayers'
+          property :sheet_index, as: 'sheetIndex'
+          property :visible_cells, as: 'visibleCells'
+        end
+      end
+      
       class GoogleCloudAiplatformV1StartNotebookRuntimeOperationMetadata
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -27312,6 +27667,7 @@ module Google
       class GoogleCloudAiplatformV1VideoMetadata
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          collection :content_layers, as: 'contentLayers'
           property :end_offset, as: 'endOffset'
           property :fps, as: 'fps'
           property :start_offset, as: 'startOffset'
@@ -27474,6 +27830,38 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :permissions, as: 'permissions'
+        end
+      end
+      
+      class GoogleLearningVertexApiInteractionsV1CreateVoiceHttpTranscoderRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :http_body, as: 'httpBody', class: Google::Apis::AiplatformV1::GoogleApiHttpBody, decorator: Google::Apis::AiplatformV1::GoogleApiHttpBody::Representation
+      
+        end
+      end
+      
+      class GoogleLearningVertexApiInteractionsV1CreateVoiceRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :store, as: 'store'
+          property :voice, as: 'voice', class: Google::Apis::AiplatformV1::GenaiVertexV1Voice, decorator: Google::Apis::AiplatformV1::GenaiVertexV1Voice::Representation
+      
+        end
+      end
+      
+      class GoogleLearningVertexApiInteractionsV1DeleteVoiceResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class GoogleLearningVertexApiInteractionsV1ListVoicesResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :next_page_token, as: 'nextPageToken'
+          collection :voices, as: 'voices', class: Google::Apis::AiplatformV1::GenaiVertexV1Voice, decorator: Google::Apis::AiplatformV1::GenaiVertexV1Voice::Representation
+      
         end
       end
       
