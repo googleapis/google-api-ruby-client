@@ -212302,6 +212302,8 @@
 "/devicerun:v1alpha/AndroidNativeBinary/executionTimeout": execution_timeout
 "/devicerun:v1alpha/AndroidOrientationDeviceAction": android_orientation_device_action
 "/devicerun:v1alpha/AndroidOrientationDeviceAction/orientation": orientation
+"/devicerun:v1alpha/AndroidPerformanceMonitorDeviceAction": android_performance_monitor_device_action
+"/devicerun:v1alpha/AndroidPerformanceMonitorDeviceAction/targetPackage": target_package
 "/devicerun:v1alpha/AndroidPullFilesDeviceAction": android_pull_files_device_action
 "/devicerun:v1alpha/AndroidPullFilesDeviceAction/paths": paths
 "/devicerun:v1alpha/AndroidPullFilesDeviceAction/paths/path": path
@@ -212318,6 +212320,9 @@
 "/devicerun:v1alpha/BatchGetSessionsResponse": batch_get_sessions_response
 "/devicerun:v1alpha/BatchGetSessionsResponse/sessions": sessions
 "/devicerun:v1alpha/BatchGetSessionsResponse/sessions/session": session
+"/devicerun:v1alpha/BillingReport": billing_report
+"/devicerun:v1alpha/BillingReport/physicalDeviceDuration": physical_device_duration
+"/devicerun:v1alpha/BillingReport/virtualDeviceDuration": virtual_device_duration
 "/devicerun:v1alpha/CancelSessionRequest": cancel_session_request
 "/devicerun:v1alpha/CancelSessionResponse": cancel_session_response
 "/devicerun:v1alpha/CancelSessionResponse/cancelResult": cancel_result
@@ -212401,6 +212406,7 @@
 "/devicerun:v1alpha/DeviceAction/androidLogcat": android_logcat
 "/devicerun:v1alpha/DeviceAction/androidMockLocation": android_mock_location
 "/devicerun:v1alpha/DeviceAction/androidOrientation": android_orientation
+"/devicerun:v1alpha/DeviceAction/androidPerformanceMonitor": android_performance_monitor
 "/devicerun:v1alpha/DeviceAction/androidPullFiles": android_pull_files
 "/devicerun:v1alpha/DeviceAction/androidPushFiles": android_push_files
 "/devicerun:v1alpha/DeviceAction/androidRecordVideo": android_record_video
@@ -212419,6 +212425,7 @@
 "/devicerun:v1alpha/DeviceRequirement/deviceId": device_id
 "/devicerun:v1alpha/Empty": empty
 "/devicerun:v1alpha/ExecutionReport": execution_report
+"/devicerun:v1alpha/ExecutionReport/billingReport": billing_report
 "/devicerun:v1alpha/ExecutionReport/displayName": display_name
 "/devicerun:v1alpha/ExecutionReport/endTime": end_time
 "/devicerun:v1alpha/ExecutionReport/id": id
@@ -212500,6 +212507,7 @@
 "/devicerun:v1alpha/JobConfig/labels/label": label
 "/devicerun:v1alpha/JobConfig/settings": settings
 "/devicerun:v1alpha/JobReport": job_report
+"/devicerun:v1alpha/JobReport/billingReport": billing_report
 "/devicerun:v1alpha/JobReport/displayName": display_name
 "/devicerun:v1alpha/JobReport/endTime": end_time
 "/devicerun:v1alpha/JobReport/executionReports": execution_reports
@@ -212577,6 +212585,7 @@
 "/devicerun:v1alpha/SessionConfigSessionOutputFileDirectoryConfig/flatDirectoryStructure": flat_directory_structure
 "/devicerun:v1alpha/SessionConfigSessionOutputFileDirectoryConfig/gcsOutputDirectory": gcs_output_directory
 "/devicerun:v1alpha/SessionReport": session_report
+"/devicerun:v1alpha/SessionReport/billingReport": billing_report
 "/devicerun:v1alpha/SessionReport/endTime": end_time
 "/devicerun:v1alpha/SessionReport/id": id
 "/devicerun:v1alpha/SessionReport/jobReports": job_reports
