@@ -127,7 +127,8 @@ module Google
       
       # An audit schedule, in one of the following formats: * `projects/`project`/
       # locations/`location`/auditSchedules/`audit_schedule`` * `folders/`folder`/
-      # locations/`location`/auditSchedules/`audit_schedule``
+      # locations/`location`/auditSchedules/`audit_schedule`` * `organizations/`
+      # organization`/locations/`location`/auditSchedules/`audit_schedule``
       class AuditSchedule
         include Google::Apis::Core::Hashable
       
