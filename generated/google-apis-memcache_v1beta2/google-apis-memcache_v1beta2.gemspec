@@ -1,9 +1,8 @@
-require File.expand_path("lib/google/apis/memcache_v1beta2/gem_version", __dir__)
-gem_version = Google::Apis::MemcacheV1beta2::GEM_VERSION
+require_relative "lib/google/apis/memcache_v1beta2/gem_version"
 
 Gem::Specification.new do |gem|
   gem.name = "google-apis-memcache_v1beta2"
-  gem.version = gem_version
+  gem.version = Google::Apis::MemcacheV1beta2::GEM_VERSION
   gem.authors = ["Google LLC"]
   gem.email = "googleapis-packages@google.com"
   gem.summary = "Simple REST client for Cloud Memorystore for Memcached API V1beta2"
@@ -21,7 +20,7 @@ Gem::Specification.new do |gem|
   gem.metadata = {
     "bug_tracker_uri" => "https://github.com/googleapis/google-api-ruby-client/issues",
     "changelog_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/main/generated/google-apis-memcache_v1beta2/CHANGELOG.md",
-    "documentation_uri" => "https://googleapis.dev/ruby/google-apis-memcache_v1beta2/v#{gem_version}",
+    "documentation_uri" => "https://googleapis.dev/ruby/google-apis-memcache_v1beta2/v#{gem.version}",
     "source_code_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/main/generated/google-apis-memcache_v1beta2"
   }
 
