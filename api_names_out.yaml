@@ -204505,6 +204505,17 @@
 "/dataproc:v1/KubernetesClusterConfig/gkeClusterConfig": gke_cluster_config
 "/dataproc:v1/KubernetesClusterConfig/kubernetesNamespace": kubernetes_namespace
 "/dataproc:v1/KubernetesClusterConfig/kubernetesSoftwareConfig": kubernetes_software_config
+"/dataproc:v1/KubernetesJobOperationMetadata": kubernetes_job_operation_metadata
+"/dataproc:v1/KubernetesJobOperationMetadata/createTime": create_time
+"/dataproc:v1/KubernetesJobOperationMetadata/description": description
+"/dataproc:v1/KubernetesJobOperationMetadata/doneTime": done_time
+"/dataproc:v1/KubernetesJobOperationMetadata/kubernetesJob": kubernetes_job
+"/dataproc:v1/KubernetesJobOperationMetadata/kubernetesJobUuid": kubernetes_job_uuid
+"/dataproc:v1/KubernetesJobOperationMetadata/labels": labels
+"/dataproc:v1/KubernetesJobOperationMetadata/labels/label": label
+"/dataproc:v1/KubernetesJobOperationMetadata/operationType": operation_type
+"/dataproc:v1/KubernetesJobOperationMetadata/warnings": warnings
+"/dataproc:v1/KubernetesJobOperationMetadata/warnings/warning": warning
 "/dataproc:v1/KubernetesSoftwareConfig": kubernetes_software_config
 "/dataproc:v1/KubernetesSoftwareConfig/componentVersion": component_version
 "/dataproc:v1/KubernetesSoftwareConfig/componentVersion/component_version": component_version
