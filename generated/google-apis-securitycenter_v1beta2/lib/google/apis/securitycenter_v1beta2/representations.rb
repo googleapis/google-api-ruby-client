@@ -334,6 +334,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class Dataproc
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Dataset
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -508,6 +514,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudSecuritycenterV1DataprocCluster
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModule
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -527,6 +539,12 @@ module Google
       end
       
       class GoogleCloudSecuritycenterV1IamRolePermission
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudSecuritycenterV1KubernetesCluster
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -970,6 +988,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudSecuritycenterV2Dataproc
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudSecuritycenterV2DataprocCluster
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudSecuritycenterV2Dataset
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1300,6 +1330,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudSecuritycenterV2KubernetesCluster
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudSecuritycenterV2Label
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1499,6 +1535,12 @@ module Google
       end
       
       class GoogleCloudSecuritycenterV2Role
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudSecuritycenterV2RuntimeInfo
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1834,6 +1876,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class RuntimeInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Secret
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -2023,6 +2071,7 @@ module Google
           property :attributes, as: 'attributes', class: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV1ResourceApplicationAttributes, decorator: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV1ResourceApplicationAttributes::Representation
       
           property :name, as: 'name'
+          property :target_resource, as: 'targetResource'
         end
       end
       
@@ -2030,6 +2079,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :name, as: 'name'
+          property :target_resource, as: 'targetResource'
         end
       end
       
@@ -2037,6 +2087,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :name, as: 'name'
+          property :target_resource, as: 'targetResource'
         end
       end
       
@@ -2501,6 +2552,14 @@ module Google
         end
       end
       
+      class Dataproc
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :clusters, as: 'clusters', class: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV1DataprocCluster, decorator: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV1DataprocCluster::Representation
+      
+        end
+      end
+      
       class Dataset
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2648,17 +2707,30 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :backend_bucket, as: 'backendBucket'
           property :backend_service, as: 'backendService'
+          property :detector, as: 'detector'
           property :exposed_application, as: 'exposedApplication'
           property :exposed_endpoint, as: 'exposedEndpoint'
           property :exposed_service, as: 'exposedService'
+          property :firewall_direction, as: 'firewallDirection'
+          property :firewall_policy_priority, as: 'firewallPolicyPriority'
+          property :firewall_priority, as: 'firewallPriority'
+          property :firewall_rule_type, as: 'firewallRuleType'
+          collection :firewall_secure_target_tags, as: 'firewallSecureTargetTags'
+          property :firewall_service_account, as: 'firewallServiceAccount'
+          collection :firewall_source_ranges, as: 'firewallSourceRanges'
+          collection :firewall_target_tags, as: 'firewallTargetTags'
+          property :firewall_target_type, as: 'firewallTargetType'
           property :forwarding_rule, as: 'forwardingRule'
           property :hostname_uri, as: 'hostnameUri'
           collection :http_response, as: 'httpResponse', class: Google::Apis::SecuritycenterV1beta2::HttpResponse, decorator: Google::Apis::SecuritycenterV1beta2::HttpResponse::Representation
       
+          property :iap_enabled, as: 'iapEnabled'
           property :instance_group, as: 'instanceGroup'
           property :internal_backend_service, as: 'internalBackendService'
           property :load_balancer_firewall_policy, as: 'loadBalancerFirewallPolicy'
+          property :load_balancer_type, as: 'loadBalancerType'
           property :network_endpoint_group, as: 'networkEndpointGroup'
+          property :network_endpoint_group_type, as: 'networkEndpointGroupType'
           property :network_ingress_firewall_policy, as: 'networkIngressFirewallPolicy'
           property :network_path_insights_generation_time, as: 'networkPathInsightsGenerationTime'
           property :private_ip_address, as: 'privateIpAddress'
@@ -2750,6 +2822,8 @@ module Google
           collection :data_retention_deletion_events, as: 'dataRetentionDeletionEvents', class: Google::Apis::SecuritycenterV1beta2::DataRetentionDeletionEvent, decorator: Google::Apis::SecuritycenterV1beta2::DataRetentionDeletionEvent::Representation
       
           property :database, as: 'database', class: Google::Apis::SecuritycenterV1beta2::Database, decorator: Google::Apis::SecuritycenterV1beta2::Database::Representation
+      
+          property :dataproc, as: 'dataproc', class: Google::Apis::SecuritycenterV1beta2::Dataproc, decorator: Google::Apis::SecuritycenterV1beta2::Dataproc::Representation
       
           property :description, as: 'description'
           property :discovered_workload, as: 'discoveredWorkload', class: Google::Apis::SecuritycenterV1beta2::DiscoveredWorkload, decorator: Google::Apis::SecuritycenterV1beta2::DiscoveredWorkload::Representation
@@ -2924,6 +2998,13 @@ module Google
         end
       end
       
+      class GoogleCloudSecuritycenterV1DataprocCluster
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :name, as: 'name'
+        end
+      end
+      
       class GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModule
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2967,6 +3048,13 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :name, as: 'name'
           property :role, as: 'role'
+        end
+      end
+      
+      class GoogleCloudSecuritycenterV1KubernetesCluster
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :name, as: 'name'
         end
       end
       
@@ -3263,6 +3351,7 @@ module Google
           property :attributes, as: 'attributes', class: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2ResourceApplicationAttributes, decorator: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2ResourceApplicationAttributes::Representation
       
           property :name, as: 'name'
+          property :target_resource, as: 'targetResource'
         end
       end
       
@@ -3270,6 +3359,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :name, as: 'name'
+          property :target_resource, as: 'targetResource'
         end
       end
       
@@ -3277,6 +3367,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :name, as: 'name'
+          property :target_resource, as: 'targetResource'
         end
       end
       
@@ -3748,6 +3839,21 @@ module Google
         end
       end
       
+      class GoogleCloudSecuritycenterV2Dataproc
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :clusters, as: 'clusters', class: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2DataprocCluster, decorator: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2DataprocCluster::Representation
+      
+        end
+      end
+      
+      class GoogleCloudSecuritycenterV2DataprocCluster
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :name, as: 'name'
+        end
+      end
+      
       class GoogleCloudSecuritycenterV2Dataset
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -3850,17 +3956,30 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :backend_bucket, as: 'backendBucket'
           property :backend_service, as: 'backendService'
+          property :detector, as: 'detector'
           property :exposed_application, as: 'exposedApplication'
           property :exposed_endpoint, as: 'exposedEndpoint'
           property :exposed_service, as: 'exposedService'
+          property :firewall_direction, as: 'firewallDirection'
+          property :firewall_policy_priority, as: 'firewallPolicyPriority'
+          property :firewall_priority, as: 'firewallPriority'
+          property :firewall_rule_type, as: 'firewallRuleType'
+          collection :firewall_secure_target_tags, as: 'firewallSecureTargetTags'
+          property :firewall_service_account, as: 'firewallServiceAccount'
+          collection :firewall_source_ranges, as: 'firewallSourceRanges'
+          collection :firewall_target_tags, as: 'firewallTargetTags'
+          property :firewall_target_type, as: 'firewallTargetType'
           property :forwarding_rule, as: 'forwardingRule'
           property :hostname_uri, as: 'hostnameUri'
           collection :http_response, as: 'httpResponse', class: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2HttpResponse, decorator: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2HttpResponse::Representation
       
+          property :iap_enabled, as: 'iapEnabled'
           property :instance_group, as: 'instanceGroup'
           property :internal_backend_service, as: 'internalBackendService'
           property :load_balancer_firewall_policy, as: 'loadBalancerFirewallPolicy'
+          property :load_balancer_type, as: 'loadBalancerType'
           property :network_endpoint_group, as: 'networkEndpointGroup'
+          property :network_endpoint_group_type, as: 'networkEndpointGroupType'
           property :network_ingress_firewall_policy, as: 'networkIngressFirewallPolicy'
           property :network_path_insights_generation_time, as: 'networkPathInsightsGenerationTime'
           property :private_ip_address, as: 'privateIpAddress'
@@ -3971,6 +4090,8 @@ module Google
           collection :data_retention_deletion_events, as: 'dataRetentionDeletionEvents', class: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2DataRetentionDeletionEvent, decorator: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2DataRetentionDeletionEvent::Representation
       
           property :database, as: 'database', class: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2Database, decorator: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2Database::Representation
+      
+          property :dataproc, as: 'dataproc', class: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2Dataproc, decorator: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2Dataproc::Representation
       
           property :description, as: 'description'
           property :discovered_workload, as: 'discoveredWorkload', class: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2DiscoveredWorkload, decorator: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2DiscoveredWorkload::Representation
@@ -4429,6 +4550,8 @@ module Google
       
           collection :bindings, as: 'bindings', class: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2Binding, decorator: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2Binding::Representation
       
+          collection :clusters, as: 'clusters', class: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2KubernetesCluster, decorator: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2KubernetesCluster::Representation
+      
           collection :node_pools, as: 'nodePools', class: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2NodePool, decorator: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2NodePool::Representation
       
           collection :nodes, as: 'nodes', class: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2Node, decorator: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2Node::Representation
@@ -4439,6 +4562,13 @@ module Google
       
           collection :roles, as: 'roles', class: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2Role, decorator: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2Role::Representation
       
+        end
+      end
+      
+      class GoogleCloudSecuritycenterV2KubernetesCluster
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :name, as: 'name'
         end
       end
       
@@ -4800,6 +4930,16 @@ module Google
         end
       end
       
+      class GoogleCloudSecuritycenterV2RuntimeInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :evidence, as: 'evidence'
+          property :first_observed_time, as: 'firstObservedTime'
+          property :impact, as: 'impact'
+          property :last_observed_time, as: 'lastObservedTime'
+        end
+      end
+      
       class GoogleCloudSecuritycenterV2Secret
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -4960,6 +5100,8 @@ module Google
       
           property :provider_risk_score, :numeric_string => true, as: 'providerRiskScore'
           property :reachable, as: 'reachable'
+          property :runtime_info, as: 'runtimeInfo', class: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2RuntimeInfo, decorator: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2RuntimeInfo::Representation
+      
           property :security_bulletin, as: 'securityBulletin', class: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2SecurityBulletin, decorator: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2SecurityBulletin::Representation
       
         end
@@ -5079,6 +5221,8 @@ module Google
           collection :access_reviews, as: 'accessReviews', class: Google::Apis::SecuritycenterV1beta2::AccessReview, decorator: Google::Apis::SecuritycenterV1beta2::AccessReview::Representation
       
           collection :bindings, as: 'bindings', class: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV1Binding, decorator: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV1Binding::Representation
+      
+          collection :clusters, as: 'clusters', class: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV1KubernetesCluster, decorator: Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV1KubernetesCluster::Representation
       
           collection :node_pools, as: 'nodePools', class: Google::Apis::SecuritycenterV1beta2::NodePool, decorator: Google::Apis::SecuritycenterV1beta2::NodePool::Representation
       
@@ -5342,6 +5486,16 @@ module Google
         end
       end
       
+      class RuntimeInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :evidence, as: 'evidence'
+          property :first_observed_time, as: 'firstObservedTime'
+          property :impact, as: 'impact'
+          property :last_observed_time, as: 'lastObservedTime'
+        end
+      end
+      
       class Secret
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -5539,6 +5693,8 @@ module Google
       
           property :provider_risk_score, :numeric_string => true, as: 'providerRiskScore'
           property :reachable, as: 'reachable'
+          property :runtime_info, as: 'runtimeInfo', class: Google::Apis::SecuritycenterV1beta2::RuntimeInfo, decorator: Google::Apis::SecuritycenterV1beta2::RuntimeInfo::Representation
+      
           property :security_bulletin, as: 'securityBulletin', class: Google::Apis::SecuritycenterV1beta2::SecurityBulletin, decorator: Google::Apis::SecuritycenterV1beta2::SecurityBulletin::Representation
       
         end
