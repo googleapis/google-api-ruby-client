@@ -34,12 +34,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class BootImage
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class CancelOperationRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -64,12 +58,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class DiagnoseRuntimeRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class DiagnosticConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -83,12 +71,6 @@ module Google
       end
       
       class Empty
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class EncryptionConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -190,25 +172,7 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class ListRuntimesResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class ListSchedulesResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class LocalDisk
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class LocalDiskInitializeParams
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -221,12 +185,6 @@ module Google
       end
       
       class MigrateInstanceRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class MigrateRuntimeRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -250,18 +208,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class RefreshRuntimeTokenInternalRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class RefreshRuntimeTokenInternalResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class RegisterInstanceRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -280,12 +226,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class ReportRuntimeEventRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class ReservationAffinity
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -298,61 +238,7 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class ResetRuntimeRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class RollbackInstanceRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class Runtime
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class RuntimeAcceleratorConfig
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class RuntimeAccessConfig
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class RuntimeGuestOsFeature
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class RuntimeMetrics
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class RuntimeMigrationEligibility
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class RuntimeShieldedInstanceConfig
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class RuntimeSoftwareConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -406,12 +292,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class StartRuntimeRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class Status
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -419,18 +299,6 @@ module Google
       end
       
       class StopInstanceRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class StopRuntimeRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class SwitchRuntimeRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -496,25 +364,7 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class UpgradeRuntimeRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class VertexAiParameters
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class VirtualMachine
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class VirtualMachineConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -544,12 +394,6 @@ module Google
         end
       end
       
-      class BootImage
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-        end
-      end
-      
       class CancelOperationRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -572,15 +416,6 @@ module Google
       end
       
       class DiagnoseInstanceRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :diagnostic_config, as: 'diagnosticConfig', class: Google::Apis::NotebooksV1::DiagnosticConfig, decorator: Google::Apis::NotebooksV1::DiagnosticConfig::Representation
-      
-          property :timeout_minutes, as: 'timeoutMinutes'
-        end
-      end
-      
-      class DiagnoseRuntimeRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :diagnostic_config, as: 'diagnosticConfig', class: Google::Apis::NotebooksV1::DiagnosticConfig, decorator: Google::Apis::NotebooksV1::DiagnosticConfig::Representation
@@ -622,13 +457,6 @@ module Google
       class Empty
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
-        end
-      end
-      
-      class EncryptionConfig
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :kms_key, as: 'kmsKey'
         end
       end
       
@@ -848,16 +676,6 @@ module Google
         end
       end
       
-      class ListRuntimesResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :next_page_token, as: 'nextPageToken'
-          collection :runtimes, as: 'runtimes', class: Google::Apis::NotebooksV1::Runtime, decorator: Google::Apis::NotebooksV1::Runtime::Representation
-      
-          collection :unreachable, as: 'unreachable'
-        end
-      end
-      
       class ListSchedulesResponse
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -865,37 +683,6 @@ module Google
           collection :schedules, as: 'schedules', class: Google::Apis::NotebooksV1::Schedule, decorator: Google::Apis::NotebooksV1::Schedule::Representation
       
           collection :unreachable, as: 'unreachable'
-        end
-      end
-      
-      class LocalDisk
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :auto_delete, as: 'autoDelete'
-          property :boot, as: 'boot'
-          property :device_name, as: 'deviceName'
-          collection :guest_os_features, as: 'guestOsFeatures', class: Google::Apis::NotebooksV1::RuntimeGuestOsFeature, decorator: Google::Apis::NotebooksV1::RuntimeGuestOsFeature::Representation
-      
-          property :index, as: 'index'
-          property :initialize_params, as: 'initializeParams', class: Google::Apis::NotebooksV1::LocalDiskInitializeParams, decorator: Google::Apis::NotebooksV1::LocalDiskInitializeParams::Representation
-      
-          property :interface, as: 'interface'
-          property :kind, as: 'kind'
-          collection :licenses, as: 'licenses'
-          property :mode, as: 'mode'
-          property :source, as: 'source'
-          property :type, as: 'type'
-        end
-      end
-      
-      class LocalDiskInitializeParams
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :description, as: 'description'
-          property :disk_name, as: 'diskName'
-          property :disk_size_gb, :numeric_string => true, as: 'diskSizeGb'
-          property :disk_type, as: 'diskType'
-          hash :labels, as: 'labels'
         end
       end
       
@@ -914,17 +701,6 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :post_startup_script_option, as: 'postStartupScriptOption'
-        end
-      end
-      
-      class MigrateRuntimeRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :network, as: 'network'
-          property :post_startup_script_option, as: 'postStartupScriptOption'
-          property :request_id, as: 'requestId'
-          property :service_account, as: 'serviceAccount'
-          property :subnet, as: 'subnet'
         end
       end
       
@@ -964,21 +740,6 @@ module Google
         end
       end
       
-      class RefreshRuntimeTokenInternalRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :vm_id, as: 'vmId'
-        end
-      end
-      
-      class RefreshRuntimeTokenInternalResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :access_token, as: 'accessToken'
-          property :expire_time, as: 'expireTime'
-        end
-      end
-      
       class RegisterInstanceRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1003,15 +764,6 @@ module Google
         end
       end
       
-      class ReportRuntimeEventRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :event, as: 'event', class: Google::Apis::NotebooksV1::Event, decorator: Google::Apis::NotebooksV1::Event::Representation
-      
-          property :vm_id, as: 'vmId'
-        end
-      end
-      
       class ReservationAffinity
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1027,108 +779,10 @@ module Google
         end
       end
       
-      class ResetRuntimeRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :request_id, as: 'requestId'
-        end
-      end
-      
       class RollbackInstanceRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :target_snapshot, as: 'targetSnapshot'
-        end
-      end
-      
-      class Runtime
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :access_config, as: 'accessConfig', class: Google::Apis::NotebooksV1::RuntimeAccessConfig, decorator: Google::Apis::NotebooksV1::RuntimeAccessConfig::Representation
-      
-          property :create_time, as: 'createTime'
-          property :health_state, as: 'healthState'
-          hash :labels, as: 'labels'
-          property :metrics, as: 'metrics', class: Google::Apis::NotebooksV1::RuntimeMetrics, decorator: Google::Apis::NotebooksV1::RuntimeMetrics::Representation
-      
-          property :migrated, as: 'migrated'
-          property :name, as: 'name'
-          property :runtime_migration_eligibility, as: 'runtimeMigrationEligibility', class: Google::Apis::NotebooksV1::RuntimeMigrationEligibility, decorator: Google::Apis::NotebooksV1::RuntimeMigrationEligibility::Representation
-      
-          property :software_config, as: 'softwareConfig', class: Google::Apis::NotebooksV1::RuntimeSoftwareConfig, decorator: Google::Apis::NotebooksV1::RuntimeSoftwareConfig::Representation
-      
-          property :state, as: 'state'
-          property :update_time, as: 'updateTime'
-          property :virtual_machine, as: 'virtualMachine', class: Google::Apis::NotebooksV1::VirtualMachine, decorator: Google::Apis::NotebooksV1::VirtualMachine::Representation
-      
-        end
-      end
-      
-      class RuntimeAcceleratorConfig
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :core_count, :numeric_string => true, as: 'coreCount'
-          property :type, as: 'type'
-        end
-      end
-      
-      class RuntimeAccessConfig
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :access_type, as: 'accessType'
-          property :proxy_uri, as: 'proxyUri'
-          property :runtime_owner, as: 'runtimeOwner'
-        end
-      end
-      
-      class RuntimeGuestOsFeature
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :type, as: 'type'
-        end
-      end
-      
-      class RuntimeMetrics
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          hash :system_metrics, as: 'systemMetrics'
-        end
-      end
-      
-      class RuntimeMigrationEligibility
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          collection :errors, as: 'errors'
-          collection :warnings, as: 'warnings'
-        end
-      end
-      
-      class RuntimeShieldedInstanceConfig
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :enable_integrity_monitoring, as: 'enableIntegrityMonitoring'
-          property :enable_secure_boot, as: 'enableSecureBoot'
-          property :enable_vtpm, as: 'enableVtpm'
-        end
-      end
-      
-      class RuntimeSoftwareConfig
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :custom_gpu_driver_path, as: 'customGpuDriverPath'
-          property :disable_terminal, as: 'disableTerminal'
-          property :enable_health_monitoring, as: 'enableHealthMonitoring'
-          property :idle_shutdown, as: 'idleShutdown'
-          property :idle_shutdown_timeout, as: 'idleShutdownTimeout'
-          property :install_gpu_driver, as: 'installGpuDriver'
-          collection :kernels, as: 'kernels', class: Google::Apis::NotebooksV1::ContainerImage, decorator: Google::Apis::NotebooksV1::ContainerImage::Representation
-      
-          property :mixer_disabled, as: 'mixerDisabled'
-          property :notebook_upgrade_schedule, as: 'notebookUpgradeSchedule'
-          property :post_startup_script, as: 'postStartupScript'
-          property :post_startup_script_behavior, as: 'postStartupScriptBehavior'
-          property :upgradeable, as: 'upgradeable'
-          property :version, as: 'version'
         end
       end
       
@@ -1203,13 +857,6 @@ module Google
         end
       end
       
-      class StartRuntimeRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :request_id, as: 'requestId'
-        end
-      end
-      
       class Status
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1222,23 +869,6 @@ module Google
       class StopInstanceRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
-        end
-      end
-      
-      class StopRuntimeRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :request_id, as: 'requestId'
-        end
-      end
-      
-      class SwitchRuntimeRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :accelerator_config, as: 'acceleratorConfig', class: Google::Apis::NotebooksV1::RuntimeAcceleratorConfig, decorator: Google::Apis::NotebooksV1::RuntimeAcceleratorConfig::Representation
-      
-          property :machine_type, as: 'machineType'
-          property :request_id, as: 'requestId'
         end
       end
       
@@ -1323,57 +953,11 @@ module Google
         end
       end
       
-      class UpgradeRuntimeRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :request_id, as: 'requestId'
-        end
-      end
-      
       class VertexAiParameters
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           hash :env, as: 'env'
           property :network, as: 'network'
-        end
-      end
-      
-      class VirtualMachine
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :instance_id, as: 'instanceId'
-          property :instance_name, as: 'instanceName'
-          property :virtual_machine_config, as: 'virtualMachineConfig', class: Google::Apis::NotebooksV1::VirtualMachineConfig, decorator: Google::Apis::NotebooksV1::VirtualMachineConfig::Representation
-      
-        end
-      end
-      
-      class VirtualMachineConfig
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :accelerator_config, as: 'acceleratorConfig', class: Google::Apis::NotebooksV1::RuntimeAcceleratorConfig, decorator: Google::Apis::NotebooksV1::RuntimeAcceleratorConfig::Representation
-      
-          property :boot_image, as: 'bootImage', class: Google::Apis::NotebooksV1::BootImage, decorator: Google::Apis::NotebooksV1::BootImage::Representation
-      
-          collection :container_images, as: 'containerImages', class: Google::Apis::NotebooksV1::ContainerImage, decorator: Google::Apis::NotebooksV1::ContainerImage::Representation
-      
-          property :data_disk, as: 'dataDisk', class: Google::Apis::NotebooksV1::LocalDisk, decorator: Google::Apis::NotebooksV1::LocalDisk::Representation
-      
-          property :encryption_config, as: 'encryptionConfig', class: Google::Apis::NotebooksV1::EncryptionConfig, decorator: Google::Apis::NotebooksV1::EncryptionConfig::Representation
-      
-          hash :guest_attributes, as: 'guestAttributes'
-          property :internal_ip_only, as: 'internalIpOnly'
-          hash :labels, as: 'labels'
-          property :machine_type, as: 'machineType'
-          hash :metadata, as: 'metadata'
-          property :network, as: 'network'
-          property :nic_type, as: 'nicType'
-          property :reserved_ip_range, as: 'reservedIpRange'
-          property :shielded_instance_config, as: 'shieldedInstanceConfig', class: Google::Apis::NotebooksV1::RuntimeShieldedInstanceConfig, decorator: Google::Apis::NotebooksV1::RuntimeShieldedInstanceConfig::Representation
-      
-          property :subnet, as: 'subnet'
-          collection :tags, as: 'tags'
-          property :zone, as: 'zone'
         end
       end
       
