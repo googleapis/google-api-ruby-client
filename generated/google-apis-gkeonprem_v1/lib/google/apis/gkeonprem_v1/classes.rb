@@ -1954,6 +1954,11 @@ module Google
         # @return [Google::Apis::GkeonpremV1::BareMetalNodePoolUpgradePolicy]
         attr_accessor :upgrade_policy
       
+        # ValidationCheck represents the result of preflight check.
+        # Corresponds to the JSON property `validationCheck`
+        # @return [Google::Apis::GkeonpremV1::ValidationCheck]
+        attr_accessor :validation_check
+      
         def initialize(**args)
            update!(**args)
         end
@@ -1973,6 +1978,7 @@ module Google
           @uid = args[:uid] if args.key?(:uid)
           @update_time = args[:update_time] if args.key?(:update_time)
           @upgrade_policy = args[:upgrade_policy] if args.key?(:upgrade_policy)
+          @validation_check = args[:validation_check] if args.key?(:validation_check)
         end
       end
       
