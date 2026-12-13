@@ -813,6 +813,223 @@ module Google
         end
       end
       
+      # Request message for 'BatchCreateCloneJobs' request.
+      class BatchCreateCloneJobsRequest
+        include Google::Apis::Core::Hashable
+      
+        # Optional. A request ID to identify the batch request. Specify a unique request
+        # ID so that if you must retry your request, the server will know to ignore the
+        # request if it has already been completed. It is also used to derive request
+        # IDs for the individual requests in the batch that do not set one. The request
+        # ID must be a valid UUID with the exception that the zero UUID `00000000-0000-
+        # 0000-0000-000000000000` is not supported.
+        # Corresponds to the JSON property `requestId`
+        # @return [String]
+        attr_accessor :request_id
+      
+        # Required. The request messages specifying the CloneJobs to create. A maximum
+        # of 50 requests can be sent in a batch.
+        # Corresponds to the JSON property `requests`
+        # @return [Array<Google::Apis::VmmigrationV1::CreateCloneJobRequest>]
+        attr_accessor :requests
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @request_id = args[:request_id] if args.key?(:request_id)
+          @requests = args[:requests] if args.key?(:requests)
+        end
+      end
+      
+      # Request message for 'BatchCreateCutoverJobs' request.
+      class BatchCreateCutoverJobsRequest
+        include Google::Apis::Core::Hashable
+      
+        # Optional. A request ID to identify the batch request. Specify a unique request
+        # ID so that if you must retry your request, the server will know to ignore the
+        # request if it has already been completed. It is also used to derive request
+        # IDs for the individual requests in the batch that do not set one. The request
+        # ID must be a valid UUID with the exception that the zero UUID `00000000-0000-
+        # 0000-0000-000000000000` is not supported.
+        # Corresponds to the JSON property `requestId`
+        # @return [String]
+        attr_accessor :request_id
+      
+        # Required. The request messages specifying the CutoverJobs to create. A maximum
+        # of 50 requests can be sent in a batch.
+        # Corresponds to the JSON property `requests`
+        # @return [Array<Google::Apis::VmmigrationV1::CreateCutoverJobRequest>]
+        attr_accessor :requests
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @request_id = args[:request_id] if args.key?(:request_id)
+          @requests = args[:requests] if args.key?(:requests)
+        end
+      end
+      
+      # Request message for 'BatchCreateMigratingVms' request.
+      class BatchCreateMigratingVmsRequest
+        include Google::Apis::Core::Hashable
+      
+        # Optional. A request ID to identify the batch request. Specify a unique request
+        # ID so that if you must retry your request, the server will know to ignore the
+        # request if it has already been completed. It is also used to derive request
+        # IDs for the individual requests in the batch that do not set one. The request
+        # ID must be a valid UUID with the exception that the zero UUID `00000000-0000-
+        # 0000-0000-000000000000` is not supported.
+        # Corresponds to the JSON property `requestId`
+        # @return [String]
+        attr_accessor :request_id
+      
+        # Required. The request messages specifying the MigratingVms to create. A
+        # maximum of 50 requests can be sent in a batch.
+        # Corresponds to the JSON property `requests`
+        # @return [Array<Google::Apis::VmmigrationV1::CreateMigratingVmRequest>]
+        attr_accessor :requests
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @request_id = args[:request_id] if args.key?(:request_id)
+          @requests = args[:requests] if args.key?(:requests)
+        end
+      end
+      
+      # Request message for 'BatchFinalizeMigrations' request.
+      class BatchFinalizeMigrationsRequest
+        include Google::Apis::Core::Hashable
+      
+        # Optional. A request ID to identify the batch request. Specify a unique request
+        # ID so that if you must retry your request, the server will know to ignore the
+        # request if it has already been completed. The request ID must be a valid UUID
+        # with the exception that the zero UUID `00000000-0000-0000-0000-000000000000`
+        # is not supported.
+        # Corresponds to the JSON property `requestId`
+        # @return [String]
+        attr_accessor :request_id
+      
+        # Required. The request messages specifying the MigratingVms to finalize
+        # migration for. A maximum of 50 requests can be sent in a batch.
+        # Corresponds to the JSON property `requests`
+        # @return [Array<Google::Apis::VmmigrationV1::FinalizeMigrationRequest>]
+        attr_accessor :requests
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @request_id = args[:request_id] if args.key?(:request_id)
+          @requests = args[:requests] if args.key?(:requests)
+        end
+      end
+      
+      # Represents the metadata of a long-running batch operation.
+      class BatchOperationMetadata
+        include Google::Apis::Core::Hashable
+      
+        # Output only. API version used to start the operation.
+        # Corresponds to the JSON property `apiVersion`
+        # @return [String]
+        attr_accessor :api_version
+      
+        # Output only. The time the operation was created.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Output only. The time the operation finished running.
+        # Corresponds to the JSON property `endTime`
+        # @return [String]
+        attr_accessor :end_time
+      
+        # Output only. Partial errors for the requests in the batch, keyed by the zero-
+        # based index of the failed item in `requests`.
+        # Corresponds to the JSON property `failedRequests`
+        # @return [Hash<String,Google::Apis::VmmigrationV1::Status>]
+        attr_accessor :failed_requests
+      
+        # Output only. Identifies whether the user has requested cancellation of the
+        # operation.
+        # Corresponds to the JSON property `requestedCancellation`
+        # @return [Boolean]
+        attr_accessor :requested_cancellation
+        alias_method :requested_cancellation?, :requested_cancellation
+      
+        # Output only. Human-readable status of the operation, if any.
+        # Corresponds to the JSON property `statusMessage`
+        # @return [String]
+        attr_accessor :status_message
+      
+        # Output only. Server-defined resource path for the target of the operation.
+        # Corresponds to the JSON property `target`
+        # @return [String]
+        attr_accessor :target
+      
+        # Output only. Name of the verb executed by the operation.
+        # Corresponds to the JSON property `verb`
+        # @return [String]
+        attr_accessor :verb
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @api_version = args[:api_version] if args.key?(:api_version)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @end_time = args[:end_time] if args.key?(:end_time)
+          @failed_requests = args[:failed_requests] if args.key?(:failed_requests)
+          @requested_cancellation = args[:requested_cancellation] if args.key?(:requested_cancellation)
+          @status_message = args[:status_message] if args.key?(:status_message)
+          @target = args[:target] if args.key?(:target)
+          @verb = args[:verb] if args.key?(:verb)
+        end
+      end
+      
+      # Request message for 'BatchStartMigrations' request.
+      class BatchStartMigrationsRequest
+        include Google::Apis::Core::Hashable
+      
+        # Optional. A request ID to identify the batch request. Specify a unique request
+        # ID so that if you must retry your request, the server will know to ignore the
+        # request if it has already been completed. The request ID must be a valid UUID
+        # with the exception that the zero UUID `00000000-0000-0000-0000-000000000000`
+        # is not supported.
+        # Corresponds to the JSON property `requestId`
+        # @return [String]
+        attr_accessor :request_id
+      
+        # Required. The request messages specifying the MigratingVms to start migration
+        # for. A maximum of 50 requests can be sent in a batch.
+        # Corresponds to the JSON property `requests`
+        # @return [Array<Google::Apis::VmmigrationV1::StartMigrationRequest>]
+        attr_accessor :requests
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @request_id = args[:request_id] if args.key?(:request_id)
+          @requests = args[:requests] if args.key?(:requests)
+        end
+      end
+      
       # BootDiskDefaults hold information about the boot disk of a VM.
       class BootDiskDefaults
         include Google::Apis::Core::Hashable
@@ -1633,6 +1850,155 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+        end
+      end
+      
+      # Request message for 'CreateCloneJob' request.
+      class CreateCloneJobRequest
+        include Google::Apis::Core::Hashable
+      
+        # CloneJob describes the process of creating a clone of a MigratingVM to the
+        # requested target based on the latest successful uploaded snapshots. While the
+        # migration cycles of a MigratingVm take place, it is possible to verify the
+        # uploaded VM can be started in the cloud, by creating a clone. The clone can be
+        # created without any downtime, and it is created using the latest snapshots
+        # which are already in the cloud. The cloneJob is only responsible for its work,
+        # not its products, which means once it is finished, it will never touch the
+        # instance it created. It will only delete it in case of the CloneJob being
+        # cancelled or upon failure to clone.
+        # Corresponds to the JSON property `cloneJob`
+        # @return [Google::Apis::VmmigrationV1::CloneJob]
+        attr_accessor :clone_job
+      
+        # Required. The clone job identifier.
+        # Corresponds to the JSON property `cloneJobId`
+        # @return [String]
+        attr_accessor :clone_job_id
+      
+        # Required. The Clone's parent.
+        # Corresponds to the JSON property `parent`
+        # @return [String]
+        attr_accessor :parent
+      
+        # A request ID to identify requests. Specify a unique request ID so that if you
+        # must retry your request, the server will know to ignore the request if it has
+        # already been completed. The server will guarantee that for at least 60 minutes
+        # since the first request. For example, consider a situation where you make an
+        # initial request and the request times out. If you make the request again with
+        # the same request ID, the server can check if original operation with the same
+        # request ID was received, and if so, will ignore the second request. This
+        # prevents clients from accidentally creating duplicate commitments. The request
+        # ID must be a valid UUID with the exception that zero UUID is not supported (
+        # 00000000-0000-0000-0000-000000000000).
+        # Corresponds to the JSON property `requestId`
+        # @return [String]
+        attr_accessor :request_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @clone_job = args[:clone_job] if args.key?(:clone_job)
+          @clone_job_id = args[:clone_job_id] if args.key?(:clone_job_id)
+          @parent = args[:parent] if args.key?(:parent)
+          @request_id = args[:request_id] if args.key?(:request_id)
+        end
+      end
+      
+      # Request message for 'CreateCutoverJob' request.
+      class CreateCutoverJobRequest
+        include Google::Apis::Core::Hashable
+      
+        # CutoverJob message describes a cutover of a migrating VM. The CutoverJob is
+        # the operation of shutting down the VM, creating a snapshot and cloning the VM
+        # using the replicated snapshot.
+        # Corresponds to the JSON property `cutoverJob`
+        # @return [Google::Apis::VmmigrationV1::CutoverJob]
+        attr_accessor :cutover_job
+      
+        # Required. The cutover job identifier.
+        # Corresponds to the JSON property `cutoverJobId`
+        # @return [String]
+        attr_accessor :cutover_job_id
+      
+        # Required. The Cutover's parent.
+        # Corresponds to the JSON property `parent`
+        # @return [String]
+        attr_accessor :parent
+      
+        # A request ID to identify requests. Specify a unique request ID so that if you
+        # must retry your request, the server will know to ignore the request if it has
+        # already been completed. The server will guarantee that for at least 60 minutes
+        # since the first request. For example, consider a situation where you make an
+        # initial request and the request times out. If you make the request again with
+        # the same request ID, the server can check if original operation with the same
+        # request ID was received, and if so, will ignore the second request. This
+        # prevents clients from accidentally creating duplicate commitments. The request
+        # ID must be a valid UUID with the exception that zero UUID is not supported (
+        # 00000000-0000-0000-0000-000000000000).
+        # Corresponds to the JSON property `requestId`
+        # @return [String]
+        attr_accessor :request_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cutover_job = args[:cutover_job] if args.key?(:cutover_job)
+          @cutover_job_id = args[:cutover_job_id] if args.key?(:cutover_job_id)
+          @parent = args[:parent] if args.key?(:parent)
+          @request_id = args[:request_id] if args.key?(:request_id)
+        end
+      end
+      
+      # Request message for 'CreateMigratingVm' request.
+      class CreateMigratingVmRequest
+        include Google::Apis::Core::Hashable
+      
+        # MigratingVm describes the VM that will be migrated from a Source environment
+        # and its replication state.
+        # Corresponds to the JSON property `migratingVm`
+        # @return [Google::Apis::VmmigrationV1::MigratingVm]
+        attr_accessor :migrating_vm
+      
+        # Required. The migratingVm identifier.
+        # Corresponds to the JSON property `migratingVmId`
+        # @return [String]
+        attr_accessor :migrating_vm_id
+      
+        # Required. The MigratingVm's parent.
+        # Corresponds to the JSON property `parent`
+        # @return [String]
+        attr_accessor :parent
+      
+        # A request ID to identify requests. Specify a unique request ID so that if you
+        # must retry your request, the server will know to ignore the request if it has
+        # already been completed. The server will guarantee that for at least 60 minutes
+        # since the first request. For example, consider a situation where you make an
+        # initial request and the request times out. If you make the request again with
+        # the same request ID, the server can check if original operation with the same
+        # request ID was received, and if so, will ignore the second request. This
+        # prevents clients from accidentally creating duplicate commitments. The request
+        # ID must be a valid UUID with the exception that zero UUID is not supported (
+        # 00000000-0000-0000-0000-000000000000).
+        # Corresponds to the JSON property `requestId`
+        # @return [String]
+        attr_accessor :request_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @migrating_vm = args[:migrating_vm] if args.key?(:migrating_vm)
+          @migrating_vm_id = args[:migrating_vm_id] if args.key?(:migrating_vm_id)
+          @parent = args[:parent] if args.key?(:parent)
+          @request_id = args[:request_id] if args.key?(:request_id)
         end
       end
       
@@ -2608,12 +2974,18 @@ module Google
       class FinalizeMigrationRequest
         include Google::Apis::Core::Hashable
       
+        # Required. The name of the MigratingVm.
+        # Corresponds to the JSON property `migratingVm`
+        # @return [String]
+        attr_accessor :migrating_vm
+      
         def initialize(**args)
            update!(**args)
         end
       
         # Update properties of this object
         def update!(**args)
+          @migrating_vm = args[:migrating_vm] if args.key?(:migrating_vm)
         end
       end
       
@@ -4688,12 +5060,18 @@ module Google
       class StartMigrationRequest
         include Google::Apis::Core::Hashable
       
+        # Required. The name of the MigratingVm.
+        # Corresponds to the JSON property `migratingVm`
+        # @return [String]
+        attr_accessor :migrating_vm
+      
         def initialize(**args)
            update!(**args)
         end
       
         # Update properties of this object
         def update!(**args)
+          @migrating_vm = args[:migrating_vm] if args.key?(:migrating_vm)
         end
       end
       
