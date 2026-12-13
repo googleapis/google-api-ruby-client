@@ -432637,6 +432637,8 @@
 "/serviceusage:v1beta1/GoogleApiServiceusageV2alphaConsumerPolicy/name": name
 "/serviceusage:v1beta1/GoogleApiServiceusageV2alphaConsumerPolicy/updateTime": update_time
 "/serviceusage:v1beta1/GoogleApiServiceusageV2alphaEnableRule": google_api_serviceusage_v2alpha_enable_rule
+"/serviceusage:v1beta1/GoogleApiServiceusageV2alphaEnableRule/catalogs": catalogs
+"/serviceusage:v1beta1/GoogleApiServiceusageV2alphaEnableRule/catalogs/catalog": catalog
 "/serviceusage:v1beta1/GoogleApiServiceusageV2alphaEnableRule/categories": categories
 "/serviceusage:v1beta1/GoogleApiServiceusageV2alphaEnableRule/categories/category": category
 "/serviceusage:v1beta1/GoogleApiServiceusageV2alphaEnableRule/groups": groups
