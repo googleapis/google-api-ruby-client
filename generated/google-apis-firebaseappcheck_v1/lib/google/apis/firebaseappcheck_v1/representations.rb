@@ -304,6 +304,7 @@ module Google
           property :etag, as: 'etag'
           property :name, as: 'name'
           property :token_ttl, as: 'tokenTtl'
+          property :update_time, as: 'updateTime'
         end
       end
       

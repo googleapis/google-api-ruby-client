@@ -1,5 +1,9 @@
 # Release history for google-apis-firebaseappcheck_v1
 
+### v0.30.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261210
+
 ### v0.29.0 (2026-12-06)
 
 * Regenerated from discovery document revision 20261202

@@ -307513,6 +307513,7 @@
 "/firebaseappcheck:v1/GoogleFirebaseAppcheckV1AppAttestConfig/etag": etag
 "/firebaseappcheck:v1/GoogleFirebaseAppcheckV1AppAttestConfig/name": name
 "/firebaseappcheck:v1/GoogleFirebaseAppcheckV1AppAttestConfig/tokenTtl": token_ttl
+"/firebaseappcheck:v1/GoogleFirebaseAppcheckV1AppAttestConfig/updateTime": update_time
 "/firebaseappcheck:v1/GoogleFirebaseAppcheckV1AppCheckToken": google_firebase_appcheck_v1_app_check_token
 "/firebaseappcheck:v1/GoogleFirebaseAppcheckV1AppCheckToken/token": token
 "/firebaseappcheck:v1/GoogleFirebaseAppcheckV1AppCheckToken/ttl": ttl
