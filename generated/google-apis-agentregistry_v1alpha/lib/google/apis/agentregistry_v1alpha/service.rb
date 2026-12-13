@@ -83,9 +83,8 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # ========================================================================= #
-        # Skill Encryption Spec Service Methods Gets the customer-managed encryption key
-        # (CMEK) configuration for Skills in a specific project and location.
+        # Gets the customer-managed encryption key (CMEK) configuration for Skills in a
+        # specific project and location.
         # @param [String] name
         #   Required. The name of the SkillEncryptionSpec to retrieve. Format: `projects/`
         #   project`/locations/`location`/skillEncryptionSpec`.
@@ -1705,9 +1704,8 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # ========================================================================= #
-        # Skills Collection APIs Creates a Skill resource container, optionally
-        # publishing the initial SkillRevision inline in a single, atomic CRUD roundtrip.
+        # Creates a Skill resource container, optionally publishing the initial
+        # SkillRevision inline in a single, atomic CRUD roundtrip.
         # @param [String] parent
         #   Required. The project and location location to bootstrap.
         # @param [Google::Apis::AgentregistryV1alpha::Skill] skill_object
