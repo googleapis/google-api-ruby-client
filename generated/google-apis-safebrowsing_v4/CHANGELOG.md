@@ -1,5 +1,9 @@
 # Release history for google-apis-safebrowsing_v4
 
+### v0.24.0 (2026-12-13)
+
+* Unspecified changes
+
 ### v0.23.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3
