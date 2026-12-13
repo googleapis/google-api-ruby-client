@@ -214,6 +214,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ResourcePolicyMember
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class RevokeAuthorizationRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -295,6 +301,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :api_key, as: 'apiKey'
+          property :api_key_secret_version, as: 'apiKeySecretVersion'
         end
       end
       
@@ -328,6 +335,8 @@ module Google
           property :expire_time, as: 'expireTime'
           hash :labels, as: 'labels'
           property :name, as: 'name'
+          property :policy_member, as: 'policyMember', class: Google::Apis::AgentidentityV1::ResourcePolicyMember, decorator: Google::Apis::AgentidentityV1::ResourcePolicyMember::Representation
+      
           property :state, as: 'state'
           property :update_time, as: 'updateTime'
           collection :workload_ids, as: 'workloadIds'
@@ -576,6 +585,14 @@ module Google
         end
       end
       
+      class ResourcePolicyMember
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :iam_policy_name_principal, as: 'iamPolicyNamePrincipal'
+          property :iam_policy_uid_principal, as: 'iamPolicyUidPrincipal'
+        end
+      end
+      
       class RevokeAuthorizationRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -618,6 +635,7 @@ module Google
           property :authorization_url, as: 'authorizationUrl'
           property :client_id, as: 'clientId'
           property :client_secret, as: 'clientSecret'
+          property :client_secret_secret_version, as: 'clientSecretSecretVersion'
           property :default_continue_uri, as: 'defaultContinueUri'
           property :enable_pkce, as: 'enablePkce'
           property :redirect_url, as: 'redirectUrl'
@@ -630,6 +648,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :client_id, as: 'clientId'
           property :client_secret, as: 'clientSecret'
+          property :client_secret_secret_version, as: 'clientSecretSecretVersion'
           property :token_url, as: 'tokenUrl'
         end
       end

@@ -7022,6 +7022,7 @@
 "/agentidentity:v1/AgentIdentityPool": agent_identity_pool
 "/agentidentity:v1/ApiKeyParams": api_key_params
 "/agentidentity:v1/ApiKeyParams/apiKey": api_key
+"/agentidentity:v1/ApiKeyParams/apiKeySecretVersion": api_key_secret_version
 "/agentidentity:v1/AuditConfig": audit_config
 "/agentidentity:v1/AuditConfig/auditLogConfigs": audit_log_configs
 "/agentidentity:v1/AuditConfig/auditLogConfigs/audit_log_config": audit_log_config
@@ -7043,6 +7044,7 @@
 "/agentidentity:v1/AuthProvider/labels": labels
 "/agentidentity:v1/AuthProvider/labels/label": label
 "/agentidentity:v1/AuthProvider/name": name
+"/agentidentity:v1/AuthProvider/policyMember": policy_member
 "/agentidentity:v1/AuthProvider/state": state
 "/agentidentity:v1/AuthProvider/updateTime": update_time
 "/agentidentity:v1/AuthProvider/workloadIds": workload_ids
@@ -7157,6 +7159,9 @@
 "/agentidentity:v1/ResolveAuthorizationRequest/clientUserId": client_user_id
 "/agentidentity:v1/ResolveAuthorizationResponse": resolve_authorization_response
 "/agentidentity:v1/ResolveAuthorizationResponse/authorization": authorization
+"/agentidentity:v1/ResourcePolicyMember": resource_policy_member
+"/agentidentity:v1/ResourcePolicyMember/iamPolicyNamePrincipal": iam_policy_name_principal
+"/agentidentity:v1/ResourcePolicyMember/iamPolicyUidPrincipal": iam_policy_uid_principal
 "/agentidentity:v1/RevokeAuthorizationRequest": revoke_authorization_request
 "/agentidentity:v1/RevokeAuthorizationRequest/userId": user_id
 "/agentidentity:v1/RevokeAuthorizationResponse": revoke_authorization_response
@@ -7173,6 +7178,7 @@
 "/agentidentity:v1/ThreeLeggedOAuth/authorizationUrl": authorization_url
 "/agentidentity:v1/ThreeLeggedOAuth/clientId": client_id
 "/agentidentity:v1/ThreeLeggedOAuth/clientSecret": client_secret
+"/agentidentity:v1/ThreeLeggedOAuth/clientSecretSecretVersion": client_secret_secret_version
 "/agentidentity:v1/ThreeLeggedOAuth/defaultContinueUri": default_continue_uri
 "/agentidentity:v1/ThreeLeggedOAuth/enablePkce": enable_pkce
 "/agentidentity:v1/ThreeLeggedOAuth/redirectUrl": redirect_url
@@ -7180,6 +7186,7 @@
 "/agentidentity:v1/TwoLeggedOAuth": two_legged_o_auth
 "/agentidentity:v1/TwoLeggedOAuth/clientId": client_id
 "/agentidentity:v1/TwoLeggedOAuth/clientSecret": client_secret
+"/agentidentity:v1/TwoLeggedOAuth/clientSecretSecretVersion": client_secret_secret_version
 "/agentidentity:v1/TwoLeggedOAuth/tokenUrl": token_url
 "/agentidentity:v1/UndeleteAuthProviderRequest": undelete_auth_provider_request
 "/agentidentity:v1/UndeleteAuthProviderRequest/requestId": request_id
