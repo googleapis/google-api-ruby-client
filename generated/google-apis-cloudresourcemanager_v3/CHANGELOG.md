@@ -1,5 +1,9 @@
 # Release history for google-apis-cloudresourcemanager_v3
 
+### v0.70.0 (2026-12-13)
+
+* Unspecified changes
+
 ### v0.69.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261115
