@@ -52,6 +52,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class BucketSpan
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ChartOptions
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -142,6 +148,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class Exemplar
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Field
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -161,6 +173,12 @@ module Google
       end
       
       class GridLayout
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class Histogram
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -203,6 +221,12 @@ module Google
       end
       
       class Measure
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class Metadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -316,6 +340,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class Request
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Row
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -323,6 +353,12 @@ module Google
       end
       
       class RowLayout
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class Sample
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -442,6 +478,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class TimeSeries
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class TimeSeriesFilter
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -550,6 +592,14 @@ module Google
           property :column, as: 'column'
           property :limit, as: 'limit'
           property :sort_order, as: 'sortOrder'
+        end
+      end
+      
+      class BucketSpan
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :length, as: 'length'
+          property :offset, as: 'offset'
         end
       end
       
@@ -722,6 +772,15 @@ module Google
         end
       end
       
+      class Exemplar
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :labels_refs, as: 'labelsRefs'
+          property :timestamp, :numeric_string => true, as: 'timestamp'
+          property :value, as: 'value'
+        end
+      end
+      
       class Field
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -760,6 +819,31 @@ module Google
           property :columns, :numeric_string => true, as: 'columns'
           collection :widgets, as: 'widgets', class: Google::Apis::MonitoringV1::Widget, decorator: Google::Apis::MonitoringV1::Widget::Representation
       
+        end
+      end
+      
+      class Histogram
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :count_float, as: 'countFloat'
+          property :count_int, :numeric_string => true, as: 'countInt'
+          collection :custom_values, as: 'customValues'
+          collection :negative_counts, as: 'negativeCounts'
+          collection :negative_deltas, as: 'negativeDeltas'
+          collection :negative_spans, as: 'negativeSpans', class: Google::Apis::MonitoringV1::BucketSpan, decorator: Google::Apis::MonitoringV1::BucketSpan::Representation
+      
+          collection :positive_counts, as: 'positiveCounts'
+          collection :positive_deltas, as: 'positiveDeltas'
+          collection :positive_spans, as: 'positiveSpans', class: Google::Apis::MonitoringV1::BucketSpan, decorator: Google::Apis::MonitoringV1::BucketSpan::Representation
+      
+          property :reset_hint, as: 'resetHint'
+          property :schema, as: 'schema'
+          property :start_timestamp, :numeric_string => true, as: 'startTimestamp'
+          property :sum, as: 'sum'
+          property :timestamp, :numeric_string => true, as: 'timestamp'
+          property :zero_count_float, as: 'zeroCountFloat'
+          property :zero_count_int, :numeric_string => true, as: 'zeroCountInt'
+          property :zero_threshold, as: 'zeroThreshold'
         end
       end
       
@@ -820,6 +904,15 @@ module Google
           property :aggregation_function, as: 'aggregationFunction', class: Google::Apis::MonitoringV1::AggregationFunction, decorator: Google::Apis::MonitoringV1::AggregationFunction::Representation
       
           property :column, as: 'column'
+        end
+      end
+      
+      class Metadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :help_ref, as: 'helpRef'
+          property :type, as: 'type'
+          property :unit_ref, as: 'unitRef'
         end
       end
       
@@ -994,6 +1087,15 @@ module Google
         end
       end
       
+      class Request
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :symbols, as: 'symbols'
+          collection :timeseries, as: 'timeseries', class: Google::Apis::MonitoringV1::TimeSeries, decorator: Google::Apis::MonitoringV1::TimeSeries::Representation
+      
+        end
+      end
+      
       class Row
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1008,6 +1110,15 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :rows, as: 'rows', class: Google::Apis::MonitoringV1::Row, decorator: Google::Apis::MonitoringV1::Row::Representation
       
+        end
+      end
+      
+      class Sample
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :start_timestamp, :numeric_string => true, as: 'startTimestamp'
+          property :timestamp, :numeric_string => true, as: 'timestamp'
+          property :value, as: 'value'
         end
       end
       
@@ -1200,6 +1311,21 @@ module Google
           property :absolute_window, as: 'absoluteWindow', class: Google::Apis::MonitoringV1::Interval, decorator: Google::Apis::MonitoringV1::Interval::Representation
       
           property :relative_duration, as: 'relativeDuration'
+        end
+      end
+      
+      class TimeSeries
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :exemplars, as: 'exemplars', class: Google::Apis::MonitoringV1::Exemplar, decorator: Google::Apis::MonitoringV1::Exemplar::Representation
+      
+          collection :histograms, as: 'histograms', class: Google::Apis::MonitoringV1::Histogram, decorator: Google::Apis::MonitoringV1::Histogram::Representation
+      
+          collection :labels_refs, as: 'labelsRefs'
+          property :metadata, as: 'metadata', class: Google::Apis::MonitoringV1::Metadata, decorator: Google::Apis::MonitoringV1::Metadata::Representation
+      
+          collection :samples, as: 'samples', class: Google::Apis::MonitoringV1::Sample, decorator: Google::Apis::MonitoringV1::Sample::Representation
+      
         end
       end
       
