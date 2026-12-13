@@ -1,5 +1,9 @@
 # Release history for google-apis-aiplatform_v1
 
+### v0.102.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261209
+
 ### v0.101.0 (2026-12-06)
 
 * Unspecified changes

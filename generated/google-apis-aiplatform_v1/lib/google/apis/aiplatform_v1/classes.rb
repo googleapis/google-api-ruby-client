@@ -1628,6 +1628,16 @@ module Google
         # @return [String]
         attr_accessor :mime_type_string
       
+        # 
+        # Corresponds to the JSON property `processingConfig`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1AudioContentAudioMediaProcessing]
+        attr_accessor :processing_config
+      
+        # 
+        # Corresponds to the JSON property `processingType`
+        # @return [String]
+        attr_accessor :processing_type
+      
         # The sample rate of the audio.
         # Corresponds to the JSON property `sampleRate`
         # @return [Fixnum]
@@ -1647,8 +1657,85 @@ module Google
           @channels = args[:channels] if args.key?(:channels)
           @data = args[:data] if args.key?(:data)
           @mime_type_string = args[:mime_type_string] if args.key?(:mime_type_string)
+          @processing_config = args[:processing_config] if args.key?(:processing_config)
+          @processing_type = args[:processing_type] if args.key?(:processing_type)
           @sample_rate = args[:sample_rate] if args.key?(:sample_rate)
           @uri = args[:uri] if args.key?(:uri)
+        end
+      end
+      
+      # 
+      class GenaiVertexV1AudioContentAudioMediaProcessing
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `static`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1AudioContentAudioStaticMediaProcessing]
+        attr_accessor :static
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @static = args[:static] if args.key?(:static)
+        end
+      end
+      
+      # 
+      class GenaiVertexV1AudioContentAudioStaticMediaProcessing
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Segment end time, relative to the start of the audio stream.
+        # Specified as a decimal number of seconds followed by an 's' suffix, e.g., "30s"
+        # . Must be positive and greater than `start_offset` if `start_offset` is set.
+        # Corresponds to the JSON property `endOffset`
+        # @return [String]
+        attr_accessor :end_offset
+      
+        # Optional. Segment start time, relative to the start of the audio stream.
+        # Specified as a decimal number of seconds followed by an 's' suffix, e.g., "10.
+        # 5s". Must be non-negative.
+        # Corresponds to the JSON property `startOffset`
+        # @return [String]
+        attr_accessor :start_offset
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @end_offset = args[:end_offset] if args.key?(:end_offset)
+          @start_offset = args[:start_offset] if args.key?(:start_offset)
+        end
+      end
+      
+      # Audio payload used for voice creation.
+      class GenaiVertexV1AudioData
+        include Google::Apis::Core::Hashable
+      
+        # Required. The raw audio bytes.
+        # Corresponds to the JSON property `data`
+        # NOTE: Values are automatically base64 encoded/decoded in the client library.
+        # @return [String]
+        attr_accessor :data
+      
+        # Required. The IANA MIME type of the audio data (for example, `audio/wav` or `
+        # audio/mpeg`).
+        # Corresponds to the JSON property `mimeType`
+        # @return [String]
+        attr_accessor :mime_type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @data = args[:data] if args.key?(:data)
+          @mime_type = args[:mime_type] if args.key?(:mime_type)
         end
       end
       
@@ -2306,6 +2393,22 @@ module Google
         # @return [String]
         attr_accessor :mime_type_string
       
+        # 
+        # Corresponds to the JSON property `processingConfig`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1DocumentContentDocumentMediaProcessing]
+        attr_accessor :processing_config
+      
+        # 
+        # Corresponds to the JSON property `processingType`
+        # @return [String]
+        attr_accessor :processing_type
+      
+        # The resolution of the media. Applicable when PAGE_IMAGE is selected in
+        # content_layers.
+        # Corresponds to the JSON property `resolution`
+        # @return [String]
+        attr_accessor :resolution
+      
         # The URI of the document.
         # Corresponds to the JSON property `uri`
         # @return [String]
@@ -2319,7 +2422,121 @@ module Google
         def update!(**args)
           @data = args[:data] if args.key?(:data)
           @mime_type_string = args[:mime_type_string] if args.key?(:mime_type_string)
+          @processing_config = args[:processing_config] if args.key?(:processing_config)
+          @processing_type = args[:processing_type] if args.key?(:processing_type)
+          @resolution = args[:resolution] if args.key?(:resolution)
           @uri = args[:uri] if args.key?(:uri)
+        end
+      end
+      
+      # 
+      class GenaiVertexV1DocumentContentDocumentMediaProcessing
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `static`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1DocumentContentDocumentStaticMediaProcessing]
+        attr_accessor :static
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @static = args[:static] if args.key?(:static)
+        end
+      end
+      
+      # 
+      class GenaiVertexV1DocumentContentDocumentStaticMediaProcessing
+        include Google::Apis::Core::Hashable
+      
+        # Processing options for paginated documents, such as PDFs, Office documents,
+        # and presentations.
+        # Corresponds to the JSON property `pageOptions`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1DocumentContentPageProcessingOptions]
+        attr_accessor :page_options
+      
+        # Processing options for spreadsheets.
+        # Corresponds to the JSON property `spreadsheetOptions`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1DocumentContentSpreadsheetProcessingOptions]
+        attr_accessor :spreadsheet_options
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @page_options = args[:page_options] if args.key?(:page_options)
+          @spreadsheet_options = args[:spreadsheet_options] if args.key?(:spreadsheet_options)
+        end
+      end
+      
+      # Processing options for paginated documents, such as PDFs, Office documents,
+      # and presentations.
+      class GenaiVertexV1DocumentContentPageProcessingOptions
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Content layers to extract from a paginated document.
+        # Corresponds to the JSON property `contentLayers`
+        # @return [Array<String>]
+        attr_accessor :content_layers
+      
+        # Optional. 1-indexed end page, inclusive. Must be >= `start_page` if `
+        # start_page` is set.
+        # Corresponds to the JSON property `endPage`
+        # @return [Fixnum]
+        attr_accessor :end_page
+      
+        # Optional. 1-indexed start page, inclusive.
+        # Corresponds to the JSON property `startPage`
+        # @return [Fixnum]
+        attr_accessor :start_page
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @content_layers = args[:content_layers] if args.key?(:content_layers)
+          @end_page = args[:end_page] if args.key?(:end_page)
+          @start_page = args[:start_page] if args.key?(:start_page)
+        end
+      end
+      
+      # Processing options for spreadsheets.
+      class GenaiVertexV1DocumentContentSpreadsheetProcessingOptions
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Content layers to extract from a spreadsheet.
+        # Corresponds to the JSON property `contentLayers`
+        # @return [Array<String>]
+        attr_accessor :content_layers
+      
+        # Optional. The 1-indexed index of the sheet to extract, in workbook order. If
+        # not set, all sheets are extracted.
+        # Corresponds to the JSON property `sheetIndex`
+        # @return [Fixnum]
+        attr_accessor :sheet_index
+      
+        # Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10"). If
+        # not set, the full occupied area of the sheet is used.
+        # Corresponds to the JSON property `visibleCells`
+        # @return [String]
+        attr_accessor :visible_cells
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @content_layers = args[:content_layers] if args.key?(:content_layers)
+          @sheet_index = args[:sheet_index] if args.key?(:sheet_index)
+          @visible_cells = args[:visible_cells] if args.key?(:visible_cells)
         end
       end
       
@@ -3433,7 +3650,7 @@ module Google
       
         # Opaque token to resume a long decode. Output: set when status is
         # REQUIRES_CONTINUATION and decoding can be resumed. Input: pass the latest
-        # token back unchanged in CreateInteraction to continue decoding.
+        # token back unchanged when creating the next interaction to continue decoding.
         # Corresponds to the JSON property `continuationToken`
         # NOTE: Values are automatically base64 encoded/decoded in the client library.
         # @return [String]
@@ -6011,6 +6228,11 @@ module Google
       class GenaiVertexV1VideoContentStaticMediaProcessing
         include Google::Apis::Core::Hashable
       
+        # Optional. Content layers to extract from the video.
+        # Corresponds to the JSON property `contentLayers`
+        # @return [Array<String>]
+        attr_accessor :content_layers
+      
         # Optional. Segment end time. Specified as a decimal number of seconds followed
         # by an 's' suffix, e.g., "30s". Must be non-negative and greater than `
         # start_offset` if `start_offset` is set.
@@ -6035,6 +6257,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @content_layers = args[:content_layers] if args.key?(:content_layers)
           @end_offset = args[:end_offset] if args.key?(:end_offset)
           @fps = args[:fps] if args.key?(:fps)
           @start_offset = args[:start_offset] if args.key?(:start_offset)
@@ -6120,6 +6343,213 @@ module Google
           @duration = args[:duration] if args.key?(:duration)
           @gcs_uri = args[:gcs_uri] if args.key?(:gcs_uri)
           @resolution = args[:resolution] if args.key?(:resolution)
+        end
+      end
+      
+      # A voice resource representing either a custom voice that you create or a
+      # prebuilt system voice (returned when listing voices).
+      class GenaiVertexV1Voice
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Regional accent descriptor (e.g. "American", "British").
+        # Corresponds to the JSON property `accent`
+        # @return [String]
+        attr_accessor :accent
+      
+        # Optional. Optimal usage context or domain (e.g. "Conversational", "Audiobook",
+        # "News").
+        # Corresponds to the JSON property `context`
+        # @return [String]
+        attr_accessor :context
+      
+        # Optional. Descriptive summary of vocal timbre, personality, and tone.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Optional. User-provided display name for a stored voice (`store = true`), or
+        # the catalog name for a prebuilt voice.
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # Output only. The timestamp at which a custom stored voice (`store = true`) or
+        # replicated voice key (`store = false`) expires. For custom stored voices (`
+        # store = true`), this expiration time is extended when the voice is used for
+        # speech synthesis or as a `base_voice` when creating another voice. Unset for
+        # prebuilt catalog voices (`"prebuilt"`), which do not expire.
+        # Corresponds to the JSON property `expireTime`
+        # @return [String]
+        attr_accessor :expire_time
+      
+        # Optional. Perceived voice gender presentation (e.g. "female", "male", "neutral"
+        # ).
+        # Corresponds to the JSON property `gender`
+        # @return [String]
+        attr_accessor :gender
+      
+        # Output only. The unique identifier of the voice. * For Google-managed custom
+        # voices (`store = true`), this is a generated ID with prefix `voice_` (for
+        # example, `voice_abc123def456`). Pass `voices/`id`` as the `name` when getting
+        # or deleting the voice, and pass ``id`` directly to `SpeechConfig.voice_config.
+        # voice` (or `SpeechConfig.voice`) during speech synthesis. * For prebuilt
+        # catalog voices (`"prebuilt"` returned when listing voices), this is the
+        # speaker name (for example, `Puck` or `Charon`). * Unset when the voice is
+        # created with `store = false`.
+        # Corresponds to the JSON property `id`
+        # @return [String]
+        attr_accessor :id
+      
+        # Output only. The client-managed voice replication key (with prefix `voicekey_`)
+        # . Returned only when creating a voice with `type` `"replicated"` and `store` `
+        # false`. Pass this key to `SpeechConfig.voice_config.voice` (or `SpeechConfig.
+        # voice`) during speech synthesis.
+        # Corresponds to the JSON property `key`
+        # @return [String]
+        attr_accessor :key
+      
+        # Optional. Primary BCP-47 language tag (e.g. "en-US", "fr-FR").
+        # Corresponds to the JSON property `languageCode`
+        # @return [String]
+        attr_accessor :language_code
+      
+        # Optional. The model used to design or replicate the voice. If omitted when
+        # creating a voice, defaults to the latest supported voice design model.
+        # Returned when creating, getting, or listing custom voices (`"prompted"` and `"
+        # replicated"`); unset for `"prebuilt"` voices. Created voices can be
+        # synthesized across any supported TTS synthesis model.
+        # Corresponds to the JSON property `model`
+        # @return [String]
+        attr_accessor :model
+      
+        # Optional. Intended persona or character archetype (e.g. "Warm, Friendly", "
+        # Narrator").
+        # Corresponds to the JSON property `persona`
+        # @return [String]
+        attr_accessor :persona
+      
+        # Optional. Voice pitch classification.
+        # Corresponds to the JSON property `pitch`
+        # @return [String]
+        attr_accessor :pitch
+      
+        # Parameters for prompted voice generation. Required when creating a voice with `
+        # type` `"prompted"`. Returned when creating, getting, or listing prompted
+        # voices.
+        # Corresponds to the JSON property `prompted`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1VoicePromptedVoice]
+        attr_accessor :prompted
+      
+        # Optional. ISO 3166-1 alpha-2 or UN M.49 geographic region code (e.g. "US", "GB"
+        # , "001").
+        # Corresponds to the JSON property `regionCode`
+        # @return [String]
+        attr_accessor :region_code
+      
+        # Input only. Parameters for replicated voice generation. Required on input when
+        # `type` is `"replicated"`. Not returned in responses.
+        # Corresponds to the JSON property `replicated`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1VoiceReplicatedVoice]
+        attr_accessor :replicated
+      
+        # Audio payload used for voice creation.
+        # Corresponds to the JSON property `sampleAudio`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1AudioData]
+        attr_accessor :sample_audio
+      
+        # Required. The type of the voice. When creating a voice, must be `"replicated"`
+        # or `"prompted"`. When listing voices, may also be `"prebuilt"`.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        # Statistics on the interaction request's token usage.
+        # Corresponds to the JSON property `usage`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1InteractionUsage]
+        attr_accessor :usage
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @accent = args[:accent] if args.key?(:accent)
+          @context = args[:context] if args.key?(:context)
+          @description = args[:description] if args.key?(:description)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @expire_time = args[:expire_time] if args.key?(:expire_time)
+          @gender = args[:gender] if args.key?(:gender)
+          @id = args[:id] if args.key?(:id)
+          @key = args[:key] if args.key?(:key)
+          @language_code = args[:language_code] if args.key?(:language_code)
+          @model = args[:model] if args.key?(:model)
+          @persona = args[:persona] if args.key?(:persona)
+          @pitch = args[:pitch] if args.key?(:pitch)
+          @prompted = args[:prompted] if args.key?(:prompted)
+          @region_code = args[:region_code] if args.key?(:region_code)
+          @replicated = args[:replicated] if args.key?(:replicated)
+          @sample_audio = args[:sample_audio] if args.key?(:sample_audio)
+          @type = args[:type] if args.key?(:type)
+          @usage = args[:usage] if args.key?(:usage)
+        end
+      end
+      
+      # Parameters for prompted voice generation. Required when creating a voice with `
+      # type` `"prompted"`. Returned when creating, getting, or listing prompted
+      # voices.
+      class GenaiVertexV1VoicePromptedVoice
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The name or ID of an existing base voice to edit or remix. Use the
+        # voice name for prebuilt voices (e.g., `Puck`) or the voice ID for previously
+        # created voices (e.g., `voice_abc123`). This can be any prompted or replicated
+        # voice that the user has access to. When present, `input` describes relative
+        # alterations to make to the base voice.
+        # Corresponds to the JSON property `baseVoice`
+        # @return [String]
+        attr_accessor :base_voice
+      
+        # Required. The natural-language prompt describing the desired voice, e.g. "A
+        # deep, booming male voice of a massive evil ogre in his middle years."
+        # Corresponds to the JSON property `input`
+        # @return [String]
+        attr_accessor :input
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @base_voice = args[:base_voice] if args.key?(:base_voice)
+          @input = args[:input] if args.key?(:input)
+        end
+      end
+      
+      # Input only. Parameters for replicated voice generation. Required on input when
+      # `type` is `"replicated"`. Not returned in responses.
+      class GenaiVertexV1VoiceReplicatedVoice
+        include Google::Apis::Core::Hashable
+      
+        # Audio payload used for voice creation.
+        # Corresponds to the JSON property `consentAudio`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1AudioData]
+        attr_accessor :consent_audio
+      
+        # Audio payload used for voice creation.
+        # Corresponds to the JSON property `sourceAudio`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1AudioData]
+        attr_accessor :source_audio
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @consent_audio = args[:consent_audio] if args.key?(:consent_audio)
+          @source_audio = args[:source_audio] if args.key?(:source_audio)
         end
       end
       
@@ -6835,10 +7265,12 @@ module Google
         # disable_memory`, but cannot turn it back on while this is true; the two are OR'
         # ed. This level wins because it is the mutable one. Turning it on has to cover
         # the tasks that already exist, whose stored specs still say whatever they were
-        # created with, so the agent's current value is re-applied every time a session
-        # opens, including on a resume. Memories already stored are retained and stay
-        # readable by the agent's users; this governs only whether the agent can access
-        # and modify them.
+        # created with, so the agent's current value is read whenever a task first
+        # starts running: a new task, a queued or not-yet-started task, each run of a
+        # recurring task, or a subtask. Once a task has started running, later turns and
+        # reconnects (including resuming an idle or suspended task) keep the value it
+        # started with. Memories already stored are retained and stay readable by the
+        # agent's users; this governs only whether the agent can access and modify them.
         # Corresponds to the JSON property `disableMemory`
         # @return [Boolean]
         attr_accessor :disable_memory
@@ -6910,9 +7342,7 @@ module Google
         # followed by `/k8s/namespaces/`namespace`/apps/deployments/`deployment`` or `/`
         # service``. For example, `aws_lambda:123456789012:us-east-2:inventory-agent`. *
         # `AGENT_TYPE_OTHER`: a stable identifier for the agent, such as the full
-        # resource name of its runtime or its OpenTelemetry `service.name`. * `
-        # CODING_HARNESS`: the agent name its capture plugin reports, such as `
-        # claude_code`.
+        # resource name of its runtime or its OpenTelemetry `service.name`.
         # Corresponds to the JSON property `agent`
         # @return [String]
         attr_accessor :agent
@@ -8100,6 +8530,35 @@ module Google
         end
       end
       
+      # Metadata describes the input audio content. Set this in `Part.audio_metadata`
+      # or `FunctionResponsePart.audio_metadata` when `inline_data` or `file_data`
+      # contains audio to configure static audio preprocessing.
+      class GoogleCloudAiplatformV1AudioMetadata
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The end offset of the audio, relative to the start of the audio
+        # stream.
+        # Corresponds to the JSON property `endOffset`
+        # @return [String]
+        attr_accessor :end_offset
+      
+        # Optional. The start offset of the audio, relative to the start of the audio
+        # stream.
+        # Corresponds to the JSON property `startOffset`
+        # @return [String]
+        attr_accessor :start_offset
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @end_offset = args[:end_offset] if args.key?(:end_offset)
+          @start_offset = args[:start_offset] if args.key?(:start_offset)
+        end
+      end
+      
       # Configuration for audio-specific output formatting.
       class GoogleCloudAiplatformV1AudioResponseFormat
         include Google::Apis::Core::Hashable
@@ -9005,7 +9464,7 @@ module Google
         # Required. Embed requests for the batch. The model in each of these requests
         # must either be empty or match the model specified in `
         # BatchEmbedContentsRequest.model`. All the requests in a batch must have the
-        # same output dimensionality and auto truncation parameters.
+        # same output dimensionality and auto truncation parameters, and the same labels.
         # Corresponds to the JSON property `requests`
         # @return [Array<Google::Apis::AiplatformV1::GoogleCloudAiplatformV1EmbedContentRequest>]
         attr_accessor :requests
@@ -15294,6 +15753,141 @@ module Google
         end
       end
       
+      # Request message for PredictionService.DetectContent.
+      class GoogleCloudAiplatformV1DetectContentRequest
+        include Google::Apis::Core::Hashable
+      
+        # The structured data content of a message. A Content message contains a `role`
+        # field, which indicates the producer of the content, and a `parts` field, which
+        # contains the multi-part data of the message.
+        # Corresponds to the JSON property `content`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Content]
+        attr_accessor :content
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @content = args[:content] if args.key?(:content)
+        end
+      end
+      
+      # Response message for PredictionService.DetectContent.
+      class GoogleCloudAiplatformV1DetectContentResponse
+        include Google::Apis::Core::Hashable
+      
+        # Output only. Categorical likelihood that the content was generated or modified
+        # by AI.
+        # Corresponds to the JSON property `aiGeneratedLikelihood`
+        # @return [String]
+        attr_accessor :ai_generated_likelihood
+      
+        # Output only. C2PA Content Credentials verification results.
+        # Corresponds to the JSON property `c2pa`
+        # @return [Array<Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DetectContentResponseC2paResult>]
+        attr_accessor :c2pa
+      
+        # Output only. Version of the detection pipeline that produced the verdict (for
+        # example, `ai-content-detection@001`).
+        # Corresponds to the JSON property `modelVersion`
+        # @return [String]
+        attr_accessor :model_version
+      
+        # Output only. Unique identifier for the detection response.
+        # Corresponds to the JSON property `responseId`
+        # @return [String]
+        attr_accessor :response_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @ai_generated_likelihood = args[:ai_generated_likelihood] if args.key?(:ai_generated_likelihood)
+          @c2pa = args[:c2pa] if args.key?(:c2pa)
+          @model_version = args[:model_version] if args.key?(:model_version)
+          @response_id = args[:response_id] if args.key?(:response_id)
+        end
+      end
+      
+      # C2PA Content Credentials verification result for a media part.
+      class GoogleCloudAiplatformV1DetectContentResponseC2paResult
+        include Google::Apis::Core::Hashable
+      
+        # Verified C2PA manifest metadata extracted from the media.
+        # Corresponds to the JSON property `manifest`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DetectContentResponseC2paResultManifest]
+        attr_accessor :manifest
+      
+        # Output only. Verification outcome for C2PA Content Credentials.
+        # Corresponds to the JSON property `outcome`
+        # @return [String]
+        attr_accessor :outcome
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @manifest = args[:manifest] if args.key?(:manifest)
+          @outcome = args[:outcome] if args.key?(:outcome)
+        end
+      end
+      
+      # Verified C2PA manifest metadata extracted from the media.
+      class GoogleCloudAiplatformV1DetectContentResponseC2paResultManifest
+        include Google::Apis::Core::Hashable
+      
+        # Output only. Actions recorded in the C2PA manifest.
+        # Corresponds to the JSON property `actions`
+        # @return [Array<String>]
+        attr_accessor :actions
+      
+        # Output only. Claim generator software or hardware recorded in the C2PA
+        # manifest.
+        # Corresponds to the JSON property `claimGenerator`
+        # @return [String]
+        attr_accessor :claim_generator
+      
+        # Output only. Creation types asserted in the C2PA manifest.
+        # Corresponds to the JSON property `creationTypes`
+        # @return [Array<String>]
+        attr_accessor :creation_types
+      
+        # Output only. Timestamp when the C2PA manifest was signed.
+        # Corresponds to the JSON property `signTime`
+        # @return [String]
+        attr_accessor :sign_time
+      
+        # Output only. Common name of the certificate that signed the C2PA manifest.
+        # Corresponds to the JSON property `signerCommonName`
+        # @return [String]
+        attr_accessor :signer_common_name
+      
+        # Output only. Organization of the entity that signed the C2PA manifest.
+        # Corresponds to the JSON property `signerOrganization`
+        # @return [String]
+        attr_accessor :signer_organization
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @actions = args[:actions] if args.key?(:actions)
+          @claim_generator = args[:claim_generator] if args.key?(:claim_generator)
+          @creation_types = args[:creation_types] if args.key?(:creation_types)
+          @sign_time = args[:sign_time] if args.key?(:sign_time)
+          @signer_common_name = args[:signer_common_name] if args.key?(:signer_common_name)
+          @signer_organization = args[:signer_organization] if args.key?(:signer_organization)
+        end
+      end
+      
       # Request message for PredictionService.DirectPredict.
       class GoogleCloudAiplatformV1DirectPredictRequest
         include Google::Apis::Core::Hashable
@@ -15483,6 +16077,42 @@ module Google
         end
       end
       
+      # Metadata describes the input document content. Set this in `Part.
+      # document_metadata` or `FunctionResponsePart.document_metadata` when `
+      # inline_data` or `file_data` contains a document to configure static document
+      # preprocessing.
+      class GoogleCloudAiplatformV1DocumentMediaMetadata
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Content layers to return. If empty, defaults to [PAGE_IMAGE] when
+        # DocumentMediaMetadata is set. When DocumentMediaMetadata is not set, default
+        # document processing is used (for example, page images for PDFs).
+        # Corresponds to the JSON property `contentLayers`
+        # @return [Array<String>]
+        attr_accessor :content_layers
+      
+        # Optional. 1-indexed inclusive end page.
+        # Corresponds to the JSON property `endPage`
+        # @return [Fixnum]
+        attr_accessor :end_page
+      
+        # Optional. 1-indexed inclusive start page.
+        # Corresponds to the JSON property `startPage`
+        # @return [Fixnum]
+        attr_accessor :start_page
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @content_layers = args[:content_layers] if args.key?(:content_layers)
+          @end_page = args[:end_page] if args.key?(:end_page)
+          @start_page = args[:start_page] if args.key?(:start_page)
+        end
+      end
+      
       # A list of double values.
       class GoogleCloudAiplatformV1DoubleArray
         include Google::Apis::Core::Hashable
@@ -15565,6 +16195,15 @@ module Google
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1EmbedContentRequestEmbedContentConfig]
         attr_accessor :embed_content_config
       
+        # Optional. The labels with user-defined metadata for the request. They are used
+        # for billing and reporting only. Label keys and values can be no longer than 63
+        # characters (Unicode codepoints) and can only contain lowercase letters,
+        # numeric characters, underscores, and dashes. International characters are
+        # allowed. Label values are optional. Label keys must start with a letter.
+        # Corresponds to the JSON property `labels`
+        # @return [Hash<String,String>]
+        attr_accessor :labels
+      
         # Required. The name of the publisher model requested to serve the prediction.
         # Format: `projects/`project`/locations/`location`/publishers/*/models/*`
         # Corresponds to the JSON property `model`
@@ -15599,6 +16238,7 @@ module Google
           @auto_truncate = args[:auto_truncate] if args.key?(:auto_truncate)
           @content = args[:content] if args.key?(:content)
           @embed_content_config = args[:embed_content_config] if args.key?(:embed_content_config)
+          @labels = args[:labels] if args.key?(:labels)
           @model = args[:model] if args.key?(:model)
           @output_dimensionality = args[:output_dimensionality] if args.key?(:output_dimensionality)
           @task_type = args[:task_type] if args.key?(:task_type)
@@ -16299,17 +16939,22 @@ module Google
       class GoogleCloudAiplatformV1EvaluateInstancesRequest
         include Google::Apis::Core::Hashable
       
-        # Optional. Allows judge model calls to be made in a region other than the
-        # request location. The service picks the region for each judge model call as
-        # follows: 1. If this flag is true and the model is a fully-qualified publisher
-        # model name (`projects/`project`/locations/`location`/publishers/`publisher`/
-        # models/`model``), the call is made in ``location``. 2. If this flag is true
-        # and the model is given by ID only, or is chosen by the service (for example,
-        # for predefined metrics), the call is made in the model family's default
-        # location: `global` for Gemini models, or a fixed regional endpoint for
-        # supported partner models. 3. Otherwise, the call is made in the request
-        # location. Without this flag, the location in a fully-qualified model name is
-        # ignored.
+        # Optional. Allows judge models to be called outside the data residency
+        # jurisdiction of the request location (for example, on the `global` endpoint).
+        # A jurisdiction is the boundary ML processing is guaranteed to stay in, such as
+        # the US for `us-central1`. The service picks where to call each judge model as
+        # follows: 1. Fully-qualified model name (`projects/`project`/locations/`
+        # location`/publishers/`publisher`/models/`model`` or `projects/`project`/
+        # locations/`location`/endpoints/`endpoint``): called in ``location``. If ``
+        # location`` is outside the request location's jurisdiction, this flag must be
+        # true or the request fails. 2. Gemini model given by ID, or chosen by the
+        # service (for example, for predefined metrics): called in the request location.
+        # If the model isn't served there, it's called on the jurisdiction's multi-
+        # region endpoint (`us` for `us-*` regions). If it isn't served in the
+        # jurisdiction either, it's called on the `global` endpoint when this flag is
+        # true; otherwise the request fails. 3. Partner model given by ID: called in the
+        # model's default region. If that region is outside the request location's
+        # jurisdiction, this flag must be true or the request fails.
         # Corresponds to the JSON property `allowCrossRegionModel`
         # @return [Boolean]
         attr_accessor :allow_cross_region_model
@@ -17991,16 +18636,22 @@ module Google
       class GoogleCloudAiplatformV1EvaluationRunEvaluationConfig
         include Google::Apis::Core::Hashable
       
-        # Optional. Allows judge model calls to be made in a region other than the run
-        # location. The service picks the region for each judge model call as follows: 1.
-        # If this flag is true and the model is a fully-qualified publisher model name (
-        # `projects/`project`/locations/`location`/publishers/`publisher`/models/`model``
-        # ), the call is made in ``location``. 2. If this flag is true and the model is
-        # given by ID only, or is chosen by the service (for example, for predefined
-        # metrics), the call is made in the model family's default location: `global`
-        # for Gemini models, or a fixed regional endpoint for supported partner models.
-        # 3. Otherwise, the call is made in the run location. Without this flag, the
-        # location in a fully-qualified model name is ignored.
+        # Optional. Allows judge models to be called outside the data residency
+        # jurisdiction of the run location (for example, on the `global` endpoint). A
+        # jurisdiction is the boundary ML processing is guaranteed to stay in, such as
+        # the US for `us-central1`. The service picks where to call each judge model as
+        # follows: 1. Fully-qualified model name (`projects/`project`/locations/`
+        # location`/publishers/`publisher`/models/`model`` or `projects/`project`/
+        # locations/`location`/endpoints/`endpoint``): called in ``location``. If ``
+        # location`` is outside the run location's jurisdiction, this flag must be true
+        # or the request fails. 2. Gemini model given by ID, or chosen by the service (
+        # for example, for predefined metrics): called in the run location. If the model
+        # isn't served there, it's called on the jurisdiction's multi-region endpoint (`
+        # us` for `us-*` regions). If it isn't served in the jurisdiction either, it's
+        # called on the `global` endpoint when this flag is true; otherwise the request
+        # fails. 3. Partner model given by ID: called in the model's default region. If
+        # that region is outside the run location's jurisdiction, this flag must be true
+        # or the request fails.
         # Corresponds to the JSON property `allowCrossRegionModel`
         # @return [Boolean]
         attr_accessor :allow_cross_region_model
@@ -23480,6 +24131,25 @@ module Google
         end
       end
       
+      # Media resolution for the input media of a `FunctionResponsePart`.
+      class GoogleCloudAiplatformV1FunctionResponseMediaResolution
+        include Google::Apis::Core::Hashable
+      
+        # The tokenization quality used for given media.
+        # Corresponds to the JSON property `level`
+        # @return [String]
+        attr_accessor :level
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @level = args[:level] if args.key?(:level)
+        end
+      end
+      
       # A datatype containing media that is part of a `FunctionResponse` message. A `
       # FunctionResponsePart` consists of data which has an associated datatype. A `
       # FunctionResponsePart` can only contain one of the accepted types in `
@@ -23488,6 +24158,21 @@ module Google
       # field is filled with raw bytes.
       class GoogleCloudAiplatformV1FunctionResponsePart
         include Google::Apis::Core::Hashable
+      
+        # Metadata describes the input audio content. Set this in `Part.audio_metadata`
+        # or `FunctionResponsePart.audio_metadata` when `inline_data` or `file_data`
+        # contains audio to configure static audio preprocessing.
+        # Corresponds to the JSON property `audioMetadata`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AudioMetadata]
+        attr_accessor :audio_metadata
+      
+        # Metadata describes the input document content. Set this in `Part.
+        # document_metadata` or `FunctionResponsePart.document_metadata` when `
+        # inline_data` or `file_data` contains a document to configure static document
+        # preprocessing.
+        # Corresponds to the JSON property `documentMetadata`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DocumentMediaMetadata]
+        attr_accessor :document_metadata
       
         # URI based data for function response.
         # Corresponds to the JSON property `fileData`
@@ -23500,14 +24185,87 @@ module Google
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FunctionResponseBlob]
         attr_accessor :inline_data
       
+        # Optional. The strategy used by the model to process this part's media. This
+        # field is only meaningful for video parts (`inline_data` or `file_data` with a
+        # video MIME type). Non-video parts ignore this field.
+        # Corresponds to the JSON property `mediaProcessing`
+        # @return [String]
+        attr_accessor :media_processing
+      
+        # Media resolution for the input media of a `FunctionResponsePart`.
+        # Corresponds to the JSON property `mediaResolution`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FunctionResponseMediaResolution]
+        attr_accessor :media_resolution
+      
+        # Metadata describes the input spreadsheet content. Set this in `Part.
+        # spreadsheet_metadata` or `FunctionResponsePart.spreadsheet_metadata` when `
+        # inline_data` or `file_data` contains a spreadsheet to configure static
+        # spreadsheet preprocessing.
+        # Corresponds to the JSON property `spreadsheetMetadata`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SpreadsheetMetadata]
+        attr_accessor :spreadsheet_metadata
+      
+        # Metadata describes the input video content of a `FunctionResponsePart`. Set
+        # this in `FunctionResponsePart.video_metadata` when `inline_data` or `file_data`
+        # contains video to configure static video preprocessing.
+        # Corresponds to the JSON property `videoMetadata`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FunctionResponseVideoMetadata]
+        attr_accessor :video_metadata
+      
         def initialize(**args)
            update!(**args)
         end
       
         # Update properties of this object
         def update!(**args)
+          @audio_metadata = args[:audio_metadata] if args.key?(:audio_metadata)
+          @document_metadata = args[:document_metadata] if args.key?(:document_metadata)
           @file_data = args[:file_data] if args.key?(:file_data)
           @inline_data = args[:inline_data] if args.key?(:inline_data)
+          @media_processing = args[:media_processing] if args.key?(:media_processing)
+          @media_resolution = args[:media_resolution] if args.key?(:media_resolution)
+          @spreadsheet_metadata = args[:spreadsheet_metadata] if args.key?(:spreadsheet_metadata)
+          @video_metadata = args[:video_metadata] if args.key?(:video_metadata)
+        end
+      end
+      
+      # Metadata describes the input video content of a `FunctionResponsePart`. Set
+      # this in `FunctionResponsePart.video_metadata` when `inline_data` or `file_data`
+      # contains video to configure static video preprocessing.
+      class GoogleCloudAiplatformV1FunctionResponseVideoMetadata
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].
+        # Corresponds to the JSON property `contentLayers`
+        # @return [Array<String>]
+        attr_accessor :content_layers
+      
+        # Optional. The end offset of the video.
+        # Corresponds to the JSON property `endOffset`
+        # @return [String]
+        attr_accessor :end_offset
+      
+        # Optional. The frame rate of the video sent to the model. If not specified, the
+        # default value is 1.0. The valid range is (0.0, 24.0].
+        # Corresponds to the JSON property `fps`
+        # @return [Float]
+        attr_accessor :fps
+      
+        # Optional. The start offset of the video.
+        # Corresponds to the JSON property `startOffset`
+        # @return [String]
+        attr_accessor :start_offset
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @content_layers = args[:content_layers] if args.key?(:content_layers)
+          @end_offset = args[:end_offset] if args.key?(:end_offset)
+          @fps = args[:fps] if args.key?(:fps)
+          @start_offset = args[:start_offset] if args.key?(:start_offset)
         end
       end
       
@@ -24118,6 +24876,27 @@ module Google
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentConfig]
         attr_accessor :agent_config
       
+        # Optional. Allows judge models to be called outside the data residency
+        # jurisdiction of the request location (for example, on the `global` endpoint).
+        # A jurisdiction is the boundary ML processing is guaranteed to stay in, such as
+        # the US for `us-central1`. The service picks where to call each judge model as
+        # follows: 1. Fully-qualified model name (`projects/`project`/locations/`
+        # location`/publishers/`publisher`/models/`model`` or `projects/`project`/
+        # locations/`location`/endpoints/`endpoint``): called in ``location``. If ``
+        # location`` is outside the request location's jurisdiction, this flag must be
+        # true or the request fails. 2. Gemini model given by ID, or chosen by the
+        # service (for example, for predefined metrics): called in the request location.
+        # If the model isn't served there, it's called on the jurisdiction's multi-
+        # region endpoint (`us` for `us-*` regions). If it isn't served in the
+        # jurisdiction either, it's called on the `global` endpoint when this flag is
+        # true; otherwise the request fails. 3. Partner model given by ID: called in the
+        # model's default region. If that region is outside the request location's
+        # jurisdiction, this flag must be true or the request fails.
+        # Corresponds to the JSON property `allowCrossRegionModel`
+        # @return [Boolean]
+        attr_accessor :allow_cross_region_model
+        alias_method :allow_cross_region_model?, :allow_cross_region_model
+      
         # Required. The prompt to generate rubrics from. For single-turn queries, this
         # is a single instance. For multi-turn queries, this is a repeated field that
         # contains conversation history + latest request.
@@ -24157,6 +24936,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @agent_config = args[:agent_config] if args.key?(:agent_config)
+          @allow_cross_region_model = args[:allow_cross_region_model] if args.key?(:allow_cross_region_model)
           @contents = args[:contents] if args.key?(:contents)
           @location = args[:location] if args.key?(:location)
           @metric_resource_name = args[:metric_resource_name] if args.key?(:metric_resource_name)
@@ -27792,7 +28572,13 @@ module Google
       
       # Represents the configuration for keep-alive probe. Contains configuration on a
       # specified endpoint that a deployment host should use to keep the container
-      # alive based on the probe settings.
+      # alive based on the probe settings. For `ContainerSpec` or Dockerfile (`
+      # SourceCodeSpec.ImageSpec`) deployments, specify `http_get` (and optionally `
+      # max_seconds`, which defaults to 900 seconds). For managed `AdkApp` (`
+      # agent_framework = "google-adk"`) deployments (or `SourceCodeSpec.ImageSpec`
+      # deployments running `AdkApp`), pass an empty `KeepAliveProbe` (````) to enable
+      # the default keep-alive probe with `max_seconds = 3600` (other managed
+      # frameworks do not support the default probe).
       class GoogleCloudAiplatformV1KeepAliveProbe
         include Google::Apis::Core::Hashable
       
@@ -27802,7 +28588,9 @@ module Google
         attr_accessor :http_get
       
         # Optional. Specifies the maximum duration (in seconds) to keep the instance
-        # alive via this probe. Can be a maximum of 3600 seconds (1 hour).
+        # alive via this probe after the last request completes. Can be between 900 and
+        # 3600 seconds (15 minutes to 1 hour). Defaults to 900 seconds when `http_get`
+        # is specified, or 3600 seconds when an empty `KeepAliveProbe` (````) is used.
         # Corresponds to the JSON property `maxSeconds`
         # @return [Fixnum]
         attr_accessor :max_seconds
@@ -36697,6 +37485,13 @@ module Google
       class GoogleCloudAiplatformV1Part
         include Google::Apis::Core::Hashable
       
+        # Metadata describes the input audio content. Set this in `Part.audio_metadata`
+        # or `FunctionResponsePart.audio_metadata` when `inline_data` or `file_data`
+        # contains audio to configure static audio preprocessing.
+        # Corresponds to the JSON property `audioMetadata`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AudioMetadata]
+        attr_accessor :audio_metadata
+      
         # The transcription of an audio part. For multi-speaker audio, each speaker
         # segment is a separate `Part` with its own `AudioTranscription` carrying the `
         # speaker_label`.
@@ -36709,6 +37504,14 @@ module Google
         # Corresponds to the JSON property `codeExecutionResult`
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CodeExecutionResult]
         attr_accessor :code_execution_result
+      
+        # Metadata describes the input document content. Set this in `Part.
+        # document_metadata` or `FunctionResponsePart.document_metadata` when `
+        # inline_data` or `file_data` contains a document to configure static document
+        # preprocessing.
+        # Corresponds to the JSON property `documentMetadata`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DocumentMediaMetadata]
+        attr_accessor :document_metadata
       
         # Code generated by the model that is meant to be executed, and the result
         # returned to the model. Generated when using the `CodeExecution` tool, in which
@@ -36746,6 +37549,13 @@ module Google
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Blob]
         attr_accessor :inline_data
       
+        # Optional. The strategy used by the model to process this part's media. This
+        # field is only meaningful for video parts (`inline_data` or `file_data` with a
+        # video MIME type). Non-video parts ignore this field.
+        # Corresponds to the JSON property `mediaProcessing`
+        # @return [String]
+        attr_accessor :media_processing
+      
         # per part media resolution. Media resolution for the input media.
         # Corresponds to the JSON property `mediaResolution`
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1PartMediaResolution]
@@ -36755,6 +37565,14 @@ module Google
         # Corresponds to the JSON property `speechMetadata`
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SpeechMetadata]
         attr_accessor :speech_metadata
+      
+        # Metadata describes the input spreadsheet content. Set this in `Part.
+        # spreadsheet_metadata` or `FunctionResponsePart.spreadsheet_metadata` when `
+        # inline_data` or `file_data` contains a spreadsheet to configure static
+        # spreadsheet preprocessing.
+        # Corresponds to the JSON property `spreadsheetMetadata`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SpreadsheetMetadata]
+        attr_accessor :spreadsheet_metadata
       
         # Optional. The text content of the part. When sent from the VSCode Gemini Code
         # Assist extension, references to @mentioned items will be converted to markdown
@@ -36807,15 +37625,19 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @audio_metadata = args[:audio_metadata] if args.key?(:audio_metadata)
           @audio_transcription = args[:audio_transcription] if args.key?(:audio_transcription)
           @code_execution_result = args[:code_execution_result] if args.key?(:code_execution_result)
+          @document_metadata = args[:document_metadata] if args.key?(:document_metadata)
           @executable_code = args[:executable_code] if args.key?(:executable_code)
           @file_data = args[:file_data] if args.key?(:file_data)
           @function_call = args[:function_call] if args.key?(:function_call)
           @function_response = args[:function_response] if args.key?(:function_response)
           @inline_data = args[:inline_data] if args.key?(:inline_data)
+          @media_processing = args[:media_processing] if args.key?(:media_processing)
           @media_resolution = args[:media_resolution] if args.key?(:media_resolution)
           @speech_metadata = args[:speech_metadata] if args.key?(:speech_metadata)
+          @spreadsheet_metadata = args[:spreadsheet_metadata] if args.key?(:spreadsheet_metadata)
           @text = args[:text] if args.key?(:text)
           @thought = args[:thought] if args.key?(:thought)
           @thought_signature = args[:thought_signature] if args.key?(:thought_signature)
@@ -42075,7 +42897,7 @@ module Google
       
         # Optional. The OSS agent framework used to develop the agent. Currently
         # supported values: "google-adk", "langchain", "langgraph", "ag2", "llama-index",
-        # "custom".
+        # "custom", "claude-sdk", "openai-sdk".
         # Corresponds to the JSON property `agentFramework`
         # @return [String]
         attr_accessor :agent_framework
@@ -42102,18 +42924,32 @@ module Google
         attr_accessor :deployment_spec
       
         # Output only. The identity to use for the Reasoning Engine. It can contain one
-        # of the following values: * service-`project`@gcp-sa-aiplatform-re.googleapis.
-        # com (for SERVICE_AGENT identity type) * `name`@`project`.gserviceaccount.com (
-        # for SERVICE_ACCOUNT identity type) * agents.global.`org`.system.id.goog/
-        # resources/aiplatform/projects/`project`/locations/`location`/reasoningEngines/`
-        # reasoning_engine` (for AGENT_IDENTITY identity type)
+        # of the following values: * service-`project_number`@gcp-sa-aiplatform-re.iam.
+        # gserviceaccount.com (for the default service agent when `identity_type` is `
+        # IDENTITY_TYPE_UNSPECIFIED` or `SERVICE_ACCOUNT` and `service_account` is not
+        # set) * `name`@`project`.iam.gserviceaccount.com (for a custom `service_account`
+        # when `identity_type` is `IDENTITY_TYPE_UNSPECIFIED` or `SERVICE_ACCOUNT`) *
+        # agents.global.org-`org`.system.id.goog/resources/aiplatform/projects/`project`/
+        # locations/`location`/reasoningEngines/`reasoning_engine` (or `agents.global.
+        # proj-`project_number`.system.id.goog/...` for org-less projects; for `
+        # AGENT_IDENTITY` identity type — prepend `principal://` when used in IAM policy
+        # bindings)
         # Corresponds to the JSON property `effectiveIdentity`
         # @return [String]
         attr_accessor :effective_identity
       
         # Optional. The identity type to use for the Reasoning Engine. If not specified,
         # the `service_account` field will be used if set, otherwise the default Vertex
-        # AI Reasoning Engine Service Agent in the project will be used.
+        # AI Reasoning Engine Service Agent in the project will be used. WARNING: The
+        # default Vertex AI Reasoning Engine Service Agent (`service-`project_number`@
+        # gcp-sa-aiplatform-re.iam.gserviceaccount.com`) is shared across all Reasoning
+        # Engines in the project that do not specify an isolated identity or custom
+        # service account. Any permissions or secrets granted to it can be accessed by
+        # any principal permitted to deploy or update agents in the project (even
+        # without using `secret_env`, by calling APIs directly from agent code). Prefer `
+        # AGENT_IDENTITY` (and restrict `aiplatform.reasoningEngines.update` permissions
+        # on the engine) or a dedicated custom `service_account` when granting access to
+        # sensitive resources such as Secret Manager secrets.
         # Corresponds to the JSON property `identityType`
         # @return [String]
         attr_accessor :identity_type
@@ -42127,8 +42963,17 @@ module Google
         # Optional. The service account that the Reasoning Engine artifact runs as. It
         # should have "roles/storage.objectViewer" for reading the user project's Cloud
         # Storage and "roles/aiplatform.user" for using Vertex extensions. If not
-        # specified, the Vertex AI Reasoning Engine Service Agent in the project will be
-        # used.
+        # specified and `identity_type` is not `AGENT_IDENTITY`, the default Vertex AI
+        # Reasoning Engine Service Agent in the project will be used. WARNING: The
+        # default Vertex AI Reasoning Engine Service Agent (`service-`project_number`@
+        # gcp-sa-aiplatform-re.iam.gserviceaccount.com`) is shared across all Reasoning
+        # Engines in the project that do not specify an isolated identity or custom
+        # service account. Any permissions or secrets granted to it can be accessed by
+        # any principal permitted to deploy or update agents in the project (even
+        # without using `secret_env`, by calling APIs directly from agent code). For
+        # sensitive resources such as Secret Manager secrets, use `identity_type =
+        # AGENT_IDENTITY` (restricting `aiplatform.reasoningEngines.update` access to
+        # that engine) or a dedicated custom `service_account`.
         # Corresponds to the JSON property `serviceAccount`
         # @return [String]
         attr_accessor :service_account
@@ -42240,7 +43085,13 @@ module Google
       
         # Represents the configuration for keep-alive probe. Contains configuration on a
         # specified endpoint that a deployment host should use to keep the container
-        # alive based on the probe settings.
+        # alive based on the probe settings. For `ContainerSpec` or Dockerfile (`
+        # SourceCodeSpec.ImageSpec`) deployments, specify `http_get` (and optionally `
+        # max_seconds`, which defaults to 900 seconds). For managed `AdkApp` (`
+        # agent_framework = "google-adk"`) deployments (or `SourceCodeSpec.ImageSpec`
+        # deployments running `AdkApp`), pass an empty `KeepAliveProbe` (````) to enable
+        # the default keep-alive probe with `max_seconds = 3600` (other managed
+        # frameworks do not support the default probe).
         # Corresponds to the JSON property `keepAliveProbe`
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1KeepAliveProbe]
         attr_accessor :keep_alive_probe
@@ -42274,9 +43125,27 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :resource_limits
       
-        # Optional. Environment variables where the value is a secret in Cloud Secret
-        # Manager. To use this feature, add 'Secret Manager Secret Accessor' role (roles/
-        # secretmanager.secretAccessor) to AI Platform Reasoning Engine Service Agent.
+        # Optional. Environment variables where the value is a secret in Secret Manager.
+        # Secrets must be global secrets in the same project as the Reasoning Engine. At
+        # startup (and during deployment validation for service-account-based
+        # deployments), the Reasoning Engine accesses the referenced secrets using its
+        # configured runtime identity. Grant the Secret Manager Secret Accessor role (`
+        # roles/secretmanager.secretAccessor`) on the specific secret to an isolated per-
+        # agent identity (`identity_type = AGENT_IDENTITY`) or a dedicated custom `
+        # service_account`. When using `AGENT_IDENTITY`, create the Reasoning Engine
+        # first without `secret_env`, grant access to its provisioned agent identity (
+        # prepend `principal://` to the `effective_identity` value returned by the SDK/
+        # CLI, e.g., `principal://agents.global...`), and then update the Reasoning
+        # Engine to add `secret_env`. WARNING: Avoid granting secret access to the
+        # default Vertex AI Reasoning Engine Service Agent (`service-`project_number`@
+        # gcp-sa-aiplatform-re.iam.gserviceaccount.com`). That service agent is shared
+        # across all Reasoning Engines in the project that do not specify an isolated
+        # identity or custom service account, so any principal with permission to deploy
+        # or update agents in the project can access secrets granted to it (including
+        # without `secret_env`, by calling Secret Manager directly from agent code).
+        # Note also that any principal with `aiplatform.reasoningEngines.update`
+        # permission on an `AGENT_IDENTITY` engine can run code as that agent's identity;
+        # restrict update permissions accordingly.
         # Corresponds to the JSON property `secretEnv`
         # @return [Array<Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SecretEnvVar>]
         attr_accessor :secret_env
@@ -53567,6 +54436,43 @@ module Google
         end
       end
       
+      # Metadata describes the input spreadsheet content. Set this in `Part.
+      # spreadsheet_metadata` or `FunctionResponsePart.spreadsheet_metadata` when `
+      # inline_data` or `file_data` contains a spreadsheet to configure static
+      # spreadsheet preprocessing.
+      class GoogleCloudAiplatformV1SpreadsheetMetadata
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Content layers to return. If empty, defaults to [DATA, FORMULAS]
+        # when SpreadsheetMetadata is set.
+        # Corresponds to the JSON property `contentLayers`
+        # @return [Array<String>]
+        attr_accessor :content_layers
+      
+        # Optional. The 1-indexed index of the sheet to extract, in workbook order. If
+        # not set, all sheets are extracted.
+        # Corresponds to the JSON property `sheetIndex`
+        # @return [Fixnum]
+        attr_accessor :sheet_index
+      
+        # Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10"). If
+        # not set, the full occupied area of the sheet is used.
+        # Corresponds to the JSON property `visibleCells`
+        # @return [String]
+        attr_accessor :visible_cells
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @content_layers = args[:content_layers] if args.key?(:content_layers)
+          @sheet_index = args[:sheet_index] if args.key?(:sheet_index)
+          @visible_cells = args[:visible_cells] if args.key?(:visible_cells)
+        end
+      end
+      
       # Metadata information for NotebookService.StartNotebookRuntime.
       class GoogleCloudAiplatformV1StartNotebookRuntimeOperationMetadata
         include Google::Apis::Core::Hashable
@@ -59690,6 +60596,11 @@ module Google
       class GoogleCloudAiplatformV1VideoMetadata
         include Google::Apis::Core::Hashable
       
+        # Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].
+        # Corresponds to the JSON property `contentLayers`
+        # @return [Array<String>]
+        attr_accessor :content_layers
+      
         # Optional. The end offset of the video.
         # Corresponds to the JSON property `endOffset`
         # @return [String]
@@ -59712,6 +60623,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @content_layers = args[:content_layers] if args.key?(:content_layers)
           @end_offset = args[:end_offset] if args.key?(:end_offset)
           @fps = args[:fps] if args.key?(:fps)
           @start_offset = args[:start_offset] if args.key?(:start_offset)
@@ -60354,6 +61266,117 @@ module Google
         # Update properties of this object
         def update!(**args)
           @permissions = args[:permissions] if args.key?(:permissions)
+        end
+      end
+      
+      # Request for creating a voice.
+      class GoogleLearningVertexApiInteractionsV1CreateVoiceHttpTranscoderRequest
+        include Google::Apis::Core::Hashable
+      
+        # Message that represents an arbitrary HTTP body. It should only be used for
+        # payload formats that can't be represented as JSON, such as raw binary or an
+        # HTML page. This message can be used both in streaming and non-streaming API
+        # methods in the request as well as the response. It can be used as a top-level
+        # request field, which is convenient if one wants to extract parameters from
+        # either the URL or HTTP template into the request fields and also want access
+        # to the raw HTTP body. Example: message GetResourceRequest ` // A unique
+        # request id. string request_id = 1; // The raw HTTP body is bound to this field.
+        # google.api.HttpBody http_body = 2; ` service ResourceService ` rpc
+        # GetResource(GetResourceRequest) returns (google.api.HttpBody); rpc
+        # UpdateResource(google.api.HttpBody) returns (google.protobuf.Empty); ` Example
+        # with streaming methods: service CaldavService ` rpc GetCalendar(stream google.
+        # api.HttpBody) returns (stream google.api.HttpBody); rpc UpdateCalendar(stream
+        # google.api.HttpBody) returns (stream google.api.HttpBody); ` Use of this type
+        # only changes how the request and response bodies are handled, all other
+        # features will continue to work unchanged.
+        # Corresponds to the JSON property `httpBody`
+        # @return [Google::Apis::AiplatformV1::GoogleApiHttpBody]
+        attr_accessor :http_body
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @http_body = args[:http_body] if args.key?(:http_body)
+        end
+      end
+      
+      # Request for creating a voice.
+      class GoogleLearningVertexApiInteractionsV1CreateVoiceRequest
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Whether the created voice is persisted and managed by Google. * When
+        # `true`, Google stores the voice and returns `Voice.id` (for example, `
+        # voice_abc123def456`), which you can get, list, and delete, and reference by ID
+        # in synthesis requests. Stored voices expire after 1 year of inactivity; using
+        # a stored voice in speech synthesis or as a `base_voice` when creating another
+        # voice extends its `expire_time`. Projects are subject to a maximum active
+        # stored voice quota; exceeding the quota returns `RESOURCE_EXHAUSTED`. * When `
+        # false` (default), the voice is not stored by Google and `Voice.key` (for
+        # example, `voicekey_...`) is returned for client-side storage and synthesis.
+        # Optional discovery metadata fields on `voice` are not persisted or returned
+        # when `store` is `false`. * Required to be `true` when `voice.type` is `"
+        # prompted"` (otherwise fails with `INVALID_ARGUMENT`).
+        # Corresponds to the JSON property `store`
+        # @return [Boolean]
+        attr_accessor :store
+        alias_method :store?, :store
+      
+        # A voice resource representing either a custom voice that you create or a
+        # prebuilt system voice (returned when listing voices).
+        # Corresponds to the JSON property `voice`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1Voice]
+        attr_accessor :voice
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @store = args[:store] if args.key?(:store)
+          @voice = args[:voice] if args.key?(:voice)
+        end
+      end
+      
+      # Response for deleting a voice.
+      class GoogleLearningVertexApiInteractionsV1DeleteVoiceResponse
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
+      # Response for listing voices.
+      class GoogleLearningVertexApiInteractionsV1ListVoicesResponse
+        include Google::Apis::Core::Hashable
+      
+        # A token that can be sent as `page_token` to retrieve the next page. If empty,
+        # there are no subsequent pages.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # The voices from the specified collection.
+        # Corresponds to the JSON property `voices`
+        # @return [Array<Google::Apis::AiplatformV1::GenaiVertexV1Voice>]
+        attr_accessor :voices
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @voices = args[:voices] if args.key?(:voices)
         end
       end
       
