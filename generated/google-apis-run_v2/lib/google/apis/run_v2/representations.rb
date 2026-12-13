@@ -730,6 +730,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleDevtoolsCloudbuildV1Metrics
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleDevtoolsCloudbuildV1NpmPackage
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -2300,6 +2306,8 @@ module Google
           property :log_streaming_option, as: 'logStreamingOption'
           property :logging, as: 'logging'
           property :machine_type, as: 'machineType'
+          property :metrics, as: 'metrics', class: Google::Apis::RunV2::GoogleDevtoolsCloudbuildV1Metrics, decorator: Google::Apis::RunV2::GoogleDevtoolsCloudbuildV1Metrics::Representation
+      
           property :pool, as: 'pool', class: Google::Apis::RunV2::GoogleDevtoolsCloudbuildV1PoolOption, decorator: Google::Apis::RunV2::GoogleDevtoolsCloudbuildV1PoolOption::Representation
       
           property :pubsub_topic, as: 'pubsubTopic'
@@ -2518,6 +2526,13 @@ module Google
           property :path, as: 'path'
           property :repository, as: 'repository'
           property :version, as: 'version'
+        end
+      end
+      
+      class GoogleDevtoolsCloudbuildV1Metrics
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :sampling_interval, as: 'samplingInterval'
         end
       end
       
