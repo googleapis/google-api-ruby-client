@@ -1,7 +1,8 @@
 # Release history for google-apis-displayvideo_v5
 
-### v0.3.0 (2026-12-06)
+### v0.3.0 (2026-12-13)
 
+* Regenerated from discovery document revision 20261208
 * Unspecified changes
 
 ### v0.2.0 (2026-11-29)
