@@ -1,9 +1,8 @@
-require File.expand_path("lib/google/apis/cloudcontrolspartner_v1beta/gem_version", __dir__)
-gem_version = Google::Apis::CloudcontrolspartnerV1beta::GEM_VERSION
+require_relative "lib/google/apis/cloudcontrolspartner_v1beta/gem_version"
 
 Gem::Specification.new do |gem|
   gem.name = "google-apis-cloudcontrolspartner_v1beta"
-  gem.version = gem_version
+  gem.version = Google::Apis::CloudcontrolspartnerV1beta::GEM_VERSION
   gem.authors = ["Google LLC"]
   gem.email = "googleapis-packages@google.com"
   gem.summary = "Simple REST client for Cloud Controls Partner API V1beta"
@@ -21,7 +20,7 @@ Gem::Specification.new do |gem|
   gem.metadata = {
     "bug_tracker_uri" => "https://github.com/googleapis/google-api-ruby-client/issues",
     "changelog_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/main/generated/google-apis-cloudcontrolspartner_v1beta/CHANGELOG.md",
-    "documentation_uri" => "https://googleapis.dev/ruby/google-apis-cloudcontrolspartner_v1beta/v#{gem_version}",
+    "documentation_uri" => "https://googleapis.dev/ruby/google-apis-cloudcontrolspartner_v1beta/v#{gem.version}",
     "source_code_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/main/generated/google-apis-cloudcontrolspartner_v1beta"
   }
 
