@@ -271189,6 +271189,7 @@
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1Control/displayName": display_name
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1Control/filterAction": filter_action
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1Control/name": name
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1Control/onewaySynonymsAction": oneway_synonyms_action
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1Control/promoteAction": promote_action
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1Control/redirectAction": redirect_action
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1Control/solutionType": solution_type
@@ -271213,6 +271214,11 @@
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1ControlFilterAction": google_cloud_discoveryengine_v1_control_filter_action
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1ControlFilterAction/dataStore": data_store
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1ControlFilterAction/filter": filter
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1ControlOnewaySynonymsAction": google_cloud_discoveryengine_v1_control_oneway_synonyms_action
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1ControlOnewaySynonymsAction/synonyms": synonyms
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1ControlOnewaySynonymsAction/synonyms/synonym": synonym
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1ControlOnewaySynonymsAction/terms": terms
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1ControlOnewaySynonymsAction/terms/term": term
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1ControlPromoteAction": google_cloud_discoveryengine_v1_control_promote_action
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1ControlPromoteAction/dataStore": data_store
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1ControlPromoteAction/searchLinkPromotion": search_link_promotion
@@ -271242,6 +271248,7 @@
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1DataConnector/actionState": action_state
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1DataConnector/alertPolicyConfigs": alert_policy_configs
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1DataConnector/alertPolicyConfigs/alert_policy_config": alert_policy_config
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1DataConnector/authProvider": auth_provider
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1DataConnector/autoRunDisabled": auto_run_disabled
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1DataConnector/bapConfig": bap_config
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1DataConnector/blockingReasons": blocking_reasons
@@ -272037,6 +272044,7 @@
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaAlphaEvolveProgram/name": name
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaAlphaEvolveProgram/parentPrograms": parent_programs
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaAlphaEvolveProgram/parentPrograms/parent_program": parent_program
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaAlphaEvolveProgram/sequenceNumber": sequence_number
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaAlphaEvolveProgram/state": state
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaAlphaEvolveProgramContent": google_cloud_discoveryengine_v1alpha_alpha_evolve_program_content
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaAlphaEvolveProgramContent/description": description
@@ -272387,6 +272395,7 @@
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaControl/displayName": display_name
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaControl/filterAction": filter_action
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaControl/name": name
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaControl/onewaySynonymsAction": oneway_synonyms_action
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaControl/promoteAction": promote_action
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaControl/redirectAction": redirect_action
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaControl/solutionType": solution_type
@@ -272411,6 +272420,11 @@
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaControlFilterAction": google_cloud_discoveryengine_v1alpha_control_filter_action
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaControlFilterAction/dataStore": data_store
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaControlFilterAction/filter": filter
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaControlOnewaySynonymsAction": google_cloud_discoveryengine_v1alpha_control_oneway_synonyms_action
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaControlOnewaySynonymsAction/synonyms": synonyms
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaControlOnewaySynonymsAction/synonyms/synonym": synonym
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaControlOnewaySynonymsAction/terms": terms
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaControlOnewaySynonymsAction/terms/term": term
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaControlPromoteAction": google_cloud_discoveryengine_v1alpha_control_promote_action
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaControlPromoteAction/dataStore": data_store
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaControlPromoteAction/searchLinkPromotion": search_link_promotion
@@ -272455,6 +272469,7 @@
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaDataConnector/actionState": action_state
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaDataConnector/alertPolicyConfigs": alert_policy_configs
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaDataConnector/alertPolicyConfigs/alert_policy_config": alert_policy_config
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaDataConnector/authProvider": auth_provider
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaDataConnector/autoRunDisabled": auto_run_disabled
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaDataConnector/bapConfig": bap_config
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaDataConnector/blockingReasons": blocking_reasons
@@ -272751,6 +272766,8 @@
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaEngine/createTime": create_time
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaEngine/dataStoreIds": data_store_ids
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaEngine/dataStoreIds/data_store_id": data_store_id
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaEngine/dataStores": data_stores
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaEngine/dataStores/data_store": data_store
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaEngine/delayedGlobalFeatureToggleStateAllowed": delayed_global_feature_toggle_state_allowed
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaEngine/disableAnalytics": disable_analytics
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaEngine/displayName": display_name
@@ -273068,6 +273085,8 @@
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaProject/customerProvidedConfig": customer_provided_config
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaProject/experienceState": experience_state
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaProject/name": name
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaProject/ownerDirectoryCustomerId": owner_directory_customer_id
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaProject/ownerOrganizationId": owner_organization_id
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaProject/provisionCompletionTime": provision_completion_time
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaProject/serviceTermsMap": service_terms_map
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaProject/serviceTermsMap/service_terms_map": service_terms_map
@@ -273306,6 +273325,7 @@
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaSearchRequest/personalizationSpec": personalization_spec
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaSearchRequest/query": query
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaSearchRequest/queryExpansionSpec": query_expansion_spec
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaSearchRequest/queryKnowledgeEnhancement": query_knowledge_enhancement
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaSearchRequest/rankingExpression": ranking_expression
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaSearchRequest/rankingExpressionBackend": ranking_expression_backend
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaSearchRequest/regionCode": region_code
@@ -273753,6 +273773,7 @@
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaAnswerQueryRequest/safetySpec": safety_spec
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaAnswerQueryRequest/searchSpec": search_spec
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaAnswerQueryRequest/session": session
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaAnswerQueryRequest/userInfo": user_info
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaAnswerQueryRequest/userLabels": user_labels
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaAnswerQueryRequest/userLabels/user_label": user_label
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaAnswerQueryRequest/userPseudoId": user_pseudo_id
@@ -274314,6 +274335,7 @@
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaControl/displayName": display_name
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaControl/filterAction": filter_action
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaControl/name": name
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaControl/onewaySynonymsAction": oneway_synonyms_action
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaControl/promoteAction": promote_action
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaControl/redirectAction": redirect_action
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaControl/solutionType": solution_type
@@ -274338,6 +274360,11 @@
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaControlFilterAction": google_cloud_discoveryengine_v1beta_control_filter_action
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaControlFilterAction/dataStore": data_store
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaControlFilterAction/filter": filter
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaControlOnewaySynonymsAction": google_cloud_discoveryengine_v1beta_control_oneway_synonyms_action
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaControlOnewaySynonymsAction/synonyms": synonyms
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaControlOnewaySynonymsAction/synonyms/synonym": synonym
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaControlOnewaySynonymsAction/terms": terms
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaControlOnewaySynonymsAction/terms/term": term
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaControlPromoteAction": google_cloud_discoveryengine_v1beta_control_promote_action
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaControlPromoteAction/dataStore": data_store
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaControlPromoteAction/searchLinkPromotion": search_link_promotion
@@ -275480,6 +275507,7 @@
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaSearchRequest/personalizationSpec": personalization_spec
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaSearchRequest/query": query
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaSearchRequest/queryExpansionSpec": query_expansion_spec
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaSearchRequest/queryKnowledgeEnhancement": query_knowledge_enhancement
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaSearchRequest/rankingExpression": ranking_expression
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaSearchRequest/rankingExpressionBackend": ranking_expression_backend
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaSearchRequest/regionCode": region_code
@@ -275659,6 +275687,7 @@
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaSearchResponse/oneBoxResults": one_box_results
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaSearchResponse/oneBoxResults/one_box_result": one_box_result
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaSearchResponse/queryExpansionInfo": query_expansion_info
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaSearchResponse/queryKnowledgeEnhanced": query_knowledge_enhanced
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaSearchResponse/redirectUri": redirect_uri
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaSearchResponse/results": results
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1betaSearchResponse/results/result": result
