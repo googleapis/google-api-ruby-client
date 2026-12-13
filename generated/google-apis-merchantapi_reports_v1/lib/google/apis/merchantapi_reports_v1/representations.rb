@@ -154,6 +154,54 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class YoutubeCampaignProductsStatsView
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class YoutubeCampaignVideosStatsView
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class YoutubeCampaignsStatsView
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class YoutubeContentPerformanceView
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class YoutubeCreatorPerformanceView
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class YoutubeIndividualCampaignStatsView
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class YoutubeProductSoldStatsView
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class YoutubeProductTaggedStatsView
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class BestSellersBrandView
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -495,6 +543,22 @@ module Google
       
           property :product_view, as: 'productView', class: Google::Apis::MerchantapiReportsV1::ProductView, decorator: Google::Apis::MerchantapiReportsV1::ProductView::Representation
       
+          property :youtube_campaign_products_stats_view, as: 'youtubeCampaignProductsStatsView', class: Google::Apis::MerchantapiReportsV1::YoutubeCampaignProductsStatsView, decorator: Google::Apis::MerchantapiReportsV1::YoutubeCampaignProductsStatsView::Representation
+      
+          property :youtube_campaign_videos_stats_view, as: 'youtubeCampaignVideosStatsView', class: Google::Apis::MerchantapiReportsV1::YoutubeCampaignVideosStatsView, decorator: Google::Apis::MerchantapiReportsV1::YoutubeCampaignVideosStatsView::Representation
+      
+          property :youtube_campaigns_stats_view, as: 'youtubeCampaignsStatsView', class: Google::Apis::MerchantapiReportsV1::YoutubeCampaignsStatsView, decorator: Google::Apis::MerchantapiReportsV1::YoutubeCampaignsStatsView::Representation
+      
+          property :youtube_content_performance_view, as: 'youtubeContentPerformanceView', class: Google::Apis::MerchantapiReportsV1::YoutubeContentPerformanceView, decorator: Google::Apis::MerchantapiReportsV1::YoutubeContentPerformanceView::Representation
+      
+          property :youtube_creator_performance_view, as: 'youtubeCreatorPerformanceView', class: Google::Apis::MerchantapiReportsV1::YoutubeCreatorPerformanceView, decorator: Google::Apis::MerchantapiReportsV1::YoutubeCreatorPerformanceView::Representation
+      
+          property :youtube_individual_campaign_stats_view, as: 'youtubeIndividualCampaignStatsView', class: Google::Apis::MerchantapiReportsV1::YoutubeIndividualCampaignStatsView, decorator: Google::Apis::MerchantapiReportsV1::YoutubeIndividualCampaignStatsView::Representation
+      
+          property :youtube_product_sold_stats_view, as: 'youtubeProductSoldStatsView', class: Google::Apis::MerchantapiReportsV1::YoutubeProductSoldStatsView, decorator: Google::Apis::MerchantapiReportsV1::YoutubeProductSoldStatsView::Representation
+      
+          property :youtube_product_tagged_stats_view, as: 'youtubeProductTaggedStatsView', class: Google::Apis::MerchantapiReportsV1::YoutubeProductTaggedStatsView, decorator: Google::Apis::MerchantapiReportsV1::YoutubeProductTaggedStatsView::Representation
+      
         end
       end
       
@@ -523,6 +587,207 @@ module Google
           collection :disapproved_countries, as: 'disapprovedCountries'
           collection :pending_countries, as: 'pendingCountries'
           property :reporting_context, as: 'reportingContext'
+        end
+      end
+      
+      class YoutubeCampaignProductsStatsView
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :campaign_id, as: 'campaignId'
+          property :channel_title, as: 'channelTitle'
+          property :clicks, :numeric_string => true, as: 'clicks'
+          property :commissions, as: 'commissions', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :content_type, as: 'contentType'
+          property :conversion_rate, as: 'conversionRate'
+          property :date, as: 'date', class: Google::Apis::MerchantapiReportsV1::Date, decorator: Google::Apis::MerchantapiReportsV1::Date::Representation
+      
+          property :gross_sales, as: 'grossSales', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :impressions, :numeric_string => true, as: 'impressions'
+          property :net_sales, as: 'netSales', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :orders, :numeric_string => true, as: 'orders'
+          property :product_title, as: 'productTitle'
+          property :video_id, as: 'videoId'
+          property :video_title, as: 'videoTitle'
+          property :video_url, as: 'videoUrl'
+          property :views, :numeric_string => true, as: 'views'
+        end
+      end
+      
+      class YoutubeCampaignVideosStatsView
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :campaign_id, as: 'campaignId'
+          property :channel_id, as: 'channelId'
+          property :clicks, :numeric_string => true, as: 'clicks'
+          property :commissions, as: 'commissions', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :content_type, as: 'contentType'
+          property :conversion_rate, as: 'conversionRate'
+          property :date, as: 'date', class: Google::Apis::MerchantapiReportsV1::Date, decorator: Google::Apis::MerchantapiReportsV1::Date::Representation
+      
+          property :gross_sales, as: 'grossSales', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :impressions, :numeric_string => true, as: 'impressions'
+          property :net_sales, as: 'netSales', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :orders, :numeric_string => true, as: 'orders'
+          property :product_titles, as: 'productTitles'
+          property :video_id, as: 'videoId'
+          property :video_title, as: 'videoTitle'
+          property :views, :numeric_string => true, as: 'views'
+        end
+      end
+      
+      class YoutubeCampaignsStatsView
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :active_creators, :numeric_string => true, as: 'activeCreators'
+          property :campaign_id, as: 'campaignId'
+          property :campaign_name, as: 'campaignName'
+          property :clicks, :numeric_string => true, as: 'clicks'
+          property :commissions, as: 'commissions', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :conversion_rate, as: 'conversionRate'
+          property :date, as: 'date', class: Google::Apis::MerchantapiReportsV1::Date, decorator: Google::Apis::MerchantapiReportsV1::Date::Representation
+      
+          property :end_date, as: 'endDate', class: Google::Apis::MerchantapiReportsV1::Date, decorator: Google::Apis::MerchantapiReportsV1::Date::Representation
+      
+          property :gross_sales, as: 'grossSales', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :impressions, :numeric_string => true, as: 'impressions'
+          property :net_sales, as: 'netSales', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :orders, :numeric_string => true, as: 'orders'
+          property :start_date, as: 'startDate', class: Google::Apis::MerchantapiReportsV1::Date, decorator: Google::Apis::MerchantapiReportsV1::Date::Representation
+      
+          property :views, :numeric_string => true, as: 'views'
+        end
+      end
+      
+      class YoutubeContentPerformanceView
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :account_id, :numeric_string => true, as: 'accountId'
+          property :channel_id, as: 'channelId'
+          property :channel_title, as: 'channelTitle'
+          property :clicks, :numeric_string => true, as: 'clicks'
+          property :commissions, as: 'commissions', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :content_type, as: 'contentType'
+          property :conversion_rate, as: 'conversionRate'
+          property :date, as: 'date', class: Google::Apis::MerchantapiReportsV1::Date, decorator: Google::Apis::MerchantapiReportsV1::Date::Representation
+      
+          property :gross_sales, as: 'grossSales', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :impressions, :numeric_string => true, as: 'impressions'
+          property :net_sales, as: 'netSales', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :orders, :numeric_string => true, as: 'orders'
+          property :platform_commissions, as: 'platformCommissions', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :published_date, as: 'publishedDate', class: Google::Apis::MerchantapiReportsV1::Date, decorator: Google::Apis::MerchantapiReportsV1::Date::Representation
+      
+          property :seller_commissions, as: 'sellerCommissions', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :subscriber_count, :numeric_string => true, as: 'subscriberCount'
+          collection :tagged_product_ids, as: 'taggedProductIds'
+          property :title, as: 'title'
+          property :video_id, as: 'videoId'
+          property :views, :numeric_string => true, as: 'views'
+        end
+      end
+      
+      class YoutubeCreatorPerformanceView
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :channel_id, as: 'channelId'
+          property :clicks, :numeric_string => true, as: 'clicks'
+          property :commissions, as: 'commissions', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :conversion_rate, as: 'conversionRate'
+          property :date, as: 'date', class: Google::Apis::MerchantapiReportsV1::Date, decorator: Google::Apis::MerchantapiReportsV1::Date::Representation
+      
+          property :gross_sales, as: 'grossSales', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :net_sales, as: 'netSales', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :orders, :numeric_string => true, as: 'orders'
+          property :subscriber_count, :numeric_string => true, as: 'subscriberCount'
+          property :title, as: 'title'
+          property :views, :numeric_string => true, as: 'views'
+        end
+      end
+      
+      class YoutubeIndividualCampaignStatsView
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :campaign_id, as: 'campaignId'
+          property :channel_avatar_uri, as: 'channelAvatarUri'
+          property :channel_id, as: 'channelId'
+          property :channel_title, as: 'channelTitle'
+          property :clicks, :numeric_string => true, as: 'clicks'
+          property :commissions, as: 'commissions', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :conversion_rate, as: 'conversionRate'
+          property :date, as: 'date', class: Google::Apis::MerchantapiReportsV1::Date, decorator: Google::Apis::MerchantapiReportsV1::Date::Representation
+      
+          property :gross_sales, as: 'grossSales', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :impressions, :numeric_string => true, as: 'impressions'
+          property :live_count, :numeric_string => true, as: 'liveCount'
+          property :net_sales, as: 'netSales', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :orders, :numeric_string => true, as: 'orders'
+          property :product_titles, as: 'productTitles'
+          property :shorts_count, :numeric_string => true, as: 'shortsCount'
+          property :story_count, :numeric_string => true, as: 'storyCount'
+          property :video_count, :numeric_string => true, as: 'videoCount'
+          property :views, :numeric_string => true, as: 'views'
+        end
+      end
+      
+      class YoutubeProductSoldStatsView
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :commissions, as: 'commissions', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :date, as: 'date', class: Google::Apis::MerchantapiReportsV1::Date, decorator: Google::Apis::MerchantapiReportsV1::Date::Representation
+      
+          property :gross_sales, as: 'grossSales', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :net_sales, as: 'netSales', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :offer_id, as: 'offerId'
+          property :orders, :numeric_string => true, as: 'orders'
+          property :product_type, as: 'productType'
+          property :title, as: 'title'
+        end
+      end
+      
+      class YoutubeProductTaggedStatsView
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :clicks, :numeric_string => true, as: 'clicks'
+          property :commissions, as: 'commissions', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :conversion_rate, as: 'conversionRate'
+          property :date, as: 'date', class: Google::Apis::MerchantapiReportsV1::Date, decorator: Google::Apis::MerchantapiReportsV1::Date::Representation
+      
+          property :gross_sales, as: 'grossSales', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :impressions, :numeric_string => true, as: 'impressions'
+          property :net_sales, as: 'netSales', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
+      
+          property :offer_id, as: 'offerId'
+          property :orders, :numeric_string => true, as: 'orders'
+          property :product_type, as: 'productType'
+          property :tagged_creator_count, :numeric_string => true, as: 'taggedCreatorCount'
+          property :tagged_video_count, :numeric_string => true, as: 'taggedVideoCount'
+          property :title, as: 'title'
+          property :views, :numeric_string => true, as: 'views'
         end
       end
     end
