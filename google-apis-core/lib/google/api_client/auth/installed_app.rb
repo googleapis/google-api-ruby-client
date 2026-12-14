@@ -12,6 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+require 'openssl'
+require 'securerandom'
 require 'webrick'
 
 launchy_available =
@@ -95,14 +97,24 @@ module Google
       ##
       # Request authorization. Opens a browser and waits for response.
       #
+      # The response has to return the `state` value of the authorization
+      # request. Any other request to the embedded server is answered with
+      # 400 Bad Request, and the flow keeps waiting for the response.
+      #
       # @param [Google::APIClient::Storage] storage
       #  Optional object that responds to :write_credentials, used to serialize
       #  the OAuth 2 credentials after completing the flow.
+      # @param [Hash] options
+      #  Optional parameters for the authorization URI, as accepted by
+      #  Signet::OAuth2::Client#authorization_uri. A random `state` value is
+      #  added unless one is given, here or to {#initialize}. A given `state`
+      #  value should be hard to guess.
       #
       # @return [Signet::OAuth2::Client]
       #  Authorization instance, nil if user cancelled.
       def authorize(storage=nil, options={})
         auth = @authorization
+        uri, state = authorization_uri_with_state(options)
 
         server = WEBrick::HTTPServer.new(
           :Port => @port,
@@ -114,8 +126,15 @@ module Google
           trap("INT") { server.shutdown }
 
           server.mount_proc '/' do |req, res|
+            unless state_matches?(req, state)
+              # Not the response to this authorization request. Keep waiting.
+              res.status = WEBrick::HTTPStatus::RC_BAD_REQUEST
+              res.content_type = 'text/plain'
+              res.body = 'Missing or invalid state parameter.'
+              next
+            end
             auth.code = req.query['code']
-            if auth.code
+            if auth.code && !auth.code.empty?
               auth.fetch_access_token!
             end
             res.status = WEBrick::HTTPStatus::RC_ACCEPTED
@@ -123,7 +142,7 @@ module Google
             server.stop
           end
 
-          Launchy.open(auth.authorization_uri(options).to_s)
+          Launchy.open(uri.to_s)
           server.start
         ensure
           server.shutdown
@@ -136,6 +155,59 @@ module Google
         else
           return nil
         end
+      end
+
+      private
+
+      ##
+      # Builds the authorization URI together with the `state` value that the
+      # response to it has to return. A `state` value that the caller passed
+      # to Signet is kept. Otherwise a random one is added.
+      #
+      # @param [Hash] options
+      #  Parameters for Signet::OAuth2::Client#authorization_uri.
+      #
+      # @return [Array(Addressable::URI, String)]
+      #  The authorization URI and its `state` value.
+      def authorization_uri_with_state(options)
+        uri = @authorization.authorization_uri(options)
+        if state_of(uri).empty?
+          options = options.to_h.merge(state: SecureRandom.hex(32))
+          uri = @authorization.authorization_uri(options)
+        end
+        state = state_of(uri)
+        raise ArgumentError, 'Unable to add a state parameter to the authorization URI.' if state.empty?
+
+        [uri, state]
+      end
+
+      ##
+      # Reads the `state` value from an authorization URI. The URI is the one
+      # place that reflects every way of passing the value to Signet.
+      #
+      # @param [Addressable::URI, nil] uri
+      #
+      # @return [String]
+      #  The `state` value, empty if the URI has none.
+      def state_of(uri)
+        (uri&.query_values || {})['state'].to_s
+      end
+
+      ##
+      # Checks that a request returns the `state` value of the authorization
+      # request, exactly once. The comparison takes the same time for every
+      # value of the expected length.
+      #
+      # @param [WEBrick::HTTPRequest] req
+      # @param [String] state
+      #
+      # @return [Boolean]
+      def state_matches?(req, state)
+        returned = req.query['state']
+        # WEBrick chains the values of a repeated parameter to the first one.
+        return false if returned.nil? || returned.list.size != 1
+
+        returned.bytesize == state.bytesize && OpenSSL.fixed_length_secure_compare(returned, state)
       end
     end
 
