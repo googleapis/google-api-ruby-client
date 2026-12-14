@@ -1862,6 +1862,11 @@ module Google
         attr_accessor :disable_dtmf
         alias_method :disable_dtmf?, :disable_dtmf
       
+        # Configuration specific to Google Telephony Platform deployments.
+        # Corresponds to the JSON property `googleTelephonyConfig`
+        # @return [Google::Apis::CesV1::ChannelProfileGoogleTelephonyConfig]
+        attr_accessor :google_telephony_config
+      
         # Configuration specific to Instagram deployments.
         # Corresponds to the JSON property `instagramConfig`
         # @return [Google::Apis::CesV1::ChannelProfileInstagramConfig]
@@ -1902,12 +1907,86 @@ module Google
           @channel_type = args[:channel_type] if args.key?(:channel_type)
           @disable_barge_in_control = args[:disable_barge_in_control] if args.key?(:disable_barge_in_control)
           @disable_dtmf = args[:disable_dtmf] if args.key?(:disable_dtmf)
+          @google_telephony_config = args[:google_telephony_config] if args.key?(:google_telephony_config)
           @instagram_config = args[:instagram_config] if args.key?(:instagram_config)
           @noise_suppression_level = args[:noise_suppression_level] if args.key?(:noise_suppression_level)
           @persona_property = args[:persona_property] if args.key?(:persona_property)
           @profile_id = args[:profile_id] if args.key?(:profile_id)
           @web_widget_config = args[:web_widget_config] if args.key?(:web_widget_config)
           @whatsapp_config = args[:whatsapp_config] if args.key?(:whatsapp_config)
+        end
+      end
+      
+      # Configuration specific to Google Telephony Platform deployments.
+      class ChannelProfileGoogleTelephonyConfig
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The ITU country calling code for PSTN phone numbers (e.g. `1` for US)
+        # . Defaults to `1` if unset.
+        # Corresponds to the JSON property `countryCode`
+        # @return [Fixnum]
+        attr_accessor :country_code
+      
+        # Provisioned Dialogflow phone number details.
+        # Corresponds to the JSON property `phoneNumber`
+        # @return [Google::Apis::CesV1::ChannelProfileGoogleTelephonyConfigPhoneNumber]
+        attr_accessor :phone_number
+      
+        # Required. The type of phone number to provision.
+        # Corresponds to the JSON property `phoneNumberType`
+        # @return [String]
+        attr_accessor :phone_number_type
+      
+        # Optional. The GCP region to provision the telephony resources in (e.g. `europe-
+        # west1`). Defaults to the deployment's location if unset.
+        # Corresponds to the JSON property `region`
+        # @return [String]
+        attr_accessor :region
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @country_code = args[:country_code] if args.key?(:country_code)
+          @phone_number = args[:phone_number] if args.key?(:phone_number)
+          @phone_number_type = args[:phone_number_type] if args.key?(:phone_number_type)
+          @region = args[:region] if args.key?(:region)
+        end
+      end
+      
+      # Provisioned Dialogflow phone number details.
+      class ChannelProfileGoogleTelephonyConfigPhoneNumber
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The Dialogflow ConversationProfile resource name linked to the
+        # provisioned phone number. Format: `projects/`project`/locations/`location`/
+        # conversationProfiles/`conversation_profile``.
+        # Corresponds to the JSON property `conversationProfile`
+        # @return [String]
+        attr_accessor :conversation_profile
+      
+        # Output only. The Dialogflow PhoneNumber resource name. Format: `projects/`
+        # project`/locations/`location`/phoneNumbers/`phone_number``.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Output only. The provisioned phone number in E.164 format.
+        # Corresponds to the JSON property `phoneNumber`
+        # @return [String]
+        attr_accessor :phone_number
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @conversation_profile = args[:conversation_profile] if args.key?(:conversation_profile)
+          @name = args[:name] if args.key?(:name)
+          @phone_number = args[:phone_number] if args.key?(:phone_number)
         end
       end
       
