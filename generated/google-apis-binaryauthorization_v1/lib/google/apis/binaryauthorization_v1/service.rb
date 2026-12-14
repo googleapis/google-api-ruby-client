@@ -93,7 +93,7 @@ module Google
         # policy enforcement (or management!) requests. Returns `NOT_FOUND` if the
         # project does not exist, `INVALID_ARGUMENT` if the request is malformed.
         # @param [String] name
-        #   Output only. The resource name, in the format `projects/*/policy`. There is at
+        #   Identifier. The resource name, in the format `projects/*/policy`. There is at
         #   most one policy per project.
         # @param [Google::Apis::BinaryauthorizationV1::Policy] policy_object
         # @param [String] fields
