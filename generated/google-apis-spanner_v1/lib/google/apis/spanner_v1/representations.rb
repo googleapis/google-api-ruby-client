@@ -2015,6 +2015,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :location, as: 'location'
+          property :replica_type, as: 'replicaType'
         end
       end
       
