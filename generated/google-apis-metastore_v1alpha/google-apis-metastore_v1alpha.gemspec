@@ -1,9 +1,8 @@
-require File.expand_path("lib/google/apis/metastore_v1alpha/gem_version", __dir__)
-gem_version = Google::Apis::MetastoreV1alpha::GEM_VERSION
+require_relative "lib/google/apis/metastore_v1alpha/gem_version"
 
 Gem::Specification.new do |gem|
   gem.name = "google-apis-metastore_v1alpha"
-  gem.version = gem_version
+  gem.version = Google::Apis::MetastoreV1alpha::GEM_VERSION
   gem.authors = ["Google LLC"]
   gem.email = "googleapis-packages@google.com"
   gem.summary = "Simple REST client for Dataproc Metastore API V1alpha"
@@ -21,7 +20,7 @@ Gem::Specification.new do |gem|
   gem.metadata = {
     "bug_tracker_uri" => "https://github.com/googleapis/google-api-ruby-client/issues",
     "changelog_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/main/generated/google-apis-metastore_v1alpha/CHANGELOG.md",
-    "documentation_uri" => "https://googleapis.dev/ruby/google-apis-metastore_v1alpha/v#{gem_version}",
+    "documentation_uri" => "https://googleapis.dev/ruby/google-apis-metastore_v1alpha/v#{gem.version}",
     "source_code_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/main/generated/google-apis-metastore_v1alpha"
   }
 
