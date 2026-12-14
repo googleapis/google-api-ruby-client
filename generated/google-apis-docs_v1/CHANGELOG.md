@@ -1,5 +1,9 @@
 # Release history for google-apis-docs_v1
 
+### v0.52.0 (2026-12-13)
+
+* Unspecified changes
+
 ### v0.51.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3
