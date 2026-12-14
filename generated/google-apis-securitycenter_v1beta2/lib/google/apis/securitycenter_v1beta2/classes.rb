@@ -189,6 +189,11 @@ module Google
         # @return [String]
         attr_accessor :name
       
+        # 
+        # Corresponds to the JSON property `targetResource`
+        # @return [String]
+        attr_accessor :target_resource
+      
         def initialize(**args)
            update!(**args)
         end
@@ -197,6 +202,7 @@ module Google
         def update!(**args)
           @attributes = args[:attributes] if args.key?(:attributes)
           @name = args[:name] if args.key?(:name)
+          @target_resource = args[:target_resource] if args.key?(:target_resource)
         end
       end
       
@@ -209,6 +215,11 @@ module Google
         # @return [String]
         attr_accessor :name
       
+        # 
+        # Corresponds to the JSON property `targetResource`
+        # @return [String]
+        attr_accessor :target_resource
+      
         def initialize(**args)
            update!(**args)
         end
@@ -216,6 +227,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @name = args[:name] if args.key?(:name)
+          @target_resource = args[:target_resource] if args.key?(:target_resource)
         end
       end
       
@@ -228,6 +240,11 @@ module Google
         # @return [String]
         attr_accessor :name
       
+        # 
+        # Corresponds to the JSON property `targetResource`
+        # @return [String]
+        attr_accessor :target_resource
+      
         def initialize(**args)
            update!(**args)
         end
@@ -235,6 +252,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @name = args[:name] if args.key?(:name)
+          @target_resource = args[:target_resource] if args.key?(:target_resource)
         end
       end
       
@@ -1807,6 +1825,25 @@ module Google
       end
       
       # 
+      class Dataproc
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `clusters`
+        # @return [Array<Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV1DataprocCluster>]
+        attr_accessor :clusters
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @clusters = args[:clusters] if args.key?(:clusters)
+        end
+      end
+      
+      # 
       class Dataset
         include Google::Apis::Core::Hashable
       
@@ -2278,6 +2315,11 @@ module Google
         attr_accessor :backend_service
       
         # 
+        # Corresponds to the JSON property `detector`
+        # @return [String]
+        attr_accessor :detector
+      
+        # 
         # Corresponds to the JSON property `exposedApplication`
         # @return [String]
         attr_accessor :exposed_application
@@ -2291,6 +2333,51 @@ module Google
         # Corresponds to the JSON property `exposedService`
         # @return [String]
         attr_accessor :exposed_service
+      
+        # 
+        # Corresponds to the JSON property `firewallDirection`
+        # @return [String]
+        attr_accessor :firewall_direction
+      
+        # 
+        # Corresponds to the JSON property `firewallPolicyPriority`
+        # @return [Fixnum]
+        attr_accessor :firewall_policy_priority
+      
+        # 
+        # Corresponds to the JSON property `firewallPriority`
+        # @return [Fixnum]
+        attr_accessor :firewall_priority
+      
+        # 
+        # Corresponds to the JSON property `firewallRuleType`
+        # @return [String]
+        attr_accessor :firewall_rule_type
+      
+        # 
+        # Corresponds to the JSON property `firewallSecureTargetTags`
+        # @return [Array<String>]
+        attr_accessor :firewall_secure_target_tags
+      
+        # 
+        # Corresponds to the JSON property `firewallServiceAccount`
+        # @return [String]
+        attr_accessor :firewall_service_account
+      
+        # 
+        # Corresponds to the JSON property `firewallSourceRanges`
+        # @return [Array<String>]
+        attr_accessor :firewall_source_ranges
+      
+        # 
+        # Corresponds to the JSON property `firewallTargetTags`
+        # @return [Array<String>]
+        attr_accessor :firewall_target_tags
+      
+        # 
+        # Corresponds to the JSON property `firewallTargetType`
+        # @return [String]
+        attr_accessor :firewall_target_type
       
         # 
         # Corresponds to the JSON property `forwardingRule`
@@ -2308,6 +2395,12 @@ module Google
         attr_accessor :http_response
       
         # 
+        # Corresponds to the JSON property `iapEnabled`
+        # @return [Boolean]
+        attr_accessor :iap_enabled
+        alias_method :iap_enabled?, :iap_enabled
+      
+        # 
         # Corresponds to the JSON property `instanceGroup`
         # @return [String]
         attr_accessor :instance_group
@@ -2323,9 +2416,19 @@ module Google
         attr_accessor :load_balancer_firewall_policy
       
         # 
+        # Corresponds to the JSON property `loadBalancerType`
+        # @return [String]
+        attr_accessor :load_balancer_type
+      
+        # 
         # Corresponds to the JSON property `networkEndpointGroup`
         # @return [String]
         attr_accessor :network_endpoint_group
+      
+        # 
+        # Corresponds to the JSON property `networkEndpointGroupType`
+        # @return [String]
+        attr_accessor :network_endpoint_group_type
       
         # 
         # Corresponds to the JSON property `networkIngressFirewallPolicy`
@@ -2380,16 +2483,29 @@ module Google
         def update!(**args)
           @backend_bucket = args[:backend_bucket] if args.key?(:backend_bucket)
           @backend_service = args[:backend_service] if args.key?(:backend_service)
+          @detector = args[:detector] if args.key?(:detector)
           @exposed_application = args[:exposed_application] if args.key?(:exposed_application)
           @exposed_endpoint = args[:exposed_endpoint] if args.key?(:exposed_endpoint)
           @exposed_service = args[:exposed_service] if args.key?(:exposed_service)
+          @firewall_direction = args[:firewall_direction] if args.key?(:firewall_direction)
+          @firewall_policy_priority = args[:firewall_policy_priority] if args.key?(:firewall_policy_priority)
+          @firewall_priority = args[:firewall_priority] if args.key?(:firewall_priority)
+          @firewall_rule_type = args[:firewall_rule_type] if args.key?(:firewall_rule_type)
+          @firewall_secure_target_tags = args[:firewall_secure_target_tags] if args.key?(:firewall_secure_target_tags)
+          @firewall_service_account = args[:firewall_service_account] if args.key?(:firewall_service_account)
+          @firewall_source_ranges = args[:firewall_source_ranges] if args.key?(:firewall_source_ranges)
+          @firewall_target_tags = args[:firewall_target_tags] if args.key?(:firewall_target_tags)
+          @firewall_target_type = args[:firewall_target_type] if args.key?(:firewall_target_type)
           @forwarding_rule = args[:forwarding_rule] if args.key?(:forwarding_rule)
           @hostname_uri = args[:hostname_uri] if args.key?(:hostname_uri)
           @http_response = args[:http_response] if args.key?(:http_response)
+          @iap_enabled = args[:iap_enabled] if args.key?(:iap_enabled)
           @instance_group = args[:instance_group] if args.key?(:instance_group)
           @internal_backend_service = args[:internal_backend_service] if args.key?(:internal_backend_service)
           @load_balancer_firewall_policy = args[:load_balancer_firewall_policy] if args.key?(:load_balancer_firewall_policy)
+          @load_balancer_type = args[:load_balancer_type] if args.key?(:load_balancer_type)
           @network_endpoint_group = args[:network_endpoint_group] if args.key?(:network_endpoint_group)
+          @network_endpoint_group_type = args[:network_endpoint_group_type] if args.key?(:network_endpoint_group_type)
           @network_ingress_firewall_policy = args[:network_ingress_firewall_policy] if args.key?(:network_ingress_firewall_policy)
           @network_path_insights_generation_time = args[:network_path_insights_generation_time] if args.key?(:network_path_insights_generation_time)
           @private_ip_address = args[:private_ip_address] if args.key?(:private_ip_address)
@@ -2632,6 +2748,11 @@ module Google
         # Corresponds to the JSON property `database`
         # @return [Google::Apis::SecuritycenterV1beta2::Database]
         attr_accessor :database
+      
+        # 
+        # Corresponds to the JSON property `dataproc`
+        # @return [Google::Apis::SecuritycenterV1beta2::Dataproc]
+        attr_accessor :dataproc
       
         # 
         # Corresponds to the JSON property `description`
@@ -2892,6 +3013,7 @@ module Google
           @data_flow_events = args[:data_flow_events] if args.key?(:data_flow_events)
           @data_retention_deletion_events = args[:data_retention_deletion_events] if args.key?(:data_retention_deletion_events)
           @database = args[:database] if args.key?(:database)
+          @dataproc = args[:dataproc] if args.key?(:dataproc)
           @description = args[:description] if args.key?(:description)
           @discovered_workload = args[:discovered_workload] if args.key?(:discovered_workload)
           @disk = args[:disk] if args.key?(:disk)
@@ -3263,6 +3385,25 @@ module Google
       end
       
       # 
+      class GoogleCloudSecuritycenterV1DataprocCluster
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @name = args[:name] if args.key?(:name)
+        end
+      end
+      
+      # 
       class GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModule
         include Google::Apis::Core::Hashable
       
@@ -3425,6 +3566,25 @@ module Google
         def update!(**args)
           @name = args[:name] if args.key?(:name)
           @role = args[:role] if args.key?(:role)
+        end
+      end
+      
+      # 
+      class GoogleCloudSecuritycenterV1KubernetesCluster
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @name = args[:name] if args.key?(:name)
         end
       end
       
@@ -4463,6 +4623,11 @@ module Google
         # @return [String]
         attr_accessor :name
       
+        # 
+        # Corresponds to the JSON property `targetResource`
+        # @return [String]
+        attr_accessor :target_resource
+      
         def initialize(**args)
            update!(**args)
         end
@@ -4471,6 +4636,7 @@ module Google
         def update!(**args)
           @attributes = args[:attributes] if args.key?(:attributes)
           @name = args[:name] if args.key?(:name)
+          @target_resource = args[:target_resource] if args.key?(:target_resource)
         end
       end
       
@@ -4483,6 +4649,11 @@ module Google
         # @return [String]
         attr_accessor :name
       
+        # 
+        # Corresponds to the JSON property `targetResource`
+        # @return [String]
+        attr_accessor :target_resource
+      
         def initialize(**args)
            update!(**args)
         end
@@ -4490,6 +4661,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @name = args[:name] if args.key?(:name)
+          @target_resource = args[:target_resource] if args.key?(:target_resource)
         end
       end
       
@@ -4502,6 +4674,11 @@ module Google
         # @return [String]
         attr_accessor :name
       
+        # 
+        # Corresponds to the JSON property `targetResource`
+        # @return [String]
+        attr_accessor :target_resource
+      
         def initialize(**args)
            update!(**args)
         end
@@ -4509,6 +4686,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @name = args[:name] if args.key?(:name)
+          @target_resource = args[:target_resource] if args.key?(:target_resource)
         end
       end
       
@@ -6118,6 +6296,44 @@ module Google
       end
       
       # 
+      class GoogleCloudSecuritycenterV2Dataproc
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `clusters`
+        # @return [Array<Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2DataprocCluster>]
+        attr_accessor :clusters
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @clusters = args[:clusters] if args.key?(:clusters)
+        end
+      end
+      
+      # 
+      class GoogleCloudSecuritycenterV2DataprocCluster
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @name = args[:name] if args.key?(:name)
+        end
+      end
+      
+      # 
       class GoogleCloudSecuritycenterV2Dataset
         include Google::Apis::Core::Hashable
       
@@ -6446,6 +6662,11 @@ module Google
         attr_accessor :backend_service
       
         # 
+        # Corresponds to the JSON property `detector`
+        # @return [String]
+        attr_accessor :detector
+      
+        # 
         # Corresponds to the JSON property `exposedApplication`
         # @return [String]
         attr_accessor :exposed_application
@@ -6459,6 +6680,51 @@ module Google
         # Corresponds to the JSON property `exposedService`
         # @return [String]
         attr_accessor :exposed_service
+      
+        # 
+        # Corresponds to the JSON property `firewallDirection`
+        # @return [String]
+        attr_accessor :firewall_direction
+      
+        # 
+        # Corresponds to the JSON property `firewallPolicyPriority`
+        # @return [Fixnum]
+        attr_accessor :firewall_policy_priority
+      
+        # 
+        # Corresponds to the JSON property `firewallPriority`
+        # @return [Fixnum]
+        attr_accessor :firewall_priority
+      
+        # 
+        # Corresponds to the JSON property `firewallRuleType`
+        # @return [String]
+        attr_accessor :firewall_rule_type
+      
+        # 
+        # Corresponds to the JSON property `firewallSecureTargetTags`
+        # @return [Array<String>]
+        attr_accessor :firewall_secure_target_tags
+      
+        # 
+        # Corresponds to the JSON property `firewallServiceAccount`
+        # @return [String]
+        attr_accessor :firewall_service_account
+      
+        # 
+        # Corresponds to the JSON property `firewallSourceRanges`
+        # @return [Array<String>]
+        attr_accessor :firewall_source_ranges
+      
+        # 
+        # Corresponds to the JSON property `firewallTargetTags`
+        # @return [Array<String>]
+        attr_accessor :firewall_target_tags
+      
+        # 
+        # Corresponds to the JSON property `firewallTargetType`
+        # @return [String]
+        attr_accessor :firewall_target_type
       
         # 
         # Corresponds to the JSON property `forwardingRule`
@@ -6476,6 +6742,12 @@ module Google
         attr_accessor :http_response
       
         # 
+        # Corresponds to the JSON property `iapEnabled`
+        # @return [Boolean]
+        attr_accessor :iap_enabled
+        alias_method :iap_enabled?, :iap_enabled
+      
+        # 
         # Corresponds to the JSON property `instanceGroup`
         # @return [String]
         attr_accessor :instance_group
@@ -6491,9 +6763,19 @@ module Google
         attr_accessor :load_balancer_firewall_policy
       
         # 
+        # Corresponds to the JSON property `loadBalancerType`
+        # @return [String]
+        attr_accessor :load_balancer_type
+      
+        # 
         # Corresponds to the JSON property `networkEndpointGroup`
         # @return [String]
         attr_accessor :network_endpoint_group
+      
+        # 
+        # Corresponds to the JSON property `networkEndpointGroupType`
+        # @return [String]
+        attr_accessor :network_endpoint_group_type
       
         # 
         # Corresponds to the JSON property `networkIngressFirewallPolicy`
@@ -6548,16 +6830,29 @@ module Google
         def update!(**args)
           @backend_bucket = args[:backend_bucket] if args.key?(:backend_bucket)
           @backend_service = args[:backend_service] if args.key?(:backend_service)
+          @detector = args[:detector] if args.key?(:detector)
           @exposed_application = args[:exposed_application] if args.key?(:exposed_application)
           @exposed_endpoint = args[:exposed_endpoint] if args.key?(:exposed_endpoint)
           @exposed_service = args[:exposed_service] if args.key?(:exposed_service)
+          @firewall_direction = args[:firewall_direction] if args.key?(:firewall_direction)
+          @firewall_policy_priority = args[:firewall_policy_priority] if args.key?(:firewall_policy_priority)
+          @firewall_priority = args[:firewall_priority] if args.key?(:firewall_priority)
+          @firewall_rule_type = args[:firewall_rule_type] if args.key?(:firewall_rule_type)
+          @firewall_secure_target_tags = args[:firewall_secure_target_tags] if args.key?(:firewall_secure_target_tags)
+          @firewall_service_account = args[:firewall_service_account] if args.key?(:firewall_service_account)
+          @firewall_source_ranges = args[:firewall_source_ranges] if args.key?(:firewall_source_ranges)
+          @firewall_target_tags = args[:firewall_target_tags] if args.key?(:firewall_target_tags)
+          @firewall_target_type = args[:firewall_target_type] if args.key?(:firewall_target_type)
           @forwarding_rule = args[:forwarding_rule] if args.key?(:forwarding_rule)
           @hostname_uri = args[:hostname_uri] if args.key?(:hostname_uri)
           @http_response = args[:http_response] if args.key?(:http_response)
+          @iap_enabled = args[:iap_enabled] if args.key?(:iap_enabled)
           @instance_group = args[:instance_group] if args.key?(:instance_group)
           @internal_backend_service = args[:internal_backend_service] if args.key?(:internal_backend_service)
           @load_balancer_firewall_policy = args[:load_balancer_firewall_policy] if args.key?(:load_balancer_firewall_policy)
+          @load_balancer_type = args[:load_balancer_type] if args.key?(:load_balancer_type)
           @network_endpoint_group = args[:network_endpoint_group] if args.key?(:network_endpoint_group)
+          @network_endpoint_group_type = args[:network_endpoint_group_type] if args.key?(:network_endpoint_group_type)
           @network_ingress_firewall_policy = args[:network_ingress_firewall_policy] if args.key?(:network_ingress_firewall_policy)
           @network_path_insights_generation_time = args[:network_path_insights_generation_time] if args.key?(:network_path_insights_generation_time)
           @private_ip_address = args[:private_ip_address] if args.key?(:private_ip_address)
@@ -6886,6 +7181,11 @@ module Google
         attr_accessor :database
       
         # 
+        # Corresponds to the JSON property `dataproc`
+        # @return [Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2Dataproc]
+        attr_accessor :dataproc
+      
+        # 
         # Corresponds to the JSON property `description`
         # @return [String]
         attr_accessor :description
@@ -7145,6 +7445,7 @@ module Google
           @data_flow_events = args[:data_flow_events] if args.key?(:data_flow_events)
           @data_retention_deletion_events = args[:data_retention_deletion_events] if args.key?(:data_retention_deletion_events)
           @database = args[:database] if args.key?(:database)
+          @dataproc = args[:dataproc] if args.key?(:dataproc)
           @description = args[:description] if args.key?(:description)
           @discovered_workload = args[:discovered_workload] if args.key?(:discovered_workload)
           @disk = args[:disk] if args.key?(:disk)
@@ -8382,6 +8683,11 @@ module Google
         attr_accessor :bindings
       
         # 
+        # Corresponds to the JSON property `clusters`
+        # @return [Array<Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2KubernetesCluster>]
+        attr_accessor :clusters
+      
+        # 
         # Corresponds to the JSON property `nodePools`
         # @return [Array<Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2NodePool>]
         attr_accessor :node_pools
@@ -8414,11 +8720,31 @@ module Google
         def update!(**args)
           @access_reviews = args[:access_reviews] if args.key?(:access_reviews)
           @bindings = args[:bindings] if args.key?(:bindings)
+          @clusters = args[:clusters] if args.key?(:clusters)
           @node_pools = args[:node_pools] if args.key?(:node_pools)
           @nodes = args[:nodes] if args.key?(:nodes)
           @objects = args[:objects] if args.key?(:objects)
           @pods = args[:pods] if args.key?(:pods)
           @roles = args[:roles] if args.key?(:roles)
+        end
+      end
+      
+      # 
+      class GoogleCloudSecuritycenterV2KubernetesCluster
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @name = args[:name] if args.key?(:name)
         end
       end
       
@@ -9600,6 +9926,43 @@ module Google
       end
       
       # 
+      class GoogleCloudSecuritycenterV2RuntimeInfo
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `evidence`
+        # @return [String]
+        attr_accessor :evidence
+      
+        # 
+        # Corresponds to the JSON property `firstObservedTime`
+        # @return [String]
+        attr_accessor :first_observed_time
+      
+        # 
+        # Corresponds to the JSON property `impact`
+        # @return [String]
+        attr_accessor :impact
+      
+        # 
+        # Corresponds to the JSON property `lastObservedTime`
+        # @return [String]
+        attr_accessor :last_observed_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @evidence = args[:evidence] if args.key?(:evidence)
+          @first_observed_time = args[:first_observed_time] if args.key?(:first_observed_time)
+          @impact = args[:impact] if args.key?(:impact)
+          @last_observed_time = args[:last_observed_time] if args.key?(:last_observed_time)
+        end
+      end
+      
+      # 
       class GoogleCloudSecuritycenterV2Secret
         include Google::Apis::Core::Hashable
       
@@ -10114,6 +10477,11 @@ module Google
         alias_method :reachable?, :reachable
       
         # 
+        # Corresponds to the JSON property `runtimeInfo`
+        # @return [Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2RuntimeInfo]
+        attr_accessor :runtime_info
+      
+        # 
         # Corresponds to the JSON property `securityBulletin`
         # @return [Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV2SecurityBulletin]
         attr_accessor :security_bulletin
@@ -10130,6 +10498,7 @@ module Google
           @offending_package = args[:offending_package] if args.key?(:offending_package)
           @provider_risk_score = args[:provider_risk_score] if args.key?(:provider_risk_score)
           @reachable = args[:reachable] if args.key?(:reachable)
+          @runtime_info = args[:runtime_info] if args.key?(:runtime_info)
           @security_bulletin = args[:security_bulletin] if args.key?(:security_bulletin)
         end
       end
@@ -10522,6 +10891,11 @@ module Google
         attr_accessor :bindings
       
         # 
+        # Corresponds to the JSON property `clusters`
+        # @return [Array<Google::Apis::SecuritycenterV1beta2::GoogleCloudSecuritycenterV1KubernetesCluster>]
+        attr_accessor :clusters
+      
+        # 
         # Corresponds to the JSON property `nodePools`
         # @return [Array<Google::Apis::SecuritycenterV1beta2::NodePool>]
         attr_accessor :node_pools
@@ -10554,6 +10928,7 @@ module Google
         def update!(**args)
           @access_reviews = args[:access_reviews] if args.key?(:access_reviews)
           @bindings = args[:bindings] if args.key?(:bindings)
+          @clusters = args[:clusters] if args.key?(:clusters)
           @node_pools = args[:node_pools] if args.key?(:node_pools)
           @nodes = args[:nodes] if args.key?(:nodes)
           @objects = args[:objects] if args.key?(:objects)
@@ -11365,6 +11740,43 @@ module Google
       end
       
       # 
+      class RuntimeInfo
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `evidence`
+        # @return [String]
+        attr_accessor :evidence
+      
+        # 
+        # Corresponds to the JSON property `firstObservedTime`
+        # @return [String]
+        attr_accessor :first_observed_time
+      
+        # 
+        # Corresponds to the JSON property `impact`
+        # @return [String]
+        attr_accessor :impact
+      
+        # 
+        # Corresponds to the JSON property `lastObservedTime`
+        # @return [String]
+        attr_accessor :last_observed_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @evidence = args[:evidence] if args.key?(:evidence)
+          @first_observed_time = args[:first_observed_time] if args.key?(:first_observed_time)
+          @impact = args[:impact] if args.key?(:impact)
+          @last_observed_time = args[:last_observed_time] if args.key?(:last_observed_time)
+        end
+      end
+      
+      # 
       class Secret
         include Google::Apis::Core::Hashable
       
@@ -12014,6 +12426,11 @@ module Google
         alias_method :reachable?, :reachable
       
         # 
+        # Corresponds to the JSON property `runtimeInfo`
+        # @return [Google::Apis::SecuritycenterV1beta2::RuntimeInfo]
+        attr_accessor :runtime_info
+      
+        # 
         # Corresponds to the JSON property `securityBulletin`
         # @return [Google::Apis::SecuritycenterV1beta2::SecurityBulletin]
         attr_accessor :security_bulletin
@@ -12030,6 +12447,7 @@ module Google
           @offending_package = args[:offending_package] if args.key?(:offending_package)
           @provider_risk_score = args[:provider_risk_score] if args.key?(:provider_risk_score)
           @reachable = args[:reachable] if args.key?(:reachable)
+          @runtime_info = args[:runtime_info] if args.key?(:runtime_info)
           @security_bulletin = args[:security_bulletin] if args.key?(:security_bulletin)
         end
       end
