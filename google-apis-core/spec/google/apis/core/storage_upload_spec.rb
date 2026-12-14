@@ -625,4 +625,57 @@ RSpec.describe Google::Apis::Core::StorageUploadCommand do
         .to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 308)')
     end
   end
+
+  describe 'two-origin redirect rejection on default client' do
+    let(:file) { StringIO.new(+'0123456789') }
+    let(:start_url) { 'https://www.googleapis.com/zoo/animals?uploadType=resumable' }
+    let(:session_url) { 'https://www.googleapis.com/upload/session-1' }
+    let(:origin_b_url) { 'https://other.example.com/session' }
+
+    it 'rejects initiation 302 without contacting origin B or retrying' do
+      command.options.retries = 2
+      stub_request(:post, start_url)
+        .to_return(status: [302, 'Found'], headers: { 'Location' => origin_b_url }, body: 'redirect')
+      stub_request(:any, origin_b_url).to_return(body: 'unused')
+
+      err = nil
+      begin
+        command.execute(client)
+      rescue Google::Apis::RedirectError => e
+        err = e
+      end
+
+      expect(err).to be_a(Google::Apis::RedirectError)
+      expect(err.message).to eq('Unexpected redirect (HTTP 302)')
+      expect(err.message).not_to include('other.example.com')
+      expect(a_request(:post, start_url)).to have_been_made.once
+      expect(a_request(:any, origin_b_url)).not_to have_been_made
+    end
+
+    [301, 302, 303, 307].each do |status_code|
+      it sprintf('rejects chunk HTTP %d without contacting origin B while chunk 308 succeeds', status_code) do
+        command.options.upload_chunk_size = 5
+        command.options.retries = 2
+        stub_request(:post, start_url)
+          .to_return(headers: { 'Location' => session_url }, body: '')
+        stub_request(:put, session_url)
+          .with(headers: { 'Content-Range' => 'bytes 0-4/10' })
+          .to_return(status: [status_code, 'Redirect'], headers: { 'Location' => origin_b_url }, body: 'redirect')
+        stub_request(:any, origin_b_url).to_return(body: 'unused')
+
+        err = nil
+        begin
+          command.execute(client)
+        rescue Google::Apis::RedirectError => e
+          err = e
+        end
+
+        expect(err).to be_a(Google::Apis::RedirectError)
+        expect(err.message).to eq(sprintf('Unexpected redirect (HTTP %d)', status_code))
+        expect(err.message).not_to include('other.example.com')
+        expect(a_request(:put, session_url)).to have_been_made.once
+        expect(a_request(:any, origin_b_url)).not_to have_been_made
+      end
+    end
+  end
 end
