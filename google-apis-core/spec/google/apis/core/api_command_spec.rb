@@ -330,6 +330,38 @@ EOF
     end
   end
 
+  context('with an OAuth2-style error response') do
+    let(:command) do
+      Google::Apis::Core::ApiCommand.new(:get, 'https://www.googleapis.com/zoo/animals')
+    end
+
+    def stub_error(body)
+      stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+        .to_return(status: [400, 'Bad Request'], headers: { 'Content-Type' => 'application/json' }, body: body)
+    end
+
+    it 'should raise client error' do
+      stub_error(%({"error": "invalid_grant", "error_description": "Code was already redeemed."}))
+      expect { command.execute(client) }.to raise_error(Google::Apis::ClientError)
+    end
+
+    it 'should raise an error with the error code and description' do
+      stub_error(%({"error": "invalid_grant", "error_description": "Code was already redeemed."}))
+      expect { command.execute(client) }.to raise_error(
+        Google::Apis::ClientError, 'invalid_grant: Code was already redeemed.')
+    end
+
+    it 'should raise an error with the error code when no description is present' do
+      stub_error(%({"error": "invalid_grant"}))
+      expect { command.execute(client) }.to raise_error(Google::Apis::ClientError, 'invalid_grant')
+    end
+
+    it 'should use the default error message when the error code is empty' do
+      stub_error(%({"error": "", "error_description": "Code was already redeemed."}))
+      expect { command.execute(client) }.to raise_error(Google::Apis::ClientError, 'Invalid request')
+    end
+  end
+
   context('with a mapped error reason (sharingRateLimitExceeded)') do
     let(:command) do
       Google::Apis::Core::ApiCommand.new(:get, 'https://www.googleapis.com/zoo/animals')
