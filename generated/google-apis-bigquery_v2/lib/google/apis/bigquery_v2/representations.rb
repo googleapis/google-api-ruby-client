@@ -388,6 +388,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class EndpointGenAiStats
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Entry
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -875,6 +881,12 @@ module Google
       end
       
       class MlStatistics
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ModalityTokenCount
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1748,6 +1760,7 @@ module Google
           property :metadata_export_mode, as: 'metadataExportMode'
           property :storage_uri, as: 'storageUri'
           property :table_format, as: 'tableFormat'
+          property :table_format_version, as: 'tableFormatVersion'
         end
       end
       
@@ -2217,6 +2230,21 @@ module Google
         end
       end
       
+      class EndpointGenAiStats
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :cache_tokens_details, as: 'cacheTokensDetails', class: Google::Apis::BigqueryV2::ModalityTokenCount, decorator: Google::Apis::BigqueryV2::ModalityTokenCount::Representation
+      
+          collection :candidates_tokens_details, as: 'candidatesTokensDetails', class: Google::Apis::BigqueryV2::ModalityTokenCount, decorator: Google::Apis::BigqueryV2::ModalityTokenCount::Representation
+      
+          property :endpoint, as: 'endpoint'
+          collection :prompt_tokens_details, as: 'promptTokensDetails', class: Google::Apis::BigqueryV2::ModalityTokenCount, decorator: Google::Apis::BigqueryV2::ModalityTokenCount::Representation
+      
+          property :thoughts_token_count, :numeric_string => true, as: 'thoughtsTokenCount'
+          property :traffic_type, as: 'trafficType'
+        end
+      end
+      
       class Entry
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2501,6 +2529,8 @@ module Google
       class GenAiStats
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          collection :endpoint_stats, as: 'endpointStats', class: Google::Apis::BigqueryV2::EndpointGenAiStats, decorator: Google::Apis::BigqueryV2::EndpointGenAiStats::Representation
+      
           property :error_stats, as: 'errorStats', class: Google::Apis::BigqueryV2::GenAiErrorStats, decorator: Google::Apis::BigqueryV2::GenAiErrorStats::Representation
       
           collection :function_stats, as: 'functionStats', class: Google::Apis::BigqueryV2::GenAiFunctionStats, decorator: Google::Apis::BigqueryV2::GenAiFunctionStats::Representation
@@ -2977,6 +3007,7 @@ module Google
           property :destination_table, as: 'destinationTable', class: Google::Apis::BigqueryV2::TableReference, decorator: Google::Apis::BigqueryV2::TableReference::Representation
       
           property :operation_type, as: 'operationType'
+          property :recover_from_failsafe_storage, as: 'recoverFromFailsafeStorage'
           property :source_table, as: 'sourceTable', class: Google::Apis::BigqueryV2::TableReference, decorator: Google::Apis::BigqueryV2::TableReference::Representation
       
           collection :source_tables, as: 'sourceTables', class: Google::Apis::BigqueryV2::TableReference, decorator: Google::Apis::BigqueryV2::TableReference::Representation
@@ -3371,6 +3402,14 @@ module Google
           property :max_iterations, :numeric_string => true, as: 'maxIterations'
           property :model_type, as: 'modelType'
           property :training_type, as: 'trainingType'
+        end
+      end
+      
+      class ModalityTokenCount
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :modality, as: 'modality'
+          property :token_count, :numeric_string => true, as: 'tokenCount'
         end
       end
       
