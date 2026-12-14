@@ -76,6 +76,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class AppendStreamMessageContentRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class AttachedGif
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -113,6 +119,12 @@ module Google
       end
       
       class CalendarEventLinkData
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class CancelStream
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -173,6 +185,18 @@ module Google
       end
       
       class Color
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class CommitStreamMessageRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class CommitStreamMessageResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -634,6 +658,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleChatV1Icon
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleChatV1Section
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -725,6 +755,12 @@ module Google
       end
       
       class ListSpacesResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ListThreadsResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1102,7 +1138,37 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class Step
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class Steps
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class StreamContentChunk
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class StreamMessage
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class StringInputs
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class SystemCommandMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1121,6 +1187,12 @@ module Google
       end
       
       class Thread
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ThreadMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1277,6 +1349,16 @@ module Google
         end
       end
       
+      class AppendStreamMessageContentRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :chunk_token, as: 'chunkToken'
+          property :progress_text, as: 'progressText'
+          collection :stream_content_chunks, as: 'streamContentChunks', class: Google::Apis::ChatV1::StreamContentChunk, decorator: Google::Apis::ChatV1::StreamContentChunk::Representation
+      
+        end
+      end
+      
       class AttachedGif
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1342,6 +1424,13 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :calendar_id, as: 'calendarId'
           property :event_id, as: 'eventId'
+        end
+      end
+      
+      class CancelStream
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :stream_message, as: 'streamMessage'
         end
       end
       
@@ -1443,6 +1532,23 @@ module Google
           property :blue, as: 'blue'
           property :green, as: 'green'
           property :red, as: 'red'
+        end
+      end
+      
+      class CommitStreamMessageRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :chunk_token, as: 'chunkToken'
+          collection :stream_content_chunks, as: 'streamContentChunks', class: Google::Apis::ChatV1::StreamContentChunk, decorator: Google::Apis::ChatV1::StreamContentChunk::Representation
+      
+        end
+      end
+      
+      class CommitStreamMessageResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :message, as: 'message', class: Google::Apis::ChatV1::Message, decorator: Google::Apis::ChatV1::Message::Representation
+      
         end
       end
       
@@ -1554,6 +1660,8 @@ module Google
       
           property :space, as: 'space', class: Google::Apis::ChatV1::Space, decorator: Google::Apis::ChatV1::Space::Representation
       
+          property :system_command_metadata, as: 'systemCommandMetadata', class: Google::Apis::ChatV1::SystemCommandMetadata, decorator: Google::Apis::ChatV1::SystemCommandMetadata::Representation
+      
           property :thread, as: 'thread', class: Google::Apis::ChatV1::Thread, decorator: Google::Apis::ChatV1::Thread::Representation
       
           property :thread_key, as: 'threadKey'
@@ -1611,6 +1719,8 @@ module Google
           collection :citations, as: 'citations', class: Google::Apis::ChatV1::Citation, decorator: Google::Apis::ChatV1::Citation::Representation
       
           collection :cited_sources, as: 'citedSources', class: Google::Apis::ChatV1::CitedSource, decorator: Google::Apis::ChatV1::CitedSource::Representation
+      
+          property :steps, as: 'steps', class: Google::Apis::ChatV1::Steps, decorator: Google::Apis::ChatV1::Steps::Representation
       
         end
       end
@@ -2293,6 +2403,15 @@ module Google
         end
       end
       
+      class GoogleChatV1Icon
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :alt_text, as: 'altText'
+          property :material_icon, as: 'materialIcon', class: Google::Apis::ChatV1::GoogleAppsCardV1MaterialIcon, decorator: Google::Apis::ChatV1::GoogleAppsCardV1MaterialIcon::Representation
+      
+        end
+      end
+      
       class GoogleChatV1Section
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2448,6 +2567,15 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :next_page_token, as: 'nextPageToken'
           collection :spaces, as: 'spaces', class: Google::Apis::ChatV1::Space, decorator: Google::Apis::ChatV1::Space::Representation
+      
+        end
+      end
+      
+      class ListThreadsResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :next_page_token, as: 'nextPageToken'
+          collection :threads, as: 'threads', class: Google::Apis::ChatV1::Thread, decorator: Google::Apis::ChatV1::Thread::Representation
       
         end
       end
@@ -2999,6 +3127,8 @@ module Google
           property :permission_settings, as: 'permissionSettings', class: Google::Apis::ChatV1::PermissionSettings, decorator: Google::Apis::ChatV1::PermissionSettings::Representation
       
           property :predefined_permission_settings, as: 'predefinedPermissionSettings'
+          property :session_enable_time, as: 'sessionEnableTime'
+          property :session_state, as: 'sessionState'
           property :single_user_bot_dm, as: 'singleUserBotDm'
           property :space_details, as: 'spaceDetails', class: Google::Apis::ChatV1::SpaceDetails, decorator: Google::Apis::ChatV1::SpaceDetails::Representation
       
@@ -3113,10 +3243,64 @@ module Google
         end
       end
       
+      class Step
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :description, as: 'description'
+          property :title, as: 'title'
+        end
+      end
+      
+      class Steps
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :steps, as: 'steps', class: Google::Apis::ChatV1::Step, decorator: Google::Apis::ChatV1::Step::Representation
+      
+        end
+      end
+      
+      class StreamContentChunk
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :accessory_widget, as: 'accessoryWidget', class: Google::Apis::ChatV1::AccessoryWidget, decorator: Google::Apis::ChatV1::AccessoryWidget::Representation
+      
+          property :card, as: 'card', class: Google::Apis::ChatV1::CardWithId, decorator: Google::Apis::ChatV1::CardWithId::Representation
+      
+          property :citation, as: 'citation', class: Google::Apis::ChatV1::Citation, decorator: Google::Apis::ChatV1::Citation::Representation
+      
+          property :cited_source, as: 'citedSource', class: Google::Apis::ChatV1::CitedSource, decorator: Google::Apis::ChatV1::CitedSource::Representation
+      
+          property :step, as: 'step', class: Google::Apis::ChatV1::Step, decorator: Google::Apis::ChatV1::Step::Representation
+      
+          property :text, as: 'text'
+        end
+      end
+      
+      class StreamMessage
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :markup_syntax, as: 'markupSyntax'
+          property :name, as: 'name'
+          property :next_chunk_token, as: 'nextChunkToken'
+          property :progress_text, as: 'progressText'
+          property :referenced_message, as: 'referencedMessage'
+          collection :stream_content_chunks, as: 'streamContentChunks', class: Google::Apis::ChatV1::StreamContentChunk, decorator: Google::Apis::ChatV1::StreamContentChunk::Representation
+      
+        end
+      end
+      
       class StringInputs
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :value, as: 'value'
+        end
+      end
+      
+      class SystemCommandMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :cancel_stream, as: 'cancelStream', class: Google::Apis::ChatV1::CancelStream, decorator: Google::Apis::ChatV1::CancelStream::Representation
+      
         end
       end
       
@@ -3141,6 +3325,17 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :name, as: 'name'
           property :thread_key, as: 'threadKey'
+          property :thread_metadata, as: 'threadMetadata', class: Google::Apis::ChatV1::ThreadMetadata, decorator: Google::Apis::ChatV1::ThreadMetadata::Representation
+      
+        end
+      end
+      
+      class ThreadMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :icon, as: 'icon', class: Google::Apis::ChatV1::GoogleChatV1Icon, decorator: Google::Apis::ChatV1::GoogleChatV1Icon::Representation
+      
+          property :title, as: 'title'
         end
       end
       
