@@ -423,5 +423,32 @@ RSpec.describe Google::Apis::Core::ResumableUploadCommand do
       expect(command.instance_variable_get(:@state)).to eq(:start)
       expect(command.instance_variable_get(:@offset)).to eq(0)
     end
+
+    [302, 308].each do |status_code|
+      it sprintf('raises non-retryable RedirectError on start HTTP %d on default client', status_code) do
+        command.options.retries = 2
+        origin_b_url = 'https://other.example.com/upload'
+        stub_request(:post, start_url)
+          .to_return(
+            status: [status_code, 'Redirect'],
+            headers: { 'Location' => origin_b_url },
+            body: 'redirected'
+          )
+        stub_request(:any, origin_b_url).to_return(body: 'unused')
+
+        err = nil
+        begin
+          command.execute(client)
+        rescue Google::Apis::RedirectError => e
+          err = e
+        end
+
+        expect(err).to be_a(Google::Apis::RedirectError)
+        expect(err.message).to eq(sprintf('Unexpected redirect (HTTP %d)', status_code))
+        expect(err.message).not_to include('other.example.com')
+        expect(a_request(:post, start_url)).to have_been_made.once
+        expect(a_request(:any, origin_b_url)).not_to have_been_made
+      end
+    end
   end
 end

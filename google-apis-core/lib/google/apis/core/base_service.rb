@@ -151,7 +151,12 @@ module Google
         # @return [Addressable::URI]
         attr_accessor :batch_path
 
-        # Faraday HTTP connection
+        # Faraday HTTP connection.
+        #
+        # Automatic HTTP redirect following is disabled by default on SDK-created
+        # connections. Custom connections assigned via `client=` should also
+        # disable automatic redirects.
+        #
         # @return [Faraday::Connection]
         attr_writer :client
 
@@ -271,7 +276,16 @@ module Google
           batch_command.execute(client)
         end
 
-        # Get the current HTTP connection
+        # Get the current HTTP connection.
+        #
+        # Automatic HTTP redirect following is disabled by default. Callers that
+        # explicitly need redirect following can opt in before the first request:
+        #
+        #   service.client.response :follow_redirects_google_apis_core, limit: 5
+        #
+        # Never pass a redirect `Location` straight to {#http}, which sends
+        # configured authorization headers with the request.
+        #
         # @return [Faraday::Connection]
         def client
           @client ||= new_client
@@ -571,7 +585,8 @@ module Google
           Thread.current[:google_api_batch_service] = nil
         end
 
-        # Create a new HTTP connection
+        # Create a new HTTP connection.
+        # Automatic HTTP redirect following is disabled by default.
         # @return [Faraday::Connection]
         def new_client
           options = {}
@@ -585,7 +600,6 @@ module Google
 
           Faraday.new options do |faraday|
             faraday.response :logger, Google::Apis.logger if client_options.log_http_requests
-            faraday.response :follow_redirects_google_apis_core, limit: 5
             faraday.adapter client_options.adapter if client_options.adapter
           end
         end
