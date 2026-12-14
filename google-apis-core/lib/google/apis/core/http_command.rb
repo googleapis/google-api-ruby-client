@@ -226,13 +226,14 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
+        # @raise [Google::Apis::RedirectError] An unexpected redirect response was received
         def check_status(status, header = nil, body = nil, message = nil)
           # TODO: 304 Not Modified depends on context...
           case status
-          when 200...300, 308
+          when 200...300
             nil
-          when 301, 302, 303, 307
-            message ||= sprintf('Redirect to %s', header['Location'])
+          when 300..303, 305..399
+            message ||= sprintf('Unexpected redirect (HTTP %d)', status)
             raise Google::Apis::RedirectError.new(message, status_code: status, header: header, body: body)
           when 401
             message ||= 'Unauthorized'
@@ -289,7 +290,22 @@ module Google
         def error(err, rethrow: false, &block)
           logger.debug { sprintf('Error - %s', PP.pp(err, +'')) }
           if err.is_a?(Faraday::FollowRedirects::RedirectLimitReached)
-            err = Google::Apis::RedirectError.new(err)
+            response = err.respond_to?(:response) ? err.response : nil
+            if response.is_a?(Hash)
+              status = response[:status]
+              headers = response[:response_headers]
+              res_body = response[:body]
+            else
+              status = response.respond_to?(:status) ? response.status : nil
+              headers = response.respond_to?(:headers) ? response.headers : nil
+              res_body = response.respond_to?(:body) ? response.body : nil
+            end
+            err = Google::Apis::RedirectError.new(
+              'Too many redirects',
+              status_code: status,
+              header: headers,
+              body: res_body
+            )
           elsif err.is_a?(Faraday::Error) ||
                 err.is_a?(SocketError) ||
                 err.is_a?(Errno::ECONNREFUSED) ||

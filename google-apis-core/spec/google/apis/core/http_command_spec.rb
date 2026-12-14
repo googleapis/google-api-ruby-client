@@ -288,7 +288,126 @@ RSpec.describe Google::Apis::Core::HttpCommand do
     end
 
     it 'should raise error if retries exceeded' do
-      expect { command.execute(client) }.to raise_error(Google::Apis::RedirectError)
+      err = nil
+      begin
+        command.execute(client)
+      rescue Google::Apis::RedirectError => e
+        err = e
+      end
+
+      expect(err).to be_a(Google::Apis::RedirectError)
+      expect(err.message).to eq('Too many redirects')
+      expect(err.message).not_to include('googleapis.com')
+      expect(err.status_code).to eq(302)
+      expect(err.header['location']).to eq('https://www.googleapis.com/zoo/animals')
+    end
+  end
+
+  context('with unexpected redirect responses') do
+    let(:command) do
+      Google::Apis::Core::HttpCommand.new(:get, 'https://www.googleapis.com/zoo/animals')
+    end
+
+    let(:no_redirect_client) do
+      Faraday.new do |conn|
+        conn.adapter Faraday.default_adapter
+      end
+    end
+
+    describe '#check_status' do
+      [300, 301, 302, 303, 305, 306, 307, 308, 399].each do |status|
+        it sprintf('raises sanitized RedirectError for HTTP %d', status) do
+          headers = { 'Location' => 'https://other.example.com/private?token=abc' }
+          body = 'redirect response body'
+          err = nil
+
+          begin
+            command.check_status(status, headers, body)
+          rescue Google::Apis::RedirectError => e
+            err = e
+          end
+
+          expect(err).to be_a(Google::Apis::RedirectError)
+          expect(err.message).to eq(sprintf('Unexpected redirect (HTTP %d)', status))
+          expect(err.message).not_to include('other.example.com')
+          expect(err.message).not_to include('token=abc')
+          expect(err.message).not_to include(body)
+          expect(err.status_code).to eq(status)
+          expect(err.header).to eq(headers)
+          expect(err.body).to eq(body)
+        end
+      end
+
+      it 'handles nil headers when raising RedirectError' do
+        err = nil
+        begin
+          command.check_status(302, nil, 'body')
+        rescue Google::Apis::RedirectError => e
+          err = e
+        end
+
+        expect(err).to be_a(Google::Apis::RedirectError)
+        expect(err.message).to eq('Unexpected redirect (HTTP 302)')
+        expect(err.header).to be_nil
+        expect(err.body).to eq('body')
+      end
+
+      it 'preserves ClientError for HTTP 304 Not Modified' do
+        expect { command.check_status(304, {}, '') }.to raise_error(Google::Apis::ClientError, 'Invalid request')
+      end
+    end
+
+    it 'does not retry RedirectError when redirects are not followed' do
+      command.options.retries = 2
+      stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+        .to_return(
+          status: 302,
+          headers: { 'Location' => 'https://other.example.com/next' },
+          body: 'moved'
+        )
+
+      expect { command.execute(no_redirect_client) }
+        .to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 302)')
+      expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
+    end
+
+    it 'does not retry 308 RedirectError on the default client' do
+      command.options.retries = 2
+      stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+        .to_return(
+          status: 308,
+          headers: { 'Location' => 'https://other.example.com/next' },
+          body: 'permanent redirect'
+        )
+
+      expect { command.execute(client) }
+        .to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 308)')
+      expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
+    end
+
+    describe '#error' do
+      it 'converts RedirectLimitReached into sanitized RedirectError with response metadata' do
+        response = {
+          status: 302,
+          response_headers: { 'location' => 'https://other.example.com/loop' },
+          body: 'loop body'
+        }
+        limit_err = Faraday::FollowRedirects::RedirectLimitReached.new(response)
+
+        err = nil
+        begin
+          command.error(limit_err, rethrow: true)
+        rescue Google::Apis::RedirectError => e
+          err = e
+        end
+
+        expect(err).to be_a(Google::Apis::RedirectError)
+        expect(err.message).to eq('Too many redirects')
+        expect(err.message).not_to include('other.example.com')
+        expect(err.status_code).to eq(302)
+        expect(err.header).to eq({ 'location' => 'https://other.example.com/loop' })
+        expect(err.body).to eq('loop body')
+      end
     end
   end
 
