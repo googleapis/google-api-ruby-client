@@ -428,4 +428,60 @@ EOF
         /INVALID_ARGUMENT: Illegal character ':' in log name/)
     end
   end
+
+  context('with a 302 response containing a rateLimitExceeded JSON body') do
+    let(:command) do
+      cmd = Google::Apis::Core::ApiCommand.new(:get, 'https://www.googleapis.com/zoo/animals')
+      cmd.options.retries = 2
+      cmd
+    end
+
+    let(:no_redirect_client) do
+      Faraday.new do |conn|
+        conn.adapter Faraday.default_adapter
+      end
+    end
+
+    before(:example) do
+      json = <<~JSON
+        {
+          "error": {
+            "errors": [
+              {
+                "domain": "global",
+                "reason": "rateLimitExceeded",
+                "message": "Rate limit exceeded"
+              }
+            ],
+            "code": 403,
+            "message": "Rate limit exceeded"
+          }
+        }
+      JSON
+      stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+        .to_return(
+          status: [302, 'Found'],
+          headers: {
+            'Content-Type' => 'application/json',
+            'Location' => 'https://other.example.com/target'
+          },
+          body: json
+        )
+    end
+
+    it 'raises non-retryable sanitized RedirectError instead of RateLimitError' do
+      err = nil
+      begin
+        command.execute(no_redirect_client)
+      rescue Google::Apis::RedirectError => e
+        err = e
+      end
+
+      expect(err).to be_a(Google::Apis::RedirectError)
+      expect(err.message).to eq('Unexpected redirect (HTTP 302)')
+      expect(err.message).not_to include('other.example.com')
+      expect(err.message).not_to include('rateLimitExceeded')
+      expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
+    end
+  end
 end

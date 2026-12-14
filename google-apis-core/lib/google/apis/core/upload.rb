@@ -159,7 +159,9 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
+        # @raise [Google::Apis::RedirectError] An unexpected redirect response was received
         def process_response(status, header, body)
+          check_status(status, header, body) if (300..399).cover?(status)
           bytes_received_header = Array(header[BYTES_RECEIVED_HEADER])
           @offset = Integer(bytes_received_header.first) unless bytes_received_header.empty?
           upload_status = Array(header[UPLOAD_STATUS_HEADER]).first
@@ -194,6 +196,8 @@ module Google
           request_header[UPLOAD_CONTENT_TYPE_HEADER] = upload_content_type
 
           client.run_request(method, url.to_s, body, request_header)
+        rescue Faraday::FollowRedirects::RedirectLimitReached
+          raise
         rescue => e
           raise Google::Apis::ServerError, e.message
         end
