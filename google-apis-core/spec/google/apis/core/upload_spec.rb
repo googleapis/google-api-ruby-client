@@ -341,12 +341,6 @@ RSpec.describe Google::Apis::Core::ResumableUploadCommand do
   describe 'redirect handling' do
     let(:start_url) { 'https://www.googleapis.com/zoo/animals' }
 
-    let(:no_redirect_client) do
-      Faraday.new do |conn|
-        conn.adapter Faraday.default_adapter
-      end
-    end
-
     let(:redirect_client) do
       Faraday.new do |conn|
         conn.response :follow_redirects_google_apis_core, limit: 2
@@ -393,7 +387,7 @@ RSpec.describe Google::Apis::Core::ResumableUploadCommand do
 
         err = nil
         begin
-          command.execute(no_redirect_client)
+          command.execute(client)
         rescue Google::Apis::RedirectError => e
           err = e
         end

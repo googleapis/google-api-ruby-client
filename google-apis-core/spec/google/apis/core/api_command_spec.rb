@@ -436,12 +436,6 @@ EOF
       cmd
     end
 
-    let(:no_redirect_client) do
-      Faraday.new do |conn|
-        conn.adapter Faraday.default_adapter
-      end
-    end
-
     before(:example) do
       json = <<~JSON
         {
@@ -472,7 +466,7 @@ EOF
     it 'raises non-retryable sanitized RedirectError instead of RateLimitError' do
       err = nil
       begin
-        command.execute(no_redirect_client)
+        command.execute(client)
       rescue Google::Apis::RedirectError => e
         err = e
       end
