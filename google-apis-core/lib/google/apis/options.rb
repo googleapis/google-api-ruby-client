@@ -52,10 +52,17 @@ module Google
       # @!attribute [rw] application_version
       #   @return [String] Version of the application, for identification in the User-Agent header
       # @!attribute [rw] adapter
-      #   @return [Symbol, Class, nil] The Faraday adapter for HTTP connections, either a registered
+      #   @return [Symbol, Class, Array, nil] The Faraday adapter for HTTP connections, either a registered
       #     adapter name ([Faraday adapters](https://lostisland.github.io/faraday/#/adapters/index?id=adapters),
       #     for example `:net_http_persistent`) or an adapter class. If `nil` (the
       #     default), Faraday uses `Faraday.default_adapter`, which is `:net_http` unless changed.
+      #
+      #     To pass options or a configuration block to the adapter, use an array of
+      #     `[adapter, options, config_block]`, where `options` (a Hash) and `config_block`
+      #     (a Proc) are optional. They are passed to `Faraday::RackBuilder#adapter`. For example:
+      #
+      #         client_options.adapter = [:net_http_persistent, { pool_size: 5 },
+      #                                   ->(http) { http.idle_timeout = 100 }]
       #
       #     Only the default `:net_http` adapter is tested with google-apis-core. Any other adapter
       #     is used at your own risk. It must:

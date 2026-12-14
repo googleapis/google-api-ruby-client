@@ -209,6 +209,66 @@ RSpec.describe Google::Apis::Core::BaseService do
       expect(service.client).to be_a(Faraday::Connection)
       expect(service.client.builder.adapter).to eq(Faraday::Adapter::Test)
     end
+
+    context 'given as an array' do
+      let(:handler) { service.client.builder.adapter }
+
+      it 'should accept only the adapter' do
+        Google::Apis::ClientOptions.default.adapter = [Faraday::Adapter::Test]
+        expect(handler).to eq(Faraday::Adapter::Test)
+        expect(handler.instance_variable_get(:@kwargs)).to eq({})
+        expect(handler.instance_variable_get(:@block)).to be_nil
+      end
+
+      it 'should pass the adapter options' do
+        Google::Apis::ClientOptions.default.adapter = [Faraday::Adapter::Test, { pool_size: 5 }]
+        expect(handler).to eq(Faraday::Adapter::Test)
+        expect(handler.instance_variable_get(:@kwargs)).to eq(pool_size: 5)
+        expect(handler.instance_variable_get(:@block)).to be_nil
+      end
+
+      it 'should pass the adapter options and configuration block' do
+        config = ->(http) { http }
+        Google::Apis::ClientOptions.default.adapter = [Faraday::Adapter::Test, { pool_size: 5 }, config]
+        expect(handler).to eq(Faraday::Adapter::Test)
+        expect(handler.instance_variable_get(:@kwargs)).to eq(pool_size: 5)
+        expect(handler.instance_variable_get(:@block)).to eq(config)
+      end
+
+      it 'should allow nil options with a configuration block' do
+        config = ->(http) { http }
+        Google::Apis::ClientOptions.default.adapter = [Faraday::Adapter::Test, nil, config]
+        expect(handler.instance_variable_get(:@kwargs)).to eq({})
+        expect(handler.instance_variable_get(:@block)).to eq(config)
+      end
+
+      it 'should yield the configuration block when the adapter is built' do
+        received = nil
+        Google::Apis::ClientOptions.default.adapter = [:test, nil, ->(s) { received = s }]
+        service.client.builder.adapter.build
+        expect(received).to be_a(Faraday::Adapter::Test::Stubs)
+      end
+
+      it 'should reject an empty array' do
+        Google::Apis::ClientOptions.default.adapter = []
+        expect { service.client }.to raise_error(ArgumentError, /1 to 3 elements/)
+      end
+
+      it 'should reject more than 3 elements' do
+        Google::Apis::ClientOptions.default.adapter = [Faraday::Adapter::Test, {}, ->(_) {}, :extra]
+        expect { service.client }.to raise_error(ArgumentError, /1 to 3 elements/)
+      end
+
+      it 'should reject non-hash options' do
+        Google::Apis::ClientOptions.default.adapter = [Faraday::Adapter::Test, :foo]
+        expect { service.client }.to raise_error(ArgumentError, /options must be a Hash/)
+      end
+
+      it 'should reject a non-callable configuration block' do
+        Google::Apis::ClientOptions.default.adapter = [Faraday::Adapter::Test, {}, :foo]
+        expect { service.client }.to raise_error(ArgumentError, /must be callable/)
+      end
+    end
   end
 
   context 'when making simple commands' do

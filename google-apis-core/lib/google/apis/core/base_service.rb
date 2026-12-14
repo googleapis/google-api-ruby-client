@@ -101,6 +101,11 @@ module Google
         #
         ENDPOINT_SUBSTITUTION = "$UNIVERSE_DOMAIN$".freeze
 
+        # Default adapter options when the `adapter` client option doesn't set any.
+        # Ruby 3.4+ accepts `**nil`; older Rubies need an (empty) hash.
+        DEFAULT_ADAPTER_OPTIONS = (Gem::Version.new(RUBY_VERSION) >= Gem::Version.new("3.4") ? nil : {}.freeze)
+        private_constant :DEFAULT_ADAPTER_OPTIONS
+
         include Logging
 
         # Universe domain
@@ -586,8 +591,32 @@ module Google
           Faraday.new options do |faraday|
             faraday.response :logger, Google::Apis.logger if client_options.log_http_requests
             faraday.response :follow_redirects_google_apis_core, limit: 5
-            faraday.adapter client_options.adapter if client_options.adapter
+            configure_adapter(faraday, client_options.adapter) if client_options.adapter
           end
+        end
+
+        # Set the Faraday adapter from the `adapter` client option, which is either the
+        # adapter itself or an array of `[adapter, options, config_block]`, where the
+        # options hash and the configuration block are optional.
+        # @param [Faraday::RackBuilder] faraday
+        # @param [Symbol, Class, Array] adapter
+        def configure_adapter(faraday, adapter)
+          unless adapter.is_a?(Array)
+            faraday.adapter adapter
+            return
+          end
+
+          unless (1..3).cover?(adapter.size)
+            raise ArgumentError, "adapter array must have 1 to 3 elements, got #{adapter.size}"
+          end
+          name, adapter_options, config_block = adapter
+          unless adapter_options.nil? || adapter_options.is_a?(Hash)
+            raise ArgumentError, "adapter options must be a Hash, got #{adapter_options.class}"
+          end
+          unless config_block.nil? || config_block.respond_to?(:call)
+            raise ArgumentError, "adapter configuration block must be callable, got #{config_block.class}"
+          end
+          faraday.adapter name, **(adapter_options || DEFAULT_ADAPTER_OPTIONS), &config_block
         end
 
 
