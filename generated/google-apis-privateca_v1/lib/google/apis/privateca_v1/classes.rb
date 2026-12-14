@@ -1679,6 +1679,11 @@ module Google
         # @return [String]
         attr_accessor :cloud_kms_key_version
       
+        # Output only. The protection level of the CA's KMS key.
+        # Corresponds to the JSON property `protectionLevel`
+        # @return [String]
+        attr_accessor :protection_level
+      
         def initialize(**args)
            update!(**args)
         end
@@ -1687,6 +1692,7 @@ module Google
         def update!(**args)
           @algorithm = args[:algorithm] if args.key?(:algorithm)
           @cloud_kms_key_version = args[:cloud_kms_key_version] if args.key?(:cloud_kms_key_version)
+          @protection_level = args[:protection_level] if args.key?(:protection_level)
         end
       end
       
