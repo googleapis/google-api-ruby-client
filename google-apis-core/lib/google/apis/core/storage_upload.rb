@@ -225,7 +225,7 @@ module Google
         end
 
         # Accept 308 Resume Incomplete once an upload session URL has been
-        # established, and delegate all other status handling to {HttpCommand#check_status}.
+        # established, and delegate all other status handling to {ApiCommand#check_status}.
         #
         # @param [Integer] status
         #   HTTP status code of response

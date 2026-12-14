@@ -290,21 +290,11 @@ module Google
         def error(err, rethrow: false, &block)
           logger.debug { sprintf('Error - %s', PP.pp(err, +'')) }
           if err.is_a?(Faraday::FollowRedirects::RedirectLimitReached)
-            response = err.respond_to?(:response) ? err.response : nil
-            if response.is_a?(Hash)
-              status = response[:status]
-              headers = response[:response_headers]
-              res_body = response[:body]
-            else
-              status = response.respond_to?(:status) ? response.status : nil
-              headers = response.respond_to?(:headers) ? response.headers : nil
-              res_body = response.respond_to?(:body) ? response.body : nil
-            end
             err = Google::Apis::RedirectError.new(
               'Too many redirects',
-              status_code: status,
-              header: headers,
-              body: res_body
+              status_code: err.response_status,
+              header: err.response_headers,
+              body: err.response_body
             )
           elsif err.is_a?(Faraday::Error) ||
                 err.is_a?(SocketError) ||

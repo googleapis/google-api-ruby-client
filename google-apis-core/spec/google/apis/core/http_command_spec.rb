@@ -317,7 +317,7 @@ RSpec.describe Google::Apis::Core::HttpCommand do
 
       expect { put_cmd.execute(client) }
         .to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 308)')
-      expect(a_request(:get, 'https://www.googleapis.com/other')).not_to have_been_made
+      expect(a_request(:any, 'https://www.googleapis.com/other')).not_to have_been_made
     end
 
     context('with too many redirects') do
@@ -347,12 +347,6 @@ RSpec.describe Google::Apis::Core::HttpCommand do
   context('with unexpected redirect responses') do
     let(:command) do
       Google::Apis::Core::HttpCommand.new(:get, 'https://www.googleapis.com/zoo/animals')
-    end
-
-    let(:no_redirect_client) do
-      Faraday.new do |conn|
-        conn.adapter Faraday.default_adapter
-      end
     end
 
     describe '#check_status' do
@@ -407,7 +401,7 @@ RSpec.describe Google::Apis::Core::HttpCommand do
           body: 'moved'
         )
 
-      expect { command.execute(no_redirect_client) }
+      expect { command.execute(client) }
         .to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 302)')
       expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
     end
@@ -427,10 +421,33 @@ RSpec.describe Google::Apis::Core::HttpCommand do
     end
 
     describe '#error' do
-      it 'converts RedirectLimitReached into sanitized RedirectError with response metadata' do
+      it 'converts RedirectLimitReached with a Faraday::Response into sanitized RedirectError' do
+        env = Faraday::Env.from(
+          status: 302,
+          response_headers: Faraday::Utils::Headers.new('location' => 'https://other.example.com/loop'),
+          body: 'loop body'
+        )
+        limit_err = Faraday::FollowRedirects::RedirectLimitReached.new(Faraday::Response.new(env))
+
+        err = nil
+        begin
+          command.error(limit_err, rethrow: true)
+        rescue Google::Apis::RedirectError => e
+          err = e
+        end
+
+        expect(err).to be_a(Google::Apis::RedirectError)
+        expect(err.message).to eq('Too many redirects')
+        expect(err.message).not_to include('other.example.com')
+        expect(err.status_code).to eq(302)
+        expect(err.header).to eq({ 'location' => 'https://other.example.com/loop' })
+        expect(err.body).to eq('loop body')
+      end
+
+      it 'converts RedirectLimitReached with a Faraday 2 response hash into sanitized RedirectError' do
         response = {
           status: 302,
-          response_headers: { 'location' => 'https://other.example.com/loop' },
+          headers: { 'location' => 'https://other.example.com/loop' },
           body: 'loop body'
         }
         limit_err = Faraday::FollowRedirects::RedirectLimitReached.new(response)

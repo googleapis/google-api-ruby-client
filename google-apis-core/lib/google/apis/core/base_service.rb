@@ -283,7 +283,8 @@ module Google
         #
         #   service.client.response :follow_redirects_google_apis_core, limit: 5
         #
-        # Never pass a redirect `Location` straight to {#http}, which sends
+        # Only enable redirect following when redirect targets are trusted, and
+        # never pass a redirect `Location` straight to {#http}, which sends
         # configured authorization headers with the request.
         #
         # @return [Faraday::Connection]
