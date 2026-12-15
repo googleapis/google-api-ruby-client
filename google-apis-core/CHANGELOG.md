@@ -1,5 +1,14 @@
 # Release History
 
+### 1.4.5 (2026-12-15)
+
+#### Bug Fixes
+
+* check the state parameter in InstalledAppFlow responses ([#29301](https://github.com/googleapis/google-api-ruby-client/issues/29301)) 
+* disable automatic redirects by default 
+* raise RedirectError on unexpected 3xx 
+* simplify redirect error and docs 
+
 ### 1.4.4 (2026-12-11)
 
 #### Bug Fixes
