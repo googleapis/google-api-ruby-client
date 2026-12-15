@@ -23,7 +23,9 @@ module Google
       # Redirect-following middleware that validates target URLs, enforces
       # RFC 9110 method and body rules, skips 308 (handled by {HttpCommand} for
       # resumable uploads), and restricts cross-origin redirects unless
-      # `allow_cross_origin: true` is passed.
+      # `allow_cross_origin: true` is passed. Cross-origin hops forward only
+      # `Accept`, `Accept-Encoding`, `Accept-Language`, `Range`, and
+      # `User-Agent`.
       #
       # @example Allowing cross-origin bodyless GET/HEAD redirects
       #   faraday.response :follow_redirects_google_apis_core,
@@ -79,6 +81,15 @@ module Google
         ].freeze
         private_constant :CONDITIONAL_HEADERS
 
+        CROSS_ORIGIN_ALLOWED_HEADERS = %w[
+          accept
+          accept-encoding
+          accept-language
+          range
+          user-agent
+        ].freeze
+        private_constant :CROSS_ORIGIN_ALLOWED_HEADERS
+
         # Initialize the redirect middleware.
         #
         # @param [#call, nil] app Next middleware in the Faraday stack.
@@ -123,7 +134,13 @@ module Google
 
             raise Faraday::FollowRedirects::RedirectLimitReached, response if follows <= 0
 
-            new_request_env = build_redirect_env(response_env, request_body, response, target_url)
+            new_request_env = build_redirect_env(
+              response_env,
+              request_body,
+              response,
+              target_url,
+              cross_origin: target_crossed
+            )
             @options[:callback]&.call(response_env, new_request_env)
             response = perform_with_redirection(new_request_env, follows - 1, crossed_origin: target_crossed)
           end
@@ -135,7 +152,7 @@ module Google
           REDIRECT_CODES.include?(response.status) && ALLOWED_METHODS.include?(env[:method])
         end
 
-        def build_redirect_env(response_env, request_body, response, target_url)
+        def build_redirect_env(response_env, request_body, response, target_url, cross_origin:)
           new_env = response_env.dup
           ENV_TO_CLEAR.each { |key| new_env.delete(key) }
           new_env[:url] = normalize_scheme(target_url)
@@ -149,7 +166,7 @@ module Google
             new_env[:body] = request_body
           end
 
-          clean_redirect_headers!(new_env, strip_entity_headers: convert_to_get)
+          clean_redirect_headers!(new_env, strip_entity_headers: convert_to_get, cross_origin: cross_origin)
           new_env
         end
 
@@ -176,15 +193,19 @@ module Google
           status == 303 || ((status == 301 || status == 302) && method == :post)
         end
 
-        def clean_redirect_headers!(env, strip_entity_headers:)
+        def clean_redirect_headers!(env, strip_entity_headers:, cross_origin:)
           headers = env[:request_headers]
           return unless headers
 
           duped = nil
           headers.keys.each do |name|
             downcased = name.to_s.downcase
-            remove = CONDITIONAL_HEADERS.include?(downcased) ||
-                     (strip_entity_headers && ENTITY_FRAMING_HEADERS.include?(downcased))
+            remove = if cross_origin
+                       !CROSS_ORIGIN_ALLOWED_HEADERS.include?(downcased)
+                     else
+                       CONDITIONAL_HEADERS.include?(downcased) ||
+                         (strip_entity_headers && ENTITY_FRAMING_HEADERS.include?(downcased))
+                     end
             next unless remove
 
             duped ||= (env[:request_headers] = headers.dup)
