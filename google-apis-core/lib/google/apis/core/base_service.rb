@@ -283,6 +283,13 @@ module Google
         #
         #   service.client.response :follow_redirects_google_apis_core, limit: 5
         #
+        # By default, `:follow_redirects_google_apis_core` follows same-origin
+        # redirects only. Pass `allow_cross_origin: true` to also allow
+        # cross-origin bodyless `GET` and `HEAD` redirects:
+        #
+        #   service.client.response :follow_redirects_google_apis_core,
+        #                           limit: 5, allow_cross_origin: true
+        #
         # Only enable redirect following when redirect targets are trusted, and
         # never pass a redirect `Location` straight to {#http}, which sends
         # configured authorization headers with the request.

@@ -20,10 +20,14 @@ require 'uri'
 module Google
   module Apis
     module Core
-      # Redirect-following middleware that validates target URLs, skips 308
-      # (handled by {HttpCommand} for resumable uploads), and raises
-      # {Faraday::FollowRedirects::RedirectLimitReached} when the redirect
-      # limit is exceeded.
+      # Redirect-following middleware that validates target URLs, enforces
+      # RFC 9110 method and body rules, skips 308 (handled by {HttpCommand} for
+      # resumable uploads), and restricts cross-origin redirects unless
+      # `allow_cross_origin: true` is passed.
+      #
+      # @example Allowing cross-origin bodyless GET/HEAD redirects
+      #   faraday.response :follow_redirects_google_apis_core,
+      #                    limit: 5, allow_cross_origin: true
       class FollowRedirectsMiddleware < Faraday::Middleware
         DEFAULT_OPTIONS = {
           limit: 3,
@@ -40,9 +44,6 @@ module Google
         REDIRECT_CODES = [301, 302, 303, 307].freeze
         private_constant :REDIRECT_CODES
 
-        CONVERT_TO_GET_CODES = [301, 302, 303].freeze
-        private_constant :CONVERT_TO_GET_CODES
-
         ENV_TO_CLEAR = %i[status response response_headers response_body reason_phrase].freeze
         private_constant :ENV_TO_CLEAR
 
@@ -54,6 +55,29 @@ module Google
 
         INVALID_LOCATION_PATTERN = /\A[[:space:]]|[[:space:]]\z|[[:cntrl:]]/.freeze
         private_constant :INVALID_LOCATION_PATTERN
+
+        CROSS_ORIGIN_ALLOWED_METHODS = %i[get head].freeze
+        private_constant :CROSS_ORIGIN_ALLOWED_METHODS
+
+        LEGACY_REDIRECT_ALLOWED_METHODS = %i[get head post].freeze
+        private_constant :LEGACY_REDIRECT_ALLOWED_METHODS
+
+        ENTITY_FRAMING_HEADERS = %w[
+          content-length
+          content-type
+          transfer-encoding
+          x-http-method-override
+        ].freeze
+        private_constant :ENTITY_FRAMING_HEADERS
+
+        CONDITIONAL_HEADERS = %w[
+          if-match
+          if-none-match
+          if-modified-since
+          if-unmodified-since
+          if-range
+        ].freeze
+        private_constant :CONDITIONAL_HEADERS
 
         # Initialize the redirect middleware.
         #
@@ -83,7 +107,7 @@ module Google
 
         private
 
-        def perform_with_redirection(env, follows)
+        def perform_with_redirection(env, follows, crossed_origin: false)
           request_body = env[:body]
           response = @app.call(env)
 
@@ -93,11 +117,15 @@ module Google
             target_url = resolve_redirect_target(response_env[:url], response['location'])
             next unless target_url
 
+            target_crossed = crossed_origin || !same_origin?(response_env[:url], target_url)
+            next if target_crossed && @options[:allow_cross_origin] != true
+            next unless allowed_redirect_method?(response_env[:method], response.status, target_crossed, request_body)
+
             raise Faraday::FollowRedirects::RedirectLimitReached, response if follows <= 0
 
             new_request_env = build_redirect_env(response_env, request_body, response, target_url)
             @options[:callback]&.call(response_env, new_request_env)
-            response = perform_with_redirection(new_request_env, follows - 1)
+            response = perform_with_redirection(new_request_env, follows - 1, crossed_origin: target_crossed)
           end
 
           response
@@ -112,7 +140,8 @@ module Google
           ENV_TO_CLEAR.each { |key| new_env.delete(key) }
           new_env[:url] = normalize_scheme(target_url)
 
-          if convert_to_get?(response_env[:method], response.status)
+          convert_to_get = convert_to_get?(response_env[:method], response.status)
+          if convert_to_get
             new_env[:method] = :get
             new_env[:body] = nil
             new_env[:request_body] = nil
@@ -120,11 +149,78 @@ module Google
             new_env[:body] = request_body
           end
 
+          clean_redirect_headers!(new_env, strip_entity_headers: convert_to_get)
           new_env
         end
 
+        def allowed_redirect_method?(method, status, cross_origin, request_body)
+          if cross_origin
+            return CROSS_ORIGIN_ALLOWED_METHODS.include?(method) && !non_empty_body?(request_body)
+          end
+
+          case status
+          when 303
+            true
+          when 301, 302
+            LEGACY_REDIRECT_ALLOWED_METHODS.include?(method)
+          when 307
+            true
+          else
+            false
+          end
+        end
+
         def convert_to_get?(method, status)
-          !%i[head options].include?(method) && CONVERT_TO_GET_CODES.include?(status)
+          return false if CROSS_ORIGIN_ALLOWED_METHODS.include?(method)
+
+          status == 303 || ((status == 301 || status == 302) && method == :post)
+        end
+
+        def clean_redirect_headers!(env, strip_entity_headers:)
+          headers = env[:request_headers]
+          return unless headers
+
+          duped = nil
+          headers.keys.each do |name|
+            downcased = name.to_s.downcase
+            remove = CONDITIONAL_HEADERS.include?(downcased) ||
+                     (strip_entity_headers && ENTITY_FRAMING_HEADERS.include?(downcased))
+            next unless remove
+
+            duped ||= (env[:request_headers] = headers.dup)
+            duped.delete(name)
+          end
+        end
+
+        def non_empty_body?(body)
+          !(body.nil? || (body.is_a?(String) && body.empty?))
+        end
+
+        def same_origin?(from, to)
+          from_key = origin_key(from)
+          to_key = origin_key(to)
+          !from_key.nil? && from_key == to_key
+        end
+
+        def origin_key(uri)
+          return nil unless uri && uri.scheme && uri.host && !uri.host.empty?
+          return nil unless ALLOWED_SCHEMES.include?(uri.scheme.downcase)
+          return nil unless uri.port.nil? || (uri.port.is_a?(Integer) && (1..65_535).cover?(uri.port))
+
+          addr = uri.is_a?(Addressable::URI) ? uri : Addressable::URI.parse(uri.to_s)
+          origin = addr.origin
+          return nil if origin.nil? || origin == 'null'
+
+          trailing_dot = Addressable::URI.unencode_component(addr.host.to_s.strip).end_with?('.')
+          [origin, trailing_dot]
+        rescue Addressable::URI::InvalidURIError,
+               Addressable::IDNA::InvalidLabel,
+               Addressable::IDNA::PunycodeBadInput,
+               Addressable::IDNA::PunycodeBigOutput,
+               Addressable::IDNA::PunycodeOverflow,
+               ArgumentError,
+               EncodingError
+          nil
         end
 
         def resolve_redirect_target(from_url, location)

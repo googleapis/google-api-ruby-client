@@ -14,6 +14,7 @@
 
 require 'spec_helper'
 require 'addressable/uri'
+require 'stringio'
 require 'google/apis/core/faraday_integration'
 
 RSpec.describe Google::Apis::Core::FollowRedirectsMiddleware do
@@ -278,8 +279,8 @@ RSpec.describe Google::Apis::Core::FollowRedirectsMiddleware do
           expect(response.env[:url].scheme).to eq('http')
         end
 
-        it 'allows http:// -> https:// upgrade' do
-          conn = build_connection do |stub|
+        it 'allows http:// -> https:// upgrade when allow_cross_origin is true' do
+          conn = build_connection(allow_cross_origin: true) do |stub|
             stub.get('http://example.com/start') do
               [302, { 'Location' => 'https://example.com/moved' }, '']
             end
@@ -317,5 +318,549 @@ RSpec.describe Google::Apis::Core::FollowRedirectsMiddleware do
 
   context 'with Addressable::URI parser' do
     it_behaves_like 'URL validation across URI parsers', Addressable::URI
+  end
+
+  describe 'two-tier opt-in and same-origin comparison' do
+    around do |example|
+      original_parser = Faraday::Utils.default_uri_parser
+      example.run
+    ensure
+      Faraday::Utils.default_uri_parser = original_parser
+    end
+
+    [
+      ['omitted allow_cross_origin', {}],
+      ['allow_cross_origin: false', { allow_cross_origin: false }]
+    ].each do |label, opts|
+      context "with #{label}" do
+        it 'follows same-origin GET and HEAD including :443, case-insensitive host, IPv6, and relative path' do
+          [
+            ['https://www.googleapis.com/start', 'https://www.googleapis.com:443/moved'],
+            ['https://www.googleapis.com/start', 'https://WWW.GOOGLEAPIS.COM/moved'],
+            ['https://www.googleapis.com/start', '/moved'],
+            ['https://[::1]/start', 'https://[::1]:443/moved'],
+            ['https://[2001:DB8::1]/start', 'https://[2001:db8::1]/moved']
+          ].each do |start_url, location|
+            %i[get head].each do |method|
+              conn = build_connection(opts) do |stub|
+                stub.send(method, start_url) { [302, { 'Location' => location }, ''] }
+                stub.send(method, %r{/moved$}) { [200, {}, 'ok'] }
+              end
+
+              response = conn.send(method, start_url)
+              expect(response.status).to eq(200)
+            end
+          end
+        end
+
+        [URI, Addressable::URI].each do |parser|
+          it "treats IDN and Punycode hosts as same-origin under #{parser}" do
+            Faraday::Utils.default_uri_parser = parser
+            conn = build_connection(opts) do |stub|
+              stub.get('https://xn--mnchen-3ya.example/start') do
+                [302, { 'Location' => 'https://münchen.example/moved' }, '']
+              end
+              stub.get(%r{/moved$}) { [200, {}, 'ok'] }
+            end
+
+            response = conn.get('https://xn--mnchen-3ya.example/start')
+            expect(response.status).to eq(200)
+          end
+        end
+
+        it 'treats Addressable::URI direct Unicode IDN start and Punycode target as same-origin' do
+          Faraday::Utils.default_uri_parser = Addressable::URI
+          start_uri = Addressable::URI.parse('https://münchen.example/start')
+          conn = build_connection(opts) do |stub|
+            stub.get(start_uri) do
+              [302, { 'Location' => 'https://xn--mnchen-3ya.example/moved' }, '']
+            end
+            stub.get(%r{/moved$}) { [200, {}, 'ok'] }
+          end
+
+          response = conn.get(start_uri)
+          expect(response.status).to eq(200)
+        end
+
+        [
+          ['https://www.googleapis.com/start', 'https://other.example.com/moved'],
+          ['https://www.googleapis.com/start', 'https://www.googleapis.com:8443/moved'],
+          ['http://example.com/start', 'https://example.com/moved'],
+          ['https://www.googleapis.com/start', '//other.example.com/moved'],
+          ['https://example.com/start', 'https://example.com./moved'],
+          ['https://example.com./start', 'https://example.com/moved'],
+          ['https://example.com/start', 'https://example.com%2e/moved'],
+          ['https://example.com/start', 'https://example.com../moved'],
+          ['https://xn--mnchen-3ya.example/start', 'https://münchen.example./moved']
+        ].each do |start_url, location|
+          it "rejects cross-origin GET and HEAD from #{start_url} to #{location}" do
+            [URI, Addressable::URI].each do |parser|
+              Faraday::Utils.default_uri_parser = parser
+              %i[get head].each do |method|
+                follow_up_requests = 0
+                conn = build_connection(opts) do |stub|
+                  stub.send(method, start_url) { [302, { 'Location' => location }, ''] }
+                  stub.send(method, /.*/) do
+                    follow_up_requests += 1
+                    [200, {}, 'should not reach']
+                  end
+                end
+
+                response = conn.send(method, start_url)
+                expect(response.status).to eq(302)
+                expect(follow_up_requests).to eq(0)
+              end
+            end
+          end
+        end
+      end
+    end
+
+    context 'with explicit allow_cross_origin: true' do
+      it 'follows cross-origin bodyless GET and HEAD including empty string body' do
+        %i[get head].each do |method|
+          [nil, +''].each do |body|
+            captured_method = nil
+            conn = build_connection(allow_cross_origin: true) do |stub|
+              stub.send(method, 'https://www.googleapis.com/start') do
+                [302, { 'Location' => 'https://other.example.com/moved' }, '']
+              end
+              stub.send(method, 'https://other.example.com/moved') do |env|
+                captured_method = env[:method]
+                [200, {}, 'ok']
+              end
+            end
+
+            response = conn.run_request(method, 'https://www.googleapis.com/start', body, {})
+            expect(response.status).to eq(200)
+            expect(captured_method).to eq(method)
+          end
+        end
+      end
+
+      it 'follows trailing-dot cross-origin GET only when allow_cross_origin is true and blocks POST' do
+        conn = build_connection(allow_cross_origin: true) do |stub|
+          stub.get('https://example.com/start') do
+            [302, { 'Location' => 'https://example.com./moved' }, '']
+          end
+          stub.get('https://example.com./moved') { [200, {}, 'ok'] }
+          stub.post('https://example.com/start') do
+            [302, { 'Location' => 'https://example.com./moved' }, '']
+          end
+        end
+
+        expect(conn.get('https://example.com/start').status).to eq(200)
+        expect(conn.post('https://example.com/start', 'body').status).to eq(302)
+      end
+    end
+  end
+
+  describe 'cross-origin method and body restrictions' do
+    %i[post put patch delete options].each do |method|
+      [301, 302, 303, 307].each do |status|
+        it "rejects cross-origin #{method.upcase} on #{status}" do
+          follow_up_requests = 0
+          conn = build_connection(allow_cross_origin: true) do |stub|
+            stub.send(method, 'https://www.googleapis.com/start') do
+              [status, { 'Location' => 'https://other.example.com/moved' }, '']
+            end
+            stub.get(/.*/) do
+              follow_up_requests += 1
+              [200, {}, 'should not reach']
+            end
+            stub.send(method, /.*/) do
+              follow_up_requests += 1
+              [200, {}, 'should not reach']
+            end
+          end
+
+          response = conn.send(method, 'https://www.googleapis.com/start')
+          expect(response.status).to eq(status)
+          expect(follow_up_requests).to eq(0)
+        end
+      end
+    end
+
+    it 'rejects cross-origin GET and HEAD with non-empty or IO bodies without raising' do
+      nil_size_io = Class.new do
+        def read(_len = nil)
+          ''
+        end
+
+        def size
+          nil
+        end
+      end.new
+
+      zero_size_io = Class.new do
+        def read(_len = nil)
+          ''
+        end
+
+        def size
+          0
+        end
+      end.new
+
+      open_file = File.open(__FILE__, 'rb')
+      closed_file = File.open(__FILE__, 'rb')
+      closed_file.close
+
+      bodies = [
+        'payload',
+        StringIO.new(+'io-payload'),
+        StringIO.new(+''),
+        open_file,
+        closed_file,
+        nil_size_io,
+        zero_size_io
+      ]
+
+      begin
+        %i[get head].each do |method|
+          bodies.each do |body|
+            follow_up_requests = 0
+            conn = build_connection(allow_cross_origin: true) do |stub|
+              stub.send(method, 'https://www.googleapis.com/start') do
+                [302, { 'Location' => 'https://other.example.com/moved' }, '']
+              end
+              stub.send(method, /.*/) do
+                follow_up_requests += 1
+                [200, {}, 'should not reach']
+              end
+            end
+
+            response = conn.run_request(method, 'https://www.googleapis.com/start', body, {})
+            expect(response.status).to eq(302)
+            expect(follow_up_requests).to eq(0)
+          end
+        end
+      ensure
+        open_file.close unless open_file.closed?
+        closed_file.close unless closed_file.closed?
+      end
+    end
+  end
+
+  describe 'multi-hop A -> B -> A origin tracking' do
+    it 'keeps cross-origin rules active after returning to A without mutating old_env' do
+      hops = []
+      seen_old_custom = nil
+      seen_new_custom = nil
+      callback = lambda do |old_env, new_env|
+        hops << new_env[:url].to_s
+        seen_old_custom ||= old_env.custom_members.dup
+        seen_new_custom ||= new_env.custom_members.dup
+        new_env[:body] = 'injected' if new_env[:url].host == 'other.example.com'
+      end
+
+      conn = build_connection(allow_cross_origin: true, callback: callback) do |stub|
+        stub.get('https://www.googleapis.com/start') do
+          [302, { 'Location' => 'https://other.example.com/hop' }, '']
+        end
+        stub.get('https://other.example.com/hop') do
+          [302, { 'Location' => 'https://www.googleapis.com/return' }, '']
+        end
+        stub.get('https://www.googleapis.com/return') do
+          [200, {}, 'should not reach']
+        end
+      end
+
+      response = conn.get('https://www.googleapis.com/start')
+      expect(response.status).to eq(302)
+      expect(hops).to eq(['https://other.example.com/hop'])
+      expect(seen_old_custom).to be_empty
+      expect(seen_new_custom).to be_empty
+    end
+
+    it 'keeps cross-origin rules active on subsequent same-origin hop B -> B' do
+      callback = lambda do |_old_env, new_env|
+        new_env[:method] = :post if new_env[:url].to_s == 'https://other.example.com/hop1'
+      end
+
+      hop2_reached = false
+      conn = build_connection(allow_cross_origin: true, callback: callback) do |stub|
+        stub.get('https://www.googleapis.com/start') do
+          [302, { 'Location' => 'https://other.example.com/hop1' }, '']
+        end
+        stub.post('https://other.example.com/hop1') do
+          [302, { 'Location' => 'https://other.example.com/hop2' }, '']
+        end
+        stub.get('https://other.example.com/hop2') do
+          hop2_reached = true
+          [200, {}, 'should not reach']
+        end
+      end
+
+      response = conn.get('https://www.googleapis.com/start')
+      expect(response.status).to eq(302)
+      expect(hop2_reached).to be(false)
+    end
+  end
+
+  describe 'RFC 9110 same-origin method rules' do
+    let(:entity_headers) do
+      {
+        'Content-Length' => '7',
+        'Content-Type' => 'application/json',
+        'Transfer-Encoding' => 'chunked',
+        'X-HTTP-Method-Override' => 'DELETE',
+        'X-Custom-Header' => 'keep-me'
+      }
+    end
+
+    context 'on 303 See Other' do
+      %i[post put patch delete options].each do |method|
+        it "rewrites #{method.upcase} to GET without body and clears entity headers" do
+          captured = nil
+          conn = build_connection do |stub|
+            stub.send(method, 'https://www.googleapis.com/start') do
+              [303, { 'Location' => 'https://www.googleapis.com/moved' }, '']
+            end
+            stub.get('https://www.googleapis.com/moved') do |env|
+              captured = {
+                method: env[:method],
+                body: env[:body],
+                request_body: env[:request_body],
+                headers: env[:request_headers].dup
+              }
+              [200, {}, 'ok']
+            end
+          end
+
+          response = conn.run_request(method, 'https://www.googleapis.com/start', 'payload', entity_headers)
+          expect(response.status).to eq(200)
+          expect(captured[:method]).to eq(:get)
+          expect(captured[:body]).to be_nil
+          expect(captured[:request_body]).to be_nil
+          %w[Content-Length Content-Type Transfer-Encoding X-HTTP-Method-Override].each do |hdr|
+            expect(captured[:headers].key?(hdr)).to be(false)
+          end
+          expect(captured[:headers]['X-Custom-Header']).to eq('keep-me')
+        end
+      end
+
+      it 'preserves HEAD on 303' do
+        captured_method = nil
+        conn = build_connection do |stub|
+          stub.head('https://www.googleapis.com/start') do
+            [303, { 'Location' => 'https://www.googleapis.com/moved' }, '']
+          end
+          stub.head('https://www.googleapis.com/moved') do |env|
+            captured_method = env[:method]
+            [200, {}, '']
+          end
+        end
+
+        response = conn.head('https://www.googleapis.com/start')
+        expect(response.status).to eq(200)
+        expect(captured_method).to eq(:head)
+      end
+
+      it 'preserves body and entity headers consistently for same-origin GET on 303' do
+        captured = nil
+        conn = build_connection do |stub|
+          stub.get('https://www.googleapis.com/start') do
+            [303, { 'Location' => 'https://www.googleapis.com/moved' }, '']
+          end
+          stub.get('https://www.googleapis.com/moved') do |env|
+            captured = {
+              method: env[:method],
+              body: env[:body],
+              headers: env[:request_headers].dup
+            }
+            [200, {}, 'ok']
+          end
+        end
+
+        response = conn.run_request(:get, 'https://www.googleapis.com/start', 'payload', entity_headers)
+        expect(response.status).to eq(200)
+        expect(captured[:method]).to eq(:get)
+        expect(captured[:body]).to eq('payload')
+        expect(captured[:headers]['Content-Length']).to eq('7')
+        expect(captured[:headers]['Content-Type']).to eq('application/json')
+      end
+    end
+
+    [301, 302].each do |status|
+      context "on #{status}" do
+        it 'allows GET and HEAD' do
+          %i[get head].each do |method|
+            conn = build_connection do |stub|
+              stub.send(method, 'https://www.googleapis.com/start') do
+                [status, { 'Location' => 'https://www.googleapis.com/moved' }, '']
+              end
+              stub.send(method, 'https://www.googleapis.com/moved') { [200, {}, 'ok'] }
+            end
+
+            response = conn.send(method, 'https://www.googleapis.com/start')
+            expect(response.status).to eq(200)
+          end
+        end
+
+        it 'rewrites POST to GET without body and clears entity headers' do
+          captured = nil
+          conn = build_connection do |stub|
+            stub.post('https://www.googleapis.com/start') do
+              [status, { 'Location' => 'https://www.googleapis.com/moved' }, '']
+            end
+            stub.get('https://www.googleapis.com/moved') do |env|
+              captured = {
+                method: env[:method],
+                body: env[:body],
+                request_body: env[:request_body],
+                headers: env[:request_headers].dup
+              }
+              [200, {}, 'ok']
+            end
+          end
+
+          response = conn.post('https://www.googleapis.com/start', 'payload', entity_headers)
+          expect(response.status).to eq(200)
+          expect(captured[:method]).to eq(:get)
+          expect(captured[:body]).to be_nil
+          expect(captured[:request_body]).to be_nil
+          %w[Content-Length Content-Type Transfer-Encoding X-HTTP-Method-Override].each do |hdr|
+            expect(captured[:headers].key?(hdr)).to be(false)
+          end
+          expect(captured[:headers]['X-Custom-Header']).to eq('keep-me')
+        end
+
+        it 'preserves body and entity headers consistently for same-origin GET' do
+          captured = nil
+          conn = build_connection do |stub|
+            stub.get('https://www.googleapis.com/start') do
+              [status, { 'Location' => 'https://www.googleapis.com/moved' }, '']
+            end
+            stub.get('https://www.googleapis.com/moved') do |env|
+              captured = {
+                method: env[:method],
+                body: env[:body],
+                headers: env[:request_headers].dup
+              }
+              [200, {}, 'ok']
+            end
+          end
+
+          response = conn.run_request(:get, 'https://www.googleapis.com/start', 'payload', entity_headers)
+          expect(response.status).to eq(200)
+          expect(captured[:method]).to eq(:get)
+          expect(captured[:body]).to eq('payload')
+          expect(captured[:headers]['Content-Length']).to eq('7')
+          expect(captured[:headers]['Content-Type']).to eq('application/json')
+        end
+
+        %i[put delete patch options].each do |method|
+          it "rejects #{method.upcase}" do
+            follow_up_requests = 0
+            conn = build_connection do |stub|
+              stub.send(method, 'https://www.googleapis.com/start') do
+                [status, { 'Location' => 'https://www.googleapis.com/moved' }, '']
+              end
+              stub.send(method, /.*/) do
+                follow_up_requests += 1
+                [200, {}, 'should not reach']
+              end
+              stub.get(/.*/) do
+                follow_up_requests += 1
+                [200, {}, 'should not reach']
+              end
+            end
+
+            response = conn.send(method, 'https://www.googleapis.com/start')
+            expect(response.status).to eq(status)
+            expect(follow_up_requests).to eq(0)
+          end
+        end
+      end
+    end
+
+    context 'on 307 Temporary Redirect' do
+      %i[post put patch delete].each do |method|
+        it "preserves #{method.upcase} method and body on same-origin" do
+          captured = nil
+          conn = build_connection do |stub|
+            stub.send(method, 'https://www.googleapis.com/start') do
+              [307, { 'Location' => 'https://www.googleapis.com/moved' }, '']
+            end
+            stub.send(method, 'https://www.googleapis.com/moved') do |env|
+              captured = {
+                method: env[:method],
+                body: env[:body],
+                headers: env[:request_headers].dup
+              }
+              [200, {}, 'ok']
+            end
+          end
+
+          response = conn.run_request(method, 'https://www.googleapis.com/start', 'payload', entity_headers)
+          expect(response.status).to eq(200)
+          expect(captured[:method]).to eq(method)
+          expect(captured[:body]).to eq('payload')
+          expect(captured[:headers]['Content-Type']).to eq('application/json')
+        end
+      end
+    end
+  end
+
+  describe 'conditional If-* headers' do
+    let(:conditional_headers) do
+      {
+        'If-Match' => '"etag-1"',
+        'If-None-Match' => '"etag-2"',
+        'If-Modified-Since' => 'Wed, 21 Oct 2015 07:28:00 GMT',
+        'If-Unmodified-Since' => 'Wed, 21 Oct 2015 07:28:00 GMT',
+        'If-Range' => '"etag-3"',
+        'X-Custom-Header' => 'keep-me'
+      }
+    end
+
+    it 'clears If-* headers on same-origin redirects without mutating old_env[:request_headers]' do
+      seen_old_headers = nil
+      seen_new_headers = nil
+      callback = lambda do |old_env, new_env|
+        seen_old_headers = old_env[:request_headers]
+        seen_new_headers = new_env[:request_headers]
+      end
+
+      conn = build_connection(callback: callback) do |stub|
+        stub.get('https://www.googleapis.com/start') do
+          [302, { 'Location' => 'https://www.googleapis.com/moved' }, '']
+        end
+        stub.get('https://www.googleapis.com/moved') { [200, {}, 'ok'] }
+      end
+
+      response = conn.get('https://www.googleapis.com/start', nil, conditional_headers)
+      expect(response.status).to eq(200)
+      %w[If-Match If-None-Match If-Modified-Since If-Unmodified-Since If-Range].each do |hdr|
+        expect(seen_old_headers.key?(hdr)).to be(true)
+        expect(seen_new_headers.key?(hdr)).to be(false)
+      end
+      expect(seen_new_headers['X-Custom-Header']).to eq('keep-me')
+    end
+
+    it 'clears If-* headers on cross-origin redirects without mutating old_env[:request_headers]' do
+      seen_old_headers = nil
+      seen_new_headers = nil
+      callback = lambda do |old_env, new_env|
+        seen_old_headers = old_env[:request_headers]
+        seen_new_headers = new_env[:request_headers]
+      end
+
+      conn = build_connection(allow_cross_origin: true, callback: callback) do |stub|
+        stub.get('https://www.googleapis.com/start') do
+          [302, { 'Location' => 'https://other.example.com/moved' }, '']
+        end
+        stub.get('https://other.example.com/moved') { [200, {}, 'ok'] }
+      end
+
+      response = conn.get('https://www.googleapis.com/start', nil, conditional_headers)
+      expect(response.status).to eq(200)
+      %w[If-Match If-None-Match If-Modified-Since If-Unmodified-Since If-Range].each do |hdr|
+        expect(seen_old_headers.key?(hdr)).to be(true)
+        expect(seen_new_headers.key?(hdr)).to be(false)
+      end
+      expect(seen_new_headers['X-Custom-Header']).to eq('keep-me')
+    end
   end
 end
