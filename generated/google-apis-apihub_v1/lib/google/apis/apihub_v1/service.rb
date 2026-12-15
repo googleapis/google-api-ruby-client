@@ -211,7 +211,7 @@ module Google
         # @param [String] filter
         #   Optional. The filter expression.
         # @param [Fixnum] page_size
-        #   Optional. The maximum number of results to return. Default to 100.
+        #   Optional. The maximum number of results to return. Default to 50.
         # @param [String] page_token
         #   Optional. A page token, received from a previous `RetrieveApiViews` call.
         #   Provide this to retrieve the subsequent page.
@@ -545,7 +545,7 @@ module Google
         #   apiHubInstance``.
         # @param [Google::Apis::ApihubV1::GoogleCloudApihubV1ApiHubInstance] google_cloud_apihub_v1_api_hub_instance_object
         # @param [String] update_mask
-        #   Optional. The list of fields to update.
+        #   Required. The list of fields to update.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -1368,10 +1368,11 @@ module Google
         # title * details.mcp_tool.annotations.read_only_hint * details.mcp_tool.
         # annotations.destructive_hint * details.mcp_tool.annotations.idempotent_hint *
         # details.mcp_tool.annotations.open_world_hint * details.mcp_tool.annotations.
-        # additional_hints The update_mask should be used to specify the fields being
-        # updated. An operation can be updated only if the operation was created via
-        # CreateApiOperation API. If the operation was created by parsing the spec, then
-        # it can be edited by updating the spec.
+        # additional_hints * details.mcp_tool.icons * details.mcp_tool.meta The
+        # update_mask should be used to specify the fields being updated. An operation
+        # can be updated only if the operation was created via CreateApiOperation API.
+        # If the operation was created by parsing the spec, then it can be edited by
+        # updating the spec.
         # @param [String] name
         #   Identifier. The name of the operation. Format: `projects/`project`/locations/`
         #   location`/apis/`api`/versions/`version`/operations/`operation``

@@ -1,5 +1,28 @@
 # Release History
 
+### 1.4.6 (2026-12-15)
+
+#### Bug Fixes
+
+* decouple redirect middleware and URLs 
+* filter cross-origin redirect headers 
+* restrict cross-origin redirect methods 
+
+### 1.4.5 (2026-12-15)
+
+#### Bug Fixes
+
+* check the state parameter in InstalledAppFlow responses ([#29301](https://github.com/googleapis/google-api-ruby-client/issues/29301)) 
+* disable automatic redirects by default 
+* raise RedirectError on unexpected 3xx 
+* simplify redirect error and docs 
+
+### 1.4.4 (2026-12-11)
+
+#### Bug Fixes
+
+* reject non-https URLs in BaseService#http on https services ([#29302](https://github.com/googleapis/google-api-ruby-client/issues/29302)) 
+
 ### 1.4.3 (2026-12-10)
 
 #### Bug Fixes

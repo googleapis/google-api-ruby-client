@@ -22,6 +22,57 @@ module Google
   module Apis
     module ContainerV1beta1
       
+      # Settings for automatic network configuration based on machine type.
+      class AcceleratorAutoConfig
+        include Google::Apis::Core::Hashable
+      
+        # Optional. If true, automatically creates non-shareable VPCs for MRDMA. Not
+        # supported for bare-metal RDMA machine types, which require a pre-created MRDMA
+        # VPC in mrdma_network. For other MRDMA machine types, either provide
+        # mrdma_network or set auto_create_local_mrdma_network to true.
+        # Corresponds to the JSON property `autoCreateLocalMrdmaNetwork`
+        # @return [Boolean]
+        attr_accessor :auto_create_local_mrdma_network
+        alias_method :auto_create_local_mrdma_network?, :auto_create_local_mrdma_network
+      
+        # Optional. Whether to place all Host NICs in the default network of the cluster.
+        # Corresponds to the JSON property `hostNicSameVpc`
+        # @return [Boolean]
+        attr_accessor :host_nic_same_vpc
+        alias_method :host_nic_same_vpc?, :host_nic_same_vpc
+      
+        # Optional. The target machine type (e.g., "a3-highgpu-8g").
+        # Corresponds to the JSON property `machineType`
+        # @return [String]
+        attr_accessor :machine_type
+      
+        # Optional. Existing Compute Engine VPC to be used by all MRDMA NICs. Bare-metal
+        # RDMA machine types require a pre-created MRDMA VPC configured with a roce-
+        # metal network profile. For other MRDMA machine types, either provide
+        # mrdma_network or set auto_create_local_mrdma_network to true.
+        # Corresponds to the JSON property `mrdmaNetwork`
+        # @return [String]
+        attr_accessor :mrdma_network
+      
+        # Optional. Compute Engine Network Profile for MRDMA accelerator NICs.
+        # Corresponds to the JSON property `mrdmaNetworkProfile`
+        # @return [String]
+        attr_accessor :mrdma_network_profile
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @auto_create_local_mrdma_network = args[:auto_create_local_mrdma_network] if args.key?(:auto_create_local_mrdma_network)
+          @host_nic_same_vpc = args[:host_nic_same_vpc] if args.key?(:host_nic_same_vpc)
+          @machine_type = args[:machine_type] if args.key?(:machine_type)
+          @mrdma_network = args[:mrdma_network] if args.key?(:mrdma_network)
+          @mrdma_network_profile = args[:mrdma_network_profile] if args.key?(:mrdma_network_profile)
+        end
+      end
+      
       # AcceleratorConfig represents a Hardware Accelerator request.
       class AcceleratorConfig
         include Google::Apis::Core::Hashable
@@ -73,6 +124,118 @@ module Google
           @gpu_partition_size = args[:gpu_partition_size] if args.key?(:gpu_partition_size)
           @gpu_sharing_config = args[:gpu_sharing_config] if args.key?(:gpu_sharing_config)
           @max_time_shared_clients_per_gpu = args[:max_time_shared_clients_per_gpu] if args.key?(:max_time_shared_clients_per_gpu)
+        end
+      end
+      
+      # Represents a network configuration profile for accelerator-optimized VMs,
+      # enabling features like multi-NIC, RDMA, etc. This resource is currently
+      # associated with a single GKE cluster.
+      class AcceleratorNetworkProfile
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Annotations for client tools to store arbitrary metadata.
+        # Corresponds to the JSON property `annotations`
+        # @return [Hash<String,String>]
+        attr_accessor :annotations
+      
+        # Settings for automatic network configuration based on machine type.
+        # Corresponds to the JSON property `autoConfig`
+        # @return [Google::Apis::ContainerV1beta1::AcceleratorAutoConfig]
+        attr_accessor :auto_config
+      
+        # Optional. Immutable. The name of the GKE cluster this profile is associated
+        # with.
+        # Corresponds to the JSON property `cluster`
+        # @return [String]
+        attr_accessor :cluster
+      
+        # Output only. [Output Only] Timestamp when this resource was created.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Optional. A human-readable description of the profile. Maximum length is 256
+        # characters.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Output only. [Output Only] A human-readable message indicating details about
+        # the current state. This field is only used to save the reason why the resource
+        # is in a failed state.
+        # Corresponds to the JSON property `errorMessage`
+        # @return [String]
+        attr_accessor :error_message
+      
+        # Output only. A server-assigned unique identifier for this resource.
+        # Corresponds to the JSON property `id`
+        # @return [String]
+        attr_accessor :id
+      
+        # Optional. Labels for organizing and filtering resources.
+        # Corresponds to the JSON property `labels`
+        # @return [Hash<String,String>]
+        attr_accessor :labels
+      
+        # Output only. [Output Only] The current lifecycle state of this profile.
+        # Corresponds to the JSON property `lifecycleState`
+        # @return [String]
+        attr_accessor :lifecycle_state
+      
+        # Optional. The maximum number of nodes that may use this profile. Guides the
+        # sizing of underlying network resources like subnets. If not specified,
+        # defaults to 65,536.
+        # Corresponds to the JSON property `maxNodeCount`
+        # @return [Fixnum]
+        attr_accessor :max_node_count
+      
+        # Identifier. The resource name of the AcceleratorNetworkProfile. The identifier
+        # component (the final part of the name) must be unique within the specified
+        # location. Format: projects/`project`/locations/`location`/
+        # acceleratorNetworkProfiles/`accelerator_network_profile`
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Optional. The list of network configurations that matches the NIC of the node
+        # VM.
+        # Corresponds to the JSON property `nicConfigs`
+        # @return [Array<Google::Apis::ContainerV1beta1::NicConfig>]
+        attr_accessor :nic_configs
+      
+        # Optional. Immutable. Compute zones in which the profile's RDMA network fabric
+        # resources are provisioned. Required when creating a profile for an RDMA
+        # machine type in a regional `location`; rejected for machine types that do not
+        # support RDMA.
+        # Corresponds to the JSON property `rdmaLocations`
+        # @return [Array<String>]
+        attr_accessor :rdma_locations
+      
+        # Output only. [Output Only] Timestamp when this resource was last updated.
+        # Corresponds to the JSON property `updateTime`
+        # @return [String]
+        attr_accessor :update_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @annotations = args[:annotations] if args.key?(:annotations)
+          @auto_config = args[:auto_config] if args.key?(:auto_config)
+          @cluster = args[:cluster] if args.key?(:cluster)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @description = args[:description] if args.key?(:description)
+          @error_message = args[:error_message] if args.key?(:error_message)
+          @id = args[:id] if args.key?(:id)
+          @labels = args[:labels] if args.key?(:labels)
+          @lifecycle_state = args[:lifecycle_state] if args.key?(:lifecycle_state)
+          @max_node_count = args[:max_node_count] if args.key?(:max_node_count)
+          @name = args[:name] if args.key?(:name)
+          @nic_configs = args[:nic_configs] if args.key?(:nic_configs)
+          @rdma_locations = args[:rdma_locations] if args.key?(:rdma_locations)
+          @update_time = args[:update_time] if args.key?(:update_time)
         end
       end
       
@@ -1641,8 +1804,11 @@ module Google
         # and routes quota. For requests, this field should only be used in lieu of a "
         # node_pool" object, since this configuration (along with the "node_config")
         # will be used to create a "NodePool" object with an auto-generated name. Do not
-        # use this and a node_pool at the same time. This field is deprecated, use
-        # node_pool.initial_node_count instead.
+        # use this and a node_pool at the same time. If this field is unset or 0 and no "
+        # node_pool" is specified, the cluster is created without any node pool on GKE
+        # versions that support it. On earlier versions, the request is rejected with an
+        # INVALID_ARGUMENT error. This field is deprecated, use node_pool.
+        # initial_node_count instead.
         # Corresponds to the JSON property `initialNodeCount`
         # @return [Fixnum]
         attr_accessor :initial_node_count
@@ -1833,7 +1999,9 @@ module Google
         attr_accessor :node_pool_upgrade_concurrency_config
       
         # The node pools associated with this cluster. This field should not be set if "
-        # node_config" or "initial_node_count" are specified.
+        # node_config" or "initial_node_count" are specified. This list can be empty,
+        # for example for a cluster created without a node pool (see "initial_node_count"
+        # ).
         # Corresponds to the JSON property `nodePools`
         # @return [Array<Google::Apis::ContainerV1beta1::NodePool>]
         attr_accessor :node_pools
@@ -2191,11 +2359,24 @@ module Google
         attr_accessor :enable_node_autoprovisioning
         alias_method :enable_node_autoprovisioning?, :enable_node_autoprovisioning
       
+        # Optional. Disable GKE managed autoscaling in the cluster. This setting
+        # disables the CA component in the cluster. It is used to enable self-hosting of
+        # GKE CA by customer.
+        # Corresponds to the JSON property `managedAutoscalingDisabled`
+        # @return [Boolean]
+        attr_accessor :managed_autoscaling_disabled
+        alias_method :managed_autoscaling_disabled?, :managed_autoscaling_disabled
+      
         # Contains global constraints regarding minimum and maximum amount of resources
         # in the cluster.
         # Corresponds to the JSON property `resourceLimits`
         # @return [Array<Google::Apis::ContainerV1beta1::ResourceLimit>]
         attr_accessor :resource_limits
+      
+        # ScaleToZeroConfig contains configuration for cluster scale-to-zero.
+        # Corresponds to the JSON property `scaleToZeroConfig`
+        # @return [Google::Apis::ContainerV1beta1::ScaleToZeroConfig]
+        attr_accessor :scale_to_zero_config
       
         def initialize(**args)
            update!(**args)
@@ -2210,7 +2391,9 @@ module Google
           @autoscaling_profile = args[:autoscaling_profile] if args.key?(:autoscaling_profile)
           @default_compute_class_config = args[:default_compute_class_config] if args.key?(:default_compute_class_config)
           @enable_node_autoprovisioning = args[:enable_node_autoprovisioning] if args.key?(:enable_node_autoprovisioning)
+          @managed_autoscaling_disabled = args[:managed_autoscaling_disabled] if args.key?(:managed_autoscaling_disabled)
           @resource_limits = args[:resource_limits] if args.key?(:resource_limits)
+          @scale_to_zero_config = args[:scale_to_zero_config] if args.key?(:scale_to_zero_config)
         end
       end
       
@@ -2484,6 +2667,11 @@ module Google
         # @return [Google::Apis::ContainerV1beta1::GcfsConfig]
         attr_accessor :desired_gcfs_config
       
+        # GranularNATConfig contains the configuration of Granular NAT for the cluster.
+        # Corresponds to the JSON property `desiredGranularNatConfig`
+        # @return [Google::Apis::ContainerV1beta1::GranularNatConfig]
+        attr_accessor :desired_granular_nat_config
+      
         # HostMaintenancePolicy contains the maintenance policy for the hosts on which
         # the GKE VMs run on.
         # Corresponds to the JSON property `desiredHostMaintenancePolicy`
@@ -2623,6 +2811,11 @@ module Google
         # Corresponds to the JSON property `desiredNetworkPerformanceConfig`
         # @return [Google::Apis::ContainerV1beta1::ClusterNetworkPerformanceConfig]
         attr_accessor :desired_network_performance_config
+      
+        # Optional. The desired network suite tier for the cluster.
+        # Corresponds to the JSON property `desiredNetworkSuite`
+        # @return [String]
+        attr_accessor :desired_network_suite
       
         # NetworkTierConfig contains network tier information.
         # Corresponds to the JSON property `desiredNetworkTierConfig`
@@ -2916,6 +3109,7 @@ module Google
           @desired_fleet = args[:desired_fleet] if args.key?(:desired_fleet)
           @desired_gateway_api_config = args[:desired_gateway_api_config] if args.key?(:desired_gateway_api_config)
           @desired_gcfs_config = args[:desired_gcfs_config] if args.key?(:desired_gcfs_config)
+          @desired_granular_nat_config = args[:desired_granular_nat_config] if args.key?(:desired_granular_nat_config)
           @desired_host_maintenance_policy = args[:desired_host_maintenance_policy] if args.key?(:desired_host_maintenance_policy)
           @desired_identity_service_config = args[:desired_identity_service_config] if args.key?(:desired_identity_service_config)
           @desired_image = args[:desired_image] if args.key?(:desired_image)
@@ -2937,6 +3131,7 @@ module Google
           @desired_monitoring_config = args[:desired_monitoring_config] if args.key?(:desired_monitoring_config)
           @desired_monitoring_service = args[:desired_monitoring_service] if args.key?(:desired_monitoring_service)
           @desired_network_performance_config = args[:desired_network_performance_config] if args.key?(:desired_network_performance_config)
+          @desired_network_suite = args[:desired_network_suite] if args.key?(:desired_network_suite)
           @desired_network_tier_config = args[:desired_network_tier_config] if args.key?(:desired_network_tier_config)
           @desired_node_creation_config = args[:desired_node_creation_config] if args.key?(:desired_node_creation_config)
           @desired_node_kubelet_config = args[:desired_node_kubelet_config] if args.key?(:desired_node_kubelet_config)
@@ -3785,6 +3980,11 @@ module Google
       class DefaultComputeClassConfig
         include Google::Apis::Core::Hashable
       
+        # Optional. Name of the default compute class.
+        # Corresponds to the JSON property `computeClass`
+        # @return [String]
+        attr_accessor :compute_class
+      
         # Enables default compute class.
         # Corresponds to the JSON property `enabled`
         # @return [Boolean]
@@ -3797,6 +3997,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @compute_class = args[:compute_class] if args.key?(:compute_class)
           @enabled = args[:enabled] if args.key?(:enabled)
         end
       end
@@ -4815,6 +5016,26 @@ module Google
         include Google::Apis::Core::Hashable
       
         # Whether the Backup for GKE agent is enabled for this cluster.
+        # Corresponds to the JSON property `enabled`
+        # @return [Boolean]
+        attr_accessor :enabled
+        alias_method :enabled?, :enabled
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @enabled = args[:enabled] if args.key?(:enabled)
+        end
+      end
+      
+      # GranularNATConfig contains the configuration of Granular NAT for the cluster.
+      class GranularNatConfig
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Enables Granular NAT for this cluster if true.
         # Corresponds to the JSON property `enabled`
         # @return [Boolean]
         attr_accessor :enabled
@@ -5863,6 +6084,32 @@ module Google
         end
       end
       
+      # Response message for listing AcceleratorNetworkProfiles.
+      class ListAcceleratorNetworkProfilesResponse
+        include Google::Apis::Core::Hashable
+      
+        # A list of AcceleratorNetworkProfile resources in the specified parent.
+        # Corresponds to the JSON property `acceleratorNetworkProfiles`
+        # @return [Array<Google::Apis::ContainerV1beta1::AcceleratorNetworkProfile>]
+        attr_accessor :accelerator_network_profiles
+      
+        # A token, which can be sent as `page_token` to retrieve the next page. If this
+        # field is omitted, there are no subsequent pages.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @accelerator_network_profiles = args[:accelerator_network_profiles] if args.key?(:accelerator_network_profiles)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+        end
+      end
+      
       # ListClustersResponse is the result of ListClustersRequest.
       class ListClustersResponse
         include Google::Apis::Core::Hashable
@@ -6693,6 +6940,11 @@ module Google
         # @return [Google::Apis::ContainerV1beta1::GatewayApiConfig]
         attr_accessor :gateway_api_config
       
+        # GranularNATConfig contains the configuration of Granular NAT for the cluster.
+        # Corresponds to the JSON property `granularNatConfig`
+        # @return [Google::Apis::ContainerV1beta1::GranularNatConfig]
+        attr_accessor :granular_nat_config
+      
         # Specify the details of in-transit encryption.
         # Corresponds to the JSON property `inTransitEncryptionConfig`
         # @return [String]
@@ -6709,6 +6961,11 @@ module Google
         # Corresponds to the JSON property `networkPerformanceConfig`
         # @return [Google::Apis::ContainerV1beta1::ClusterNetworkPerformanceConfig]
         attr_accessor :network_performance_config
+      
+        # Optional. The network suite tier for this cluster.
+        # Corresponds to the JSON property `networkSuite`
+        # @return [String]
+        attr_accessor :network_suite
       
         # The desired state of IPv6 connectivity to Google Services. By default, no
         # private IPv6 access to or from Google Services (all access will be via IPv4)
@@ -6747,9 +7004,11 @@ module Google
           @enable_l4ilb_subsetting = args[:enable_l4ilb_subsetting] if args.key?(:enable_l4ilb_subsetting)
           @enable_multi_networking = args[:enable_multi_networking] if args.key?(:enable_multi_networking)
           @gateway_api_config = args[:gateway_api_config] if args.key?(:gateway_api_config)
+          @granular_nat_config = args[:granular_nat_config] if args.key?(:granular_nat_config)
           @in_transit_encryption_config = args[:in_transit_encryption_config] if args.key?(:in_transit_encryption_config)
           @network = args[:network] if args.key?(:network)
           @network_performance_config = args[:network_performance_config] if args.key?(:network_performance_config)
+          @network_suite = args[:network_suite] if args.key?(:network_suite)
           @private_ipv6_google_access = args[:private_ipv6_google_access] if args.key?(:private_ipv6_google_access)
           @service_external_ips_config = args[:service_external_ips_config] if args.key?(:service_external_ips_config)
           @subnetwork = args[:subnetwork] if args.key?(:subnetwork)
@@ -6868,6 +7127,78 @@ module Google
         # Update properties of this object
         def update!(**args)
           @network_tier = args[:network_tier] if args.key?(:network_tier)
+        end
+      end
+      
+      # Configuration for each network interface.
+      class NicConfig
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The full resource name of the Compute Engine Internal Range for
+        # allocating the subnet's primary range. This field is OUTPUT_ONLY in the
+        # current phase as the network configuration is automatically managed based on
+        # the AcceleratorAutoConfig settings.
+        # Corresponds to the JSON property `internalRange`
+        # @return [String]
+        attr_accessor :internal_range
+      
+        # Optional. MTU of the NIC. This field is OUTPUT_ONLY in the current phase as
+        # the network configuration is automatically managed based on the
+        # AcceleratorAutoConfig settings.
+        # Corresponds to the JSON property `mtu`
+        # @return [Fixnum]
+        attr_accessor :mtu
+      
+        # Optional. The full resource name of the Compute Engine VPC to attach this NIC
+        # to. This field is OUTPUT_ONLY in the current phase as the network
+        # configuration is automatically managed based on the AcceleratorAutoConfig
+        # settings.
+        # Corresponds to the JSON property `network`
+        # @return [String]
+        attr_accessor :network
+      
+        # Optional. Compute Engine Network Profile URL/ID attached to the network. This
+        # field is OUTPUT_ONLY in the current phase as the network configuration is
+        # automatically managed based on the AcceleratorAutoConfig settings.
+        # Corresponds to the JSON property `networkProfile`
+        # @return [String]
+        attr_accessor :network_profile
+      
+        # Optional. IP stack type for the NIC. This field is OUTPUT_ONLY in the current
+        # phase as the network configuration is automatically managed based on the
+        # AcceleratorAutoConfig settings.
+        # Corresponds to the JSON property `stackType`
+        # @return [String]
+        attr_accessor :stack_type
+      
+        # Optional. The full resource name of the Compute Engine subnetwork to attach
+        # this NIC to. This field is OUTPUT_ONLY in the current phase as the network
+        # configuration is automatically managed based on the AcceleratorAutoConfig
+        # settings.
+        # Corresponds to the JSON property `subnetwork`
+        # @return [String]
+        attr_accessor :subnetwork
+      
+        # Optional. The type of the NIC. Currently supports GVNIC, IRDMA, MRDMA and IDPF.
+        # This field is OUTPUT_ONLY in the current phase as the network configuration
+        # is automatically managed based on the AcceleratorAutoConfig settings.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @internal_range = args[:internal_range] if args.key?(:internal_range)
+          @mtu = args[:mtu] if args.key?(:mtu)
+          @network = args[:network] if args.key?(:network)
+          @network_profile = args[:network_profile] if args.key?(:network_profile)
+          @stack_type = args[:stack_type] if args.key?(:stack_type)
+          @subnetwork = args[:subnetwork] if args.key?(:subnetwork)
+          @type = args[:type] if args.key?(:type)
         end
       end
       
@@ -7759,10 +8090,11 @@ module Google
       class NodeNetworkConfig
         include Google::Apis::Core::Hashable
       
-        # Immutable. The accelerator network profile for the node pool. For now the only
-        # valid value is "auto". If specified, the network configuration of the nodes in
-        # this node pool will be managed by this profile for the supported machine types,
-        # zone, etc.
+        # Immutable. The accelerator network profile for the node pool. Set to "auto" to
+        # have GKE create and manage a profile for the node pool's machine type, or set
+        # to the name of an existing AcceleratorNetworkProfile that belongs to the same
+        # cluster. If specified, the network configuration of the nodes in this node
+        # pool is managed by the profile.
         # Corresponds to the JSON property `acceleratorNetworkProfile`
         # @return [String]
         attr_accessor :accelerator_network_profile
@@ -9888,6 +10220,37 @@ module Google
         def update!(**args)
           @sandbox_type = args[:sandbox_type] if args.key?(:sandbox_type)
           @type = args[:type] if args.key?(:type)
+        end
+      end
+      
+      # ScaleToZeroConfig contains configuration for cluster scale-to-zero.
+      class ScaleToZeroConfig
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Delay before cluster is scaled down to 0 nodes by Cluster Autoscaler.
+        # Must be between `0` seconds and `3` hours, inclusive. Default value is `3`
+        # hours. On Standard clusters, `delay` can only be set when `enabled` is `true`.
+        # Corresponds to the JSON property `delay`
+        # @return [String]
+        attr_accessor :delay
+      
+        # Optional. Specifies whether Cluster Autoscaler should scale down the cluster
+        # to 0 nodes when there are no non-system workloads running. Defaults to `false`
+        # on Standard clusters. On Autopilot clusters, scale-to-zero is always enabled
+        # and `enabled` can't be set to `false`.
+        # Corresponds to the JSON property `enabled`
+        # @return [Boolean]
+        attr_accessor :enabled
+        alias_method :enabled?, :enabled
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @delay = args[:delay] if args.key?(:delay)
+          @enabled = args[:enabled] if args.key?(:enabled)
         end
       end
       
@@ -12513,11 +12876,27 @@ module Google
         # @return [String]
         attr_accessor :api_key_secret_uri
       
+        # Output only. The image tag GKE runs for the Wiz Sensor: "v1" when `image_tag`
+        # is unset, otherwise `image_tag`, unless a pinned version is below GKE's
+        # minimum supported sensor version, in which case it is that minimum.
+        # Corresponds to the JSON property `effectiveImageTag`
+        # @return [String]
+        attr_accessor :effective_image_tag
+      
         # Optional. Whether the Wiz Sensor add-on is enabled for this cluster.
         # Corresponds to the JSON property `enabled`
         # @return [Boolean]
         attr_accessor :enabled
         alias_method :enabled?, :enabled
+      
+        # Optional. The Wiz Sensor image tag to run. Use "v1" or "v1-prev" to follow Wiz'
+        # s auto-update tags, or a sensor version such as "1.0.12603" to pin the sensor
+        # to that release. If unset, the sensor runs the "v1" tag; GKE doesn't fill in
+        # this field. If a pinned version is below GKE's minimum supported sensor
+        # version, GKE runs the minimum instead and reports it in `effective_image_tag`.
+        # Corresponds to the JSON property `imageTag`
+        # @return [String]
+        attr_accessor :image_tag
       
         # Optional. The GCP Secret Manager URI for the Wiz proxy configuration. Format: "
         # projects/`project_id`/secrets/`secret_name`/versions/`version`" or Format: "
@@ -12535,6 +12914,15 @@ module Google
         # @return [String]
         attr_accessor :registry_secret_uri
       
+        # Optional. When true, the Wiz Sensor DaemonSet runs with the system-node-
+        # critical priority class, so it can preempt lower-priority pods to get
+        # scheduled and is among the last pods evicted under node pressure. Defaults to
+        # false.
+        # Corresponds to the JSON property `systemCriticalPriorityEnabled`
+        # @return [Boolean]
+        attr_accessor :system_critical_priority_enabled
+        alias_method :system_critical_priority_enabled?, :system_critical_priority_enabled
+      
         def initialize(**args)
            update!(**args)
         end
@@ -12542,9 +12930,12 @@ module Google
         # Update properties of this object
         def update!(**args)
           @api_key_secret_uri = args[:api_key_secret_uri] if args.key?(:api_key_secret_uri)
+          @effective_image_tag = args[:effective_image_tag] if args.key?(:effective_image_tag)
           @enabled = args[:enabled] if args.key?(:enabled)
+          @image_tag = args[:image_tag] if args.key?(:image_tag)
           @proxy_secret_uri = args[:proxy_secret_uri] if args.key?(:proxy_secret_uri)
           @registry_secret_uri = args[:registry_secret_uri] if args.key?(:registry_secret_uri)
+          @system_critical_priority_enabled = args[:system_critical_priority_enabled] if args.key?(:system_critical_priority_enabled)
         end
       end
       

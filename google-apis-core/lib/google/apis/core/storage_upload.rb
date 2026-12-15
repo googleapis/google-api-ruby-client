@@ -256,6 +256,24 @@ module Google
           result
         end
 
+        # Accept 308 Resume Incomplete once an upload session URL has been
+        # established, and delegate all other status handling to {ApiCommand#check_status}.
+        #
+        # @param [Integer] status
+        #   HTTP status code of response
+        # @param [Hash] header
+        #   HTTP response headers
+        # @param [String] body
+        #   HTTP response body
+        # @param [String] message
+        #   Error message text
+        # @return [void]
+        def check_status(status, header = nil, body = nil, message = nil)
+          return nil if status == 308 && !@upload_url.to_s.empty?
+
+          super
+        end
+
         def check_resumable_upload(client)
           # Setting up request header
           request_header = header.dup

@@ -256,6 +256,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ChannelProfileGoogleTelephonyConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ChannelProfileGoogleTelephonyConfigPhoneNumber
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ChannelProfileInstagramConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -2011,6 +2023,8 @@ module Google
           property :channel_type, as: 'channelType'
           property :disable_barge_in_control, as: 'disableBargeInControl'
           property :disable_dtmf, as: 'disableDtmf'
+          property :google_telephony_config, as: 'googleTelephonyConfig', class: Google::Apis::CesV1::ChannelProfileGoogleTelephonyConfig, decorator: Google::Apis::CesV1::ChannelProfileGoogleTelephonyConfig::Representation
+      
           property :instagram_config, as: 'instagramConfig', class: Google::Apis::CesV1::ChannelProfileInstagramConfig, decorator: Google::Apis::CesV1::ChannelProfileInstagramConfig::Representation
       
           property :noise_suppression_level, as: 'noiseSuppressionLevel'
@@ -2021,6 +2035,26 @@ module Google
       
           property :whatsapp_config, as: 'whatsappConfig', class: Google::Apis::CesV1::ChannelProfileWhatsAppConfig, decorator: Google::Apis::CesV1::ChannelProfileWhatsAppConfig::Representation
       
+        end
+      end
+      
+      class ChannelProfileGoogleTelephonyConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :country_code, as: 'countryCode'
+          property :phone_number, as: 'phoneNumber', class: Google::Apis::CesV1::ChannelProfileGoogleTelephonyConfigPhoneNumber, decorator: Google::Apis::CesV1::ChannelProfileGoogleTelephonyConfigPhoneNumber::Representation
+      
+          property :phone_number_type, as: 'phoneNumberType'
+          property :region, as: 'region'
+        end
+      end
+      
+      class ChannelProfileGoogleTelephonyConfigPhoneNumber
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :conversation_profile, as: 'conversationProfile'
+          property :name, as: 'name'
+          property :phone_number, as: 'phoneNumber'
         end
       end
       

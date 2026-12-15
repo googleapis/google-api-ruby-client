@@ -3043,6 +3043,11 @@ module Google
         # @return [String]
         attr_accessor :unused
       
+        # The vendor of the package, used to disambiguate CPE matches.
+        # Corresponds to the JSON property `vendor`
+        # @return [String]
+        attr_accessor :vendor
+      
         # The version of the package being analysed
         # Corresponds to the JSON property `version`
         # @return [String]
@@ -3072,6 +3077,7 @@ module Google
           @patched_cve = args[:patched_cve] if args.key?(:patched_cve)
           @source_version = args[:source_version] if args.key?(:source_version)
           @unused = args[:unused] if args.key?(:unused)
+          @vendor = args[:vendor] if args.key?(:vendor)
           @version = args[:version] if args.key?(:version)
         end
       end

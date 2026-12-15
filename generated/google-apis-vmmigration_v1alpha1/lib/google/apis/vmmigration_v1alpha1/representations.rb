@@ -136,6 +136,42 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class BatchCreateCloneJobsRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class BatchCreateCutoverJobsRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class BatchCreateMigratingVmsRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class BatchFinalizeMigrationsRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class BatchOperationMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class BatchStartMigrationsRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class BootDiskDefaults
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -227,6 +263,24 @@ module Google
       end
       
       class CopyingSourceDiskSnapshotStep
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class CreateCloneJobRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class CreateCutoverJobRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class CreateMigratingVmRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1037,6 +1091,66 @@ module Google
         end
       end
       
+      class BatchCreateCloneJobsRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :request_id, as: 'requestId'
+          collection :requests, as: 'requests', class: Google::Apis::VmmigrationV1alpha1::CreateCloneJobRequest, decorator: Google::Apis::VmmigrationV1alpha1::CreateCloneJobRequest::Representation
+      
+        end
+      end
+      
+      class BatchCreateCutoverJobsRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :request_id, as: 'requestId'
+          collection :requests, as: 'requests', class: Google::Apis::VmmigrationV1alpha1::CreateCutoverJobRequest, decorator: Google::Apis::VmmigrationV1alpha1::CreateCutoverJobRequest::Representation
+      
+        end
+      end
+      
+      class BatchCreateMigratingVmsRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :request_id, as: 'requestId'
+          collection :requests, as: 'requests', class: Google::Apis::VmmigrationV1alpha1::CreateMigratingVmRequest, decorator: Google::Apis::VmmigrationV1alpha1::CreateMigratingVmRequest::Representation
+      
+        end
+      end
+      
+      class BatchFinalizeMigrationsRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :request_id, as: 'requestId'
+          collection :requests, as: 'requests', class: Google::Apis::VmmigrationV1alpha1::FinalizeMigrationRequest, decorator: Google::Apis::VmmigrationV1alpha1::FinalizeMigrationRequest::Representation
+      
+        end
+      end
+      
+      class BatchOperationMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :api_version, as: 'apiVersion'
+          property :create_time, as: 'createTime'
+          property :end_time, as: 'endTime'
+          hash :failed_requests, as: 'failedRequests', class: Google::Apis::VmmigrationV1alpha1::Status, decorator: Google::Apis::VmmigrationV1alpha1::Status::Representation
+      
+          property :requested_cancellation, as: 'requestedCancellation'
+          property :status_message, as: 'statusMessage'
+          property :target, as: 'target'
+          property :verb, as: 'verb'
+        end
+      end
+      
+      class BatchStartMigrationsRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :request_id, as: 'requestId'
+          collection :requests, as: 'requests', class: Google::Apis::VmmigrationV1alpha1::StartMigrationRequest, decorator: Google::Apis::VmmigrationV1alpha1::StartMigrationRequest::Representation
+      
+        end
+      end
+      
       class BootDiskDefaults
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1251,6 +1365,39 @@ module Google
       class CopyingSourceDiskSnapshotStep
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class CreateCloneJobRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :clone_job, as: 'cloneJob', class: Google::Apis::VmmigrationV1alpha1::CloneJob, decorator: Google::Apis::VmmigrationV1alpha1::CloneJob::Representation
+      
+          property :clone_job_id, as: 'cloneJobId'
+          property :parent, as: 'parent'
+          property :request_id, as: 'requestId'
+        end
+      end
+      
+      class CreateCutoverJobRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :cutover_job, as: 'cutoverJob', class: Google::Apis::VmmigrationV1alpha1::CutoverJob, decorator: Google::Apis::VmmigrationV1alpha1::CutoverJob::Representation
+      
+          property :cutover_job_id, as: 'cutoverJobId'
+          property :parent, as: 'parent'
+          property :request_id, as: 'requestId'
+        end
+      end
+      
+      class CreateMigratingVmRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :migrating_vm, as: 'migratingVm', class: Google::Apis::VmmigrationV1alpha1::MigratingVm, decorator: Google::Apis::VmmigrationV1alpha1::MigratingVm::Representation
+      
+          property :migrating_vm_id, as: 'migratingVmId'
+          property :parent, as: 'parent'
+          property :request_id, as: 'requestId'
         end
       end
       
@@ -1540,6 +1687,7 @@ module Google
       class FinalizeMigrationRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :migrating_vm, as: 'migratingVm'
         end
       end
       
@@ -2156,6 +2304,7 @@ module Google
       class StartMigrationRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :migrating_vm, as: 'migratingVm'
         end
       end
       

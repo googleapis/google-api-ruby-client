@@ -729,6 +729,10 @@ module Google
       class InstanceSelection
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :boot_disk, as: 'bootDisk', class: Google::Apis::BatchV1::Disk, decorator: Google::Apis::BatchV1::Disk::Representation
+      
+          collection :disks, as: 'disks', class: Google::Apis::BatchV1::AttachedDisk, decorator: Google::Apis::BatchV1::AttachedDisk::Representation
+      
           collection :machine_types, as: 'machineTypes'
           property :rank, as: 'rank'
         end

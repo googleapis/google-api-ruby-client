@@ -1,5 +1,9 @@
 # Release history for google-apis-notebooks_v1
 
+### v0.69.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261130
+
 ### v0.68.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3

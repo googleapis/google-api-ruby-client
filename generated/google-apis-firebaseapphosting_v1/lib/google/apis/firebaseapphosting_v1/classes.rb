@@ -152,7 +152,9 @@ module Google
         alias_method :reconciling?, :reconciling
       
         # Optional. A field that, if true, indicates that incoming request logs are
-        # disabled for this backend. Incoming request logs are enabled by default.
+        # disabled for this backend. Incoming request logs are enabled by default. See [
+        # Firebase documentation](https://firebase.google.com/docs/app-hosting/logging)
+        # for more details.
         # Corresponds to the JSON property `requestLogsDisabled`
         # @return [Boolean]
         attr_accessor :request_logs_disabled

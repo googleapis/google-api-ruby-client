@@ -1,5 +1,9 @@
 # Release history for google-apis-firebaseml_v2beta
 
+### v0.50.0 (2026-12-13)
+
+* Unspecified changes
+
 ### v0.49.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261119

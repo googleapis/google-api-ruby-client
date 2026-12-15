@@ -100,6 +100,87 @@ RSpec.describe Google::Apis::Core::BaseService do
           .with(body: 'hello')).to have_been_made
       end
     end
+
+    context 'with an https root URL' do
+      let(:http_url) { 'http://www.googleapis.com/zoo/animals' }
+      let(:other_host_url) { 'https://docs.google.com/zoo/animals' }
+
+      before(:example) do
+        stub_request(:any, /.*/).to_return(body: 'hello world')
+      end
+
+      # Expects the block to raise before any request is sent.
+      def expect_rejected(&block)
+        expect(&block).to raise_error(
+          Google::Apis::ClientError, 'URL must start with https:// because the root URL of the service uses https'
+        )
+        expect(a_request(:any, /.*/)).not_to have_been_made
+      end
+
+      [
+        'http://www.googleapis.com/zoo/animals',
+        'HTTPS://www.googleapis.com/zoo/animals',
+        '/zoo/animals'
+      ].each do |url|
+        it "should reject #{url.inspect} without sending a request" do
+          expect_rejected { service.http(:get, url) }
+        end
+      end
+
+      it 'should reject an http URL given as an Addressable::URI or Addressable::Template' do
+        expect_rejected { service.http(:get, Addressable::URI.parse(http_url)) }
+        expect_rejected { service.http(:get, Addressable::Template.new(http_url)) }
+      end
+
+      {
+        'an Addressable::URI' => Addressable::URI.parse('https://www.googleapis.com/'),
+        'an uppercase HTTPS URL' => 'HTTPS://www.googleapis.com/'
+      }.each do |description, root_url|
+        it "should reject an http URL when the root URL is #{description}" do
+          service.root_url = root_url
+          expect_rejected { service.http(:get, http_url) }
+        end
+      end
+
+      it 'should reject an http URL for downloads' do
+        expect_rejected { service.http(:get, http_url, download_dest: StringIO.new) }
+      end
+
+      it 'should reject an http URL in a batch' do
+        expect_rejected { service.batch { |s| s.http(:get, http_url) } }
+      end
+
+      it 'should raise the error rather than pass it to a block' do
+        expect_rejected { service.http(:get, http_url) { |_result, _err| raise 'block called' } }
+      end
+
+      it 'should allow an https URL on another host' do
+        expect(service.http(:get, other_host_url)).to eq 'hello world'
+        expect(a_request(:get, other_host_url)).to have_been_made.once
+      end
+
+      it 'should allow an https URL given as an Addressable::URI or Addressable::Template' do
+        expect(service.http(:get, Addressable::URI.parse(other_host_url))).to eq 'hello world'
+        expect(service.http(:get, Addressable::Template.new(other_host_url))).to eq 'hello world'
+        expect(a_request(:get, other_host_url)).to have_been_made.twice
+      end
+    end
+
+    context 'with an http root URL' do
+      let(:emulator_service) do
+        Google::Apis::Core::BaseService.new('http://localhost:9000/', '', client_version: client_version)
+      end
+      let(:emulator_url) { 'http://localhost:9000/zoo/animals' }
+
+      before(:example) do
+        stub_request(:get, emulator_url).to_return(body: 'hello world')
+      end
+
+      it 'should allow an http URL' do
+        expect(emulator_service.http(:get, emulator_url)).to eq 'hello world'
+        expect(a_request(:get, emulator_url)).to have_been_made.once
+      end
+    end
   end
 
   context 'with proxy' do
@@ -1301,6 +1382,111 @@ EOF
           end.to yield_with_args("Hello", nil)
         end
       end
+    end
+  end
+
+  describe 'redirect handling' do
+    let(:origin_a) { 'https://www.googleapis.com' }
+    let(:origin_b) { 'https://other.example.com' }
+
+    it 'excludes FollowRedirectsMiddleware from the default Faraday middleware stack' do
+      handlers = service.client.builder.handlers
+      expect(handlers).not_to include(Google::Apis::Core::FollowRedirectsMiddleware)
+    end
+
+    [301, 302, 303, 307, 308].each do |status_code|
+      it sprintf('refuses cross-origin HTTP %d by default without retrying or contacting origin B', status_code) do
+        stub_request(:get, "#{origin_a}/items")
+          .to_return(
+            status: [status_code, 'Redirect'],
+            headers: { 'Location' => "#{origin_b}/target" },
+            body: '<html>moved</html>'
+          )
+        stub_request(:get, "#{origin_b}/target").to_return(body: 'target')
+
+        cmd = service.send(:make_simple_command, :get, 'items', nil)
+        cmd.options.authorization = 'token-123'
+        cmd.options.retries = 2
+        cmd.header['X-Goog-Api-Key'] = 'key-123'
+        cmd.header['x-goog-encryption-key'] = 'enc-123'
+
+        err = nil
+        begin
+          service.send(:execute_or_queue_command, cmd)
+        rescue Google::Apis::RedirectError => e
+          err = e
+        end
+
+        expect(err).to be_a(Google::Apis::RedirectError)
+        expect(err.message).to eq(sprintf('Unexpected redirect (HTTP %d)', status_code))
+        expect(err.message).not_to include('other.example.com')
+        expect(err.message).not_to include('<html>')
+        expect(a_request(:get, "#{origin_a}/items")
+          .with(headers: {
+                  'Authorization' => 'Bearer token-123',
+                  'X-Goog-Api-Key' => 'key-123',
+                  'X-Goog-Encryption-Key' => 'enc-123'
+                })).to have_been_made.once
+        expect(a_request(:get, "#{origin_b}/target")).not_to have_been_made
+      end
+
+      it sprintf('refuses relative Location on HTTP %d by default without retrying', status_code) do
+        stub_request(:get, "#{origin_a}/items")
+          .to_return(
+            status: [status_code, 'Redirect'],
+            headers: { 'Location' => '/moved' },
+            body: 'moved'
+          )
+        stub_request(:get, "#{origin_a}/moved").to_return(body: 'moved target')
+
+        cmd = service.send(:make_simple_command, :get, 'items', nil)
+        cmd.options.retries = 2
+
+        expect { service.send(:execute_or_queue_command, cmd) }
+          .to raise_error(Google::Apis::RedirectError, sprintf('Unexpected redirect (HTTP %d)', status_code))
+        expect(a_request(:get, "#{origin_a}/items")).to have_been_made.once
+        expect(a_request(:get, "#{origin_a}/moved")).not_to have_been_made
+      end
+    end
+
+    it 'refuses HTTP 302 in BaseService#http by default without contacting origin B' do
+      stub_request(:get, "#{origin_a}/export")
+        .to_return(
+          status: [302, 'Found'],
+          headers: { 'Location' => "#{origin_b}/target" },
+          body: 'redirect'
+        )
+      stub_request(:get, "#{origin_b}/target").to_return(body: 'target')
+
+      service.authorization = 'token-123'
+      service.request_options.retries = 2
+
+      expect { service.http(:get, "#{origin_a}/export") }
+        .to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 302)')
+      expect(a_request(:get, "#{origin_a}/export")).to have_been_made.once
+      expect(a_request(:get, "#{origin_b}/target")).not_to have_been_made
+    end
+
+    it 'follows 302 while refusing 308 when FollowRedirectsMiddleware is explicitly enabled' do
+      stub_request(:get, "#{origin_a}/items")
+        .to_return(status: [302, 'Found'], headers: { 'Location' => "#{origin_a}/target" }, body: 'redirect')
+      stub_request(:get, "#{origin_a}/target").to_return(body: 'followed-ok')
+      stub_request(:get, "#{origin_a}/permanent")
+        .to_return(status: [308, 'Permanent Redirect'], headers: { 'Location' => "#{origin_a}/other" }, body: 'perm')
+      stub_request(:get, "#{origin_a}/other").to_return(body: 'unused')
+
+      service.client.response :follow_redirects_google_apis_core, limit: 5
+
+      ok_cmd = service.send(:make_simple_command, :get, 'items', nil)
+      expect(service.send(:execute_or_queue_command, ok_cmd)).to eq('followed-ok')
+      expect(a_request(:get, "#{origin_a}/items")).to have_been_made.once
+      expect(a_request(:get, "#{origin_a}/target")).to have_been_made.once
+
+      perm_cmd = service.send(:make_simple_command, :get, 'permanent', nil)
+      expect { service.send(:execute_or_queue_command, perm_cmd) }
+        .to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 308)')
+      expect(a_request(:get, "#{origin_a}/permanent")).to have_been_made.once
+      expect(a_request(:get, "#{origin_a}/other")).not_to have_been_made
     end
   end
 end

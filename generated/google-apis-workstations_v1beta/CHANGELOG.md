@@ -1,5 +1,9 @@
 # Release history for google-apis-workstations_v1beta
 
+### v0.60.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261202
+
 ### v0.59.0 (2026-12-06)
 
 * Unspecified changes

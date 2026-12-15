@@ -85,13 +85,40 @@ RSpec.describe Google::Apis::Core::DownloadCommand do
     context 'with redirect' do
       before(:example) do
         stub_request(:get, 'https://www.googleapis.com/zoo/animals')
-          .to_return(status: [302, 'Content moved'], headers: { 'Location' => 'https://content.googleapis.com/files/12345' }, body: %(Content moved))
+          .to_return(
+            status: [302, 'Content moved'],
+            headers: { 'Location' => 'https://content.googleapis.com/files/12345' },
+            body: %(Content moved)
+          )
         stub_request(:get, 'https://content.googleapis.com/files/12345')
           .to_return(headers: { 'Content-Type' => 'application/json' }, body: %(Hello world))
       end
 
-      it 'should receive content' do
-        expect(received).to eql 'Hello world'
+      it 'should raise RedirectError and not follow redirect' do
+        command.options.retries = 2
+        expect { received }.to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 302)')
+        expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
+        expect(a_request(:get, 'https://content.googleapis.com/files/12345')).not_to have_been_made
+      end
+    end
+
+    context 'with 308 redirect' do
+      before(:example) do
+        stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+          .to_return(
+            status: [308, 'Permanent Redirect'],
+            headers: { 'Location' => 'https://content.googleapis.com/files/12345' },
+            body: %(Content moved)
+          )
+        stub_request(:get, 'https://content.googleapis.com/files/12345')
+          .to_return(headers: { 'Content-Type' => 'application/json' }, body: %(Hello world))
+      end
+
+      it 'should raise RedirectError and not follow redirect' do
+        command.options.retries = 2
+        expect { received }.to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 308)')
+        expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
+        expect(a_request(:get, 'https://content.googleapis.com/files/12345')).not_to have_been_made
       end
     end
   end
@@ -183,5 +210,55 @@ RSpec.describe Google::Apis::Core::DownloadCommand do
     end
 
     include_examples 'should download'
+  end
+
+  context 'when server responds with redirect status' do
+    let(:dest) { StringIO.new(+'') }
+
+    [301, 302, 303, 307, 308].each do |status_code|
+      it sprintf('raises sanitized RedirectError and writes 0 bytes on HTTP %d', status_code) do
+        command.options.retries = 2
+        stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+          .to_return(
+            status: [status_code, 'Redirect'],
+            headers: { 'Location' => 'https://other.example.com/files/12345' },
+            body: 'Content moved'
+          )
+        stub_request(:get, 'https://other.example.com/files/12345')
+          .to_return(headers: { 'Content-Type' => 'application/json' }, body: 'Hello world')
+
+        err = nil
+        begin
+          command.execute(client)
+        rescue Google::Apis::RedirectError => e
+          err = e
+        end
+
+        expect(err).to be_a(Google::Apis::RedirectError)
+        expect(err.message).to eq(sprintf('Unexpected redirect (HTTP %d)', status_code))
+        expect(err.message).not_to include('other.example.com')
+        expect(err.message).not_to include('Content moved')
+        expect(dest.string).to be_empty
+        expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
+        expect(a_request(:get, 'https://other.example.com/files/12345')).not_to have_been_made
+      end
+    end
+
+    it 'follows 302 redirect when follow_redirects_google_apis_core is explicitly enabled' do
+      client.response :follow_redirects_google_apis_core, limit: 5
+      stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+        .to_return(
+          status: [302, 'Found'],
+          headers: { 'Location' => 'https://www.googleapis.com/files/12345' },
+          body: 'Content moved'
+        )
+      stub_request(:get, 'https://www.googleapis.com/files/12345')
+        .to_return(headers: { 'Content-Type' => 'application/json' }, body: 'Hello world')
+
+      result = command.execute(client)
+      expect(result.string).to eq('Hello world')
+      expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
+      expect(a_request(:get, 'https://www.googleapis.com/files/12345')).to have_been_made.once
+    end
   end
 end

@@ -1,9 +1,8 @@
-require File.expand_path("lib/google/apis/drivelabels_v2beta/gem_version", __dir__)
-gem_version = Google::Apis::DrivelabelsV2beta::GEM_VERSION
+require_relative "lib/google/apis/drivelabels_v2beta/gem_version"
 
 Gem::Specification.new do |gem|
   gem.name = "google-apis-drivelabels_v2beta"
-  gem.version = gem_version
+  gem.version = Google::Apis::DrivelabelsV2beta::GEM_VERSION
   gem.authors = ["Google LLC"]
   gem.email = "googleapis-packages@google.com"
   gem.summary = "Simple REST client for Drive Labels API V2beta"
@@ -21,7 +20,7 @@ Gem::Specification.new do |gem|
   gem.metadata = {
     "bug_tracker_uri" => "https://github.com/googleapis/google-api-ruby-client/issues",
     "changelog_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/main/generated/google-apis-drivelabels_v2beta/CHANGELOG.md",
-    "documentation_uri" => "https://googleapis.dev/ruby/google-apis-drivelabels_v2beta/v#{gem_version}",
+    "documentation_uri" => "https://googleapis.dev/ruby/google-apis-drivelabels_v2beta/v#{gem.version}",
     "source_code_uri" => "https://github.com/googleapis/google-api-ruby-client/tree/main/generated/google-apis-drivelabels_v2beta"
   }
 

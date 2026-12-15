@@ -708,7 +708,9 @@ module Google
       
         # Required. The resource name of the source Deployment to import the output from.
         # Format: projects/`project`/locations/`location`/deployments/`deployment` The
-        # source deployment must be in the same project and location.
+        # source deployment must be in the same project and location. A request that
+        # sets or applies this reference requires the `config.deployments.get` and `
+        # config.revisions.get` IAM permissions on the source deployment.
         # Corresponds to the JSON property `deployment`
         # @return [String]
         attr_accessor :deployment

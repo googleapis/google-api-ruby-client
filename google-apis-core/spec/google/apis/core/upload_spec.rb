@@ -337,4 +337,112 @@ RSpec.describe Google::Apis::Core::ResumableUploadCommand do
       end
     end
   end
+
+  describe 'redirect handling' do
+    let(:start_url) { 'https://www.googleapis.com/zoo/animals' }
+
+    let(:redirect_client) do
+      Faraday.new do |conn|
+        conn.response :follow_redirects_google_apis_core, limit: 2
+        conn.adapter Faraday.default_adapter
+      end
+    end
+
+    it 'raises non-retryable sanitized RedirectError when start hits RedirectLimitReached' do
+      command.options.retries = 2
+      stub_request(:any, start_url)
+        .to_return(
+          status: [302, 'Found'],
+          headers: { 'Location' => start_url },
+          body: 'loop'
+        )
+
+      err = nil
+      begin
+        command.execute(redirect_client)
+      rescue Google::Apis::RedirectError => e
+        err = e
+      end
+
+      expect(err).to be_a(Google::Apis::RedirectError)
+      expect(err.message).to eq('Too many redirects')
+      expect(err.message).not_to include('googleapis.com')
+      expect(a_request(:post, start_url)).to have_been_made.once
+      expect(a_request(:get, start_url)).to have_been_made.twice
+    end
+
+    %w[cancelled final].each do |upload_status|
+      it sprintf('raises sanitized RedirectError on 302 with X-Goog-Upload-Status: %s', upload_status) do
+        command.options.retries = 2
+        stub_request(:post, start_url)
+          .to_return(
+            status: [302, 'Found'],
+            headers: {
+              'Location' => 'https://other.example.com/upload',
+              'X-Goog-Upload-Status' => upload_status,
+              'X-Goog-Upload-Size-Received' => 'not-an-integer'
+            },
+            body: 'raw redirect body'
+          )
+
+        err = nil
+        begin
+          command.execute(client)
+        rescue Google::Apis::RedirectError => e
+          err = e
+        end
+
+        expect(err).to be_a(Google::Apis::RedirectError)
+        expect(err.message).to eq('Unexpected redirect (HTTP 302)')
+        expect(err.message).not_to include('raw redirect body')
+        expect(err.message).not_to include('other.example.com')
+        expect(a_request(:post, start_url)).to have_been_made.once
+      end
+    end
+
+    it 'does not mutate @state or @offset in process_response on 302' do
+      command.prepare!
+      expect do
+        command.process_response(
+          302,
+          {
+            'Location' => 'https://other.example.com/upload',
+            'X-Goog-Upload-Status' => 'final',
+            'X-Goog-Upload-Size-Received' => 'invalid'
+          },
+          'raw body'
+        )
+      end.to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 302)')
+
+      expect(command.instance_variable_get(:@state)).to eq(:start)
+      expect(command.instance_variable_get(:@offset)).to eq(0)
+    end
+
+    [302, 308].each do |status_code|
+      it sprintf('raises non-retryable RedirectError on start HTTP %d on default client', status_code) do
+        command.options.retries = 2
+        origin_b_url = 'https://other.example.com/upload'
+        stub_request(:post, start_url)
+          .to_return(
+            status: [status_code, 'Redirect'],
+            headers: { 'Location' => origin_b_url },
+            body: 'redirected'
+          )
+        stub_request(:any, origin_b_url).to_return(body: 'unused')
+
+        err = nil
+        begin
+          command.execute(client)
+        rescue Google::Apis::RedirectError => e
+          err = e
+        end
+
+        expect(err).to be_a(Google::Apis::RedirectError)
+        expect(err.message).to eq(sprintf('Unexpected redirect (HTTP %d)', status_code))
+        expect(err.message).not_to include('other.example.com')
+        expect(a_request(:post, start_url)).to have_been_made.once
+        expect(a_request(:any, origin_b_url)).not_to have_been_made
+      end
+    end
+  end
 end

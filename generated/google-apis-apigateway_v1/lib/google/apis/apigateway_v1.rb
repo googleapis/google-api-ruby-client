@@ -29,6 +29,12 @@ module Google
       # This is NOT the gem version.
       VERSION = 'V1'
 
+      # See, edit, configure, and delete your Google Cloud API Gateway data and see the email address for your Google Account
+      AUTH_APIGATEWAY = 'https://www.googleapis.com/auth/apigateway'
+
+      # See your Google Cloud API Gateway data and the email address of your Google Account
+      AUTH_APIGATEWAY_READONLY = 'https://www.googleapis.com/auth/apigateway.readonly'
+
       # See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.
       AUTH_CLOUD_PLATFORM = 'https://www.googleapis.com/auth/cloud-platform'
     end

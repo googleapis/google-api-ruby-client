@@ -1,7 +1,8 @@
 # Release history for google-apis-firebaseapphosting_v1
 
-### v0.19.0 (2026-12-06)
+### v0.19.0 (2026-12-13)
 
+* Regenerated from discovery document revision 20261207
 * Unspecified changes
 
 ### v0.18.0 (2026-11-29)

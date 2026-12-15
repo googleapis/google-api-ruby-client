@@ -1,5 +1,9 @@
 # Release history for google-apis-pubsub_v1
 
+### v0.77.0 (2026-12-13)
+
+* Unspecified changes
+
 ### v0.76.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261110

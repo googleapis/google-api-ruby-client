@@ -10627,7 +10627,13 @@ module Google
         #   attempted login but no license assigned. * `license_assignment_state !=
         #   NO_LICENSE_ATTEMPTED_LOGIN` to filter out users who attempted login but no
         #   license assigned. * `user_principal = user1@example.com` to list user license
-        #   for `user1@example.com`.
+        #   for `user1@example.com`. * `containsCaseInsensitive(user_principal, "ann")` to
+        #   list user licenses whose `user_principal` contains `ann`, ignoring case. The
+        #   text must be a double-quoted string of 1 to 256 bytes in UTF-8. In it, a
+        #   backslash escapes a double quote or a backslash, and no other character. The
+        #   function is supported only for `user_principal`. Combine terms with a comma;
+        #   every term must match. For example: `license_assignment_state = ASSIGNED,
+        #   containsCaseInsensitive(user_principal, "ann")`.
         # @param [String] order_by
         #   Optional. The order in which the UserLicenses are listed. The value must be a
         #   comma-separated list of fields. Default sorting order is ascending. To specify

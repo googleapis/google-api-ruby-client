@@ -2139,7 +2139,7 @@ module Google
         
         # Generates a consistency token for a Table, which can be used in
         # CheckConsistency to check whether mutations to the table that finished before
-        # this call started have been replicated. The tokens will be available for 90
+        # this call started have been replicated. The tokens will be available for 30
         # days.
         # @param [String] name
         #   Required. The unique name of the Table for which to create a consistency token.
@@ -2337,7 +2337,13 @@ module Google
         #   REPLICATION_VIEW`, `STATS_VIEW`, `FULL`
         # @param [Google::Apis::BigtableadminV2::Table] table_object
         # @param [Boolean] ignore_warnings
-        #   Optional. If true, ignore safety checks when updating the table.
+        #   Optional. If true, ignore the following safety checks when updating the table:
+        #   * Clearing `row_key_schema` on the table, which might be a backward-
+        #   incompatible change. Otherwise, clearing an existing `row_key_schema` fails
+        #   with an `INVALID_ARGUMENT` error. * Enabling `tiered_storage_config` on an
+        #   existing table, which can increase read latency if appropriate time range
+        #   filters are missing. Otherwise, enabling tiered storage on an existing table
+        #   fails with a `FAILED_PRECONDITION` error.
         # @param [String] update_mask
         #   Required. The list of fields to update. A mask specifying which fields (e.g. `
         #   change_stream_config`) in the `table` field should be updated. This mask is
@@ -2346,8 +2352,11 @@ module Google
         #   the following fields: * `change_stream_config` * `change_stream_config.
         #   retention_period` * `deletion_protection` * `automated_backup_policy` * `
         #   automated_backup_policy.retention_period` * `automated_backup_policy.frequency`
-        #   * `automated_backup_policy.locations` * `row_key_schema` If `column_families`
-        #   is set in `update_mask`, it will return an UNIMPLEMENTED error.
+        #   * `automated_backup_policy.locations` * `row_key_schema` * `
+        #   tiered_storage_config` * `tiered_storage_config.infrequent_access` * `
+        #   tiered_storage_config.infrequent_access.include_if_older_than` If `
+        #   column_families` is set in `update_mask`, it will return an UNIMPLEMENTED
+        #   error.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user

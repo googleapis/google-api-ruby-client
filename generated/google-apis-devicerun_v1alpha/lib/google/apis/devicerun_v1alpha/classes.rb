@@ -361,6 +361,49 @@ module Google
         end
       end
       
+      # Collects performance metrics of an Android application from the device.
+      # Collected on physical Android devices only. While the run is in progress, the
+      # CPU usage and total memory usage of the monitored application are sampled at a
+      # regular interval of a few seconds. The samples are written to the `perfmonitor`
+      # directory of the execution output directory, as one gzipped JSON Lines file
+      # per series: /perfmonitor/cpu_total.jsonl.gz /perfmonitor/memory_total.jsonl.gz
+      # Both files are written by default. More series may be added in the future, so
+      # consumers must ignore files they do not know. Each file is newline-delimited
+      # JSON: every line is one independent, self-describing sample, which loads as is
+      # into tools such as BigQuery or pandas. A line looks like: `"type":"MEMORY","
+      # subType":"MEMORY_TOTAL","unit":"KIBIBYTE", "sampleTime":"2026-09-10T10:00:01.
+      # 250Z","value":45210.0` - `type`: the supertype of the metric, one of `CPU`, `
+      # MEMORY`. - `subType`: the series, one of `CPU_TOTAL`, `MEMORY_TOTAL`. - `unit`:
+      # the unit of `value`, `PERCENT` for CPU and `KIBIBYTE` for memory. - `
+      # sampleTime`: the time of the observation, an RFC 3339 UTC timestamp. - `value`:
+      # the observed value, a number. Fields may be added to a record in the future,
+      # so consumers must ignore fields they do not know. A file may contain no lines
+      # at all, for example when the application exited before the first sample was
+      # taken. An empty file means that no sample was collected, not that the run
+      # failed. Each record conforms to the JSON Schema at https://www.gstatic.com/
+      # devicerun/schemas/perf_metric_sample_v1.json.
+      class AndroidPerformanceMonitorDeviceAction
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The name of the Android package to monitor, for example "com.example.
+        # app". Optional. If it is not specified, the package of the application
+        # installed as the `target_app` of the `android_install_packages` device action
+        # of the same device is monitored. The request is rejected if neither this field
+        # nor that `target_app` is specified.
+        # Corresponds to the JSON property `targetPackage`
+        # @return [String]
+        attr_accessor :target_package
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @target_package = args[:target_package] if args.key?(:target_package)
+        end
+      end
+      
       # Pulls directories and files from the device at the end of the run. Files will
       # be copied to the '/artifacts' directory, with the absolute path structure
       # preserved. Note that: 1. A clean device is provided for the run. 2. Any
@@ -492,6 +535,36 @@ module Google
         # Update properties of this object
         def update!(**args)
           @sessions = args[:sessions] if args.key?(:sessions)
+        end
+      end
+      
+      # The billing information of a session/job/execution, calculated in the same way
+      # as the device time reported to Cloud Billing.
+      class BillingReport
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The billable physical device time, accumulated across all
+        # physical devices. Each device is billed for at least the minimum billable time
+        # per execution.
+        # Corresponds to the JSON property `physicalDeviceDuration`
+        # @return [String]
+        attr_accessor :physical_device_duration
+      
+        # Output only. The billable virtual device time, accumulated across all virtual
+        # devices. Each device is billed for at least the minimum billable time per
+        # execution.
+        # Corresponds to the JSON property `virtualDeviceDuration`
+        # @return [String]
+        attr_accessor :virtual_device_duration
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @physical_device_duration = args[:physical_device_duration] if args.key?(:physical_device_duration)
+          @virtual_device_duration = args[:virtual_device_duration] if args.key?(:virtual_device_duration)
         end
       end
       
@@ -1141,6 +1214,31 @@ module Google
         # @return [Google::Apis::DevicerunV1alpha::AndroidOrientationDeviceAction]
         attr_accessor :android_orientation
       
+        # Collects performance metrics of an Android application from the device.
+        # Collected on physical Android devices only. While the run is in progress, the
+        # CPU usage and total memory usage of the monitored application are sampled at a
+        # regular interval of a few seconds. The samples are written to the `perfmonitor`
+        # directory of the execution output directory, as one gzipped JSON Lines file
+        # per series: /perfmonitor/cpu_total.jsonl.gz /perfmonitor/memory_total.jsonl.gz
+        # Both files are written by default. More series may be added in the future, so
+        # consumers must ignore files they do not know. Each file is newline-delimited
+        # JSON: every line is one independent, self-describing sample, which loads as is
+        # into tools such as BigQuery or pandas. A line looks like: `"type":"MEMORY","
+        # subType":"MEMORY_TOTAL","unit":"KIBIBYTE", "sampleTime":"2026-09-10T10:00:01.
+        # 250Z","value":45210.0` - `type`: the supertype of the metric, one of `CPU`, `
+        # MEMORY`. - `subType`: the series, one of `CPU_TOTAL`, `MEMORY_TOTAL`. - `unit`:
+        # the unit of `value`, `PERCENT` for CPU and `KIBIBYTE` for memory. - `
+        # sampleTime`: the time of the observation, an RFC 3339 UTC timestamp. - `value`:
+        # the observed value, a number. Fields may be added to a record in the future,
+        # so consumers must ignore fields they do not know. A file may contain no lines
+        # at all, for example when the application exited before the first sample was
+        # taken. An empty file means that no sample was collected, not that the run
+        # failed. Each record conforms to the JSON Schema at https://www.gstatic.com/
+        # devicerun/schemas/perf_metric_sample_v1.json.
+        # Corresponds to the JSON property `androidPerformanceMonitor`
+        # @return [Google::Apis::DevicerunV1alpha::AndroidPerformanceMonitorDeviceAction]
+        attr_accessor :android_performance_monitor
+      
         # Pulls directories and files from the device at the end of the run. Files will
         # be copied to the '/artifacts' directory, with the absolute path structure
         # preserved. Note that: 1. A clean device is provided for the run. 2. Any
@@ -1218,6 +1316,7 @@ module Google
           @android_logcat = args[:android_logcat] if args.key?(:android_logcat)
           @android_mock_location = args[:android_mock_location] if args.key?(:android_mock_location)
           @android_orientation = args[:android_orientation] if args.key?(:android_orientation)
+          @android_performance_monitor = args[:android_performance_monitor] if args.key?(:android_performance_monitor)
           @android_pull_files = args[:android_pull_files] if args.key?(:android_pull_files)
           @android_push_files = args[:android_push_files] if args.key?(:android_push_files)
           @android_record_video = args[:android_record_video] if args.key?(:android_record_video)
@@ -1299,7 +1398,16 @@ module Google
       class ExecutionReport
         include Google::Apis::Core::Hashable
       
-        # Output only. The display_name set by users in the ExecutionConfig.
+        # The billing information of a session/job/execution, calculated in the same way
+        # as the device time reported to Cloud Billing.
+        # Corresponds to the JSON property `billingReport`
+        # @return [Google::Apis::DevicerunV1alpha::BillingReport]
+        attr_accessor :billing_report
+      
+        # Output only. The display name of the execution, e.g. `execution-000` or `
+        # execution-001-rerun-000`, which is unique within the job. It is based on the
+        # shard index and the retry attempt of the execution, and is also the name of
+        # the execution directory in the output directory if set.
         # Corresponds to the JSON property `displayName`
         # @return [String]
         attr_accessor :display_name
@@ -1345,6 +1453,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @billing_report = args[:billing_report] if args.key?(:billing_report)
           @display_name = args[:display_name] if args.key?(:display_name)
           @end_time = args[:end_time] if args.key?(:end_time)
           @id = args[:id] if args.key?(:id)
@@ -1361,7 +1470,8 @@ module Google
         include Google::Apis::Core::Hashable
       
         # Required. The Google Cloud Storage path of the file or directory. Format: `gs:/
-        # //`.
+        # //`. The path must not contain `.` or `..` segments, e.g. `gs://my-bucket/a/../
+        # b.apk` is rejected.
         # Corresponds to the JSON property `path`
         # @return [String]
         attr_accessor :path
@@ -1913,7 +2023,15 @@ module Google
       class JobReport
         include Google::Apis::Core::Hashable
       
-        # Output only. The display_name set by users in the JobConfig.
+        # The billing information of a session/job/execution, calculated in the same way
+        # as the device time reported to Cloud Billing.
+        # Corresponds to the JSON property `billingReport`
+        # @return [Google::Apis::DevicerunV1alpha::BillingReport]
+        attr_accessor :billing_report
+      
+        # Output only. The display name of the job, which is unique within the session.
+        # It is the display_name set by users in the JobConfig, or `job-`index`` (e.g. `
+        # job-000`) based on the position of the job in the session if it is not set.
         # Corresponds to the JSON property `displayName`
         # @return [String]
         attr_accessor :display_name
@@ -1969,6 +2087,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @billing_report = args[:billing_report] if args.key?(:billing_report)
           @display_name = args[:display_name] if args.key?(:display_name)
           @end_time = args[:end_time] if args.key?(:end_time)
           @execution_reports = args[:execution_reports] if args.key?(:execution_reports)
@@ -2468,6 +2587,12 @@ module Google
       class SessionReport
         include Google::Apis::Core::Hashable
       
+        # The billing information of a session/job/execution, calculated in the same way
+        # as the device time reported to Cloud Billing.
+        # Corresponds to the JSON property `billingReport`
+        # @return [Google::Apis::DevicerunV1alpha::BillingReport]
+        attr_accessor :billing_report
+      
         # Output only. The end time of the session.
         # Corresponds to the JSON property `endTime`
         # @return [String]
@@ -2504,6 +2629,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @billing_report = args[:billing_report] if args.key?(:billing_report)
           @end_time = args[:end_time] if args.key?(:end_time)
           @id = args[:id] if args.key?(:id)
           @job_reports = args[:job_reports] if args.key?(:job_reports)

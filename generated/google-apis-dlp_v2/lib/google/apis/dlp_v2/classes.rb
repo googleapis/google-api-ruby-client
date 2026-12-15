@@ -359,6 +359,185 @@ module Google
         end
       end
       
+      # Identifies a single database resource within AlloyDB.
+      class GooglePrivacyDlpV2AlloyDbDatabaseResourceReference
+        include Google::Apis::Core::Hashable
+      
+        # Required. The cluster where this resource is located.
+        # Corresponds to the JSON property `cluster`
+        # @return [String]
+        attr_accessor :cluster
+      
+        # Required. The location of the cluster, for example, "us-central1".
+        # Corresponds to the JSON property `clusterLocation`
+        # @return [String]
+        attr_accessor :cluster_location
+      
+        # Required. Name of a database within the cluster.
+        # Corresponds to the JSON property `database`
+        # @return [String]
+        attr_accessor :database
+      
+        # Required. Name of a database resource, for example, a table within the
+        # database, in the format `.`.
+        # Corresponds to the JSON property `databaseResource`
+        # @return [String]
+        attr_accessor :database_resource
+      
+        # Required. If within a project-level config, then this must match the config's
+        # project ID.
+        # Corresponds to the JSON property `projectId`
+        # @return [String]
+        attr_accessor :project_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cluster = args[:cluster] if args.key?(:cluster)
+          @cluster_location = args[:cluster_location] if args.key?(:cluster_location)
+          @database = args[:database] if args.key?(:database)
+          @database_resource = args[:database_resource] if args.key?(:database_resource)
+          @project_id = args[:project_id] if args.key?(:project_id)
+        end
+      end
+      
+      # Target used to match against for discovery with AlloyDB tables.
+      class GooglePrivacyDlpV2AlloyDbDiscoveryTarget
+        include Google::Apis::Core::Hashable
+      
+        # Requirements that must be true before a table is profiled for the first time.
+        # Corresponds to the JSON property `conditions`
+        # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2DiscoveryAlloyDbConditions]
+        attr_accessor :conditions
+      
+        # Do not profile the tables.
+        # Corresponds to the JSON property `disabled`
+        # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2Disabled]
+        attr_accessor :disabled
+      
+        # Determines what tables will have profiles generated within an organization or
+        # project. Includes the ability to filter by regular expression patterns on
+        # project ID, cluster, database, and database resource name.
+        # Corresponds to the JSON property `filter`
+        # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2DiscoveryAlloyDbFilter]
+        attr_accessor :filter
+      
+        # How often existing tables should have their profiles refreshed. New tables are
+        # scanned as quickly as possible depending on system capacity.
+        # Corresponds to the JSON property `generationCadence`
+        # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2DiscoveryAlloyDbGenerationCadence]
+        attr_accessor :generation_cadence
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @conditions = args[:conditions] if args.key?(:conditions)
+          @disabled = args[:disabled] if args.key?(:disabled)
+          @filter = args[:filter] if args.key?(:filter)
+          @generation_cadence = args[:generation_cadence] if args.key?(:generation_cadence)
+        end
+      end
+      
+      # Use IAM authentication to connect. This requires the AlloyDB IAM feature to be
+      # enabled on the instance, which is not the default for AlloyDB. See https://
+      # docs.cloud.google.com/alloydb/docs/database-users/about and https://docs.cloud.
+      # google.com/alloydb/docs/manage-iam-authn.
+      class GooglePrivacyDlpV2AlloyDbIamCredential
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
+      # AlloyDB connection properties.
+      class GooglePrivacyDlpV2AlloyDbProperties
+        include Google::Apis::Core::Hashable
+      
+        # Use IAM authentication to connect. This requires the AlloyDB IAM feature to be
+        # enabled on the instance, which is not the default for AlloyDB. See https://
+        # docs.cloud.google.com/alloydb/docs/database-users/about and https://docs.cloud.
+        # google.com/alloydb/docs/manage-iam-authn.
+        # Corresponds to the JSON property `alloydbIam`
+        # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2AlloyDbIamCredential]
+        attr_accessor :alloydb_iam
+      
+        # Optional. Immutable. The AlloyDB cluster for which the connection is defined.
+        # Only one connection per cluster is allowed. This can only be set at creation
+        # time, and cannot be updated. The primary instance of the cluster will be
+        # connected to unless a preferred instance is specified. It is an error to use a
+        # cluster_name from a different project or region than the one that holds the
+        # connection. For example, a Connection resource for AlloyDB cluster_name `
+        # projects/project-id/locations/us-central1/clusters/cluster-id` must be created
+        # under the parent `projects/project-id/locations/us-central1`
+        # Corresponds to the JSON property `clusterName`
+        # @return [String]
+        attr_accessor :cluster_name
+      
+        # Optional. The preferred instance to connect to. If not specified, the primary
+        # instance of the cluster is used. For an instance "projects/project-id/
+        # locations/us-central1/clusters/cluster-id/instances/instance-id", this field
+        # is "instance-id".
+        # Corresponds to the JSON property `preferredInstance`
+        # @return [String]
+        attr_accessor :preferred_instance
+      
+        # A credential consisting of a username and password, where the password is
+        # stored in a Secret Manager resource. Note: Secret Manager [charges apply](
+        # https://cloud.google.com/secret-manager/pricing).
+        # Corresponds to the JSON property `usernamePassword`
+        # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2SecretManagerCredential]
+        attr_accessor :username_password
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @alloydb_iam = args[:alloydb_iam] if args.key?(:alloydb_iam)
+          @cluster_name = args[:cluster_name] if args.key?(:cluster_name)
+          @preferred_instance = args[:preferred_instance] if args.key?(:preferred_instance)
+          @username_password = args[:username_password] if args.key?(:username_password)
+        end
+      end
+      
+      # How frequently to modify the profile when the table's schema is modified.
+      class GooglePrivacyDlpV2AlloyDbSchemaModifiedCadence
+        include Google::Apis::Core::Hashable
+      
+        # Frequency to regenerate data profiles when the schema is modified. Defaults to
+        # monthly.
+        # Corresponds to the JSON property `frequency`
+        # @return [String]
+        attr_accessor :frequency
+      
+        # The types of schema modifications to consider. Defaults to NEW_COLUMNS.
+        # Corresponds to the JSON property `types`
+        # @return [Array<String>]
+        attr_accessor :types
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @frequency = args[:frequency] if args.key?(:frequency)
+          @types = args[:types] if args.key?(:types)
+        end
+      end
+      
       # Amazon S3 bucket.
       class GooglePrivacyDlpV2AmazonS3Bucket
         include Google::Apis::Core::Hashable
@@ -1888,6 +2067,11 @@ module Google
       class GooglePrivacyDlpV2Connection
         include Google::Apis::Core::Hashable
       
+        # AlloyDB connection properties.
+        # Corresponds to the JSON property `alloydb`
+        # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2AlloyDbProperties]
+        attr_accessor :alloydb
+      
         # Cloud SQL connection properties.
         # Corresponds to the JSON property `cloudSql`
         # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2CloudSqlProperties]
@@ -1916,6 +2100,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @alloydb = args[:alloydb] if args.key?(:alloydb)
           @cloud_sql = args[:cloud_sql] if args.key?(:cloud_sql)
           @errors = args[:errors] if args.key?(:errors)
           @name = args[:name] if args.key?(:name)
@@ -3302,7 +3487,8 @@ module Google
         include Google::Apis::Core::Hashable
       
         # A string that identifies the type of resource being profiled. Current values: *
-        # google/bigquery/table * google/project * google/sql/table * google/gcs/bucket
+        # google/bigquery/table * google/project * google/sql/table * google/alloydb/
+        # table * google/gcs/bucket
         # Corresponds to the JSON property `dataSource`
         # @return [String]
         attr_accessor :data_source
@@ -3385,6 +3571,12 @@ module Google
       class GooglePrivacyDlpV2DatabaseResourceRegex
         include Google::Apis::Core::Hashable
       
+        # Regular expression to test the cluster name against. If empty, all clusters
+        # match.
+        # Corresponds to the JSON property `clusterRegex`
+        # @return [String]
+        attr_accessor :cluster_regex
+      
         # Regex to test the database name against. If empty, all databases match.
         # Corresponds to the JSON property `databaseRegex`
         # @return [String]
@@ -3414,6 +3606,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @cluster_regex = args[:cluster_regex] if args.key?(:cluster_regex)
           @database_regex = args[:database_regex] if args.key?(:database_regex)
           @database_resource_name_regex = args[:database_resource_name_regex] if args.key?(:database_resource_name_regex)
           @instance_regex = args[:instance_regex] if args.key?(:instance_regex)
@@ -4091,6 +4284,96 @@ module Google
         end
       end
       
+      # Requirements that must be true before a table is profiled for the first time.
+      class GooglePrivacyDlpV2DiscoveryAlloyDbConditions
+        include Google::Apis::Core::Hashable
+      
+        # Data profiles will only be generated for the database resource types specified
+        # in this field. If not specified, defaults to [
+        # DATABASE_RESOURCE_TYPE_ALL_SUPPORTED_TYPES].
+        # Corresponds to the JSON property `types`
+        # @return [Array<String>]
+        attr_accessor :types
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @types = args[:types] if args.key?(:types)
+        end
+      end
+      
+      # Determines what tables will have profiles generated within an organization or
+      # project. Includes the ability to filter by regular expression patterns on
+      # project ID, cluster, database, and database resource name.
+      class GooglePrivacyDlpV2DiscoveryAlloyDbFilter
+        include Google::Apis::Core::Hashable
+      
+        # Match database resources using regex filters. Examples of database resources
+        # are tables, views, and stored procedures.
+        # Corresponds to the JSON property `collection`
+        # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2DatabaseResourceCollection]
+        attr_accessor :collection
+      
+        # Identifies a single database resource within AlloyDB.
+        # Corresponds to the JSON property `databaseResourceReference`
+        # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2AlloyDbDatabaseResourceReference]
+        attr_accessor :database_resource_reference
+      
+        # Match database resources not covered by any other filter.
+        # Corresponds to the JSON property `others`
+        # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2AllOtherDatabaseResources]
+        attr_accessor :others
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @collection = args[:collection] if args.key?(:collection)
+          @database_resource_reference = args[:database_resource_reference] if args.key?(:database_resource_reference)
+          @others = args[:others] if args.key?(:others)
+        end
+      end
+      
+      # How often existing tables should have their profiles refreshed. New tables are
+      # scanned as quickly as possible depending on system capacity.
+      class GooglePrivacyDlpV2DiscoveryAlloyDbGenerationCadence
+        include Google::Apis::Core::Hashable
+      
+        # The cadence at which to update data profiles when the inspection rules defined
+        # by the `InspectTemplate` change.
+        # Corresponds to the JSON property `inspectTemplateModifiedCadence`
+        # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadence]
+        attr_accessor :inspect_template_modified_cadence
+      
+        # Data changes (non-schema changes) in AlloyDB tables can't trigger reprofiling.
+        # If you set this field, profiles are refreshed at this frequency regardless of
+        # whether the underlying tables have changed. Defaults to never.
+        # Corresponds to the JSON property `refreshFrequency`
+        # @return [String]
+        attr_accessor :refresh_frequency
+      
+        # How frequently to modify the profile when the table's schema is modified.
+        # Corresponds to the JSON property `schemaModifiedCadence`
+        # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2AlloyDbSchemaModifiedCadence]
+        attr_accessor :schema_modified_cadence
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @inspect_template_modified_cadence = args[:inspect_template_modified_cadence] if args.key?(:inspect_template_modified_cadence)
+          @refresh_frequency = args[:refresh_frequency] if args.key?(:refresh_frequency)
+          @schema_modified_cadence = args[:schema_modified_cadence] if args.key?(:schema_modified_cadence)
+        end
+      end
+      
       # Requirements that must be true before a table is scanned in discovery for the
       # first time. There is an AND relationship between the top-level attributes.
       # Additionally, minimum conditions with an OR relationship that must be met
@@ -4740,6 +5023,11 @@ module Google
       class GooglePrivacyDlpV2DiscoveryTarget
         include Google::Apis::Core::Hashable
       
+        # Target used to match against for discovery with AlloyDB tables.
+        # Corresponds to the JSON property `alloydbTarget`
+        # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2AlloyDbDiscoveryTarget]
+        attr_accessor :alloydb_target
+      
         # Target used to match against for discovery with BigQuery tables
         # Corresponds to the JSON property `bigQueryTarget`
         # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2BigQueryDiscoveryTarget]
@@ -4775,7 +5063,7 @@ module Google
         # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2SecretsDiscoveryTarget]
         attr_accessor :secrets_target
       
-        # Target used to match against for discovery with Vertex AI datasets.
+        # Target used to match against for discovery for managed datasets in Gemini.
         # Corresponds to the JSON property `vertexDatasetTarget`
         # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2VertexDatasetDiscoveryTarget]
         attr_accessor :vertex_dataset_target
@@ -4786,6 +5074,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @alloydb_target = args[:alloydb_target] if args.key?(:alloydb_target)
           @big_query_target = args[:big_query_target] if args.key?(:big_query_target)
           @cloud_sql_target = args[:cloud_sql_target] if args.key?(:cloud_sql_target)
           @cloud_storage_target = args[:cloud_storage_target] if args.key?(:cloud_storage_target)
@@ -4799,13 +5088,13 @@ module Google
       class GooglePrivacyDlpV2DiscoveryVertexDatasetConditions
         include Google::Apis::Core::Hashable
       
-        # Vertex AI dataset must have been created after this date. Used to avoid
+        # The managed dataset must have been created after this date. Used to avoid
         # backfilling.
         # Corresponds to the JSON property `createdAfter`
         # @return [String]
         attr_accessor :created_after
       
-        # Minimum age a Vertex AI dataset must have. If set, the value must be 1 hour or
+        # Minimum age a managed dataset must have. If set, the value must be 1 hour or
         # greater.
         # Corresponds to the JSON property `minAge`
         # @return [String]
@@ -4838,7 +5127,7 @@ module Google
         # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2AllOtherResources]
         attr_accessor :others
       
-        # Identifies a single Vertex AI resource. Only datasets are supported.
+        # Identifies a single Gemini platform resource. Only datasets are supported.
         # Corresponds to the JSON property `vertexDatasetResourceReference`
         # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2VertexDatasetResourceReference]
         attr_accessor :vertex_dataset_resource_reference
@@ -5692,8 +5981,8 @@ module Google
         attr_accessor :file_store_location
       
         # The file store path. * Cloud Storage: `gs://`bucket`` * Amazon S3: `s3://`
-        # bucket`` * Vertex AI dataset: `projects/`project_number`/locations/`location`/
-        # datasets/`dataset_id``
+        # bucket`` * Managed dataset in Gemini: `projects/`project_number`/locations/`
+        # location`/datasets/`dataset_id``
         # Corresponds to the JSON property `fileStorePath`
         # @return [String]
         attr_accessor :file_store_path
@@ -10261,8 +10550,8 @@ module Google
         end
       end
       
-      # A related resource. Examples: * The source BigQuery table for a Vertex AI
-      # dataset. * The source Cloud Storage bucket for a Vertex AI dataset.
+      # A related resource. Examples: * The source BigQuery table for a managed
+      # dataset. * The source Cloud Storage bucket for a managed dataset.
       class GooglePrivacyDlpV2RelatedResource
         include Google::Apis::Core::Hashable
       
@@ -11175,6 +11464,14 @@ module Google
       class GooglePrivacyDlpV2TableDataProfile
         include Google::Apis::Core::Hashable
       
+        # The name of the cluster containing the table, if the resource profiled is
+        # contained within a cluster. For example, if an AlloyDB table was profiled, the
+        # value of this field is the name of the [AlloyDB cluster](https://docs.cloud.
+        # google.com/alloydb/docs/overview#clusters) that contains the table.
+        # Corresponds to the JSON property `cluster`
+        # @return [String]
+        attr_accessor :cluster
+      
         # Snapshot of the configurations used to generate the profile.
         # Corresponds to the JSON property `configSnapshot`
         # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2DataProfileConfigSnapshot]
@@ -11195,6 +11492,18 @@ module Google
         # Corresponds to the JSON property `dataSourceType`
         # @return [Google::Apis::DlpV2::GooglePrivacyDlpV2DataSourceType]
         attr_accessor :data_source_type
+      
+        # For resources that have multiple storage locations, these are those regions.
+        # This will always include the processing location.
+        # Corresponds to the JSON property `dataStorageLocations`
+        # @return [Array<String>]
+        attr_accessor :data_storage_locations
+      
+        # The name of the database containing the table, if the resource profiled is
+        # contained within a database.
+        # Corresponds to the JSON property `databaseId`
+        # @return [String]
+        attr_accessor :database_id
       
         # If the resource is BigQuery, the dataset ID.
         # Corresponds to the JSON property `datasetId`
@@ -11307,6 +11616,12 @@ module Google
         # @return [Fixnum]
         attr_accessor :scanned_column_count
       
+        # The name of the schema containing the table, if the resource profiled is
+        # contained within a schema, as, for example, with Cloud SQL.
+        # Corresponds to the JSON property `schemaId`
+        # @return [String]
+        attr_accessor :schema_id
+      
         # Score is calculated from of all elements in the data profile. A higher level
         # means the data is more sensitive.
         # Corresponds to the JSON property `sensitivityScore`
@@ -11330,8 +11645,9 @@ module Google
         attr_accessor :table_size_bytes
       
         # The tags attached to the table, including any tags attached during profiling.
-        # Because tags are attached to Cloud SQL instances rather than Cloud SQL tables,
-        # this field is empty for Cloud SQL table profiles.
+        # Because tags are attached to Cloud SQL instances and AlloyDB clusters rather
+        # than individual tables, this field is empty for Cloud SQL and AlloyDB table
+        # profiles.
         # Corresponds to the JSON property `tags`
         # @return [Array<Google::Apis::DlpV2::GooglePrivacyDlpV2Tag>]
         attr_accessor :tags
@@ -11342,10 +11658,13 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @cluster = args[:cluster] if args.key?(:cluster)
           @config_snapshot = args[:config_snapshot] if args.key?(:config_snapshot)
           @create_time = args[:create_time] if args.key?(:create_time)
           @data_risk_level = args[:data_risk_level] if args.key?(:data_risk_level)
           @data_source_type = args[:data_source_type] if args.key?(:data_source_type)
+          @data_storage_locations = args[:data_storage_locations] if args.key?(:data_storage_locations)
+          @database_id = args[:database_id] if args.key?(:database_id)
           @dataset_id = args[:dataset_id] if args.key?(:dataset_id)
           @dataset_location = args[:dataset_location] if args.key?(:dataset_location)
           @dataset_project_id = args[:dataset_project_id] if args.key?(:dataset_project_id)
@@ -11367,6 +11686,7 @@ module Google
           @row_count = args[:row_count] if args.key?(:row_count)
           @sample_findings_table = args[:sample_findings_table] if args.key?(:sample_findings_table)
           @scanned_column_count = args[:scanned_column_count] if args.key?(:scanned_column_count)
+          @schema_id = args[:schema_id] if args.key?(:schema_id)
           @sensitivity_score = args[:sensitivity_score] if args.key?(:sensitivity_score)
           @state = args[:state] if args.key?(:state)
           @table_id = args[:table_id] if args.key?(:table_id)
@@ -12541,7 +12861,7 @@ module Google
         end
       end
       
-      # Target used to match against for discovery with Vertex AI datasets.
+      # Target used to match against for discovery for managed datasets in Gemini.
       class GooglePrivacyDlpV2VertexDatasetDiscoveryTarget
         include Google::Apis::Core::Hashable
       
@@ -12623,13 +12943,13 @@ module Google
         end
       end
       
-      # Identifies a single Vertex AI resource. Only datasets are supported.
+      # Identifies a single Gemini platform resource. Only datasets are supported.
       class GooglePrivacyDlpV2VertexDatasetResourceReference
         include Google::Apis::Core::Hashable
       
-        # Required. The name of the Vertex AI resource. If set within a project-level
-        # configuration, the specified resource must be within the project. Examples: * `
-        # projects/`project`/locations/`location`/datasets/`dataset``
+        # Required. The name of the Gemini platform resource. If set within a project-
+        # level configuration, the specified resource must be within the project.
+        # Examples: * `projects/`project`/locations/`location`/datasets/`dataset``
         # Corresponds to the JSON property `datasetResourceName`
         # @return [String]
         attr_accessor :dataset_resource_name

@@ -310,6 +310,25 @@ module Google
         end
       end
       
+      # * Event occurred when password was reset for admin in customer's account.
+      class AdminPasswordResetEvent
+        include Google::Apis::Core::Hashable
+      
+        # email of person whose password was reset
+        # Corresponds to the JSON property `userEmail`
+        # @return [String]
+        attr_accessor :user_email
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @user_email = args[:user_email] if args.key?(:user_email)
+        end
+      end
+      
       # An alert affecting a customer.
       class Alert
         include Google::Apis::Core::Hashable
@@ -2145,6 +2164,11 @@ module Google
         # @return [String]
         attr_accessor :actor_email
       
+        # * Event occurred when password was reset for admin in customer's account.
+        # Corresponds to the JSON property `adminPasswordResetEvent`
+        # @return [Google::Apis::AlertcenterV1beta1::AdminPasswordResetEvent]
+        attr_accessor :admin_password_reset_event
+      
         # The time at which event occurred
         # Corresponds to the JSON property `eventTime`
         # @return [String]
@@ -2187,6 +2211,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @actor_email = args[:actor_email] if args.key?(:actor_email)
+          @admin_password_reset_event = args[:admin_password_reset_event] if args.key?(:admin_password_reset_event)
           @event_time = args[:event_time] if args.key?(:event_time)
           @primary_admin_changed_event = args[:primary_admin_changed_event] if args.key?(:primary_admin_changed_event)
           @sso_profile_created_event = args[:sso_profile_created_event] if args.key?(:sso_profile_created_event)

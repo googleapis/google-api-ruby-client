@@ -94,6 +94,36 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GooglePrivacyDlpV2AlloyDbDatabaseResourceReference
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GooglePrivacyDlpV2AlloyDbDiscoveryTarget
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GooglePrivacyDlpV2AlloyDbIamCredential
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GooglePrivacyDlpV2AlloyDbProperties
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GooglePrivacyDlpV2AlloyDbSchemaModifiedCadence
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GooglePrivacyDlpV2AmazonS3Bucket
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -683,6 +713,24 @@ module Google
       end
       
       class GooglePrivacyDlpV2Disabled
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GooglePrivacyDlpV2DiscoveryAlloyDbConditions
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GooglePrivacyDlpV2DiscoveryAlloyDbFilter
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GooglePrivacyDlpV2DiscoveryAlloyDbGenerationCadence
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -2419,6 +2467,57 @@ module Google
         end
       end
       
+      class GooglePrivacyDlpV2AlloyDbDatabaseResourceReference
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :cluster, as: 'cluster'
+          property :cluster_location, as: 'clusterLocation'
+          property :database, as: 'database'
+          property :database_resource, as: 'databaseResource'
+          property :project_id, as: 'projectId'
+        end
+      end
+      
+      class GooglePrivacyDlpV2AlloyDbDiscoveryTarget
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :conditions, as: 'conditions', class: Google::Apis::DlpV2::GooglePrivacyDlpV2DiscoveryAlloyDbConditions, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2DiscoveryAlloyDbConditions::Representation
+      
+          property :disabled, as: 'disabled', class: Google::Apis::DlpV2::GooglePrivacyDlpV2Disabled, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2Disabled::Representation
+      
+          property :filter, as: 'filter', class: Google::Apis::DlpV2::GooglePrivacyDlpV2DiscoveryAlloyDbFilter, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2DiscoveryAlloyDbFilter::Representation
+      
+          property :generation_cadence, as: 'generationCadence', class: Google::Apis::DlpV2::GooglePrivacyDlpV2DiscoveryAlloyDbGenerationCadence, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2DiscoveryAlloyDbGenerationCadence::Representation
+      
+        end
+      end
+      
+      class GooglePrivacyDlpV2AlloyDbIamCredential
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class GooglePrivacyDlpV2AlloyDbProperties
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :alloydb_iam, as: 'alloydbIam', class: Google::Apis::DlpV2::GooglePrivacyDlpV2AlloyDbIamCredential, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2AlloyDbIamCredential::Representation
+      
+          property :cluster_name, as: 'clusterName'
+          property :preferred_instance, as: 'preferredInstance'
+          property :username_password, as: 'usernamePassword', class: Google::Apis::DlpV2::GooglePrivacyDlpV2SecretManagerCredential, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2SecretManagerCredential::Representation
+      
+        end
+      end
+      
+      class GooglePrivacyDlpV2AlloyDbSchemaModifiedCadence
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :frequency, as: 'frequency'
+          collection :types, as: 'types'
+        end
+      end
+      
       class GooglePrivacyDlpV2AmazonS3Bucket
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2861,6 +2960,8 @@ module Google
       class GooglePrivacyDlpV2Connection
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :alloydb, as: 'alloydb', class: Google::Apis::DlpV2::GooglePrivacyDlpV2AlloyDbProperties, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2AlloyDbProperties::Representation
+      
           property :cloud_sql, as: 'cloudSql', class: Google::Apis::DlpV2::GooglePrivacyDlpV2CloudSqlProperties, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2CloudSqlProperties::Representation
       
           collection :errors, as: 'errors', class: Google::Apis::DlpV2::GooglePrivacyDlpV2Error, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2Error::Representation
@@ -3293,6 +3394,7 @@ module Google
       class GooglePrivacyDlpV2DatabaseResourceRegex
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :cluster_regex, as: 'clusterRegex'
           property :database_regex, as: 'databaseRegex'
           property :database_resource_name_regex, as: 'databaseResourceNameRegex'
           property :instance_regex, as: 'instanceRegex'
@@ -3498,6 +3600,36 @@ module Google
         end
       end
       
+      class GooglePrivacyDlpV2DiscoveryAlloyDbConditions
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :types, as: 'types'
+        end
+      end
+      
+      class GooglePrivacyDlpV2DiscoveryAlloyDbFilter
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :collection, as: 'collection', class: Google::Apis::DlpV2::GooglePrivacyDlpV2DatabaseResourceCollection, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2DatabaseResourceCollection::Representation
+      
+          property :database_resource_reference, as: 'databaseResourceReference', class: Google::Apis::DlpV2::GooglePrivacyDlpV2AlloyDbDatabaseResourceReference, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2AlloyDbDatabaseResourceReference::Representation
+      
+          property :others, as: 'others', class: Google::Apis::DlpV2::GooglePrivacyDlpV2AllOtherDatabaseResources, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2AllOtherDatabaseResources::Representation
+      
+        end
+      end
+      
+      class GooglePrivacyDlpV2DiscoveryAlloyDbGenerationCadence
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :inspect_template_modified_cadence, as: 'inspectTemplateModifiedCadence', class: Google::Apis::DlpV2::GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadence, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadence::Representation
+      
+          property :refresh_frequency, as: 'refreshFrequency'
+          property :schema_modified_cadence, as: 'schemaModifiedCadence', class: Google::Apis::DlpV2::GooglePrivacyDlpV2AlloyDbSchemaModifiedCadence, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2AlloyDbSchemaModifiedCadence::Representation
+      
+        end
+      end
+      
       class GooglePrivacyDlpV2DiscoveryBigQueryConditions
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -3694,6 +3826,8 @@ module Google
       class GooglePrivacyDlpV2DiscoveryTarget
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :alloydb_target, as: 'alloydbTarget', class: Google::Apis::DlpV2::GooglePrivacyDlpV2AlloyDbDiscoveryTarget, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2AlloyDbDiscoveryTarget::Representation
+      
           property :big_query_target, as: 'bigQueryTarget', class: Google::Apis::DlpV2::GooglePrivacyDlpV2BigQueryDiscoveryTarget, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2BigQueryDiscoveryTarget::Representation
       
           property :cloud_sql_target, as: 'cloudSqlTarget', class: Google::Apis::DlpV2::GooglePrivacyDlpV2CloudSqlDiscoveryTarget, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2CloudSqlDiscoveryTarget::Representation
@@ -5709,6 +5843,7 @@ module Google
       class GooglePrivacyDlpV2TableDataProfile
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :cluster, as: 'cluster'
           property :config_snapshot, as: 'configSnapshot', class: Google::Apis::DlpV2::GooglePrivacyDlpV2DataProfileConfigSnapshot, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2DataProfileConfigSnapshot::Representation
       
           property :create_time, as: 'createTime'
@@ -5716,6 +5851,8 @@ module Google
       
           property :data_source_type, as: 'dataSourceType', class: Google::Apis::DlpV2::GooglePrivacyDlpV2DataSourceType, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2DataSourceType::Representation
       
+          collection :data_storage_locations, as: 'dataStorageLocations'
+          property :database_id, as: 'databaseId'
           property :dataset_id, as: 'datasetId'
           property :dataset_location, as: 'datasetLocation'
           property :dataset_project_id, as: 'datasetProjectId'
@@ -5743,6 +5880,7 @@ module Google
           property :sample_findings_table, as: 'sampleFindingsTable', class: Google::Apis::DlpV2::GooglePrivacyDlpV2BigQueryTable, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2BigQueryTable::Representation
       
           property :scanned_column_count, :numeric_string => true, as: 'scannedColumnCount'
+          property :schema_id, as: 'schemaId'
           property :sensitivity_score, as: 'sensitivityScore', class: Google::Apis::DlpV2::GooglePrivacyDlpV2SensitivityScore, decorator: Google::Apis::DlpV2::GooglePrivacyDlpV2SensitivityScore::Representation
       
           property :state, as: 'state'

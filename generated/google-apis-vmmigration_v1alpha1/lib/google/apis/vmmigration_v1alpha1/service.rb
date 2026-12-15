@@ -1654,6 +1654,122 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Creates a batch of MigratingVms in a given Source, or across Sources in a
+        # given project and location.
+        # @param [String] parent
+        #   Required. The parent resource shared by all MigratingVms being created. Format:
+        #   `projects/`project`/locations/`location`/sources/`source`` The `source`
+        #   segment may be the wildcard `-` to create MigratingVms across multiple sources
+        #   in the same project and location. If no wildcard is used, the `parent` field
+        #   in each child request can either be empty or match this field. If `-` is used,
+        #   each child request must specify a concrete `parent` matching the project and
+        #   location in this field.
+        # @param [Google::Apis::VmmigrationV1alpha1::BatchCreateMigratingVmsRequest] batch_create_migrating_vms_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::VmmigrationV1alpha1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::VmmigrationV1alpha1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def batch_create_migrating_vms(parent, batch_create_migrating_vms_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1alpha1/{+parent}/migratingVms:batchCreate', options)
+          command.request_representation = Google::Apis::VmmigrationV1alpha1::BatchCreateMigratingVmsRequest::Representation
+          command.request_object = batch_create_migrating_vms_request_object
+          command.response_representation = Google::Apis::VmmigrationV1alpha1::Operation::Representation
+          command.response_class = Google::Apis::VmmigrationV1alpha1::Operation
+          command.params['parent'] = parent unless parent.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Finalizes migration for a batch of MigratingVms in a given Source, or across
+        # Sources in a given project and location. Only applicable after cutover is done.
+        # @param [String] parent
+        #   Required. The parent resource shared by all MigratingVms in the batch. Format:
+        #   `projects/`project`/locations/`location`/sources/`source`` The `source`
+        #   segment may be the wildcard `-` to act across multiple sources in the same
+        #   project and location. Each child `migrating_vm` resource must belong to the
+        #   specified project, location, and non-wildcard source.
+        # @param [Google::Apis::VmmigrationV1alpha1::BatchFinalizeMigrationsRequest] batch_finalize_migrations_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::VmmigrationV1alpha1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::VmmigrationV1alpha1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def batch_migrating_vm_finalize_migrations(parent, batch_finalize_migrations_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1alpha1/{+parent}/migratingVms:batchFinalizeMigrations', options)
+          command.request_representation = Google::Apis::VmmigrationV1alpha1::BatchFinalizeMigrationsRequest::Representation
+          command.request_object = batch_finalize_migrations_request_object
+          command.response_representation = Google::Apis::VmmigrationV1alpha1::Operation::Representation
+          command.response_class = Google::Apis::VmmigrationV1alpha1::Operation
+          command.params['parent'] = parent unless parent.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Starts migration for a batch of MigratingVms in a given Source, or across
+        # Sources in a given project and location.
+        # @param [String] parent
+        #   Required. The parent resource shared by all MigratingVms in the batch. Format:
+        #   `projects/`project`/locations/`location`/sources/`source`` The `source`
+        #   segment may be the wildcard `-` to act across multiple sources in the same
+        #   project and location. Each child `migrating_vm` resource must belong to the
+        #   specified project, location, and non-wildcard source.
+        # @param [Google::Apis::VmmigrationV1alpha1::BatchStartMigrationsRequest] batch_start_migrations_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::VmmigrationV1alpha1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::VmmigrationV1alpha1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def batch_migrating_vm_start_migrations(parent, batch_start_migrations_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1alpha1/{+parent}/migratingVms:batchStartMigrations', options)
+          command.request_representation = Google::Apis::VmmigrationV1alpha1::BatchStartMigrationsRequest::Representation
+          command.request_object = batch_start_migrations_request_object
+          command.response_representation = Google::Apis::VmmigrationV1alpha1::Operation::Representation
+          command.response_class = Google::Apis::VmmigrationV1alpha1::Operation
+          command.params['parent'] = parent unless parent.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Creates a new MigratingVm in a given Source.
         # @param [String] parent
         #   Required. The MigratingVm's parent.
@@ -2040,6 +2156,46 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Initiates CloneJobs for a batch of MigratingVms.
+        # @param [String] parent
+        #   Required. The parent resource shared by all CloneJobs being created. Format: `
+        #   projects/`project`/locations/`location`/sources/`source`/migratingVms/`
+        #   migrating_vm`` The `source` and `migrating_vm` segments may be the wildcard `-`
+        #   to create CloneJobs across multiple sources or MigratingVms in the same
+        #   project and location. If no wildcard is used, the `parent` field in each child
+        #   request can either be empty or match this field. If `-` is used, each child
+        #   request must specify a concrete `parent` matching all non-wildcard segments of
+        #   this field.
+        # @param [Google::Apis::VmmigrationV1alpha1::BatchCreateCloneJobsRequest] batch_create_clone_jobs_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::VmmigrationV1alpha1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::VmmigrationV1alpha1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def batch_create_clone_jobs(parent, batch_create_clone_jobs_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1alpha1/{+parent}/cloneJobs:batchCreate', options)
+          command.request_representation = Google::Apis::VmmigrationV1alpha1::BatchCreateCloneJobsRequest::Representation
+          command.request_object = batch_create_clone_jobs_request_object
+          command.response_representation = Google::Apis::VmmigrationV1alpha1::Operation::Representation
+          command.response_class = Google::Apis::VmmigrationV1alpha1::Operation
+          command.params['parent'] = parent unless parent.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Initiates the cancellation of a running clone job.
         # @param [String] name
         #   Required. The clone job id
@@ -2193,6 +2349,46 @@ module Google
           command.query['orderBy'] = order_by unless order_by.nil?
           command.query['pageSize'] = page_size unless page_size.nil?
           command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Initiates CutoverJobs for a batch of MigratingVms.
+        # @param [String] parent
+        #   Required. The parent resource shared by all CutoverJobs being created. Format:
+        #   `projects/`project`/locations/`location`/sources/`source`/migratingVms/`
+        #   migrating_vm`` The `source` and `migrating_vm` segments may be the wildcard `-`
+        #   to create CutoverJobs across multiple sources or MigratingVms in the same
+        #   project and location. If no wildcard is used, the `parent` field in each child
+        #   request can either be empty or match this field. If `-` is used, each child
+        #   request must specify a concrete `parent` matching all non-wildcard segments of
+        #   this field.
+        # @param [Google::Apis::VmmigrationV1alpha1::BatchCreateCutoverJobsRequest] batch_create_cutover_jobs_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::VmmigrationV1alpha1::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::VmmigrationV1alpha1::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def batch_create_cutover_jobs(parent, batch_create_cutover_jobs_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1alpha1/{+parent}/cutoverJobs:batchCreate', options)
+          command.request_representation = Google::Apis::VmmigrationV1alpha1::BatchCreateCutoverJobsRequest::Representation
+          command.request_object = batch_create_cutover_jobs_request_object
+          command.response_representation = Google::Apis::VmmigrationV1alpha1::Operation::Representation
+          command.response_class = Google::Apis::VmmigrationV1alpha1::Operation
+          command.params['parent'] = parent unless parent.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)

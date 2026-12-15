@@ -1815,7 +1815,7 @@ module Google
         attr_accessor :ddl_type
       
         # If ddl_kind is USER_EDIT, this holds the DDL kind of the original content -
-        # DETERMINISTIC or AI. Otherwise, this is DDL_KIND_UNSPECIFIED.
+        # DETERMINISTIC, AI, or AI_EDIT. Otherwise, this is DDL_KIND_UNSPECIFIED.
         # Corresponds to the JSON property `editedDdlKind`
         # @return [String]
         attr_accessor :edited_ddl_kind
@@ -2065,7 +2065,7 @@ module Google
       
         # The DDL Kind selected for apply. If UNSPECIFIED, the entity wasn't converted
         # yet. For SUMMARY view, this rolls up from descendants with the logic of
-        # UNSPECIFIED < DETERMINISTIC < AI. USER_EDIT is not propagated.
+        # UNSPECIFIED < DETERMINISTIC < AI. USER_EDIT and AI_EDIT are not propagated.
         # Corresponds to the JSON property `draftDdlKind`
         # @return [String]
         attr_accessor :draft_ddl_kind
@@ -2076,8 +2076,8 @@ module Google
         attr_accessor :draft_entity
       
         # If ddl_kind is USER_EDIT, this holds the DDL kind of the original content -
-        # DETERMINISTIC or AI. Otherwise, this is DDL_KIND_UNSPECIFIED. Relevant only
-        # for FULL view.
+        # DETERMINISTIC, AI, or AI_EDIT. Otherwise, this is DDL_KIND_UNSPECIFIED.
+        # Relevant only for FULL view.
         # Corresponds to the JSON property `editedDdlKind`
         # @return [String]
         attr_accessor :edited_ddl_kind
@@ -4924,6 +4924,13 @@ module Google
         # @return [Fixnum]
         attr_accessor :max_additional_subscriptions
       
+        # Optional. Indicates whether binary format for initial data copy and logical
+        # replication (CDC) should be skipped (falling back to text format).
+        # Corresponds to the JSON property `skipBinaryReplication`
+        # @return [Boolean]
+        attr_accessor :skip_binary_replication
+        alias_method :skip_binary_replication?, :skip_binary_replication
+      
         def initialize(**args)
            update!(**args)
         end
@@ -4932,6 +4939,7 @@ module Google
         def update!(**args)
           @is_native_logical = args[:is_native_logical] if args.key?(:is_native_logical)
           @max_additional_subscriptions = args[:max_additional_subscriptions] if args.key?(:max_additional_subscriptions)
+          @skip_binary_replication = args[:skip_binary_replication] if args.key?(:skip_binary_replication)
         end
       end
       
@@ -5858,8 +5866,9 @@ module Google
       class SetDraftEntityDdlRequest
         include Google::Apis::Core::Hashable
       
-        # Optional. Which DDL (Deterministic/AI) the updated DDL is based on. Defaults
-        # to DETERMINISTIC if not specified.
+        # Optional. Which DDL (DETERMINISTIC, AI, AI_EDIT, or USER_EDIT) the updated DDL
+        # is based on when ddl_kind is USER_EDIT. Defaults to DETERMINISTIC if not
+        # specified.
         # Corresponds to the JSON property `basedOnDdlKind`
         # @return [String]
         attr_accessor :based_on_ddl_kind
@@ -5869,7 +5878,7 @@ module Google
         # @return [String]
         attr_accessor :ddl
       
-        # Optional. The updated DDL Kind. Can be either USER_EDIT (default) or AI.
+        # Optional. The updated DDL Kind. Can be USER_EDIT (default), AI, or AI_EDIT.
         # Corresponds to the JSON property `ddlKind`
         # @return [String]
         attr_accessor :ddl_kind
@@ -5884,7 +5893,8 @@ module Google
         # @return [String]
         attr_accessor :entity_type
       
-        # Optional. An optional explanation of the generated DDL if ddl_kind is AI.
+        # Optional. An optional explanation of the generated DDL if ddl_kind is AI or
+        # AI_EDIT.
         # Corresponds to the JSON property `explanation`
         # @return [String]
         attr_accessor :explanation
@@ -6599,6 +6609,13 @@ module Google
         # @return [String]
         attr_accessor :source_ag
       
+        # Optional. Whether to use manual seeding via backups in Cloud Storage before
+        # joining the Distributed Availability Group. Only used by DAG migrations.
+        # Corresponds to the JSON property `useManualSeeding`
+        # @return [Boolean]
+        attr_accessor :use_manual_seeding
+        alias_method :use_manual_seeding?, :use_manual_seeding
+      
         def initialize(**args)
            update!(**args)
         end
@@ -6607,6 +6624,7 @@ module Google
         def update!(**args)
           @linked_server = args[:linked_server] if args.key?(:linked_server)
           @source_ag = args[:source_ag] if args.key?(:source_ag)
+          @use_manual_seeding = args[:use_manual_seeding] if args.key?(:use_manual_seeding)
         end
       end
       

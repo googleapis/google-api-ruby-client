@@ -28,6 +28,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudApihubV1A2AAgentSkill
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudApihubV1A2ASecurityRequirement
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudApihubV1ApiMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -622,6 +634,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudApihubV1McpIcon
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudApihubV1McpServerConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -862,6 +880,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudApihubV1StringList
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudApihubV1StyleGuide
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -955,6 +979,29 @@ module Google
       class Empty
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class GoogleCloudApihubV1A2AAgentSkill
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :description, as: 'description'
+          collection :examples, as: 'examples'
+          property :id, as: 'id'
+          collection :input_modes, as: 'inputModes'
+          property :name, as: 'name'
+          collection :output_modes, as: 'outputModes'
+          collection :security_requirements, as: 'securityRequirements', class: Google::Apis::ApihubV1::GoogleCloudApihubV1A2ASecurityRequirement, decorator: Google::Apis::ApihubV1::GoogleCloudApihubV1A2ASecurityRequirement::Representation
+      
+          collection :tags, as: 'tags'
+        end
+      end
+      
+      class GoogleCloudApihubV1A2ASecurityRequirement
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          hash :schemes, as: 'schemes', class: Google::Apis::ApihubV1::GoogleCloudApihubV1StringList, decorator: Google::Apis::ApihubV1::GoogleCloudApihubV1StringList::Representation
+      
         end
       end
       
@@ -2039,6 +2086,16 @@ module Google
         end
       end
       
+      class GoogleCloudApihubV1McpIcon
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :mime_type, as: 'mimeType'
+          collection :sizes, as: 'sizes'
+          property :theme, as: 'theme'
+          property :uri, as: 'uri'
+        end
+      end
+      
       class GoogleCloudApihubV1McpServerConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2055,8 +2112,11 @@ module Google
           property :annotations, as: 'annotations', class: Google::Apis::ApihubV1::GoogleCloudApihubV1ToolAnnotations, decorator: Google::Apis::ApihubV1::GoogleCloudApihubV1ToolAnnotations::Representation
       
           property :description, as: 'description'
+          collection :icons, as: 'icons', class: Google::Apis::ApihubV1::GoogleCloudApihubV1McpIcon, decorator: Google::Apis::ApihubV1::GoogleCloudApihubV1McpIcon::Representation
+      
           property :input_schema, as: 'inputSchema', class: Google::Apis::ApihubV1::GoogleCloudApihubV1OperationSchema, decorator: Google::Apis::ApihubV1::GoogleCloudApihubV1OperationSchema::Representation
       
+          hash :meta, as: 'meta'
           property :name, as: 'name'
           property :output_schema, as: 'outputSchema', class: Google::Apis::ApihubV1::GoogleCloudApihubV1OperationSchema, decorator: Google::Apis::ApihubV1::GoogleCloudApihubV1OperationSchema::Representation
       
@@ -2067,6 +2127,7 @@ module Google
       class GoogleCloudApihubV1McpToolConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :base_path, as: 'basePath'
           property :description, as: 'description'
           property :operation, as: 'operation', class: Google::Apis::ApihubV1::GoogleCloudApihubV1OperationConfig, decorator: Google::Apis::ApihubV1::GoogleCloudApihubV1OperationConfig::Representation
       
@@ -2135,6 +2196,8 @@ module Google
       class GoogleCloudApihubV1OperationDetails
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :a2a_agent_skill, as: 'a2aAgentSkill', class: Google::Apis::ApihubV1::GoogleCloudApihubV1A2AAgentSkill, decorator: Google::Apis::ApihubV1::GoogleCloudApihubV1A2AAgentSkill::Representation
+      
           property :deprecated, as: 'deprecated'
           property :description, as: 'description'
           property :documentation, as: 'documentation', class: Google::Apis::ApihubV1::GoogleCloudApihubV1Documentation, decorator: Google::Apis::ApihubV1::GoogleCloudApihubV1Documentation::Representation
@@ -2455,6 +2518,13 @@ module Google
       end
       
       class GoogleCloudApihubV1StringAttributeValues
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :values, as: 'values'
+        end
+      end
+      
+      class GoogleCloudApihubV1StringList
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :values, as: 'values'

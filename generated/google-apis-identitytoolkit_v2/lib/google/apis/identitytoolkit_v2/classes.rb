@@ -1433,7 +1433,7 @@ module Google
       
         # The reCAPTCHA config for email/password provider, containing the enforcement
         # status. The email/password provider contains all email related user flows
-        # protected by reCAPTCHA.
+        # protected by reCAPTCHA. Supports `OFF`, `AUDIT`, and `ENFORCE`.
         # Corresponds to the JSON property `emailPasswordEnforcementState`
         # @return [String]
         attr_accessor :email_password_enforcement_state
@@ -1446,6 +1446,7 @@ module Google
       
         # The reCAPTCHA config for phone provider, containing the enforcement status.
         # The phone provider contains all SMS related user flows protected by reCAPTCHA.
+        # Supports `OFF` and `ENFORCE`.
         # Corresponds to the JSON property `phoneEnforcementState`
         # @return [String]
         attr_accessor :phone_enforcement_state
@@ -1457,8 +1458,7 @@ module Google
       
         # The managed rules for the authentication action based on reCAPTCHA toll fraud
         # risk scores. Toll fraud managed rules will only take effect when the
-        # phone_enforcement_state is AUDIT or ENFORCE and use_sms_toll_fraud_protection
-        # is true.
+        # phone_enforcement_state is ENFORCE and use_sms_toll_fraud_protection is true.
         # Corresponds to the JSON property `tollFraudManagedRules`
         # @return [Array<Google::Apis::IdentitytoolkitV2::GoogleCloudIdentitytoolkitAdminV2RecaptchaTollFraudManagedRule>]
         attr_accessor :toll_fraud_managed_rules
@@ -1471,15 +1471,14 @@ module Google
         alias_method :use_account_defender?, :use_account_defender
       
         # Whether to use the rCE bot score for reCAPTCHA phone provider. Can only be
-        # true when the phone_enforcement_state is AUDIT or ENFORCE.
+        # true when the phone_enforcement_state is ENFORCE.
         # Corresponds to the JSON property `useSmsBotScore`
         # @return [Boolean]
         attr_accessor :use_sms_bot_score
         alias_method :use_sms_bot_score?, :use_sms_bot_score
       
         # Whether to use the rCE sms toll fraud protection risk score for reCAPTCHA
-        # phone provider. Can only be true when the phone_enforcement_state is AUDIT or
-        # ENFORCE.
+        # phone provider. Can only be true when the phone_enforcement_state is ENFORCE.
         # Corresponds to the JSON property `useSmsTollFraudProtection`
         # @return [Boolean]
         attr_accessor :use_sms_toll_fraud_protection

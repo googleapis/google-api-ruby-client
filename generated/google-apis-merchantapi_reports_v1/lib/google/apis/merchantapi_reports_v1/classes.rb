@@ -1845,6 +1845,93 @@ module Google
         # @return [Google::Apis::MerchantapiReportsV1::ProductView]
         attr_accessor :product_view
       
+        # Fields available for query in `youtube_campaign_products_stats_view` table.
+        # For more information, see [Analyze YouTube Affiliate Performance](https://
+        # developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-
+        # performance).
+        # Corresponds to the JSON property `youtubeCampaignProductsStatsView`
+        # @return [Google::Apis::MerchantapiReportsV1::YoutubeCampaignProductsStatsView]
+        attr_accessor :youtube_campaign_products_stats_view
+      
+        # Fields available for query in `youtube_campaign_videos_stats_view` table. For
+        # more information, see [Analyze YouTube Affiliate Performance](https://
+        # developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-
+        # performance).
+        # Corresponds to the JSON property `youtubeCampaignVideosStatsView`
+        # @return [Google::Apis::MerchantapiReportsV1::YoutubeCampaignVideosStatsView]
+        attr_accessor :youtube_campaign_videos_stats_view
+      
+        # Fields available for query in `youtube_campaigns_stats_view` table. For more
+        # information, see [Analyze YouTube Affiliate Performance](https://developers.
+        # google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).
+        # Corresponds to the JSON property `youtubeCampaignsStatsView`
+        # @return [Google::Apis::MerchantapiReportsV1::YoutubeCampaignsStatsView]
+        attr_accessor :youtube_campaigns_stats_view
+      
+        # Fields available for query in `youtube_content_performance_view` table. [
+        # YouTube content performance data](https://support.google.com/merchants/answer/
+        # 14947975) for your account. This data is only available if an account is
+        # enrolled in the [YouTube Shopping Affiliate program](https://support.google.
+        # com/merchants/answer/14815513). Values are only set for fields requested
+        # explicitly in the request's search query. See [Analyze YouTube Affiliate
+        # Performance](https://developers.google.com/merchant/api/guides/reports/analyze-
+        # youtube-affiliate-performance#expandable-2) for the query example.
+        # Corresponds to the JSON property `youtubeContentPerformanceView`
+        # @return [Google::Apis::MerchantapiReportsV1::YoutubeContentPerformanceView]
+        attr_accessor :youtube_content_performance_view
+      
+        # Fields available for query in `youtube_creator_performance_view` table. [
+        # YouTube creator performance data](https://support.google.com/merchants/answer/
+        # 14947975) for your account. This data is only available if an account is
+        # enrolled in the [YouTube Shopping Affiliate program](https://support.google.
+        # com/merchants/answer/14815513). Values are only set for fields requested
+        # explicitly in the request's search query. For more information, see [Analyze
+        # YouTube Affiliate Performance](https://developers.google.com/merchant/api/
+        # guides/reports/analyze-youtube-affiliate-performance).
+        # Corresponds to the JSON property `youtubeCreatorPerformanceView`
+        # @return [Google::Apis::MerchantapiReportsV1::YoutubeCreatorPerformanceView]
+        attr_accessor :youtube_creator_performance_view
+      
+        # Fields available for query in `youtube_individual_campaign_stats_view` table.
+        # For more information, see [Analyze YouTube Affiliate Performance](https://
+        # developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-
+        # performance).
+        # Corresponds to the JSON property `youtubeIndividualCampaignStatsView`
+        # @return [Google::Apis::MerchantapiReportsV1::YoutubeIndividualCampaignStatsView]
+        attr_accessor :youtube_individual_campaign_stats_view
+      
+        # Fields available for query in `youtube_product_sold_stats_view` table. [
+        # YouTube product sold data](https://support.google.com/merchants/answer/
+        # 14947975) for your account. This data is only available if an account is
+        # enrolled in the [YouTube Shopping Affiliate program](https://support.google.
+        # com/merchants/answer/14815513). This view focuses exclusively on products that
+        # were sold through the affiliate program. In contrast, `
+        # YoutubeProductTaggedStatsView` focuses on products a merchant has tagged in
+        # YouTube videos, and their subsequent performance in terms of both engagement (
+        # views, clicks) and sales. Values are only set for fields requested explicitly
+        # in the request's search query. For more information, see [Analyze YouTube
+        # Affiliate Performance](https://developers.google.com/merchant/api/guides/
+        # reports/analyze-youtube-affiliate-performance).
+        # Corresponds to the JSON property `youtubeProductSoldStatsView`
+        # @return [Google::Apis::MerchantapiReportsV1::YoutubeProductSoldStatsView]
+        attr_accessor :youtube_product_sold_stats_view
+      
+        # Fields available for query in `youtube_product_tagged_stats_view` table. [
+        # YouTube product tagged data](https://support.google.com/merchants/answer/
+        # 14947975) for your account. This data is only available if an account is
+        # enrolled in the [YouTube Shopping Affiliate program](https://support.google.
+        # com/merchants/answer/14815513). This view focuses on products a merchant has
+        # tagged in YouTube videos, and their subsequent performance in terms of
+        # engagement (views, clicks) and sales. In contrast, `
+        # YoutubeProductSoldStatsView` focuses exclusively on products that were sold
+        # through the affiliate program. Values are only set for fields requested
+        # explicitly in the request's search query. For more information, see [Analyze
+        # YouTube Affiliate Performance](https://developers.google.com/merchant/api/
+        # guides/reports/analyze-youtube-affiliate-performance).
+        # Corresponds to the JSON property `youtubeProductTaggedStatsView`
+        # @return [Google::Apis::MerchantapiReportsV1::YoutubeProductTaggedStatsView]
+        attr_accessor :youtube_product_tagged_stats_view
+      
         def initialize(**args)
            update!(**args)
         end
@@ -1861,6 +1948,14 @@ module Google
           @price_insights_product_view = args[:price_insights_product_view] if args.key?(:price_insights_product_view)
           @product_performance_view = args[:product_performance_view] if args.key?(:product_performance_view)
           @product_view = args[:product_view] if args.key?(:product_view)
+          @youtube_campaign_products_stats_view = args[:youtube_campaign_products_stats_view] if args.key?(:youtube_campaign_products_stats_view)
+          @youtube_campaign_videos_stats_view = args[:youtube_campaign_videos_stats_view] if args.key?(:youtube_campaign_videos_stats_view)
+          @youtube_campaigns_stats_view = args[:youtube_campaigns_stats_view] if args.key?(:youtube_campaigns_stats_view)
+          @youtube_content_performance_view = args[:youtube_content_performance_view] if args.key?(:youtube_content_performance_view)
+          @youtube_creator_performance_view = args[:youtube_creator_performance_view] if args.key?(:youtube_creator_performance_view)
+          @youtube_individual_campaign_stats_view = args[:youtube_individual_campaign_stats_view] if args.key?(:youtube_individual_campaign_stats_view)
+          @youtube_product_sold_stats_view = args[:youtube_product_sold_stats_view] if args.key?(:youtube_product_sold_stats_view)
+          @youtube_product_tagged_stats_view = args[:youtube_product_tagged_stats_view] if args.key?(:youtube_product_tagged_stats_view)
         end
       end
       
@@ -1966,6 +2061,937 @@ module Google
           @disapproved_countries = args[:disapproved_countries] if args.key?(:disapproved_countries)
           @pending_countries = args[:pending_countries] if args.key?(:pending_countries)
           @reporting_context = args[:reporting_context] if args.key?(:reporting_context)
+        end
+      end
+      
+      # Fields available for query in `youtube_campaign_products_stats_view` table.
+      # For more information, see [Analyze YouTube Affiliate Performance](https://
+      # developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-
+      # performance).
+      class YoutubeCampaignProductsStatsView
+        include Google::Apis::Core::Hashable
+      
+        # Required. The id of the campaign. Required filter in `WHERE` clause.
+        # Corresponds to the JSON property `campaignId`
+        # @return [String]
+        attr_accessor :campaign_id
+      
+        # Optional. The title of the creator channel.
+        # Corresponds to the JSON property `channelTitle`
+        # @return [String]
+        attr_accessor :channel_title
+      
+        # Optional. Number of product clicks.
+        # Corresponds to the JSON property `clicks`
+        # @return [Fixnum]
+        attr_accessor :clicks
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `commissions`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :commissions
+      
+        # Optional. The format of the video.
+        # Corresponds to the JSON property `contentType`
+        # @return [String]
+        attr_accessor :content_type
+      
+        # Optional. Conversion rate.
+        # Corresponds to the JSON property `conversionRate`
+        # @return [Float]
+        attr_accessor :conversion_rate
+      
+        # Represents a whole or partial calendar date, such as a birthday. The time of
+        # day and time zone are either specified elsewhere or are insignificant. The
+        # date is relative to the Gregorian Calendar. This can represent one of the
+        # following: * A full date, with non-zero year, month, and day values. * A month
+        # and day, with a zero year (for example, an anniversary). * A year on its own,
+        # with a zero month and a zero day. * A year and month, with a zero day (for
+        # example, a credit card expiration date). Related types: * google.type.
+        # TimeOfDay * google.type.DateTime * google.protobuf.Timestamp
+        # Corresponds to the JSON property `date`
+        # @return [Google::Apis::MerchantapiReportsV1::Date]
+        attr_accessor :date
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `grossSales`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :gross_sales
+      
+        # Optional. Number of impressions.
+        # Corresponds to the JSON property `impressions`
+        # @return [Fixnum]
+        attr_accessor :impressions
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `netSales`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :net_sales
+      
+        # Optional. Number of orders.
+        # Corresponds to the JSON property `orders`
+        # @return [Fixnum]
+        attr_accessor :orders
+      
+        # Optional. The title of the product.
+        # Corresponds to the JSON property `productTitle`
+        # @return [String]
+        attr_accessor :product_title
+      
+        # Optional. The id of the video.
+        # Corresponds to the JSON property `videoId`
+        # @return [String]
+        attr_accessor :video_id
+      
+        # Optional. The title of the video.
+        # Corresponds to the JSON property `videoTitle`
+        # @return [String]
+        attr_accessor :video_title
+      
+        # Optional. The URL of the video.
+        # Corresponds to the JSON property `videoUrl`
+        # @return [String]
+        attr_accessor :video_url
+      
+        # Optional. Number of YouTube views.
+        # Corresponds to the JSON property `views`
+        # @return [Fixnum]
+        attr_accessor :views
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @campaign_id = args[:campaign_id] if args.key?(:campaign_id)
+          @channel_title = args[:channel_title] if args.key?(:channel_title)
+          @clicks = args[:clicks] if args.key?(:clicks)
+          @commissions = args[:commissions] if args.key?(:commissions)
+          @content_type = args[:content_type] if args.key?(:content_type)
+          @conversion_rate = args[:conversion_rate] if args.key?(:conversion_rate)
+          @date = args[:date] if args.key?(:date)
+          @gross_sales = args[:gross_sales] if args.key?(:gross_sales)
+          @impressions = args[:impressions] if args.key?(:impressions)
+          @net_sales = args[:net_sales] if args.key?(:net_sales)
+          @orders = args[:orders] if args.key?(:orders)
+          @product_title = args[:product_title] if args.key?(:product_title)
+          @video_id = args[:video_id] if args.key?(:video_id)
+          @video_title = args[:video_title] if args.key?(:video_title)
+          @video_url = args[:video_url] if args.key?(:video_url)
+          @views = args[:views] if args.key?(:views)
+        end
+      end
+      
+      # Fields available for query in `youtube_campaign_videos_stats_view` table. For
+      # more information, see [Analyze YouTube Affiliate Performance](https://
+      # developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-
+      # performance).
+      class YoutubeCampaignVideosStatsView
+        include Google::Apis::Core::Hashable
+      
+        # The ID of the campaign. Required filter in `WHERE` clause.
+        # Corresponds to the JSON property `campaignId`
+        # @return [String]
+        attr_accessor :campaign_id
+      
+        # The ID of the creator channel. Required filter in `WHERE` clause.
+        # Corresponds to the JSON property `channelId`
+        # @return [String]
+        attr_accessor :channel_id
+      
+        # Number of product clicks.
+        # Corresponds to the JSON property `clicks`
+        # @return [Fixnum]
+        attr_accessor :clicks
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `commissions`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :commissions
+      
+        # Video format (e.g. video, shorts, live stream).
+        # Corresponds to the JSON property `contentType`
+        # @return [String]
+        attr_accessor :content_type
+      
+        # Conversion rate.
+        # Corresponds to the JSON property `conversionRate`
+        # @return [Float]
+        attr_accessor :conversion_rate
+      
+        # Represents a whole or partial calendar date, such as a birthday. The time of
+        # day and time zone are either specified elsewhere or are insignificant. The
+        # date is relative to the Gregorian Calendar. This can represent one of the
+        # following: * A full date, with non-zero year, month, and day values. * A month
+        # and day, with a zero year (for example, an anniversary). * A year on its own,
+        # with a zero month and a zero day. * A year and month, with a zero day (for
+        # example, a credit card expiration date). Related types: * google.type.
+        # TimeOfDay * google.type.DateTime * google.protobuf.Timestamp
+        # Corresponds to the JSON property `date`
+        # @return [Google::Apis::MerchantapiReportsV1::Date]
+        attr_accessor :date
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `grossSales`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :gross_sales
+      
+        # Number of impressions.
+        # Corresponds to the JSON property `impressions`
+        # @return [Fixnum]
+        attr_accessor :impressions
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `netSales`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :net_sales
+      
+        # Number of orders.
+        # Corresponds to the JSON property `orders`
+        # @return [Fixnum]
+        attr_accessor :orders
+      
+        # Set of unique [product titles](https://support.google.com/merchants/answer/
+        # 188494#id) tagged in the video.
+        # Corresponds to the JSON property `productTitles`
+        # @return [String]
+        attr_accessor :product_titles
+      
+        # The ID of the video.
+        # Corresponds to the JSON property `videoId`
+        # @return [String]
+        attr_accessor :video_id
+      
+        # The title of the video.
+        # Corresponds to the JSON property `videoTitle`
+        # @return [String]
+        attr_accessor :video_title
+      
+        # Number of YouTube views.
+        # Corresponds to the JSON property `views`
+        # @return [Fixnum]
+        attr_accessor :views
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @campaign_id = args[:campaign_id] if args.key?(:campaign_id)
+          @channel_id = args[:channel_id] if args.key?(:channel_id)
+          @clicks = args[:clicks] if args.key?(:clicks)
+          @commissions = args[:commissions] if args.key?(:commissions)
+          @content_type = args[:content_type] if args.key?(:content_type)
+          @conversion_rate = args[:conversion_rate] if args.key?(:conversion_rate)
+          @date = args[:date] if args.key?(:date)
+          @gross_sales = args[:gross_sales] if args.key?(:gross_sales)
+          @impressions = args[:impressions] if args.key?(:impressions)
+          @net_sales = args[:net_sales] if args.key?(:net_sales)
+          @orders = args[:orders] if args.key?(:orders)
+          @product_titles = args[:product_titles] if args.key?(:product_titles)
+          @video_id = args[:video_id] if args.key?(:video_id)
+          @video_title = args[:video_title] if args.key?(:video_title)
+          @views = args[:views] if args.key?(:views)
+        end
+      end
+      
+      # Fields available for query in `youtube_campaigns_stats_view` table. For more
+      # information, see [Analyze YouTube Affiliate Performance](https://developers.
+      # google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).
+      class YoutubeCampaignsStatsView
+        include Google::Apis::Core::Hashable
+      
+        # The number of active creators in the campaign.
+        # Corresponds to the JSON property `activeCreators`
+        # @return [Fixnum]
+        attr_accessor :active_creators
+      
+        # The ID of the campaign.
+        # Corresponds to the JSON property `campaignId`
+        # @return [String]
+        attr_accessor :campaign_id
+      
+        # The name of the campaign.
+        # Corresponds to the JSON property `campaignName`
+        # @return [String]
+        attr_accessor :campaign_name
+      
+        # Number of product clicks.
+        # Corresponds to the JSON property `clicks`
+        # @return [Fixnum]
+        attr_accessor :clicks
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `commissions`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :commissions
+      
+        # Conversion rate.
+        # Corresponds to the JSON property `conversionRate`
+        # @return [Float]
+        attr_accessor :conversion_rate
+      
+        # Represents a whole or partial calendar date, such as a birthday. The time of
+        # day and time zone are either specified elsewhere or are insignificant. The
+        # date is relative to the Gregorian Calendar. This can represent one of the
+        # following: * A full date, with non-zero year, month, and day values. * A month
+        # and day, with a zero year (for example, an anniversary). * A year on its own,
+        # with a zero month and a zero day. * A year and month, with a zero day (for
+        # example, a credit card expiration date). Related types: * google.type.
+        # TimeOfDay * google.type.DateTime * google.protobuf.Timestamp
+        # Corresponds to the JSON property `date`
+        # @return [Google::Apis::MerchantapiReportsV1::Date]
+        attr_accessor :date
+      
+        # Represents a whole or partial calendar date, such as a birthday. The time of
+        # day and time zone are either specified elsewhere or are insignificant. The
+        # date is relative to the Gregorian Calendar. This can represent one of the
+        # following: * A full date, with non-zero year, month, and day values. * A month
+        # and day, with a zero year (for example, an anniversary). * A year on its own,
+        # with a zero month and a zero day. * A year and month, with a zero day (for
+        # example, a credit card expiration date). Related types: * google.type.
+        # TimeOfDay * google.type.DateTime * google.protobuf.Timestamp
+        # Corresponds to the JSON property `endDate`
+        # @return [Google::Apis::MerchantapiReportsV1::Date]
+        attr_accessor :end_date
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `grossSales`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :gross_sales
+      
+        # Number of impressions.
+        # Corresponds to the JSON property `impressions`
+        # @return [Fixnum]
+        attr_accessor :impressions
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `netSales`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :net_sales
+      
+        # Number of orders.
+        # Corresponds to the JSON property `orders`
+        # @return [Fixnum]
+        attr_accessor :orders
+      
+        # Represents a whole or partial calendar date, such as a birthday. The time of
+        # day and time zone are either specified elsewhere or are insignificant. The
+        # date is relative to the Gregorian Calendar. This can represent one of the
+        # following: * A full date, with non-zero year, month, and day values. * A month
+        # and day, with a zero year (for example, an anniversary). * A year on its own,
+        # with a zero month and a zero day. * A year and month, with a zero day (for
+        # example, a credit card expiration date). Related types: * google.type.
+        # TimeOfDay * google.type.DateTime * google.protobuf.Timestamp
+        # Corresponds to the JSON property `startDate`
+        # @return [Google::Apis::MerchantapiReportsV1::Date]
+        attr_accessor :start_date
+      
+        # Number of YouTube views.
+        # Corresponds to the JSON property `views`
+        # @return [Fixnum]
+        attr_accessor :views
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @active_creators = args[:active_creators] if args.key?(:active_creators)
+          @campaign_id = args[:campaign_id] if args.key?(:campaign_id)
+          @campaign_name = args[:campaign_name] if args.key?(:campaign_name)
+          @clicks = args[:clicks] if args.key?(:clicks)
+          @commissions = args[:commissions] if args.key?(:commissions)
+          @conversion_rate = args[:conversion_rate] if args.key?(:conversion_rate)
+          @date = args[:date] if args.key?(:date)
+          @end_date = args[:end_date] if args.key?(:end_date)
+          @gross_sales = args[:gross_sales] if args.key?(:gross_sales)
+          @impressions = args[:impressions] if args.key?(:impressions)
+          @net_sales = args[:net_sales] if args.key?(:net_sales)
+          @orders = args[:orders] if args.key?(:orders)
+          @start_date = args[:start_date] if args.key?(:start_date)
+          @views = args[:views] if args.key?(:views)
+        end
+      end
+      
+      # Fields available for query in `youtube_content_performance_view` table. [
+      # YouTube content performance data](https://support.google.com/merchants/answer/
+      # 14947975) for your account. This data is only available if an account is
+      # enrolled in the [YouTube Shopping Affiliate program](https://support.google.
+      # com/merchants/answer/14815513). Values are only set for fields requested
+      # explicitly in the request's search query. See [Analyze YouTube Affiliate
+      # Performance](https://developers.google.com/merchant/api/guides/reports/analyze-
+      # youtube-affiliate-performance#expandable-2) for the query example.
+      class YoutubeContentPerformanceView
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Merchant Center Account ID. Can be stand alone account or a sub-
+        # account. **This field cannot be used for filtering the results.**
+        # Corresponds to the JSON property `accountId`
+        # @return [Fixnum]
+        attr_accessor :account_id
+      
+        # The channel id.
+        # Corresponds to the JSON property `channelId`
+        # @return [String]
+        attr_accessor :channel_id
+      
+        # The channel title.
+        # Corresponds to the JSON property `channelTitle`
+        # @return [String]
+        attr_accessor :channel_title
+      
+        # The number of product clicks.
+        # Corresponds to the JSON property `clicks`
+        # @return [Fixnum]
+        attr_accessor :clicks
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `commissions`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :commissions
+      
+        # The content type of the creator content.
+        # Corresponds to the JSON property `contentType`
+        # @return [String]
+        attr_accessor :content_type
+      
+        # The conversion rate. This measures the ratio of orders to clicks.
+        # Corresponds to the JSON property `conversionRate`
+        # @return [Float]
+        attr_accessor :conversion_rate
+      
+        # Represents a whole or partial calendar date, such as a birthday. The time of
+        # day and time zone are either specified elsewhere or are insignificant. The
+        # date is relative to the Gregorian Calendar. This can represent one of the
+        # following: * A full date, with non-zero year, month, and day values. * A month
+        # and day, with a zero year (for example, an anniversary). * A year on its own,
+        # with a zero month and a zero day. * A year and month, with a zero day (for
+        # example, a credit card expiration date). Related types: * google.type.
+        # TimeOfDay * google.type.DateTime * google.protobuf.Timestamp
+        # Corresponds to the JSON property `date`
+        # @return [Google::Apis::MerchantapiReportsV1::Date]
+        attr_accessor :date
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `grossSales`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :gross_sales
+      
+        # The number of product impressions.
+        # Corresponds to the JSON property `impressions`
+        # @return [Fixnum]
+        attr_accessor :impressions
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `netSales`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :net_sales
+      
+        # The number of orders.
+        # Corresponds to the JSON property `orders`
+        # @return [Fixnum]
+        attr_accessor :orders
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `platformCommissions`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :platform_commissions
+      
+        # Represents a whole or partial calendar date, such as a birthday. The time of
+        # day and time zone are either specified elsewhere or are insignificant. The
+        # date is relative to the Gregorian Calendar. This can represent one of the
+        # following: * A full date, with non-zero year, month, and day values. * A month
+        # and day, with a zero year (for example, an anniversary). * A year on its own,
+        # with a zero month and a zero day. * A year and month, with a zero day (for
+        # example, a credit card expiration date). Related types: * google.type.
+        # TimeOfDay * google.type.DateTime * google.protobuf.Timestamp
+        # Corresponds to the JSON property `publishedDate`
+        # @return [Google::Apis::MerchantapiReportsV1::Date]
+        attr_accessor :published_date
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `sellerCommissions`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :seller_commissions
+      
+        # The number of subscribers of the creator channel.
+        # Corresponds to the JSON property `subscriberCount`
+        # @return [Fixnum]
+        attr_accessor :subscriber_count
+      
+        # Set of unique [product IDs](https://support.google.com/merchants/answer/188494#
+        # id) tagged on the YouTube video. These IDs correspond to the `offer_id` in the
+        # Products API.
+        # Corresponds to the JSON property `taggedProductIds`
+        # @return [Array<String>]
+        attr_accessor :tagged_product_ids
+      
+        # The video title.
+        # Corresponds to the JSON property `title`
+        # @return [String]
+        attr_accessor :title
+      
+        # The video id.
+        # Corresponds to the JSON property `videoId`
+        # @return [String]
+        attr_accessor :video_id
+      
+        # The number of YouTube views.
+        # Corresponds to the JSON property `views`
+        # @return [Fixnum]
+        attr_accessor :views
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @account_id = args[:account_id] if args.key?(:account_id)
+          @channel_id = args[:channel_id] if args.key?(:channel_id)
+          @channel_title = args[:channel_title] if args.key?(:channel_title)
+          @clicks = args[:clicks] if args.key?(:clicks)
+          @commissions = args[:commissions] if args.key?(:commissions)
+          @content_type = args[:content_type] if args.key?(:content_type)
+          @conversion_rate = args[:conversion_rate] if args.key?(:conversion_rate)
+          @date = args[:date] if args.key?(:date)
+          @gross_sales = args[:gross_sales] if args.key?(:gross_sales)
+          @impressions = args[:impressions] if args.key?(:impressions)
+          @net_sales = args[:net_sales] if args.key?(:net_sales)
+          @orders = args[:orders] if args.key?(:orders)
+          @platform_commissions = args[:platform_commissions] if args.key?(:platform_commissions)
+          @published_date = args[:published_date] if args.key?(:published_date)
+          @seller_commissions = args[:seller_commissions] if args.key?(:seller_commissions)
+          @subscriber_count = args[:subscriber_count] if args.key?(:subscriber_count)
+          @tagged_product_ids = args[:tagged_product_ids] if args.key?(:tagged_product_ids)
+          @title = args[:title] if args.key?(:title)
+          @video_id = args[:video_id] if args.key?(:video_id)
+          @views = args[:views] if args.key?(:views)
+        end
+      end
+      
+      # Fields available for query in `youtube_creator_performance_view` table. [
+      # YouTube creator performance data](https://support.google.com/merchants/answer/
+      # 14947975) for your account. This data is only available if an account is
+      # enrolled in the [YouTube Shopping Affiliate program](https://support.google.
+      # com/merchants/answer/14815513). Values are only set for fields requested
+      # explicitly in the request's search query. For more information, see [Analyze
+      # YouTube Affiliate Performance](https://developers.google.com/merchant/api/
+      # guides/reports/analyze-youtube-affiliate-performance).
+      class YoutubeCreatorPerformanceView
+        include Google::Apis::Core::Hashable
+      
+        # The id for the creator channel.
+        # Corresponds to the JSON property `channelId`
+        # @return [String]
+        attr_accessor :channel_id
+      
+        # The number of product clicks.
+        # Corresponds to the JSON property `clicks`
+        # @return [Fixnum]
+        attr_accessor :clicks
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `commissions`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :commissions
+      
+        # The conversion rate for the creator channel.
+        # Corresponds to the JSON property `conversionRate`
+        # @return [Float]
+        attr_accessor :conversion_rate
+      
+        # Represents a whole or partial calendar date, such as a birthday. The time of
+        # day and time zone are either specified elsewhere or are insignificant. The
+        # date is relative to the Gregorian Calendar. This can represent one of the
+        # following: * A full date, with non-zero year, month, and day values. * A month
+        # and day, with a zero year (for example, an anniversary). * A year on its own,
+        # with a zero month and a zero day. * A year and month, with a zero day (for
+        # example, a credit card expiration date). Related types: * google.type.
+        # TimeOfDay * google.type.DateTime * google.protobuf.Timestamp
+        # Corresponds to the JSON property `date`
+        # @return [Google::Apis::MerchantapiReportsV1::Date]
+        attr_accessor :date
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `grossSales`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :gross_sales
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `netSales`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :net_sales
+      
+        # The number of orders.
+        # Corresponds to the JSON property `orders`
+        # @return [Fixnum]
+        attr_accessor :orders
+      
+        # Optional. The number of subscribers of the creator channel. See [YouTube
+        # creator performance data](https://support.google.com/merchants/answer/14947975)
+        # for more details.
+        # Corresponds to the JSON property `subscriberCount`
+        # @return [Fixnum]
+        attr_accessor :subscriber_count
+      
+        # The title of the creator channel.
+        # Corresponds to the JSON property `title`
+        # @return [String]
+        attr_accessor :title
+      
+        # The number of YouTube views.
+        # Corresponds to the JSON property `views`
+        # @return [Fixnum]
+        attr_accessor :views
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @channel_id = args[:channel_id] if args.key?(:channel_id)
+          @clicks = args[:clicks] if args.key?(:clicks)
+          @commissions = args[:commissions] if args.key?(:commissions)
+          @conversion_rate = args[:conversion_rate] if args.key?(:conversion_rate)
+          @date = args[:date] if args.key?(:date)
+          @gross_sales = args[:gross_sales] if args.key?(:gross_sales)
+          @net_sales = args[:net_sales] if args.key?(:net_sales)
+          @orders = args[:orders] if args.key?(:orders)
+          @subscriber_count = args[:subscriber_count] if args.key?(:subscriber_count)
+          @title = args[:title] if args.key?(:title)
+          @views = args[:views] if args.key?(:views)
+        end
+      end
+      
+      # Fields available for query in `youtube_individual_campaign_stats_view` table.
+      # For more information, see [Analyze YouTube Affiliate Performance](https://
+      # developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-
+      # performance).
+      class YoutubeIndividualCampaignStatsView
+        include Google::Apis::Core::Hashable
+      
+        # The ID of the campaign. **Condition on `campaign_id` is required in the `WHERE`
+        # clause.**
+        # Corresponds to the JSON property `campaignId`
+        # @return [String]
+        attr_accessor :campaign_id
+      
+        # The avatar URI of the creator channel.
+        # Corresponds to the JSON property `channelAvatarUri`
+        # @return [String]
+        attr_accessor :channel_avatar_uri
+      
+        # The ID of the creator channel.
+        # Corresponds to the JSON property `channelId`
+        # @return [String]
+        attr_accessor :channel_id
+      
+        # The title of the creator channel.
+        # Corresponds to the JSON property `channelTitle`
+        # @return [String]
+        attr_accessor :channel_title
+      
+        # Number of product clicks.
+        # Corresponds to the JSON property `clicks`
+        # @return [Fixnum]
+        attr_accessor :clicks
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `commissions`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :commissions
+      
+        # Conversion rate.
+        # Corresponds to the JSON property `conversionRate`
+        # @return [Float]
+        attr_accessor :conversion_rate
+      
+        # Represents a whole or partial calendar date, such as a birthday. The time of
+        # day and time zone are either specified elsewhere or are insignificant. The
+        # date is relative to the Gregorian Calendar. This can represent one of the
+        # following: * A full date, with non-zero year, month, and day values. * A month
+        # and day, with a zero year (for example, an anniversary). * A year on its own,
+        # with a zero month and a zero day. * A year and month, with a zero day (for
+        # example, a credit card expiration date). Related types: * google.type.
+        # TimeOfDay * google.type.DateTime * google.protobuf.Timestamp
+        # Corresponds to the JSON property `date`
+        # @return [Google::Apis::MerchantapiReportsV1::Date]
+        attr_accessor :date
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `grossSales`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :gross_sales
+      
+        # Number of impressions.
+        # Corresponds to the JSON property `impressions`
+        # @return [Fixnum]
+        attr_accessor :impressions
+      
+        # Number of Live streams.
+        # Corresponds to the JSON property `liveCount`
+        # @return [Fixnum]
+        attr_accessor :live_count
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `netSales`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :net_sales
+      
+        # Number of orders.
+        # Corresponds to the JSON property `orders`
+        # @return [Fixnum]
+        attr_accessor :orders
+      
+        # A string containing all product titles, separated by newlines ('\n').
+        # Corresponds to the JSON property `productTitles`
+        # @return [String]
+        attr_accessor :product_titles
+      
+        # Number of Shorts.
+        # Corresponds to the JSON property `shortsCount`
+        # @return [Fixnum]
+        attr_accessor :shorts_count
+      
+        # Number of Stories.
+        # Corresponds to the JSON property `storyCount`
+        # @return [Fixnum]
+        attr_accessor :story_count
+      
+        # Total video count. Includes videos, shorts, live streams, and stories.
+        # Corresponds to the JSON property `videoCount`
+        # @return [Fixnum]
+        attr_accessor :video_count
+      
+        # Number of YouTube views.
+        # Corresponds to the JSON property `views`
+        # @return [Fixnum]
+        attr_accessor :views
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @campaign_id = args[:campaign_id] if args.key?(:campaign_id)
+          @channel_avatar_uri = args[:channel_avatar_uri] if args.key?(:channel_avatar_uri)
+          @channel_id = args[:channel_id] if args.key?(:channel_id)
+          @channel_title = args[:channel_title] if args.key?(:channel_title)
+          @clicks = args[:clicks] if args.key?(:clicks)
+          @commissions = args[:commissions] if args.key?(:commissions)
+          @conversion_rate = args[:conversion_rate] if args.key?(:conversion_rate)
+          @date = args[:date] if args.key?(:date)
+          @gross_sales = args[:gross_sales] if args.key?(:gross_sales)
+          @impressions = args[:impressions] if args.key?(:impressions)
+          @live_count = args[:live_count] if args.key?(:live_count)
+          @net_sales = args[:net_sales] if args.key?(:net_sales)
+          @orders = args[:orders] if args.key?(:orders)
+          @product_titles = args[:product_titles] if args.key?(:product_titles)
+          @shorts_count = args[:shorts_count] if args.key?(:shorts_count)
+          @story_count = args[:story_count] if args.key?(:story_count)
+          @video_count = args[:video_count] if args.key?(:video_count)
+          @views = args[:views] if args.key?(:views)
+        end
+      end
+      
+      # Fields available for query in `youtube_product_sold_stats_view` table. [
+      # YouTube product sold data](https://support.google.com/merchants/answer/
+      # 14947975) for your account. This data is only available if an account is
+      # enrolled in the [YouTube Shopping Affiliate program](https://support.google.
+      # com/merchants/answer/14815513). This view focuses exclusively on products that
+      # were sold through the affiliate program. In contrast, `
+      # YoutubeProductTaggedStatsView` focuses on products a merchant has tagged in
+      # YouTube videos, and their subsequent performance in terms of both engagement (
+      # views, clicks) and sales. Values are only set for fields requested explicitly
+      # in the request's search query. For more information, see [Analyze YouTube
+      # Affiliate Performance](https://developers.google.com/merchant/api/guides/
+      # reports/analyze-youtube-affiliate-performance).
+      class YoutubeProductSoldStatsView
+        include Google::Apis::Core::Hashable
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `commissions`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :commissions
+      
+        # Represents a whole or partial calendar date, such as a birthday. The time of
+        # day and time zone are either specified elsewhere or are insignificant. The
+        # date is relative to the Gregorian Calendar. This can represent one of the
+        # following: * A full date, with non-zero year, month, and day values. * A month
+        # and day, with a zero year (for example, an anniversary). * A year on its own,
+        # with a zero month and a zero day. * A year and month, with a zero day (for
+        # example, a credit card expiration date). Related types: * google.type.
+        # TimeOfDay * google.type.DateTime * google.protobuf.Timestamp
+        # Corresponds to the JSON property `date`
+        # @return [Google::Apis::MerchantapiReportsV1::Date]
+        attr_accessor :date
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `grossSales`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :gross_sales
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `netSales`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :net_sales
+      
+        # Merchant-provided product id.
+        # Corresponds to the JSON property `offerId`
+        # @return [String]
+        attr_accessor :offer_id
+      
+        # Number of orders.
+        # Corresponds to the JSON property `orders`
+        # @return [Fixnum]
+        attr_accessor :orders
+      
+        # Category in merchant's own product taxonomy.
+        # Corresponds to the JSON property `productType`
+        # @return [String]
+        attr_accessor :product_type
+      
+        # Title of the product.
+        # Corresponds to the JSON property `title`
+        # @return [String]
+        attr_accessor :title
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @commissions = args[:commissions] if args.key?(:commissions)
+          @date = args[:date] if args.key?(:date)
+          @gross_sales = args[:gross_sales] if args.key?(:gross_sales)
+          @net_sales = args[:net_sales] if args.key?(:net_sales)
+          @offer_id = args[:offer_id] if args.key?(:offer_id)
+          @orders = args[:orders] if args.key?(:orders)
+          @product_type = args[:product_type] if args.key?(:product_type)
+          @title = args[:title] if args.key?(:title)
+        end
+      end
+      
+      # Fields available for query in `youtube_product_tagged_stats_view` table. [
+      # YouTube product tagged data](https://support.google.com/merchants/answer/
+      # 14947975) for your account. This data is only available if an account is
+      # enrolled in the [YouTube Shopping Affiliate program](https://support.google.
+      # com/merchants/answer/14815513). This view focuses on products a merchant has
+      # tagged in YouTube videos, and their subsequent performance in terms of
+      # engagement (views, clicks) and sales. In contrast, `
+      # YoutubeProductSoldStatsView` focuses exclusively on products that were sold
+      # through the affiliate program. Values are only set for fields requested
+      # explicitly in the request's search query. For more information, see [Analyze
+      # YouTube Affiliate Performance](https://developers.google.com/merchant/api/
+      # guides/reports/analyze-youtube-affiliate-performance).
+      class YoutubeProductTaggedStatsView
+        include Google::Apis::Core::Hashable
+      
+        # Number of clicks.
+        # Corresponds to the JSON property `clicks`
+        # @return [Fixnum]
+        attr_accessor :clicks
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `commissions`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :commissions
+      
+        # The conversion rate of the product.
+        # Corresponds to the JSON property `conversionRate`
+        # @return [Float]
+        attr_accessor :conversion_rate
+      
+        # Represents a whole or partial calendar date, such as a birthday. The time of
+        # day and time zone are either specified elsewhere or are insignificant. The
+        # date is relative to the Gregorian Calendar. This can represent one of the
+        # following: * A full date, with non-zero year, month, and day values. * A month
+        # and day, with a zero year (for example, an anniversary). * A year on its own,
+        # with a zero month and a zero day. * A year and month, with a zero day (for
+        # example, a credit card expiration date). Related types: * google.type.
+        # TimeOfDay * google.type.DateTime * google.protobuf.Timestamp
+        # Corresponds to the JSON property `date`
+        # @return [Google::Apis::MerchantapiReportsV1::Date]
+        attr_accessor :date
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `grossSales`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :gross_sales
+      
+        # Number of impressions.
+        # Corresponds to the JSON property `impressions`
+        # @return [Fixnum]
+        attr_accessor :impressions
+      
+        # The price represented as a number and currency.
+        # Corresponds to the JSON property `netSales`
+        # @return [Google::Apis::MerchantapiReportsV1::Price]
+        attr_accessor :net_sales
+      
+        # Merchant-provided product ID.
+        # Corresponds to the JSON property `offerId`
+        # @return [String]
+        attr_accessor :offer_id
+      
+        # Number of orders.
+        # Corresponds to the JSON property `orders`
+        # @return [Fixnum]
+        attr_accessor :orders
+      
+        # Category in merchant's own product taxonomy.
+        # Corresponds to the JSON property `productType`
+        # @return [String]
+        attr_accessor :product_type
+      
+        # The number of distinct creators that tagged the product.
+        # Corresponds to the JSON property `taggedCreatorCount`
+        # @return [Fixnum]
+        attr_accessor :tagged_creator_count
+      
+        # The number of distinct videos that tagged the product.
+        # Corresponds to the JSON property `taggedVideoCount`
+        # @return [Fixnum]
+        attr_accessor :tagged_video_count
+      
+        # Title of the product.
+        # Corresponds to the JSON property `title`
+        # @return [String]
+        attr_accessor :title
+      
+        # Number of views.
+        # Corresponds to the JSON property `views`
+        # @return [Fixnum]
+        attr_accessor :views
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @clicks = args[:clicks] if args.key?(:clicks)
+          @commissions = args[:commissions] if args.key?(:commissions)
+          @conversion_rate = args[:conversion_rate] if args.key?(:conversion_rate)
+          @date = args[:date] if args.key?(:date)
+          @gross_sales = args[:gross_sales] if args.key?(:gross_sales)
+          @impressions = args[:impressions] if args.key?(:impressions)
+          @net_sales = args[:net_sales] if args.key?(:net_sales)
+          @offer_id = args[:offer_id] if args.key?(:offer_id)
+          @orders = args[:orders] if args.key?(:orders)
+          @product_type = args[:product_type] if args.key?(:product_type)
+          @tagged_creator_count = args[:tagged_creator_count] if args.key?(:tagged_creator_count)
+          @tagged_video_count = args[:tagged_video_count] if args.key?(:tagged_video_count)
+          @title = args[:title] if args.key?(:title)
+          @views = args[:views] if args.key?(:views)
         end
       end
     end

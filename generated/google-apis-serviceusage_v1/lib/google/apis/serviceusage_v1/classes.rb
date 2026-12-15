@@ -2964,8 +2964,8 @@ module Google
         # @return [String]
         attr_accessor :create_time
       
-        # Enable rules define usable services, groups, and categories. There can
-        # currently be at most one `EnableRule`. This restriction will be lifted in
+        # Enable rules define usable services, groups, categories, and catalogs. There
+        # can currently be at most one `EnableRule`. This restriction will be lifted in
         # later releases.
         # Corresponds to the JSON property `enableRules`
         # @return [Array<Google::Apis::ServiceusageV1::GoogleApiServiceusageV2alphaEnableRule>]
@@ -3004,9 +3004,16 @@ module Google
         end
       end
       
-      # The consumer policy rule that defines enabled services, groups, and categories.
+      # The consumer policy rule that defines enabled services, groups, categories,
+      # and catalogs.
       class GoogleApiServiceusageV2alphaEnableRule
         include Google::Apis::Core::Hashable
+      
+        # The names of the catalogs that are enabled. Example: `catalogs/default-cloud-
+        # services`.
+        # Corresponds to the JSON property `catalogs`
+        # @return [Array<String>]
+        attr_accessor :catalogs
       
         # The names of the services that are enabled. Example: `services/storage.
         # googleapis.com`.
@@ -3020,6 +3027,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @catalogs = args[:catalogs] if args.key?(:catalogs)
           @services = args[:services] if args.key?(:services)
         end
       end

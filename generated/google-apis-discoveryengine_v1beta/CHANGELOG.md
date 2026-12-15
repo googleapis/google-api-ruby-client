@@ -1,5 +1,9 @@
 # Release history for google-apis-discoveryengine_v1beta
 
+### v0.119.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261210
+
 ### v0.118.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261117

@@ -634,6 +634,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GranularNatConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class HighScaleCheckpointingConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1295,6 +1301,12 @@ module Google
       end
       
       class SandboxConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ScaleToZeroConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -2176,6 +2188,8 @@ module Google
           property :enable_node_autoprovisioning, as: 'enableNodeAutoprovisioning'
           collection :resource_limits, as: 'resourceLimits', class: Google::Apis::ContainerV1::ResourceLimit, decorator: Google::Apis::ContainerV1::ResourceLimit::Representation
       
+          property :scale_to_zero_config, as: 'scaleToZeroConfig', class: Google::Apis::ContainerV1::ScaleToZeroConfig, decorator: Google::Apis::ContainerV1::ScaleToZeroConfig::Representation
+      
         end
       end
       
@@ -2253,6 +2267,8 @@ module Google
       
           property :desired_gcfs_config, as: 'desiredGcfsConfig', class: Google::Apis::ContainerV1::GcfsConfig, decorator: Google::Apis::ContainerV1::GcfsConfig::Representation
       
+          property :desired_granular_nat_config, as: 'desiredGranularNatConfig', class: Google::Apis::ContainerV1::GranularNatConfig, decorator: Google::Apis::ContainerV1::GranularNatConfig::Representation
+      
           property :desired_identity_service_config, as: 'desiredIdentityServiceConfig', class: Google::Apis::ContainerV1::IdentityServiceConfig, decorator: Google::Apis::ContainerV1::IdentityServiceConfig::Representation
       
           property :desired_image, as: 'desiredImage'
@@ -2283,6 +2299,7 @@ module Google
           property :desired_monitoring_service, as: 'desiredMonitoringService'
           property :desired_network_performance_config, as: 'desiredNetworkPerformanceConfig', class: Google::Apis::ContainerV1::ClusterNetworkPerformanceConfig, decorator: Google::Apis::ContainerV1::ClusterNetworkPerformanceConfig::Representation
       
+          property :desired_network_suite, as: 'desiredNetworkSuite'
           property :desired_network_tier_config, as: 'desiredNetworkTierConfig', class: Google::Apis::ContainerV1::NetworkTierConfig, decorator: Google::Apis::ContainerV1::NetworkTierConfig::Representation
       
           property :desired_node_creation_config, as: 'desiredNodeCreationConfig', class: Google::Apis::ContainerV1::NodeCreationConfig, decorator: Google::Apis::ContainerV1::NodeCreationConfig::Representation
@@ -2583,6 +2600,7 @@ module Google
       class DefaultComputeClassConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :compute_class, as: 'computeClass'
           property :enabled, as: 'enabled'
         end
       end
@@ -2858,6 +2876,13 @@ module Google
       end
       
       class GkeBackupAgentConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :enabled, as: 'enabled'
+        end
+      end
+      
+      class GranularNatConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :enabled, as: 'enabled'
@@ -3324,10 +3349,13 @@ module Google
           property :enable_multi_networking, as: 'enableMultiNetworking'
           property :gateway_api_config, as: 'gatewayApiConfig', class: Google::Apis::ContainerV1::GatewayApiConfig, decorator: Google::Apis::ContainerV1::GatewayApiConfig::Representation
       
+          property :granular_nat_config, as: 'granularNatConfig', class: Google::Apis::ContainerV1::GranularNatConfig, decorator: Google::Apis::ContainerV1::GranularNatConfig::Representation
+      
           property :in_transit_encryption_config, as: 'inTransitEncryptionConfig'
           property :network, as: 'network'
           property :network_performance_config, as: 'networkPerformanceConfig', class: Google::Apis::ContainerV1::ClusterNetworkPerformanceConfig, decorator: Google::Apis::ContainerV1::ClusterNetworkPerformanceConfig::Representation
       
+          property :network_suite, as: 'networkSuite'
           property :private_ipv6_google_access, as: 'privateIpv6GoogleAccess'
           property :service_external_ips_config, as: 'serviceExternalIpsConfig', class: Google::Apis::ContainerV1::ServiceExternalIPsConfig, decorator: Google::Apis::ContainerV1::ServiceExternalIPsConfig::Representation
       
@@ -4088,6 +4116,14 @@ module Google
         end
       end
       
+      class ScaleToZeroConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :delay, as: 'delay'
+          property :enabled, as: 'enabled'
+        end
+      end
+      
       class ScheduleUpgradeConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -4691,9 +4727,12 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :api_key_secret_uri, as: 'apiKeySecretUri'
+          property :effective_image_tag, as: 'effectiveImageTag'
           property :enabled, as: 'enabled'
+          property :image_tag, as: 'imageTag'
           property :proxy_secret_uri, as: 'proxySecretUri'
           property :registry_secret_uri, as: 'registrySecretUri'
+          property :system_critical_priority_enabled, as: 'systemCriticalPriorityEnabled'
         end
       end
       

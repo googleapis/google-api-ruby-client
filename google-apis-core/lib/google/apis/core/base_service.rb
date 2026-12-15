@@ -151,7 +151,12 @@ module Google
         # @return [Addressable::URI]
         attr_accessor :batch_path
 
-        # Faraday HTTP connection
+        # Faraday HTTP connection.
+        #
+        # Automatic HTTP redirect following is disabled by default on SDK-created
+        # connections. Custom connections assigned via `client=` should also
+        # disable automatic redirects.
+        #
         # @return [Faraday::Connection]
         attr_writer :client
 
@@ -271,7 +276,26 @@ module Google
           batch_command.execute(client)
         end
 
-        # Get the current HTTP connection
+        # Get the current HTTP connection.
+        #
+        # Automatic HTTP redirect following is disabled by default. Callers that
+        # explicitly need redirect following can opt in before the first request:
+        #
+        #   service.client.response :follow_redirects_google_apis_core, limit: 5
+        #
+        # By default, `:follow_redirects_google_apis_core` follows same-origin
+        # redirects only. Pass `allow_cross_origin: true` to also allow
+        # cross-origin bodyless `GET` and `HEAD` redirects (forwarding only
+        # `Accept`, `Accept-Encoding`, `Accept-Language`, `Range`, and
+        # `User-Agent`):
+        #
+        #   service.client.response :follow_redirects_google_apis_core,
+        #                           limit: 5, allow_cross_origin: true
+        #
+        # Only enable redirect following when redirect targets are trusted, and
+        # never pass a redirect `Location` straight to {#http}, which sends
+        # configured authorization headers with the request.
+        #
         # @return [Faraday::Connection]
         def client
           @client ||= new_client
@@ -286,7 +310,7 @@ module Google
         # @param [Symbol] method
         #   HTTP method as symbol (e.g. :get, :post, :put, ...)
         # @param [String] url
-        #   URL to call
+        #   URL to call. Must start with `https://` if the root URL of the service uses https.
         # @param [Hash<String,String>] params
         #   Optional hash of query parameters
         # @param [#read] body
@@ -301,7 +325,10 @@ module Google
         # @yieldparam err [StandardError] error object if request failed
         #
         # @return [String] HTTP response body
+        # @raise [Google::Apis::ClientError] if the root URL of the service uses https and the URL
+        #   does not start with `https://`
         def http(method, url, params: nil, body: nil, download_dest: nil, options: nil, &block)
+          verify_http_url_scheme!(url)
           if download_dest
             command = DownloadCommand.new(method, url, body: body, client_version: client_version)
           else
@@ -568,7 +595,8 @@ module Google
           Thread.current[:google_api_batch_service] = nil
         end
 
-        # Create a new HTTP connection
+        # Create a new HTTP connection.
+        # Automatic HTTP redirect following is disabled by default.
         # @return [Faraday::Connection]
         def new_client
           options = {}
@@ -582,7 +610,6 @@ module Google
 
           Faraday.new options do |faraday|
             faraday.response :logger, Google::Apis.logger if client_options.log_http_requests
-            faraday.response :follow_redirects_google_apis_core, limit: 5
             faraday.adapter client_options.adapter if client_options.adapter
           end
         end
@@ -597,6 +624,30 @@ module Google
                   client_name,
                   client_version,
                   Google::Apis::OS_VERSION)
+        end
+
+        # Verify that a URL given to {#http} will be sent over https if the root URL of the service
+        # uses https. A service with any other root URL, such as a local emulator, is not checked.
+        #
+        # Both checks are simple `https://` prefix comparisons, with no URL parsing. The root URL
+        # is compared case-insensitively. The URL itself has to be lowercase, because Faraday
+        # resolves anything that starts with neither `http://` nor `https://` (an uppercase or
+        # missing scheme, a relative path) against the URL prefix of the connection, which is
+        # plain http unless one is configured.
+        #
+        # @param [String, Addressable::URI, Addressable::Template] url
+        #   URL given by the caller
+        # @return [void]
+        # @raise [Google::Apis::ClientError] if the root URL of the service uses https and the URL
+        #   does not start with `https://`
+        def verify_http_url_scheme!(url)
+          return unless root_url.to_s.downcase.start_with?('https://')
+
+          target = url.is_a?(Addressable::Template) ? url.pattern : url.to_s
+          return if target.start_with?('https://')
+
+          raise Google::Apis::ClientError,
+                'URL must start with https:// because the root URL of the service uses https'
         end
       end
     end

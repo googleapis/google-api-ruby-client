@@ -332,6 +332,40 @@ module Google
         end
       end
       
+      # Request message for appending content to a stream message.
+      class AppendStreamMessageContentRequest
+        include Google::Apis::Core::Hashable
+      
+        # Required. Token for appending the next chunk of content, obtained from the `
+        # next_chunk_token` field of the previous stream response.
+        # Corresponds to the JSON property `chunkToken`
+        # @return [String]
+        attr_accessor :chunk_token
+      
+        # Optional. Updated plain-text progress status for the stream message. Maximum
+        # length is 250 characters. If omitted or empty, the existing `progress_text` is
+        # preserved.
+        # Corresponds to the JSON property `progressText`
+        # @return [String]
+        attr_accessor :progress_text
+      
+        # Required. A list of chunks to append to the message.
+        # Corresponds to the JSON property `streamContentChunks`
+        # @return [Array<Google::Apis::ChatV1::StreamContentChunk>]
+        attr_accessor :stream_content_chunks
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @chunk_token = args[:chunk_token] if args.key?(:chunk_token)
+          @progress_text = args[:progress_text] if args.key?(:progress_text)
+          @stream_content_chunks = args[:stream_content_chunks] if args.key?(:stream_content_chunks)
+        end
+      end
+      
       # A GIF image that's specified by a URL.
       class AttachedGif
         include Google::Apis::Core::Hashable
@@ -569,6 +603,26 @@ module Google
         def update!(**args)
           @calendar_id = args[:calendar_id] if args.key?(:calendar_id)
           @event_id = args[:event_id] if args.key?(:event_id)
+        end
+      end
+      
+      # Command for cancelling an active stream message.
+      class CancelStream
+        include Google::Apis::Core::Hashable
+      
+        # Required. The resource name of the stream message on which the cancel command
+        # was performed. Format: `spaces/`space`/streamMessages/`stream_message``
+        # Corresponds to the JSON property `streamMessage`
+        # @return [String]
+        attr_accessor :stream_message
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @stream_message = args[:stream_message] if args.key?(:stream_message)
         end
       end
       
@@ -1002,6 +1056,51 @@ module Google
           @blue = args[:blue] if args.key?(:blue)
           @green = args[:green] if args.key?(:green)
           @red = args[:red] if args.key?(:red)
+        end
+      end
+      
+      # Request message for committing a stream message.
+      class CommitStreamMessageRequest
+        include Google::Apis::Core::Hashable
+      
+        # Required. Token for committing the stream message, obtained from the `
+        # next_chunk_token` field of the previous stream response.
+        # Corresponds to the JSON property `chunkToken`
+        # @return [String]
+        attr_accessor :chunk_token
+      
+        # Optional. Any final chunks to append before finalizing the message.
+        # Corresponds to the JSON property `streamContentChunks`
+        # @return [Array<Google::Apis::ChatV1::StreamContentChunk>]
+        attr_accessor :stream_content_chunks
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @chunk_token = args[:chunk_token] if args.key?(:chunk_token)
+          @stream_content_chunks = args[:stream_content_chunks] if args.key?(:stream_content_chunks)
+        end
+      end
+      
+      # Response message for committing a stream message.
+      class CommitStreamMessageResponse
+        include Google::Apis::Core::Hashable
+      
+        # A message in a Google Chat space.
+        # Corresponds to the JSON property `message`
+        # @return [Google::Apis::ChatV1::Message]
+        attr_accessor :message
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @message = args[:message] if args.key?(:message)
         end
       end
       
@@ -1479,6 +1578,11 @@ module Google
         # @return [Google::Apis::ChatV1::Space]
         attr_accessor :space
       
+        # Metadata about a system command that is triggered by the user.
+        # Corresponds to the JSON property `systemCommandMetadata`
+        # @return [Google::Apis::ChatV1::SystemCommandMetadata]
+        attr_accessor :system_command_metadata
+      
         # A thread in a Google Chat space. For example usage, see [Start or reply to a
         # message thread](https://developers.google.com/workspace/chat/create-messages#
         # create-message-thread). If you specify a thread when creating a message, you
@@ -1537,6 +1641,7 @@ module Google
           @is_dialog_event = args[:is_dialog_event] if args.key?(:is_dialog_event)
           @message = args[:message] if args.key?(:message)
           @space = args[:space] if args.key?(:space)
+          @system_command_metadata = args[:system_command_metadata] if args.key?(:system_command_metadata)
           @thread = args[:thread] if args.key?(:thread)
           @thread_key = args[:thread_key] if args.key?(:thread_key)
           @token = args[:token] if args.key?(:token)
@@ -1704,6 +1809,13 @@ module Google
         # @return [Array<Google::Apis::ChatV1::CitedSource>]
         attr_accessor :cited_sources
       
+        # The set of items associated with a Chat message that identify how the message
+        # was generated. A Chat app can use steps to display reasoning, tool calls, or
+        # progress associated with generating a message.
+        # Corresponds to the JSON property `steps`
+        # @return [Google::Apis::ChatV1::Steps]
+        attr_accessor :steps
+      
         def initialize(**args)
            update!(**args)
         end
@@ -1712,6 +1824,7 @@ module Google
         def update!(**args)
           @citations = args[:citations] if args.key?(:citations)
           @cited_sources = args[:cited_sources] if args.key?(:cited_sources)
+          @steps = args[:steps] if args.key?(:steps)
         end
       end
       
@@ -1762,7 +1875,8 @@ module Google
         end
       end
       
-      # The number of people who reacted to a message with a specific emoji.
+      # The number of users and Chat apps that reacted to a message with a specific
+      # emoji.
       class EmojiReactionSummary
         include Google::Apis::Core::Hashable
       
@@ -4748,6 +4862,36 @@ module Google
         end
       end
       
+      # An icon displayed in a prompt or thread.
+      class GoogleChatV1Icon
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The alternative text of this icon that's used for accessibility.
+        # Corresponds to the JSON property `altText`
+        # @return [String]
+        attr_accessor :alt_text
+      
+        # A [Google Material Icon](https://fonts.google.com/icons), which includes over
+        # 2500+ options. For example, to display a [checkbox icon](https://fonts.google.
+        # com/icons?selected=Material%20Symbols%20Outlined%3Acheck_box%3AFILL%400%3Bwght%
+        # 40400%3BGRAD%400%3Bopsz%4048) with customized weight and grade, write the
+        # following: ``` ` "name": "check_box", "fill": true, "weight": 300, "grade": -
+        # 25 ` ``` [Google Chat apps](https://developers.google.com/workspace/chat):
+        # Corresponds to the JSON property `materialIcon`
+        # @return [Google::Apis::ChatV1::GoogleAppsCardV1MaterialIcon]
+        attr_accessor :material_icon
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @alt_text = args[:alt_text] if args.key?(:alt_text)
+          @material_icon = args[:material_icon] if args.key?(:material_icon)
+        end
+      end
+      
       # Represents a [section](https://support.google.com/chat/answer/16059854) in
       # Google Chat. Sections help users organize their spaces. There are two types of
       # sections: 1. **System Sections:** These are predefined sections managed by
@@ -5276,6 +5420,33 @@ module Google
         def update!(**args)
           @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
           @spaces = args[:spaces] if args.key?(:spaces)
+        end
+      end
+      
+      # Response message for ListThreads.
+      class ListThreadsResponse
+        include Google::Apis::Core::Hashable
+      
+        # A token that can be sent as `pageToken` to retrieve the next page of results.
+        # If empty, there are no subsequent pages.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # List of threads. Ordered in reverse chronological order based on the thread
+        # creation timestamp.
+        # Corresponds to the JSON property `threads`
+        # @return [Array<Google::Apis::ChatV1::Thread>]
+        attr_accessor :threads
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @threads = args[:threads] if args.key?(:threads)
         end
       end
       
@@ -7287,6 +7458,17 @@ module Google
         # @return [String]
         attr_accessor :predefined_permission_settings
       
+        # Output only. Timestamp at which the space's session support status becomes
+        # supported. Unset if the space does not have session support enabled.
+        # Corresponds to the JSON property `sessionEnableTime`
+        # @return [String]
+        attr_accessor :session_enable_time
+      
+        # Output only. Session state of the space.
+        # Corresponds to the JSON property `sessionState`
+        # @return [String]
+        attr_accessor :session_state
+      
         # Optional. Whether the space is a DM between a Chat app and a single human.
         # Corresponds to the JSON property `singleUserBotDm`
         # @return [Boolean]
@@ -7350,6 +7532,8 @@ module Google
           @name = args[:name] if args.key?(:name)
           @permission_settings = args[:permission_settings] if args.key?(:permission_settings)
           @predefined_permission_settings = args[:predefined_permission_settings] if args.key?(:predefined_permission_settings)
+          @session_enable_time = args[:session_enable_time] if args.key?(:session_enable_time)
+          @session_state = args[:session_state] if args.key?(:session_state)
           @single_user_bot_dm = args[:single_user_bot_dm] if args.key?(:single_user_bot_dm)
           @space_details = args[:space_details] if args.key?(:space_details)
           @space_history_state = args[:space_history_state] if args.key?(:space_history_state)
@@ -7739,6 +7923,185 @@ module Google
         end
       end
       
+      # An individual step entry performed by a Chat app while generating a message.
+      class Step
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Plain-text description of the step.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Required. Plain-text title of the step.
+        # Corresponds to the JSON property `title`
+        # @return [String]
+        attr_accessor :title
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @description = args[:description] if args.key?(:description)
+          @title = args[:title] if args.key?(:title)
+        end
+      end
+      
+      # The set of items associated with a Chat message that identify how the message
+      # was generated. A Chat app can use steps to display reasoning, tool calls, or
+      # progress associated with generating a message.
+      class Steps
+        include Google::Apis::Core::Hashable
+      
+        # Required. The list of steps. A message can contain up to 1,000 steps. The
+        # combined length of the `title` and `description` of all steps can't exceed 16,
+        # 000 characters. If the steps exceed this limit, Chat keeps only the most
+        # recent steps that fit within the limit and drops the older steps.
+        # Corresponds to the JSON property `steps`
+        # @return [Array<Google::Apis::ChatV1::Step>]
+        attr_accessor :steps
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @steps = args[:steps] if args.key?(:steps)
+        end
+      end
+      
+      # A chunk of content within a stream message.
+      class StreamContentChunk
+        include Google::Apis::Core::Hashable
+      
+        # One or more interactive widgets that appear at the bottom of a message. For
+        # details, see [Add interactive widgets at the bottom of a message](https://
+        # developers.google.com/workspace/chat/create-messages#add-accessory-widgets).
+        # Corresponds to the JSON property `accessoryWidget`
+        # @return [Google::Apis::ChatV1::AccessoryWidget]
+        attr_accessor :accessory_widget
+      
+        # A [card](https://developers.google.com/workspace/chat/api/reference/rest/v1/
+        # cards) in a Google Chat message. Chat apps can create cards with [app
+        # authentication](https://developers.google.com/workspace/chat/authenticate-
+        # authorize-chat-app). As part of the [Developer Preview Program](https://
+        # developers.google.com/workspace/preview), if your Chat app [authenticates as a
+        # user](https://developers.google.com/workspace/chat/authenticate-authorize-chat-
+        # user), it can create card messages. If your Chat app is not part of Developer
+        # Preview Program, it can't create cards with user authentication. To learn how
+        # to create a message that contains cards, see [Send a message](https://
+        # developers.google.com/workspace/chat/create-messages). [Card builder](https://
+        # addons.gsuite.google.com/uikit/builder)
+        # Corresponds to the JSON property `card`
+        # @return [Google::Apis::ChatV1::CardWithId]
+        attr_accessor :card
+      
+        # Citations are inline references that can provide users more detailed
+        # information about the inline reference. Corresponding inline citations should
+        # be present in the message text in a markup format of ``text``. Citations are
+        # only supported when the message's `markup_syntax` is set to `MARKDOWN`.
+        # Unreferenced citations in `Elements.citations` (those without a matching ``
+        # tag in the message text) are ignored and do not cause the message to be
+        # rejected.
+        # Corresponds to the JSON property `citation`
+        # @return [Google::Apis::ChatV1::Citation]
+        attr_accessor :citation
+      
+        # A reference to a source of information.
+        # Corresponds to the JSON property `citedSource`
+        # @return [Google::Apis::ChatV1::CitedSource]
+        attr_accessor :cited_source
+      
+        # An individual step entry performed by a Chat app while generating a message.
+        # Corresponds to the JSON property `step`
+        # @return [Google::Apis::ChatV1::Step]
+        attr_accessor :step
+      
+        # Optional. Text content of the stream message. Concatenated across append
+        # requests and replaced when `stream_content_chunks` is included in an update
+        # request. Supports Markdown formatting when `markup_syntax` is set to `
+        # MARKUP_SYNTAX_MARKDOWN`.
+        # Corresponds to the JSON property `text`
+        # @return [String]
+        attr_accessor :text
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @accessory_widget = args[:accessory_widget] if args.key?(:accessory_widget)
+          @card = args[:card] if args.key?(:card)
+          @citation = args[:citation] if args.key?(:citation)
+          @cited_source = args[:cited_source] if args.key?(:cited_source)
+          @step = args[:step] if args.key?(:step)
+          @text = args[:text] if args.key?(:text)
+        end
+      end
+      
+      # A streaming message in a Google Chat space. Stream messages let Chat apps
+      # display incremental progress updates, steps, citations, and text chunks before
+      # committing a finalized message.
+      class StreamMessage
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Specifies how the server interprets the stream content chunks.
+        # Corresponds to the JSON property `markupSyntax`
+        # @return [String]
+        attr_accessor :markup_syntax
+      
+        # Identifier. Resource name of the stream message. Format: `spaces/`space`/
+        # streamMessages/`stream_message``
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Optional. Token returned by the server for sequencing subsequent stream
+        # requests. Pass this token as `chunk_token` when appending or committing
+        # content, or populate `next_chunk_token` when updating the stream message.
+        # Corresponds to the JSON property `nextChunkToken`
+        # @return [String]
+        attr_accessor :next_chunk_token
+      
+        # Required. Plain-text progress status displayed for the active stream message.
+        # Maximum length is 250 characters. Must be non-empty when creating a stream
+        # message or when included in `update_mask` during an update.
+        # Corresponds to the JSON property `progressText`
+        # @return [String]
+        attr_accessor :progress_text
+      
+        # Resource name of the message that the stream message is referencing, such as
+        # the user message that invoked the Chat app. Must belong to the same space and
+        # be accessible to the Chat app. The space must have threading enabled. Format: `
+        # spaces/`space`/messages/`message``
+        # Corresponds to the JSON property `referencedMessage`
+        # @return [String]
+        attr_accessor :referenced_message
+      
+        # Optional. Input only. A list of chunks that define the content of the stream
+        # message.
+        # Corresponds to the JSON property `streamContentChunks`
+        # @return [Array<Google::Apis::ChatV1::StreamContentChunk>]
+        attr_accessor :stream_content_chunks
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @markup_syntax = args[:markup_syntax] if args.key?(:markup_syntax)
+          @name = args[:name] if args.key?(:name)
+          @next_chunk_token = args[:next_chunk_token] if args.key?(:next_chunk_token)
+          @progress_text = args[:progress_text] if args.key?(:progress_text)
+          @referenced_message = args[:referenced_message] if args.key?(:referenced_message)
+          @stream_content_chunks = args[:stream_content_chunks] if args.key?(:stream_content_chunks)
+        end
+      end
+      
       # Input parameter for regular widgets. For single-valued widgets, it is a single
       # value list. For multi-valued widgets, such as checkbox, all the values are
       # presented.
@@ -7757,6 +8120,25 @@ module Google
         # Update properties of this object
         def update!(**args)
           @value = args[:value] if args.key?(:value)
+        end
+      end
+      
+      # Metadata about a system command that is triggered by the user.
+      class SystemCommandMetadata
+        include Google::Apis::Core::Hashable
+      
+        # Command for cancelling an active stream message.
+        # Corresponds to the JSON property `cancelStream`
+        # @return [Google::Apis::ChatV1::CancelStream]
+        attr_accessor :cancel_stream
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cancel_stream = args[:cancel_stream] if args.key?(:cancel_stream)
         end
       end
       
@@ -7833,6 +8215,12 @@ module Google
         # @return [String]
         attr_accessor :thread_key
       
+        # Thread metadata used to render and manage a session in Google Chat. Only
+        # applicable to agentic features enabled apps.
+        # Corresponds to the JSON property `threadMetadata`
+        # @return [Google::Apis::ChatV1::ThreadMetadata]
+        attr_accessor :thread_metadata
+      
         def initialize(**args)
            update!(**args)
         end
@@ -7841,6 +8229,35 @@ module Google
         def update!(**args)
           @name = args[:name] if args.key?(:name)
           @thread_key = args[:thread_key] if args.key?(:thread_key)
+          @thread_metadata = args[:thread_metadata] if args.key?(:thread_metadata)
+        end
+      end
+      
+      # Thread metadata used to render and manage a session in Google Chat. Only
+      # applicable to agentic features enabled apps.
+      class ThreadMetadata
+        include Google::Apis::Core::Hashable
+      
+        # An icon displayed in a prompt or thread.
+        # Corresponds to the JSON property `icon`
+        # @return [Google::Apis::ChatV1::GoogleChatV1Icon]
+        attr_accessor :icon
+      
+        # Optional. Title of the thread. A title describing the session's topic. The
+        # maximum length is 1024 characters. If not specified, it defaults to the first
+        # message in the session.
+        # Corresponds to the JSON property `title`
+        # @return [String]
+        attr_accessor :title
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @icon = args[:icon] if args.key?(:icon)
+          @title = args[:title] if args.key?(:title)
         end
       end
       

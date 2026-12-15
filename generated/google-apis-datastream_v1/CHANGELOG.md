@@ -1,5 +1,9 @@
 # Release history for google-apis-datastream_v1
 
+### v0.74.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261206
+
 ### v0.73.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261105

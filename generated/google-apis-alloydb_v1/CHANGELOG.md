@@ -1,5 +1,9 @@
 # Release history for google-apis-alloydb_v1
 
+### v0.72.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261201
+
 ### v0.71.0 (2026-12-06)
 
 * Unspecified changes

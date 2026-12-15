@@ -3378,8 +3378,7 @@ module Google
         # @return [Fixnum]
         attr_accessor :baseline_slots
       
-        # The number of CPUs. Deprecated. Use vcpu_count instead. TODO(b/342344482) add
-        # proto validations again after bug fix.
+        # The number of CPUs. Deprecated. Use vcpu_count instead.
         # Corresponds to the JSON property `cpuCount`
         # @return [Fixnum]
         attr_accessor :cpu_count
@@ -3390,8 +3389,7 @@ module Google
         # @return [Fixnum]
         attr_accessor :max_reservation_slots
       
-        # Memory size in bytes. TODO(b/342344482) add proto validations again after bug
-        # fix.
+        # Memory size in bytes.
         # Corresponds to the JSON property `memorySizeInBytes`
         # @return [Fixnum]
         attr_accessor :memory_size_in_bytes
@@ -3401,8 +3399,7 @@ module Google
         # @return [Fixnum]
         attr_accessor :shard_count
       
-        # Optional. The number of vCPUs. TODO(b/342344482) add proto validations again
-        # after bug fix.
+        # Optional. The number of vCPUs.
         # Corresponds to the JSON property `vcpuCount`
         # @return [Float]
         attr_accessor :vcpu_count

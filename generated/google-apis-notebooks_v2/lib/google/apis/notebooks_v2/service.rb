@@ -453,9 +453,7 @@ module Google
         
         # Lists instances in a given project and location.
         # @param [String] parent
-        #   Required. The parent of the instance. Formats: - `projects/`project_id`/
-        #   locations/`location`` to list instances in a specific zone. - `projects/`
-        #   project_id`/locations/-` to list instances in all locations.
+        #   Required. Format: `parent=projects/`project_id`/locations/`location``
         # @param [String] filter
         #   Optional. List filter.
         # @param [String] order_by
@@ -584,6 +582,42 @@ module Google
           command.request_object = report_instance_info_system_request_object
           command.response_representation = Google::Apis::NotebooksV2::Operation::Representation
           command.response_class = Google::Apis::NotebooksV2::Operation
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Called by the telemetry agent on Workbench Instances to report usage events,
+        # such as notebook file actions in JupyterLab. Do not use this method directly.
+        # Design doc: go/wbi_telemetry
+        # @param [String] name
+        #   Required. Format: `projects/`project_id`/locations/`location`/instances/`
+        #   instance_id``
+        # @param [Google::Apis::NotebooksV2::ReportInstanceTelemetryRequest] report_instance_telemetry_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::NotebooksV2::ReportInstanceTelemetryResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::NotebooksV2::ReportInstanceTelemetryResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def report_project_location_instance_telemetry(name, report_instance_telemetry_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v2/{+name}:reportTelemetry', options)
+          command.request_representation = Google::Apis::NotebooksV2::ReportInstanceTelemetryRequest::Representation
+          command.request_object = report_instance_telemetry_request_object
+          command.response_representation = Google::Apis::NotebooksV2::ReportInstanceTelemetryResponse::Representation
+          command.response_class = Google::Apis::NotebooksV2::ReportInstanceTelemetryResponse
           command.params['name'] = name unless name.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?

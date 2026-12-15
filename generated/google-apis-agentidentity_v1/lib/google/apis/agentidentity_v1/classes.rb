@@ -119,7 +119,7 @@ module Google
         end
       end
       
-      # Configuration for API key authentication.
+      # Provides configuration for API key authentication.
       class ApiKeyParams
         include Google::Apis::Core::Hashable
       
@@ -128,6 +128,12 @@ module Google
         # @return [String]
         attr_accessor :api_key
       
+        # Optional. Secret Manager secret version for the API key. This field is
+        # mutually exclusive with `api_key`. If both are provided, the request will fail.
+        # Corresponds to the JSON property `apiKeySecretVersion`
+        # @return [String]
+        attr_accessor :api_key_secret_version
+      
         def initialize(**args)
            update!(**args)
         end
@@ -135,6 +141,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @api_key = args[:api_key] if args.key?(:api_key)
+          @api_key_secret_version = args[:api_key_secret_version] if args.key?(:api_key_secret_version)
         end
       end
       
@@ -267,6 +274,12 @@ module Google
         # @return [String]
         attr_accessor :name
       
+        # Output-only policy member strings of a Google Cloud resource's built-in
+        # identity.
+        # Corresponds to the JSON property `policyMember`
+        # @return [Google::Apis::AgentidentityV1::ResourcePolicyMember]
+        attr_accessor :policy_member
+      
         # Output only. The state of the auth provider.
         # Corresponds to the JSON property `state`
         # @return [String]
@@ -300,6 +313,7 @@ module Google
           @expire_time = args[:expire_time] if args.key?(:expire_time)
           @labels = args[:labels] if args.key?(:labels)
           @name = args[:name] if args.key?(:name)
+          @policy_member = args[:policy_member] if args.key?(:policy_member)
           @state = args[:state] if args.key?(:state)
           @update_time = args[:update_time] if args.key?(:update_time)
           @workload_ids = args[:workload_ids] if args.key?(:workload_ids)
@@ -310,32 +324,32 @@ module Google
       class AuthProviderTypeParams
         include Google::Apis::Core::Hashable
       
-        # Configuration for API key authentication.
+        # Provides configuration for API key authentication.
         # Corresponds to the JSON property `apiKey`
         # @return [Google::Apis::AgentidentityV1::ApiKeyParams]
         attr_accessor :api_key
       
-        # Configuration parameters for the Connector Reference auth provider.
+        # Provides configuration parameters for the Connector Reference auth provider.
         # Corresponds to the JSON property `connectorReferenceAuthProvider`
         # @return [Google::Apis::AgentidentityV1::ConnectorReferenceAuthProvider]
         attr_accessor :connector_reference_auth_provider
       
-        # Configuration for Gemini Enterprise authentication.
+        # Provides configuration for Gemini Enterprise authentication.
         # Corresponds to the JSON property `geAuthProvider`
         # @return [Google::Apis::AgentidentityV1::GeminiEnterpriseAuthProviderParams]
         attr_accessor :ge_auth_provider
       
-        # Configuration for 3-legged OAuth (3LO) authentication.
+        # Provides configuration for 3-legged OAuth (3LO) authentication.
         # Corresponds to the JSON property `threeLeggedOauth`
         # @return [Google::Apis::AgentidentityV1::ThreeLeggedOAuth]
         attr_accessor :three_legged_oauth
       
-        # Configuration for 2-legged OAuth (2LO) authentication.
+        # Provides configuration for 2-legged OAuth (2LO) authentication.
         # Corresponds to the JSON property `twoLeggedOauth`
         # @return [Google::Apis::AgentidentityV1::TwoLeggedOAuth]
         attr_accessor :two_legged_oauth
       
-        # Configuration parameters for the Cross-App Access auth provider.
+        # Provides configuration parameters for the Cross-App Access auth provider.
         # Corresponds to the JSON property `xaaAuthProvider`
         # @return [Google::Apis::AgentidentityV1::CrossAppAccessAuthProvider]
         attr_accessor :xaa_auth_provider
@@ -507,7 +521,7 @@ module Google
         end
       end
       
-      # Configuration for client ID and client assertion JWT authentication.
+      # Provides configuration for client ID and client assertion JWT authentication.
       class ClientAssertionJwtAuth
         include Google::Apis::Core::Hashable
       
@@ -526,7 +540,7 @@ module Google
         end
       end
       
-      # Configuration for client ID and client secret authentication.
+      # Provides configuration for client ID and client secret authentication.
       class ClientSecretAuth
         include Google::Apis::Core::Hashable
       
@@ -551,7 +565,7 @@ module Google
         end
       end
       
-      # Configuration parameters for the Connector Reference auth provider.
+      # Provides configuration parameters for the Connector Reference auth provider.
       class ConnectorReferenceAuthProvider
         include Google::Apis::Core::Hashable
       
@@ -561,7 +575,10 @@ module Google
         # @return [Array<Hash<String,Object>>]
         attr_accessor :authorization_details
       
-        # Required. The name of the referenced connector.
+        # Required. The name of the referenced connector. For Gemini Enterprise, this is
+        # either a Data Connector name (`projects/`project`/locations/`location`/
+        # collections/`collection`/dataConnector`) or an Authorization name (`projects/`
+        # project`/locations/`location`/authorizations/`authorization``).
         # Corresponds to the JSON property `connector`
         # @return [String]
         attr_accessor :connector
@@ -577,7 +594,7 @@ module Google
         end
       end
       
-      # Configuration parameters for the Cross-App Access auth provider.
+      # Provides configuration parameters for the Cross-App Access auth provider.
       class CrossAppAccessAuthProvider
         include Google::Apis::Core::Hashable
       
@@ -586,12 +603,12 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :additional_parameters
       
-        # Configuration for client ID and client assertion JWT authentication.
+        # Provides configuration for client ID and client assertion JWT authentication.
         # Corresponds to the JSON property `clientAssertionJwtAuth`
         # @return [Google::Apis::AgentidentityV1::ClientAssertionJwtAuth]
         attr_accessor :client_assertion_jwt_auth
       
-        # Configuration for client ID and client secret authentication.
+        # Provides configuration for client ID and client secret authentication.
         # Corresponds to the JSON property `clientSecretAuth`
         # @return [Google::Apis::AgentidentityV1::ClientSecretAuth]
         attr_accessor :client_secret_auth
@@ -797,7 +814,7 @@ module Google
         end
       end
       
-      # Configuration for Gemini Enterprise authentication.
+      # Provides configuration for Gemini Enterprise authentication.
       class GeminiEnterpriseAuthProviderParams
         include Google::Apis::Core::Hashable
       
@@ -1207,6 +1224,40 @@ module Google
         end
       end
       
+      # Output-only policy member strings of a Google Cloud resource's built-in
+      # identity.
+      class ResourcePolicyMember
+        include Google::Apis::Core::Hashable
+      
+        # Output only. IAM policy binding member referring to a Google Cloud resource by
+        # user-assigned name (https://google.aip.dev/122). If a resource is deleted and
+        # recreated with the same name, the binding will be applicable to the new
+        # resource. Example: `principal://parametermanager.googleapis.com/projects/12345/
+        # name/locations/us-central1-a/parameters/my-parameter`
+        # Corresponds to the JSON property `iamPolicyNamePrincipal`
+        # @return [String]
+        attr_accessor :iam_policy_name_principal
+      
+        # Output only. IAM policy binding member referring to a Google Cloud resource by
+        # system-assigned unique identifier (https://google.aip.dev/148#uid). If a
+        # resource is deleted and recreated with the same name, the binding will not be
+        # applicable to the new resource Example: `principal://parametermanager.
+        # googleapis.com/projects/12345/uid/locations/us-central1-a/parameters/a918fed5`
+        # Corresponds to the JSON property `iamPolicyUidPrincipal`
+        # @return [String]
+        attr_accessor :iam_policy_uid_principal
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @iam_policy_name_principal = args[:iam_policy_name_principal] if args.key?(:iam_policy_name_principal)
+          @iam_policy_uid_principal = args[:iam_policy_uid_principal] if args.key?(:iam_policy_uid_principal)
+        end
+      end
+      
       # Request message for `RevokeAuthorization`.
       class RevokeAuthorizationRequest
         include Google::Apis::Core::Hashable
@@ -1332,7 +1383,7 @@ module Google
         end
       end
       
-      # Configuration for 3-legged OAuth (3LO) authentication.
+      # Provides configuration for 3-legged OAuth (3LO) authentication.
       class ThreeLeggedOAuth
         include Google::Apis::Core::Hashable
       
@@ -1351,6 +1402,13 @@ module Google
         # Corresponds to the JSON property `clientSecret`
         # @return [String]
         attr_accessor :client_secret
+      
+        # Optional. Secret Manager secret version for the client secret. This field is
+        # mutually exclusive with `client_secret`. If both are provided, the request
+        # will fail.
+        # Corresponds to the JSON property `clientSecretSecretVersion`
+        # @return [String]
+        attr_accessor :client_secret_secret_version
       
         # Optional. The default continue URI for the 3LO flow, used when no continue URI
         # is provided in the RetrieveCredentials request.
@@ -1386,6 +1444,7 @@ module Google
           @authorization_url = args[:authorization_url] if args.key?(:authorization_url)
           @client_id = args[:client_id] if args.key?(:client_id)
           @client_secret = args[:client_secret] if args.key?(:client_secret)
+          @client_secret_secret_version = args[:client_secret_secret_version] if args.key?(:client_secret_secret_version)
           @default_continue_uri = args[:default_continue_uri] if args.key?(:default_continue_uri)
           @enable_pkce = args[:enable_pkce] if args.key?(:enable_pkce)
           @redirect_url = args[:redirect_url] if args.key?(:redirect_url)
@@ -1393,7 +1452,7 @@ module Google
         end
       end
       
-      # Configuration for 2-legged OAuth (2LO) authentication.
+      # Provides configuration for 2-legged OAuth (2LO) authentication.
       class TwoLeggedOAuth
         include Google::Apis::Core::Hashable
       
@@ -1406,6 +1465,13 @@ module Google
         # Corresponds to the JSON property `clientSecret`
         # @return [String]
         attr_accessor :client_secret
+      
+        # Optional. Secret Manager secret version for the client secret. This field is
+        # mutually exclusive with `client_secret`. If both are provided, the request
+        # will fail.
+        # Corresponds to the JSON property `clientSecretSecretVersion`
+        # @return [String]
+        attr_accessor :client_secret_secret_version
       
         # Optional. The token endpoint of the OAuth client.
         # Corresponds to the JSON property `tokenUrl`
@@ -1420,6 +1486,7 @@ module Google
         def update!(**args)
           @client_id = args[:client_id] if args.key?(:client_id)
           @client_secret = args[:client_secret] if args.key?(:client_secret)
+          @client_secret_secret_version = args[:client_secret_secret_version] if args.key?(:client_secret_secret_version)
           @token_url = args[:token_url] if args.key?(:token_url)
         end
       end

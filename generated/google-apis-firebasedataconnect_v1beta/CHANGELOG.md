@@ -1,5 +1,9 @@
 # Release history for google-apis-firebasedataconnect_v1beta
 
+### v0.29.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261206
+
 ### v0.28.0 (2026-12-06)
 
 * Unspecified changes

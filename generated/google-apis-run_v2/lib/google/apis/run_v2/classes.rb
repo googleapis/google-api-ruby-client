@@ -5775,6 +5775,11 @@ module Google
         # @return [String]
         attr_accessor :machine_type
       
+        # Configuration for custom build metrics.
+        # Corresponds to the JSON property `metrics`
+        # @return [Google::Apis::RunV2::GoogleDevtoolsCloudbuildV1Metrics]
+        attr_accessor :metrics
+      
         # Details about how a build should be executed on a `WorkerPool`. See [running
         # builds in a private pool](https://cloud.google.com/build/docs/private-pools/
         # run-builds-in-private-pool) for more information.
@@ -5858,6 +5863,7 @@ module Google
           @log_streaming_option = args[:log_streaming_option] if args.key?(:log_streaming_option)
           @logging = args[:logging] if args.key?(:logging)
           @machine_type = args[:machine_type] if args.key?(:machine_type)
+          @metrics = args[:metrics] if args.key?(:metrics)
           @pool = args[:pool] if args.key?(:pool)
           @pubsub_topic = args[:pubsub_topic] if args.key?(:pubsub_topic)
           @ranked_machine_series = args[:ranked_machine_series] if args.key?(:ranked_machine_series)
@@ -6688,6 +6694,26 @@ module Google
           @path = args[:path] if args.key?(:path)
           @repository = args[:repository] if args.key?(:repository)
           @version = args[:version] if args.key?(:version)
+        end
+      end
+      
+      # Configuration for custom build metrics.
+      class GoogleDevtoolsCloudbuildV1Metrics
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Configures the rate at which metrics are sampled during a build.
+        # Valid values are between 5s to 60s.
+        # Corresponds to the JSON property `samplingInterval`
+        # @return [String]
+        attr_accessor :sampling_interval
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @sampling_interval = args[:sampling_interval] if args.key?(:sampling_interval)
         end
       end
       

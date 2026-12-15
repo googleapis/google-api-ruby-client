@@ -266,29 +266,206 @@ RSpec.describe Google::Apis::Core::HttpCommand do
 
     before(:example) do
       stub_request(:get, 'https://www.googleapis.com/zoo/animals')
-        .to_return(status: [302, 'Redirect'], headers: { 'Location' => 'https://zoo.googleapis.com/animals' })
+        .to_return(
+          status: [302, 'Redirect'],
+          headers: { 'Location' => 'https://zoo.googleapis.com/animals' },
+          body: 'redirecting'
+        )
       stub_request(:get, 'https://zoo.googleapis.com/animals')
         .to_return(body: %(Hello world))
     end
 
-    it 'should return the response body' do
-      result = command.execute(client)
-      expect(result).to eql 'Hello world'
+    it 'should raise RedirectError by default without following' do
+      command.options.retries = 2
+      expect { command.execute(client) }
+        .to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 302)')
+      expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
+      expect(a_request(:get, 'https://zoo.googleapis.com/animals')).not_to have_been_made
     end
   end
 
-  context('with too many redirects') do
+  context('with opt-in redirect following') do
     let(:command) do
       Google::Apis::Core::HttpCommand.new(:get, 'https://www.googleapis.com/zoo/animals')
     end
 
     before(:example) do
-      stub_request(:get, 'https://www.googleapis.com/zoo/animals')
-        .to_return(status: [302, 'Redirect'], headers: { 'Location' => 'https://www.googleapis.com/zoo/animals' }).times(6)
+      client.response :follow_redirects_google_apis_core, limit: 5
     end
 
-    it 'should raise error if retries exceeded' do
-      expect { command.execute(client) }.to raise_error(Google::Apis::RedirectError)
+    it 'should follow 302 redirects when explicitly enabled' do
+      stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+        .to_return(
+          status: [302, 'Redirect'],
+          headers: { 'Location' => 'https://www.googleapis.com/zoo/animals_moved' }
+        )
+      stub_request(:get, 'https://www.googleapis.com/zoo/animals_moved')
+        .to_return(body: %(Hello world))
+
+      result = command.execute(client)
+      expect(result).to eql 'Hello world'
+    end
+
+    it 'should not follow 308 redirects even when opt-in is enabled' do
+      put_cmd = Google::Apis::Core::HttpCommand.new(:put, 'https://www.googleapis.com/upload/resumable')
+      stub_request(:put, 'https://www.googleapis.com/upload/resumable')
+        .to_return(
+          status: [308, 'Resume Incomplete'],
+          headers: { 'Location' => 'https://www.googleapis.com/other' },
+          body: 'partial'
+        )
+
+      expect { put_cmd.execute(client) }
+        .to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 308)')
+      expect(a_request(:any, 'https://www.googleapis.com/other')).not_to have_been_made
+    end
+
+    context('with too many redirects') do
+      before(:example) do
+        stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+          .to_return(status: [302, 'Redirect'], headers: { 'Location' => 'https://www.googleapis.com/zoo/animals' })
+          .times(6)
+      end
+
+      it 'should raise sanitized RedirectError if limit exceeded' do
+        err = nil
+        begin
+          command.execute(client)
+        rescue Google::Apis::RedirectError => e
+          err = e
+        end
+
+        expect(err).to be_a(Google::Apis::RedirectError)
+        expect(err.message).to eq('Too many redirects')
+        expect(err.message).not_to include('googleapis.com')
+        expect(err.status_code).to eq(302)
+        expect(err.header['location']).to eq('https://www.googleapis.com/zoo/animals')
+      end
+    end
+  end
+
+  context('with unexpected redirect responses') do
+    let(:command) do
+      Google::Apis::Core::HttpCommand.new(:get, 'https://www.googleapis.com/zoo/animals')
+    end
+
+    describe '#check_status' do
+      [300, 301, 302, 303, 305, 306, 307, 308, 399].each do |status|
+        it sprintf('raises sanitized RedirectError for HTTP %d', status) do
+          headers = { 'Location' => 'https://other.example.com/private?token=abc' }
+          body = 'redirect response body'
+          err = nil
+
+          begin
+            command.check_status(status, headers, body)
+          rescue Google::Apis::RedirectError => e
+            err = e
+          end
+
+          expect(err).to be_a(Google::Apis::RedirectError)
+          expect(err.message).to eq(sprintf('Unexpected redirect (HTTP %d)', status))
+          expect(err.message).not_to include('other.example.com')
+          expect(err.message).not_to include('token=abc')
+          expect(err.message).not_to include(body)
+          expect(err.status_code).to eq(status)
+          expect(err.header).to eq(headers)
+          expect(err.body).to eq(body)
+        end
+      end
+
+      it 'handles nil headers when raising RedirectError' do
+        err = nil
+        begin
+          command.check_status(302, nil, 'body')
+        rescue Google::Apis::RedirectError => e
+          err = e
+        end
+
+        expect(err).to be_a(Google::Apis::RedirectError)
+        expect(err.message).to eq('Unexpected redirect (HTTP 302)')
+        expect(err.header).to be_nil
+        expect(err.body).to eq('body')
+      end
+
+      it 'preserves ClientError for HTTP 304 Not Modified' do
+        expect { command.check_status(304, {}, '') }.to raise_error(Google::Apis::ClientError, 'Invalid request')
+      end
+    end
+
+    it 'does not retry RedirectError when redirects are not followed' do
+      command.options.retries = 2
+      stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+        .to_return(
+          status: 302,
+          headers: { 'Location' => 'https://other.example.com/next' },
+          body: 'moved'
+        )
+
+      expect { command.execute(client) }
+        .to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 302)')
+      expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
+    end
+
+    it 'does not retry 308 RedirectError on the default client' do
+      command.options.retries = 2
+      stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+        .to_return(
+          status: 308,
+          headers: { 'Location' => 'https://other.example.com/next' },
+          body: 'permanent redirect'
+        )
+
+      expect { command.execute(client) }
+        .to raise_error(Google::Apis::RedirectError, 'Unexpected redirect (HTTP 308)')
+      expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
+    end
+
+    describe '#error' do
+      it 'converts RedirectLimitReached with a Faraday::Response into sanitized RedirectError' do
+        env = Faraday::Env.from(
+          status: 302,
+          response_headers: Faraday::Utils::Headers.new('location' => 'https://other.example.com/loop'),
+          body: 'loop body'
+        )
+        limit_err = Faraday::FollowRedirects::RedirectLimitReached.new(Faraday::Response.new(env))
+
+        err = nil
+        begin
+          command.error(limit_err, rethrow: true)
+        rescue Google::Apis::RedirectError => e
+          err = e
+        end
+
+        expect(err).to be_a(Google::Apis::RedirectError)
+        expect(err.message).to eq('Too many redirects')
+        expect(err.message).not_to include('other.example.com')
+        expect(err.status_code).to eq(302)
+        expect(err.header).to eq({ 'location' => 'https://other.example.com/loop' })
+        expect(err.body).to eq('loop body')
+      end
+
+      it 'converts RedirectLimitReached with a Faraday 2 response hash into sanitized RedirectError' do
+        response = {
+          status: 302,
+          headers: { 'location' => 'https://other.example.com/loop' },
+          body: 'loop body'
+        }
+        limit_err = Faraday::FollowRedirects::RedirectLimitReached.new(response)
+
+        err = nil
+        begin
+          command.error(limit_err, rethrow: true)
+        rescue Google::Apis::RedirectError => e
+          err = e
+        end
+
+        expect(err).to be_a(Google::Apis::RedirectError)
+        expect(err.message).to eq('Too many redirects')
+        expect(err.message).not_to include('other.example.com')
+        expect(err.status_code).to eq(302)
+        expect(err.header).to eq({ 'location' => 'https://other.example.com/loop' })
+        expect(err.body).to eq('loop body')
+      end
     end
   end
 

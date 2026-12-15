@@ -5519,6 +5519,31 @@ module Google
         end
       end
       
+      # A drawing in a sheet.
+      class Drawing
+        include Google::Apis::Core::Hashable
+      
+        # The ID of the drawing.
+        # Corresponds to the JSON property `drawingId`
+        # @return [Fixnum]
+        attr_accessor :drawing_id
+      
+        # The position of an embedded object such as a chart.
+        # Corresponds to the JSON property `position`
+        # @return [Google::Apis::SheetsV4::EmbeddedObjectPosition]
+        attr_accessor :position
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @drawing_id = args[:drawing_id] if args.key?(:drawing_id)
+          @position = args[:position] if args.key?(:position)
+        end
+      end
+      
       # Duplicates a particular filter view.
       class DuplicateFilterViewRequest
         include Google::Apis::Core::Hashable
@@ -5686,6 +5711,31 @@ module Google
           @chart_id = args[:chart_id] if args.key?(:chart_id)
           @position = args[:position] if args.key?(:position)
           @spec = args[:spec] if args.key?(:spec)
+        end
+      end
+      
+      # An image embedded in a sheet. Embedded images appear over the sheet's grid.
+      class EmbeddedImage
+        include Google::Apis::Core::Hashable
+      
+        # The ID of the embedded image.
+        # Corresponds to the JSON property `embeddedImageId`
+        # @return [Fixnum]
+        attr_accessor :embedded_image_id
+      
+        # The position of an embedded object such as a chart.
+        # Corresponds to the JSON property `position`
+        # @return [Google::Apis::SheetsV4::EmbeddedObjectPosition]
+        attr_accessor :position
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @embedded_image_id = args[:embedded_image_id] if args.key?(:embedded_image_id)
+          @position = args[:position] if args.key?(:position)
         end
       end
       
@@ -9609,6 +9659,16 @@ module Google
         # @return [Array<Google::Apis::SheetsV4::DeveloperMetadata>]
         attr_accessor :developer_metadata
       
+        # The drawings on this sheet. This field is read-only.
+        # Corresponds to the JSON property `drawings`
+        # @return [Array<Google::Apis::SheetsV4::Drawing>]
+        attr_accessor :drawings
+      
+        # The embedded images on this sheet. This field is read-only.
+        # Corresponds to the JSON property `embeddedImages`
+        # @return [Array<Google::Apis::SheetsV4::EmbeddedImage>]
+        attr_accessor :embedded_images
+      
         # The filter views in this sheet.
         # Corresponds to the JSON property `filterViews`
         # @return [Array<Google::Apis::SheetsV4::FilterView>]
@@ -9659,6 +9719,8 @@ module Google
           @conditional_formats = args[:conditional_formats] if args.key?(:conditional_formats)
           @data = args[:data] if args.key?(:data)
           @developer_metadata = args[:developer_metadata] if args.key?(:developer_metadata)
+          @drawings = args[:drawings] if args.key?(:drawings)
+          @embedded_images = args[:embedded_images] if args.key?(:embedded_images)
           @filter_views = args[:filter_views] if args.key?(:filter_views)
           @merges = args[:merges] if args.key?(:merges)
           @properties = args[:properties] if args.key?(:properties)

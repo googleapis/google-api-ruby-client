@@ -27,7 +27,7 @@ module Google
       class BootDisk
         include Google::Apis::Core::Hashable
       
-        # Optional. The size of the disk in gigabytes (GB), which must be at least 40 GB.
+        # Optional. The size of the disk in gigabytes (GB).
         # Corresponds to the JSON property `sizeGb`
         # @return [Fixnum]
         attr_accessor :size_gb

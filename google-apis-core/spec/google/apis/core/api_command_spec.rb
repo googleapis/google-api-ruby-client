@@ -428,4 +428,145 @@ EOF
         /INVALID_ARGUMENT: Illegal character ':' in log name/)
     end
   end
+
+  context('with a 302 response containing a rateLimitExceeded JSON body') do
+    let(:command) do
+      cmd = Google::Apis::Core::ApiCommand.new(:get, 'https://www.googleapis.com/zoo/animals')
+      cmd.options.retries = 2
+      cmd
+    end
+
+    before(:example) do
+      json = <<~JSON
+        {
+          "error": {
+            "errors": [
+              {
+                "domain": "global",
+                "reason": "rateLimitExceeded",
+                "message": "Rate limit exceeded"
+              }
+            ],
+            "code": 403,
+            "message": "Rate limit exceeded"
+          }
+        }
+      JSON
+      stub_request(:get, 'https://www.googleapis.com/zoo/animals')
+        .to_return(
+          status: [302, 'Found'],
+          headers: {
+            'Content-Type' => 'application/json',
+            'Location' => 'https://other.example.com/target'
+          },
+          body: json
+        )
+    end
+
+    it 'raises non-retryable sanitized RedirectError instead of RateLimitError' do
+      err = nil
+      begin
+        command.execute(client)
+      rescue Google::Apis::RedirectError => e
+        err = e
+      end
+
+      expect(err).to be_a(Google::Apis::RedirectError)
+      expect(err.message).to eq('Unexpected redirect (HTTP 302)')
+      expect(err.message).not_to include('other.example.com')
+      expect(err.message).not_to include('rateLimitExceeded')
+      expect(a_request(:get, 'https://www.googleapis.com/zoo/animals')).to have_been_made.once
+    end
+  end
+
+  context('with two-origin redirects on default BaseService#new_client') do
+    let(:origin_a) { 'https://www.googleapis.com' }
+    let(:origin_b) { 'https://other.example.com' }
+
+    [301, 302, 303, 307, 308].each do |status_code|
+      it sprintf('does not follow or retry HTTP %d on GET ApiCommand', status_code) do
+        stub_request(:get, "#{origin_a}/items")
+          .to_return(
+            status: [status_code, 'Redirect'],
+            headers: { 'Location' => "#{origin_b}/target", 'Content-Type' => 'text/html' },
+            body: "<html>Redirecting to #{origin_b}/target</html>"
+          )
+        stub_request(:get, "#{origin_b}/target").to_return(body: '{"ok":true}')
+
+        cmd = Google::Apis::Core::ApiCommand.new(:get, "#{origin_a}/items")
+        cmd.options.authorization = 'api-token'
+        cmd.options.retries = 2
+        cmd.header['X-Goog-Api-Key'] = 'api-key'
+
+        err = nil
+        begin
+          cmd.execute(client)
+        rescue Google::Apis::RedirectError => e
+          err = e
+        end
+
+        expect(err).to be_a(Google::Apis::RedirectError)
+        expect(err.status_code).to eq(status_code)
+        expect(err.message).to eq(sprintf('Unexpected redirect (HTTP %d)', status_code))
+        expect(err.message).not_to include(origin_b)
+        expect(err.message).not_to include('<html>')
+        expect(a_request(:get, "#{origin_a}/items")
+          .with(headers: {
+                  'Authorization' => 'Bearer api-token',
+                  'X-Goog-Api-Key' => 'api-key'
+                })).to have_been_made.once
+        expect(a_request(:get, "#{origin_b}/target")).not_to have_been_made
+      end
+
+      it sprintf('does not follow or retry HTTP %d on POST ApiCommand with JSON body', status_code) do
+        stub_request(:post, "#{origin_a}/items")
+          .to_return(
+            status: [status_code, 'Redirect'],
+            headers: { 'Location' => "#{origin_b}/target", 'Content-Type' => 'text/html' },
+            body: "<html>Redirecting to #{origin_b}/target</html>"
+          )
+        stub_request(:any, "#{origin_b}/target").to_return(body: '{"ok":true}')
+
+        cmd = Google::Apis::Core::ApiCommand.new(:post, "#{origin_a}/items", body: '{"item":"alpha"}')
+        cmd.header['Content-Type'] = 'application/json'
+        cmd.options.authorization = 'api-token'
+        cmd.options.retries = 2
+        cmd.header['X-Goog-Api-Key'] = 'api-key'
+
+        err = nil
+        begin
+          cmd.execute(client)
+        rescue Google::Apis::RedirectError => e
+          err = e
+        end
+
+        expect(err).to be_a(Google::Apis::RedirectError)
+        expect(err.status_code).to eq(status_code)
+        expect(err.message).to eq(sprintf('Unexpected redirect (HTTP %d)', status_code))
+        expect(err.message).not_to include(origin_b)
+        expect(a_request(:post, "#{origin_a}/items")
+          .with(
+            body: '{"item":"alpha"}',
+            headers: {
+              'Authorization' => 'Bearer api-token',
+              'X-Goog-Api-Key' => 'api-key'
+            }
+          )).to have_been_made.once
+        expect(a_request(:any, "#{origin_b}/target")).not_to have_been_made
+      end
+    end
+
+    it 'preserves ClientError without retry on HTTP 304 Not Modified' do
+      stub_request(:get, "#{origin_a}/items")
+        .to_return(status: [304, 'Not Modified'], headers: { 'Location' => "#{origin_b}/unused" }, body: '')
+      stub_request(:get, "#{origin_b}/unused").to_return(body: 'unused')
+
+      cmd = Google::Apis::Core::ApiCommand.new(:get, "#{origin_a}/items")
+      cmd.options.retries = 2
+
+      expect { cmd.execute(client) }.to raise_error(Google::Apis::ClientError)
+      expect(a_request(:get, "#{origin_a}/items")).to have_been_made.once
+      expect(a_request(:get, "#{origin_b}/unused")).not_to have_been_made
+    end
+  end
 end

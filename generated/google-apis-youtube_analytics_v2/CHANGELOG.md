@@ -1,5 +1,9 @@
 # Release history for google-apis-youtube_analytics_v2
 
+### v0.21.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261209
+
 ### v0.20.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3

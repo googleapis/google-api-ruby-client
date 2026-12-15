@@ -316,8 +316,8 @@ module Google
         # region respectively where the worker pool is defined and `workerPool` is the
         # short name of the worker pool. If the project id is not the same as the
         # function, then the Cloud Functions Service Agent (service-@gcf-admin-robot.iam.
-        # gserviceaccount.com) must be granted the role Cloud Build Custom Workers
-        # Builder (roles/cloudbuild.customworkers.builder) in the project.
+        # gserviceaccount.com) must be granted the role Cloud Build WorkerPool User (
+        # roles/cloudbuild.workerPoolUser) in the project.
         # Corresponds to the JSON property `workerPool`
         # @return [String]
         attr_accessor :worker_pool

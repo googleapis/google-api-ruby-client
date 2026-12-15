@@ -34,6 +34,9 @@ module Google
 
       # See, edit, configure, and delete your Google Cloud Agent Platform Workbench Instances data and see the email address for your Google Account
       AUTH_NOTEBOOKS = 'https://www.googleapis.com/auth/notebooks'
+
+      # See your Google Cloud Agent Platform Workbench Instances data and the email address of your Google Account
+      AUTH_NOTEBOOKS_READONLY = 'https://www.googleapis.com/auth/notebooks.readonly'
     end
   end
 end

@@ -53,6 +53,12 @@ module Google
         # @return [String]
         attr_accessor :token_ttl
       
+        # Output only. Timestamp when this App Attest configuration object was most
+        # recently updated.
+        # Corresponds to the JSON property `updateTime`
+        # @return [String]
+        attr_accessor :update_time
+      
         def initialize(**args)
            update!(**args)
         end
@@ -62,6 +68,7 @@ module Google
           @etag = args[:etag] if args.key?(:etag)
           @name = args[:name] if args.key?(:name)
           @token_ttl = args[:token_ttl] if args.key?(:token_ttl)
+          @update_time = args[:update_time] if args.key?(:update_time)
         end
       end
       

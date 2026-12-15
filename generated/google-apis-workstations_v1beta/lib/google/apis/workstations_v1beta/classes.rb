@@ -360,7 +360,8 @@ module Google
         # @return [String]
         attr_accessor :image
       
-        # Optional. If set, overrides the USER specified in the image with the given uid.
+        # Optional. Deprecated: Specify USER in your container image instead. This still
+        # runs the container in privileged mode.
         # Corresponds to the JSON property `runAsUser`
         # @return [Fixnum]
         attr_accessor :run_as_user

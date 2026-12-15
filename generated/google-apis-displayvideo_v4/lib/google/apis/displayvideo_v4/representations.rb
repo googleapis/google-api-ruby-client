@@ -196,6 +196,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class AdditionalApplicationInfo
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Adloox
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -2836,6 +2842,14 @@ module Google
         end
       end
       
+      class AdditionalApplicationInfo
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :application_id, as: 'applicationId'
+          property :application_instance, as: 'applicationInstance'
+        end
+      end
+      
       class Adloox
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -4764,6 +4778,8 @@ module Google
       class GenerateReachForecastRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :additional_application_info, as: 'additionalApplicationInfo', class: Google::Apis::DisplayvideoV4::AdditionalApplicationInfo, decorator: Google::Apis::DisplayvideoV4::AdditionalApplicationInfo::Representation
+      
           property :campaign_duration, as: 'campaignDuration', class: Google::Apis::DisplayvideoV4::CampaignDuration, decorator: Google::Apis::DisplayvideoV4::CampaignDuration::Representation
       
           property :currency_code, as: 'currencyCode'

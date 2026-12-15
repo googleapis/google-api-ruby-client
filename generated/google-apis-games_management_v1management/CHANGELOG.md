@@ -1,5 +1,9 @@
 # Release history for google-apis-games_management_v1management
 
+### v0.23.0 (2026-12-13)
+
+* Unspecified changes
+
 ### v0.22.0 (2026-11-29)
 
 * Regenerated using generator version 0.19.3

@@ -1,5 +1,9 @@
 # Release history for google-apis-bigquery_v2
 
+### v0.112.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261130
+
 ### v0.111.0 (2026-12-06)
 
 * Unspecified changes

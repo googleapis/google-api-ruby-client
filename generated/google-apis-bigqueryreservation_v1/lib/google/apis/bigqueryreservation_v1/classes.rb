@@ -548,6 +548,26 @@ module Google
         end
       end
       
+      # Describes the most recent failover operation on a reservation, including one
+      # that is still in progress.
+      class FailoverEvent
+        include Google::Apis::Core::Hashable
+      
+        # Status of a soft failover operation on a reservation.
+        # Corresponds to the JSON property `softFailoverStatus`
+        # @return [Google::Apis::BigqueryreservationV1::SoftFailoverStatus]
+        attr_accessor :soft_failover_status
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @soft_failover_status = args[:soft_failover_status] if args.key?(:soft_failover_status)
+        end
+      end
+      
       # The request for ReservationService.FailoverReservation.
       class FailoverReservationRequest
         include Google::Apis::Core::Hashable
@@ -907,6 +927,12 @@ module Google
         # @return [String]
         attr_accessor :edition
       
+        # Describes the most recent failover operation on a reservation, including one
+        # that is still in progress.
+        # Corresponds to the JSON property `failoverEvent`
+        # @return [Google::Apis::BigqueryreservationV1::FailoverEvent]
+        attr_accessor :failover_event
+      
         # Optional. If false, any query or pipeline job using this reservation will use
         # idle slots from other reservations within the same admin project. If true, a
         # query or pipeline job using this reservation will execute with the slot
@@ -1064,6 +1090,7 @@ module Google
           @concurrency = args[:concurrency] if args.key?(:concurrency)
           @creation_time = args[:creation_time] if args.key?(:creation_time)
           @edition = args[:edition] if args.key?(:edition)
+          @failover_event = args[:failover_event] if args.key?(:failover_event)
           @ignore_idle_slots = args[:ignore_idle_slots] if args.key?(:ignore_idle_slots)
           @labels = args[:labels] if args.key?(:labels)
           @max_slots = args[:max_slots] if args.key?(:max_slots)
@@ -1258,6 +1285,31 @@ module Google
         def update!(**args)
           @policy = args[:policy] if args.key?(:policy)
           @update_mask = args[:update_mask] if args.key?(:update_mask)
+        end
+      end
+      
+      # Status of a soft failover operation on a reservation.
+      class SoftFailoverStatus
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The current stage of the soft failover.
+        # Corresponds to the JSON property `currentState`
+        # @return [String]
+        attr_accessor :current_state
+      
+        # Output only. The time at which the reservation entered the current stage.
+        # Corresponds to the JSON property `lastStateChangeTime`
+        # @return [String]
+        attr_accessor :last_state_change_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @current_state = args[:current_state] if args.key?(:current_state)
+          @last_state_change_time = args[:last_state_change_time] if args.key?(:last_state_change_time)
         end
       end
       

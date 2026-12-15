@@ -2118,13 +2118,24 @@ module Google
         
         # Creates a reaction and adds it to a message. For an example, see [Add a
         # reaction to a message](https://developers.google.com/workspace/chat/create-
-        # reactions). Requires [user authentication](https://developers.google.com/
-        # workspace/chat/authenticate-authorize-chat-user) with one of the following [
-        # authorization scopes](https://developers.google.com/workspace/chat/
-        # authenticate-authorize#chat-api-scopes): - `https://www.googleapis.com/auth/
-        # chat.messages.reactions.create` - `https://www.googleapis.com/auth/chat.
-        # messages.reactions` - `https://www.googleapis.com/auth/chat.messages` - `https:
-        # //www.googleapis.com/auth/chat.import` (import mode spaces only)
+        # reactions). Supports the following types of [authentication](https://
+        # developers.google.com/workspace/chat/authenticate-authorize): - [App
+        # authentication](https://developers.google.com/workspace/chat/authenticate-
+        # authorize-chat-app) in [Developer Preview](https://developers.google.com/
+        # workspace/preview) with the authorization scope: - `https://www.googleapis.com/
+        # auth/chat.bot`. With this authorization scope, the Chat app can react to
+        # messages that it has access to, such as direct messages with the Chat app,
+        # messages that @mention the Chat app, and messages sent by the Chat app. To
+        # react to any public message in a space that the Chat app is a member of, also
+        # include the `https://www.googleapis.com/auth/chat.app.messages.readonly`
+        # authorization scope, which requires [administrator approval](https://support.
+        # google.com/a?p=chat-app-auth). - [User authentication](https://developers.
+        # google.com/workspace/chat/authenticate-authorize-chat-user) with one of the
+        # following authorization scopes: - `https://www.googleapis.com/auth/chat.
+        # messages.reactions.create` - `https://www.googleapis.com/auth/chat.messages.
+        # reactions` - `https://www.googleapis.com/auth/chat.messages` - `https://www.
+        # googleapis.com/auth/chat.import` (import mode spaces only) When using app
+        # authentication, reactions support only Unicode emoji.
         # @param [String] parent
         #   Required. The message where the reaction is created. Format: `spaces/`space`/
         #   messages/`message``
@@ -2159,13 +2170,24 @@ module Google
         end
         
         # Deletes a reaction to a message. For an example, see [Delete a reaction](https:
-        # //developers.google.com/workspace/chat/delete-reactions). Requires [user
-        # authentication](https://developers.google.com/workspace/chat/authenticate-
-        # authorize-chat-user) with one of the following [authorization scopes](https://
-        # developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
-        # `https://www.googleapis.com/auth/chat.messages.reactions` - `https://www.
-        # googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.
-        # import` (import mode spaces only)
+        # //developers.google.com/workspace/chat/delete-reactions). Supports the
+        # following types of [authentication](https://developers.google.com/workspace/
+        # chat/authenticate-authorize): - [App authentication](https://developers.google.
+        # com/workspace/chat/authenticate-authorize-chat-app) in [Developer Preview](
+        # https://developers.google.com/workspace/preview) with the authorization scope:
+        # - `https://www.googleapis.com/auth/chat.bot`. With this authorization scope,
+        # the Chat app can delete reactions from messages that it has access to, such as
+        # direct messages with the Chat app, messages that @mention the Chat app, and
+        # messages sent by the Chat app. To delete a reaction from any public message in
+        # a space that the Chat app is a member of, also include the `https://www.
+        # googleapis.com/auth/chat.app.messages.readonly` authorization scope, which
+        # requires [administrator approval](https://support.google.com/a?p=chat-app-auth)
+        # . - [User authentication](https://developers.google.com/workspace/chat/
+        # authenticate-authorize-chat-user) with one of the following authorization
+        # scopes: - `https://www.googleapis.com/auth/chat.messages.reactions` - `https://
+        # www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.
+        # import` (import mode spaces only) When using app authentication, requests can
+        # only delete reactions created by the calling Chat app.
         # @param [String] name
         #   Required. Name of the reaction to delete. Format: `spaces/`space`/messages/`
         #   message`/reactions/`reaction``
@@ -2198,15 +2220,25 @@ module Google
         
         # Lists reactions to a message. For an example, see [List reactions for a
         # message](https://developers.google.com/workspace/chat/list-reactions).
-        # Requires [user authentication](https://developers.google.com/workspace/chat/
-        # authenticate-authorize-chat-user) with one of the following [authorization
-        # scopes](https://developers.google.com/workspace/chat/authenticate-authorize#
-        # chat-api-scopes): - `https://www.googleapis.com/auth/chat.messages.reactions.
-        # readonly` - `https://www.googleapis.com/auth/chat.messages.reactions` - `https:
-        # //www.googleapis.com/auth/chat.messages.readonly` - `https://www.googleapis.
-        # com/auth/chat.messages`
+        # Supports the following types of [authentication](https://developers.google.com/
+        # workspace/chat/authenticate-authorize): - [App authentication](https://
+        # developers.google.com/workspace/chat/authenticate-authorize-chat-app) in [
+        # Developer Preview](https://developers.google.com/workspace/preview) with one
+        # of the following authorization scopes: - `https://www.googleapis.com/auth/chat.
+        # bot`. With this authorization scope, this method lists reactions to messages
+        # that the Chat app has access to, such as direct messages with the Chat app,
+        # messages that @mention the Chat app, and messages sent by the Chat app. - `
+        # https://www.googleapis.com/auth/chat.app.messages.readonly` with [
+        # administrator approval](https://support.google.com/a?p=chat-app-auth). With
+        # this authorization scope, this method lists reactions to any public message in
+        # a space that the Chat app is a member of. - [User authentication](https://
+        # developers.google.com/workspace/chat/authenticate-authorize-chat-user) with
+        # one of the following authorization scopes: - `https://www.googleapis.com/auth/
+        # chat.messages.reactions.readonly` - `https://www.googleapis.com/auth/chat.
+        # messages.reactions` - `https://www.googleapis.com/auth/chat.messages.readonly`
+        # - `https://www.googleapis.com/auth/chat.messages`
         # @param [String] parent
-        #   Required. The message users reacted to. Format: `spaces/`space`/messages/`
+        #   Required. The message to list reactions for. Format: `spaces/`space`/messages/`
         #   message``
         # @param [String] filter
         #   Optional. A query filter. You can filter reactions by [emoji](https://
@@ -2420,6 +2452,320 @@ module Google
           command.query['filter'] = filter unless filter.nil?
           command.query['pageSize'] = page_size unless page_size.nil?
           command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Appends content chunks to an existing stream message in a Google Chat space.
+        # Requires [app authentication](https://developers.google.com/workspace/chat/
+        # authenticate-authorize-chat-app) with the authorization scope: - `https://www.
+        # googleapis.com/auth/chat.bot`
+        # @param [String] name
+        #   Required. The resource name of the stream message to append content to. Format:
+        #   `spaces/`space`/streamMessages/`stream_message``
+        # @param [Google::Apis::ChatV1::AppendStreamMessageContentRequest] append_stream_message_content_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ChatV1::StreamMessage] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ChatV1::StreamMessage]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def append_stream_message_content(name, append_stream_message_content_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+name}:appendStreamMessageContent', options)
+          command.request_representation = Google::Apis::ChatV1::AppendStreamMessageContentRequest::Representation
+          command.request_object = append_stream_message_content_request_object
+          command.response_representation = Google::Apis::ChatV1::StreamMessage::Representation
+          command.response_class = Google::Apis::ChatV1::StreamMessage
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Commits an active stream message into a finalized message in a Google Chat
+        # space. Requires [app authentication](https://developers.google.com/workspace/
+        # chat/authenticate-authorize-chat-app) with the authorization scope: - `https://
+        # www.googleapis.com/auth/chat.bot`
+        # @param [String] name
+        #   Required. The resource name of the stream message to commit. Format: `spaces/`
+        #   space`/streamMessages/`stream_message``
+        # @param [Google::Apis::ChatV1::CommitStreamMessageRequest] commit_stream_message_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ChatV1::CommitStreamMessageResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ChatV1::CommitStreamMessageResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def commit_stream_message(name, commit_stream_message_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+name}:commit', options)
+          command.request_representation = Google::Apis::ChatV1::CommitStreamMessageRequest::Representation
+          command.request_object = commit_stream_message_request_object
+          command.response_representation = Google::Apis::ChatV1::CommitStreamMessageResponse::Representation
+          command.response_class = Google::Apis::ChatV1::CommitStreamMessageResponse
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Initiates a new stream message in a Google Chat space. Requires [app
+        # authentication](https://developers.google.com/workspace/chat/authenticate-
+        # authorize-chat-app) with the authorization scope: - `https://www.googleapis.
+        # com/auth/chat.bot`
+        # @param [String] parent
+        #   Required. The resource name of the space where the stream message will be
+        #   created. Format: `spaces/`space``
+        # @param [Google::Apis::ChatV1::StreamMessage] stream_message_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ChatV1::StreamMessage] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ChatV1::StreamMessage]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def create_space_stream_message(parent, stream_message_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+parent}/streamMessages', options)
+          command.request_representation = Google::Apis::ChatV1::StreamMessage::Representation
+          command.request_object = stream_message_object
+          command.response_representation = Google::Apis::ChatV1::StreamMessage::Representation
+          command.response_class = Google::Apis::ChatV1::StreamMessage
+          command.params['parent'] = parent unless parent.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Deletes an active stream message in a Google Chat space. Requires [app
+        # authentication](https://developers.google.com/workspace/chat/authenticate-
+        # authorize-chat-app) with the authorization scope: - `https://www.googleapis.
+        # com/auth/chat.bot`
+        # @param [String] name
+        #   Required. The resource name of the stream message to delete. Format: `spaces/`
+        #   space`/streamMessages/`stream_message``
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ChatV1::Empty] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ChatV1::Empty]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def delete_space_stream_message(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:delete, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::ChatV1::Empty::Representation
+          command.response_class = Google::Apis::ChatV1::Empty
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Updates fields in an active stream message in a Google Chat space. Requires [
+        # app authentication](https://developers.google.com/workspace/chat/authenticate-
+        # authorize-chat-app) with the authorization scope: - `https://www.googleapis.
+        # com/auth/chat.bot`
+        # @param [String] name
+        #   Identifier. Resource name of the stream message. Format: `spaces/`space`/
+        #   streamMessages/`stream_message``
+        # @param [Google::Apis::ChatV1::StreamMessage] stream_message_object
+        # @param [String] update_mask
+        #   Required. The field paths to update. Separate multiple values with commas.
+        #   Currently supported field paths: - `progress_text` - `stream_content_chunks`
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ChatV1::StreamMessage] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ChatV1::StreamMessage]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def patch_space_stream_message(name, stream_message_object = nil, update_mask: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:patch, 'v1/{+name}', options)
+          command.request_representation = Google::Apis::ChatV1::StreamMessage::Representation
+          command.request_object = stream_message_object
+          command.response_representation = Google::Apis::ChatV1::StreamMessage::Representation
+          command.response_class = Google::Apis::ChatV1::StreamMessage
+          command.params['name'] = name unless name.nil?
+          command.query['updateMask'] = update_mask unless update_mask.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Gets details about a thread in a 1:1 App DM space. Supports the following
+        # types of [authentication](https://developers.google.com/workspace/chat/
+        # authenticate-authorize): - [App authentication](https://developers.google.com/
+        # workspace/chat/authenticate-authorize-chat-app) with the authorization scope: -
+        # `https://www.googleapis.com/auth/chat.bot` Only supported in 1:1 App DM
+        # spaces. Calls in other space types or using user authentication will return an
+        # error.
+        # @param [String] name
+        #   Required. Resource name of the thread to retrieve. Format: `spaces/`space`/
+        #   threads/`thread``
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ChatV1::Thread] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ChatV1::Thread]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def get_space_thread(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::ChatV1::Thread::Representation
+          command.response_class = Google::Apis::ChatV1::Thread
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Lists threads in a 1:1 App DM space. Supports the following types of [
+        # authentication](https://developers.google.com/workspace/chat/authenticate-
+        # authorize): - [App authentication](https://developers.google.com/workspace/
+        # chat/authenticate-authorize-chat-app) with the authorization scope: - `https://
+        # www.googleapis.com/auth/chat.bot` Only supported in 1:1 App DM spaces. Calls
+        # in other space types or using user authentication will return an error.
+        # @param [String] parent
+        #   Required. The resource name of the space to list threads from. Format: `spaces/
+        #   `space``
+        # @param [Fixnum] page_size
+        #   Optional. The maximum number of threads to return. The service may return
+        #   fewer than this value. If unspecified, at most 50 threads will be returned.
+        #   The maximum value is 1000; values above 1000 will be coerced to 1000.
+        # @param [String] page_token
+        #   Optional. A page token received from a previous `ListThreads` call. Provide
+        #   this to retrieve the subsequent page.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ChatV1::ListThreadsResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ChatV1::ListThreadsResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_space_threads(parent, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/threads', options)
+          command.response_representation = Google::Apis::ChatV1::ListThreadsResponse::Representation
+          command.response_class = Google::Apis::ChatV1::ListThreadsResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Updates a thread in a 1:1 App DM space. Supports the following types of [
+        # authentication](https://developers.google.com/workspace/chat/authenticate-
+        # authorize): - [App authentication](https://developers.google.com/workspace/
+        # chat/authenticate-authorize-chat-app) with the authorization scope: - `https://
+        # www.googleapis.com/auth/chat.bot` Only supported in 1:1 App DM spaces. Calls
+        # in other space types or using user authentication will return an error.
+        # @param [String] name
+        #   Identifier. Resource name of the thread. Example: `spaces/`space`/threads/`
+        #   thread``
+        # @param [Google::Apis::ChatV1::Thread] thread_object
+        # @param [String] update_mask
+        #   Required. The list of fields to update. Specifying `*` or `thread_metadata`
+        #   replaces all `thread_metadata` fields, so the request must include both `title`
+        #   and `icon`. To update a single field, specify `thread_metadata.title` or `
+        #   thread_metadata.icon`. Currently supported field paths: - `thread_metadata` - `
+        #   thread_metadata.title` - `thread_metadata.icon`
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ChatV1::Thread] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ChatV1::Thread]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def patch_space_thread(name, thread_object = nil, update_mask: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:patch, 'v1/{+name}', options)
+          command.request_representation = Google::Apis::ChatV1::Thread::Representation
+          command.request_object = thread_object
+          command.response_representation = Google::Apis::ChatV1::Thread::Representation
+          command.response_class = Google::Apis::ChatV1::Thread
+          command.params['name'] = name unless name.nil?
+          command.query['updateMask'] = update_mask unless update_mask.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)

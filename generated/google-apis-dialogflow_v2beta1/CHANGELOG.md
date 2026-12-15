@@ -1,5 +1,9 @@
 # Release history for google-apis-dialogflow_v2beta1
 
+### v0.136.0 (2026-12-13)
+
+* Unspecified changes
+
 ### v0.135.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261106

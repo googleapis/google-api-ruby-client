@@ -1,5 +1,9 @@
 # Release history for google-apis-accesscontextmanager_v1
 
+### v0.77.0 (2026-12-13)
+
+* Regenerated from discovery document revision 20261129
+
 ### v0.76.0 (2026-11-29)
 
 * Regenerated from discovery document revision 20261108
