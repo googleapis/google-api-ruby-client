@@ -12,18 +12,183 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+require 'addressable/uri'
 require "faraday"
 require "faraday/follow_redirects"
+require 'uri'
 
 module Google
   module Apis
     module Core
-      # Customized version of the FollowRedirects middleware that does not
-      # trigger on 308. HttpCommand wants to handle 308 itself for resumable
-      # uploads.
-      class FollowRedirectsMiddleware < Faraday::FollowRedirects::Middleware
+      # Redirect-following middleware that validates target URLs, skips 308
+      # (handled by {HttpCommand} for resumable uploads), and raises
+      # {Faraday::FollowRedirects::RedirectLimitReached} when the redirect
+      # limit is exceeded.
+      class FollowRedirectsMiddleware < Faraday::Middleware
+        DEFAULT_OPTIONS = {
+          limit: 3,
+          callback: nil,
+          allow_cross_origin: false
+        }.freeze
+
+        SUPPORTED_OPTIONS = DEFAULT_OPTIONS.keys.freeze
+        private_constant :SUPPORTED_OPTIONS
+
+        ALLOWED_METHODS = %i[head options get post put patch delete].freeze
+        private_constant :ALLOWED_METHODS
+
+        REDIRECT_CODES = [301, 302, 303, 307].freeze
+        private_constant :REDIRECT_CODES
+
+        CONVERT_TO_GET_CODES = [301, 302, 303].freeze
+        private_constant :CONVERT_TO_GET_CODES
+
+        ENV_TO_CLEAR = %i[status response response_headers response_body reason_phrase].freeze
+        private_constant :ENV_TO_CLEAR
+
+        URI_UNSAFE = %r{[^\-_.!~*'()a-zA-Z\d;/?:@&=+$,\[\]%]}.freeze
+        private_constant :URI_UNSAFE
+
+        ALLOWED_SCHEMES = %w[http https].freeze
+        private_constant :ALLOWED_SCHEMES
+
+        INVALID_LOCATION_PATTERN = /\A[[:space:]]|[[:space:]]\z|[[:cntrl:]]/.freeze
+        private_constant :INVALID_LOCATION_PATTERN
+
+        # Initialize the redirect middleware.
+        #
+        # @param [#call, nil] app Next middleware in the Faraday stack.
+        # @param [Hash] options Middleware options (`:limit`, `:callback`, `:allow_cross_origin`).
+        # @raise [ArgumentError] if `options` is invalid, contains unsupported keys, or `:limit` is not an Integer.
+        def initialize(app = nil, options = {})
+          options = {} if options.nil?
+          raise ArgumentError, 'options must be a Hash' unless options.is_a?(Hash)
+
+          unknown = options.keys - SUPPORTED_OPTIONS
+          unless unknown.empty?
+            raise ArgumentError, sprintf('Unsupported option(s): %s', unknown.map(&:inspect).join(', '))
+          end
+          raise ArgumentError, 'limit must be an Integer' if options.key?(:limit) && !options[:limit].is_a?(Integer)
+
+          super(app, DEFAULT_OPTIONS.merge(options))
+        end
+
+        # Execute the request and follow allowed redirects up to the configured limit.
+        #
+        # @param [Faraday::Env] env Request environment.
+        # @return [Faraday::Response] Final HTTP response.
+        def call(env)
+          perform_with_redirection(env, @options[:limit])
+        end
+
+        private
+
+        def perform_with_redirection(env, follows)
+          request_body = env[:body]
+          response = @app.call(env)
+
+          response.on_complete do |response_env|
+            next unless follow_redirect?(response_env, response)
+
+            target_url = resolve_redirect_target(response_env[:url], response['location'])
+            next unless target_url
+
+            raise Faraday::FollowRedirects::RedirectLimitReached, response if follows <= 0
+
+            new_request_env = build_redirect_env(response_env, request_body, response, target_url)
+            @options[:callback]&.call(response_env, new_request_env)
+            response = perform_with_redirection(new_request_env, follows - 1)
+          end
+
+          response
+        end
+
         def follow_redirect?(env, response)
-          super && response.status != 308
+          REDIRECT_CODES.include?(response.status) && ALLOWED_METHODS.include?(env[:method])
+        end
+
+        def build_redirect_env(response_env, request_body, response, target_url)
+          new_env = response_env.dup
+          ENV_TO_CLEAR.each { |key| new_env.delete(key) }
+          new_env[:url] = normalize_scheme(target_url)
+
+          if convert_to_get?(response_env[:method], response.status)
+            new_env[:method] = :get
+            new_env[:body] = nil
+            new_env[:request_body] = nil
+          else
+            new_env[:body] = request_body
+          end
+
+          new_env
+        end
+
+        def convert_to_get?(method, status)
+          !%i[head options].include?(method) && CONVERT_TO_GET_CODES.include?(status)
+        end
+
+        def resolve_redirect_target(from_url, location)
+          return nil unless from_url
+          return nil unless location.is_a?(String) && !location.empty?
+          return nil unless location.valid_encoding?
+          return nil if location.match?(INVALID_LOCATION_PATTERN)
+
+          from_scheme = from_url.scheme&.downcase
+          return nil unless ALLOWED_SCHEMES.include?(from_scheme)
+
+          escaped = safe_escape(location)
+          return nil if escaped.empty?
+
+          _, raw_userinfo, raw_host, raw_port, = URI::RFC3986_PARSER.split(escaped)
+          return nil if escaped.start_with?('//') && raw_host.to_s.empty?
+          return nil unless raw_userinfo.nil?
+          return nil unless valid_raw_port?(raw_port)
+
+          target_url = from_url + escaped
+          return nil unless valid_target_url?(from_scheme, target_url)
+
+          target_url
+        rescue URI::Error, Addressable::URI::InvalidURIError, ArgumentError, EncodingError
+          nil
+        end
+
+        def valid_target_url?(from_scheme, target_url)
+          target_scheme = target_url.scheme&.downcase
+          return false unless ALLOWED_SCHEMES.include?(target_scheme)
+          return false if from_scheme == 'https' && target_scheme != 'https'
+          return false if target_url.host.to_s.empty?
+          return false if userinfo_present?(target_url)
+
+          port = target_url.port
+          return false if port && (!port.is_a?(Integer) || !(1..65_535).cover?(port))
+
+          true
+        end
+
+        def valid_raw_port?(raw_port)
+          return true if raw_port.nil? || raw_port.empty?
+
+          raw_port.match?(/\A\d+\z/) && (1..65_535).cover?(raw_port.to_i)
+        end
+
+        def userinfo_present?(uri)
+          (uri.respond_to?(:userinfo) && !uri.userinfo.nil?) ||
+            (uri.respond_to?(:user) && !uri.user.nil?) ||
+            (uri.respond_to?(:password) && !uri.password.nil?)
+        end
+
+        def normalize_scheme(url)
+          if url&.scheme && url.scheme != 'http' && url.scheme != 'https'
+            url.scheme = url.scheme.downcase
+          end
+          url
+        end
+
+        def safe_escape(uri)
+          uri = uri.split('#', 2)[0]
+          uri.to_s.gsub(URI_UNSAFE) do |match|
+            "%#{match.unpack('H2' * match.bytesize).join('%').upcase}"
+          end
         end
       end
 
