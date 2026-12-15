@@ -57,8 +57,8 @@ module Google
     class TransmissionError < Error
     end
 
-    # An exception that is raised if a redirect is required
-    #
+    # An exception raised when an unexpected HTTP 3xx redirect response is received
+    # or the redirect limit is exceeded.
     class RedirectError < Error
     end
 
