@@ -811,6 +811,7 @@ RSpec.describe Google::Apis::Core::FollowRedirectsMiddleware do
         'If-Modified-Since' => 'Wed, 21 Oct 2015 07:28:00 GMT',
         'If-Unmodified-Since' => 'Wed, 21 Oct 2015 07:28:00 GMT',
         'If-Range' => '"etag-3"',
+        'User-Agent' => 'spec-agent',
         'X-Custom-Header' => 'keep-me'
       }
     end
@@ -860,7 +861,178 @@ RSpec.describe Google::Apis::Core::FollowRedirectsMiddleware do
         expect(seen_old_headers.key?(hdr)).to be(true)
         expect(seen_new_headers.key?(hdr)).to be(false)
       end
-      expect(seen_new_headers['X-Custom-Header']).to eq('keep-me')
+      expect(seen_new_headers.key?('X-Custom-Header')).to be(false)
+      expect(seen_new_headers['User-Agent']).to eq('spec-agent')
+    end
+  end
+
+  describe 'cross-origin header allowlist filtering' do
+    let(:allowlisted_headers) do
+      {
+        'aCcEpT' => 'application/json',
+        'AcCePt-EnCoDiNg' => 'gzip',
+        'accept-LANGUAGE' => 'en-US',
+        'rAnGe' => 'bytes=0-99',
+        'uSeR-aGeNt' => 'google-apis-core-spec/1.0'
+      }
+    end
+
+    let(:stripped_headers) do
+      {
+        'aUtHoRiZaTiOn' => 'Bearer tok-123',
+        'pRoXy-AuThOrIzAtIoN' => 'Basic proxy-val',
+        'CoOkIe' => 'session=abc',
+        'cOoKiE2' => '$Version=1',
+        'hOsT' => 'www.googleapis.com',
+        'ReFeReR' => 'https://www.googleapis.com/origin',
+        'x-http-method-override' => 'PUT',
+        'mEtAdAtA-fLaVoR' => 'Google',
+        'X-GOOGLE-METADATA-REQUEST' => 'true',
+        'x-SeRvErLeSs-AuThOrIzAtIoN' => 'Bearer sl-tok',
+        'x-GoOg-aPi-KeY' => 'api-key-123',
+        'X-GOOG-USER-PROJECT' => 'my-project-123',
+        'X-Goog-Api-Client' => 'gl-ruby/3.3.8 gdcl/1.2.3',
+        'X-Goog-Api-Version' => '2',
+        'Traceparent' => '00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01',
+        'X-Goog-Iam-Authorization-Token' => 'iam-tok-123',
+        'x-goog-iam-authority-selector' => 'iam-sel-123',
+        'X-GOOG-IAM-CREDENTIALS' => 'iam-creds-123',
+        'x-goog-encryption-algorithm' => 'AES256',
+        'X-Goog-Encryption-Key' => 'enc-key-123',
+        'X-Goog-Encryption-Key-Sha256' => 'enc-sha-123',
+        'x-goog-copy-source-encryption-algorithm' => 'AES256',
+        'X-Goog-Copy-Source-Encryption-Key' => 'src-enc-key-123',
+        'X-Goog-Copy-Source-Encryption-Key-Sha256' => 'src-enc-sha-123',
+        'X-Aws-Ec2-Metadata-Token' => 'imds-tok-123',
+        'x-aws-ec2-metadata-token-ttl-seconds' => '21600',
+        'If-Match' => '"etag-1"',
+        'iF-nOnE-mAtCh' => '"etag-2"',
+        'If-Modified-Since' => 'Wed, 21 Oct 2015 07:28:00 GMT',
+        'If-Unmodified-Since' => 'Wed, 21 Oct 2015 07:28:00 GMT',
+        'If-Range' => '"etag-3"',
+        'X-Custom-Header' => 'custom-val'
+      }
+    end
+
+    let(:combined_headers) { allowlisted_headers.merge(stripped_headers) }
+
+    it 'forwards only allowlisted headers cross-origin and strips all others' do
+      captured_headers = nil
+      conn = build_connection(allow_cross_origin: true) do |stub|
+        stub.get('https://www.googleapis.com/start') do
+          [302, { 'Location' => 'https://other.example.com/moved' }, '']
+        end
+        stub.get('https://other.example.com/moved') do |env|
+          captured_headers = env[:request_headers].dup
+          [200, {}, 'ok']
+        end
+      end
+
+      response = conn.get('https://www.googleapis.com/start', nil, combined_headers)
+      expect(response.status).to eq(200)
+      allowlisted_headers.each do |name, value|
+        expect(captured_headers[name]).to eq(value)
+      end
+      stripped_headers.each_key do |name|
+        expect(captured_headers.key?(name)).to be(false)
+        expect(captured_headers.key?(name.downcase)).to be(false)
+      end
+    end
+
+    it 'preserves Authorization, X-Goog-*, and custom headers on same-origin redirects' do
+      captured_headers = nil
+      same_origin_kept = stripped_headers.reject { |k, _| k.downcase.start_with?('if-') }
+      conn = build_connection do |stub|
+        stub.get('https://www.googleapis.com/start') do
+          [302, { 'Location' => 'https://www.googleapis.com/moved' }, '']
+        end
+        stub.get('https://www.googleapis.com/moved') do |env|
+          captured_headers = env[:request_headers].dup
+          [200, {}, 'ok']
+        end
+      end
+
+      response = conn.get('https://www.googleapis.com/start', nil, combined_headers)
+      expect(response.status).to eq(200)
+      allowlisted_headers.merge(same_origin_kept).each do |name, value|
+        expect(captured_headers[name]).to eq(value)
+      end
+    end
+
+    it 'preserves headers on A -> A, filters on A -> B, and keeps non-allowlisted absent on B -> A' do
+      hop_headers = {}
+      conn = build_connection(allow_cross_origin: true) do |stub|
+        stub.get('https://www.googleapis.com/a1') do
+          [302, { 'Location' => 'https://www.googleapis.com/a2' }, '']
+        end
+        stub.get('https://www.googleapis.com/a2') do |env|
+          hop_headers[:a2] = env[:request_headers].dup
+          [302, { 'Location' => 'https://other.example.com/b' }, '']
+        end
+        stub.get('https://other.example.com/b') do |env|
+          hop_headers[:b] = env[:request_headers].dup
+          [302, { 'Location' => 'https://www.googleapis.com/a3' }, '']
+        end
+        stub.get('https://www.googleapis.com/a3') do |env|
+          hop_headers[:a3] = env[:request_headers].dup
+          [200, {}, 'ok']
+        end
+      end
+
+      response = conn.get('https://www.googleapis.com/a1', nil, combined_headers)
+      expect(response.status).to eq(200)
+
+      expect(hop_headers[:a2]['aUtHoRiZaTiOn']).to eq('Bearer tok-123')
+      expect(hop_headers[:a2]['x-GoOg-aPi-KeY']).to eq('api-key-123')
+      expect(hop_headers[:a2]['X-Custom-Header']).to eq('custom-val')
+
+      %i[b a3].each do |hop|
+        allowlisted_headers.each do |name, value|
+          expect(hop_headers[hop][name]).to eq(value)
+        end
+        stripped_headers.each_key do |name|
+          expect(hop_headers[hop].key?(name)).to be(false)
+        end
+      end
+    end
+
+    it 'passes unmutated old_env[:request_headers] to :callback and allows customizing new_env' do
+      seen_old_headers = nil
+      seen_new_headers = nil
+      callback = lambda do |old_env, new_env|
+        seen_old_headers = old_env[:request_headers]
+        seen_new_headers = new_env[:request_headers]
+        new_env[:request_headers]['X-Callback-Header'] = 'added-by-callback'
+      end
+
+      captured_headers = nil
+      conn = build_connection(allow_cross_origin: true, callback: callback) do |stub|
+        stub.get('https://www.googleapis.com/start') do
+          [302, { 'Location' => 'https://other.example.com/moved' }, '']
+        end
+        stub.get('https://other.example.com/moved') do |env|
+          captured_headers = env[:request_headers].dup
+          [200, {}, 'ok']
+        end
+      end
+
+      response = conn.get('https://www.googleapis.com/start', nil, combined_headers)
+      expect(response.status).to eq(200)
+      expect(seen_old_headers.object_id).not_to eq(seen_new_headers.object_id)
+
+      stripped_headers.each_key do |name|
+        expect(seen_old_headers.key?(name)).to be(true)
+        expect(seen_new_headers.key?(name)).to be(false)
+      end
+      expect(captured_headers['X-Callback-Header']).to eq('added-by-callback')
+      expect(captured_headers['Accept']).to eq('application/json')
+    end
+
+    it 'keeps all internal constants private' do
+      expect(described_class.constants(false)).to eq([:DEFAULT_OPTIONS])
+      expect do
+        Google::Apis::Core::FollowRedirectsMiddleware::CROSS_ORIGIN_ALLOWED_HEADERS
+      end.to raise_error(NameError)
     end
   end
 end

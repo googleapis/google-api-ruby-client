@@ -285,7 +285,9 @@ module Google
         #
         # By default, `:follow_redirects_google_apis_core` follows same-origin
         # redirects only. Pass `allow_cross_origin: true` to also allow
-        # cross-origin bodyless `GET` and `HEAD` redirects:
+        # cross-origin bodyless `GET` and `HEAD` redirects (forwarding only
+        # `Accept`, `Accept-Encoding`, `Accept-Language`, `Range`, and
+        # `User-Agent`):
         #
         #   service.client.response :follow_redirects_google_apis_core,
         #                           limit: 5, allow_cross_origin: true
