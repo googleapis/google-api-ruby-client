@@ -21,7 +21,7 @@ module Google
   module Apis
     module Core
       # Redirect-following middleware that validates target URLs, enforces
-      # RFC 9110 method and body rules, skips 308 (handled by {HttpCommand} for
+      # RFC 9110 method and body rules, skips 308 (used by Cloud Storage
       # resumable uploads), and restricts cross-origin redirects unless
       # `allow_cross_origin: true` is passed. Cross-origin hops forward only
       # `Accept`, `Accept-Encoding`, `Accept-Language`, `Range`, and
@@ -31,6 +31,7 @@ module Google
       #   faraday.response :follow_redirects_google_apis_core,
       #                    limit: 5, allow_cross_origin: true
       class FollowRedirectsMiddleware < Faraday::Middleware
+        # Default middleware options.
         DEFAULT_OPTIONS = {
           limit: 3,
           callback: nil,
@@ -93,8 +94,14 @@ module Google
         # Initialize the redirect middleware.
         #
         # @param [#call, nil] app Next middleware in the Faraday stack.
-        # @param [Hash] options Middleware options (`:limit`, `:callback`, `:allow_cross_origin`).
-        # @raise [ArgumentError] if `options` is invalid, contains unsupported keys, or `:limit` is not an Integer.
+        # @param [Hash] options Middleware options.
+        # @option options [Integer] :limit (3) Maximum number of redirects to follow.
+        # @option options [#call, nil] :callback (nil) Optional callback invoked with
+        #   `(response_env, new_request_env)` before each redirect request.
+        # @option options [Boolean] :allow_cross_origin (false) Whether to follow
+        #   cross-origin bodyless `GET` and `HEAD` redirects.
+        # @raise [ArgumentError] if `options` is invalid, contains unsupported keys,
+        #   or `:limit` is not an `Integer`.
         def initialize(app = nil, options = {})
           options = {} if options.nil?
           raise ArgumentError, 'options must be a Hash' unless options.is_a?(Hash)
@@ -112,6 +119,8 @@ module Google
         #
         # @param [Faraday::Env] env Request environment.
         # @return [Faraday::Response] Final HTTP response.
+        # @raise [Faraday::FollowRedirects::RedirectLimitReached] if an allowed redirect
+        #   would exceed the configured `:limit`.
         def call(env)
           perform_with_redirection(env, @options[:limit])
         end

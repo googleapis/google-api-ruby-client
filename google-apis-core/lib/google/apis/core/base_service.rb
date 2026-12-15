@@ -327,6 +327,8 @@ module Google
         # @return [String] HTTP response body
         # @raise [Google::Apis::ClientError] if the root URL of the service uses https and the URL
         #   does not start with `https://`
+        # @raise [Google::Apis::RedirectError] An unexpected redirect response was received
+        #   or the redirect limit was exceeded
         def http(method, url, params: nil, body: nil, download_dest: nil, options: nil, &block)
           verify_http_url_scheme!(url)
           if download_dest
@@ -529,6 +531,8 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
+        # @raise [Google::Apis::RedirectError] An unexpected redirect response was received
+        #   or the redirect limit was exceeded
         def execute_or_queue_command(command, &callback)
           verify_credential_universe_domain!(command.options&.authorization)
           batch_command = current_batch

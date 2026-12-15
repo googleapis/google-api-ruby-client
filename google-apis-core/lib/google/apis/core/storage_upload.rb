@@ -100,6 +100,8 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
+        # @raise [Google::Apis::RedirectError] An unexpected redirect response was received
+        #   or the redirect limit was exceeded
         def execute(client)
           prepare!
           opencensus_begin_span
@@ -215,6 +217,7 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
+        # @raise [Google::Apis::RedirectError] An unexpected redirect response was received
         def process_response(status, header, body)
           result = super(status, header, body)
           unless @upload_url && status == OK_STATUS
@@ -236,6 +239,10 @@ module Google
         # @param [String] message
         #   Error message text
         # @return [void]
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        # @raise [Google::Apis::RedirectError] An unexpected redirect response was received
         def check_status(status, header = nil, body = nil, message = nil)
           return nil if status == 308 && !@upload_url.to_s.empty?
 

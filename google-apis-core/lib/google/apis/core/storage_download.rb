@@ -36,6 +36,8 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
+        # @raise [Google::Apis::RedirectError] An unexpected redirect response was received
+        #   or the redirect limit was exceeded
         def execute_once(client, &block)
           request_header = header.dup
           apply_request_options(request_header)
