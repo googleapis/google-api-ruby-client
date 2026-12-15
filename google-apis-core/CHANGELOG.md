@@ -1,5 +1,13 @@
 # Release History
 
+### 1.4.6 (2026-12-15)
+
+#### Bug Fixes
+
+* decouple redirect middleware and URLs 
+* filter cross-origin redirect headers 
+* restrict cross-origin redirect methods 
+
 ### 1.4.5 (2026-12-15)
 
 #### Bug Fixes
