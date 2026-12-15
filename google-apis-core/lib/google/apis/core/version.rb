@@ -16,7 +16,7 @@ module Google
   module Apis
     module Core
       # Core version
-      VERSION = "1.4.6".freeze
+      VERSION = "1.4.7".freeze
     end
   end
 end

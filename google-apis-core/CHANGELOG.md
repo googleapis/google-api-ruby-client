@@ -1,5 +1,11 @@
 # Release History
 
+### 1.4.7 (2026-12-15)
+
+#### Documentation
+
+* update redirect YARD documentation 
+
 ### 1.4.6 (2026-12-15)
 
 #### Bug Fixes
