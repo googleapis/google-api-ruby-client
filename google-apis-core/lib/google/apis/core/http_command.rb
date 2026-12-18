@@ -611,7 +611,7 @@ module Google
                   nil
                 end
           unless uri.is_a?(URI::HTTPS) && !uri.host.to_s.empty? &&
-                 !upload_url.to_str.match?(/[[:cntrl:][:space:]]/)
+                 !upload_url.to_str.match?(/[\x00-\x20\x7f]/)
             raise Google::Apis::ClientError, 'Upload URL must be a valid https URL'
           end
 
