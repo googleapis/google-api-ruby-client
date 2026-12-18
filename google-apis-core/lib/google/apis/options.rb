@@ -42,7 +42,8 @@ module Google
       :quota_project,
       :query,
       :add_invocation_id_header,
-      :upload_chunk_size
+      :upload_chunk_size,
+      :upload_multipart_threshold
     )
 
     # General client options
@@ -129,6 +130,12 @@ module Google
       #   @return [Boolean] True if the header gccl-invocation-id need to be set
       # @!attribute [rw] upload_chunk_size
       #   @return [Integer] The chunk size of storage upload. The default value is 100 MB.
+      # @!attribute [rw] upload_multipart_threshold
+      #   @return [Integer] Maximum payload size in bytes for single-shot multipart storage uploads.
+      #     Uploads larger than this threshold (or larger than a positive `upload_chunk_size`, or with
+      #     unknown size) use the resumable upload protocol. The default value is 0 (disabled, always
+      #     using resumable uploads); set to a positive byte count (e.g., `5 * 1024 * 1024` for 5 MiB)
+      #     to enable single-shot multipart uploads for small payloads.
 
       # Get the default options
       # @return [Google::Apis::RequestOptions]
@@ -165,5 +172,6 @@ module Google
     RequestOptions.default.quota_project = nil
     RequestOptions.default.add_invocation_id_header = false
     RequestOptions.default.upload_chunk_size = 100 * 1024 * 1024 # 100 MB
+    RequestOptions.default.upload_multipart_threshold = 0
   end
 end

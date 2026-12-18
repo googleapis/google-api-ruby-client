@@ -42,22 +42,26 @@ module Google
         end
 
         def read(length = nil, buf = nil)
-          buf = buf ? buf.replace('') : +''
+          buf = buf ? buf.replace(''.b) : +''.b
 
           begin
             io = @ios[@index]
             break if io.nil?
-            result = io.read(length)
-            if result
-              buf << result
-              if length
-                length -= result.length
+            if length
+              result = io.read(length)
+              if result
+                result = result.b
+                buf << result
+                length -= result.bytesize
                 break if length == 0
               end
+            else
+              chunk = +''.b
+              buf << chunk while io.read(65_536, chunk)
             end
             @index += 1
           end while @index < @ios.length
-          buf.length > 0 ? buf : nil
+          buf.bytesize > 0 ? buf : nil
         end
 
         def size
