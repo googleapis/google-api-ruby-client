@@ -371603,6 +371603,7 @@
 "/networksecurity:v1beta1/FirewallEndpoint/description": description
 "/networksecurity:v1beta1/FirewallEndpoint/endpointSettings": endpoint_settings
 "/networksecurity:v1beta1/FirewallEndpoint/explicitPrivateServiceConnectAttachment": explicit_private_service_connect_attachment
+"/networksecurity:v1beta1/FirewallEndpoint/kmsKey": kms_key
 "/networksecurity:v1beta1/FirewallEndpoint/labels": labels
 "/networksecurity:v1beta1/FirewallEndpoint/labels/label": label
 "/networksecurity:v1beta1/FirewallEndpoint/name": name
@@ -371787,6 +371788,8 @@
 "/networksecurity:v1beta1/ListAuthorizationPoliciesResponse/authorizationPolicies": authorization_policies
 "/networksecurity:v1beta1/ListAuthorizationPoliciesResponse/authorizationPolicies/authorization_policy": authorization_policy
 "/networksecurity:v1beta1/ListAuthorizationPoliciesResponse/nextPageToken": next_page_token
+"/networksecurity:v1beta1/ListAuthorizationPoliciesResponse/unreachable": unreachable
+"/networksecurity:v1beta1/ListAuthorizationPoliciesResponse/unreachable/unreachable": unreachable
 "/networksecurity:v1beta1/ListAuthzPoliciesResponse": list_authz_policies_response
 "/networksecurity:v1beta1/ListAuthzPoliciesResponse/authzPolicies": authz_policies
 "/networksecurity:v1beta1/ListAuthzPoliciesResponse/authzPolicies/authz_policy": authz_policy
@@ -372497,6 +372500,7 @@
 "/networksecurity:v1beta1/networksecurity.projects.locations.authorizationPolicies.list/pageSize": page_size
 "/networksecurity:v1beta1/networksecurity.projects.locations.authorizationPolicies.list/pageToken": page_token
 "/networksecurity:v1beta1/networksecurity.projects.locations.authorizationPolicies.list/parent": parent
+"/networksecurity:v1beta1/networksecurity.projects.locations.authorizationPolicies.list/returnPartialSuccess": return_partial_success
 "/networksecurity:v1beta1/networksecurity.projects.locations.authorizationPolicies.patch": patch_project_location_authorization_policy
 "/networksecurity:v1beta1/networksecurity.projects.locations.authorizationPolicies.patch/name": name
 "/networksecurity:v1beta1/networksecurity.projects.locations.authorizationPolicies.patch/updateMask": update_mask
