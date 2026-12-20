@@ -1,5 +1,9 @@
 # Release history for google-apis-dataproc_v1
 
+### v0.106.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261214
+
 ### v0.105.0 (2026-12-13)
 
 * Regenerated from discovery document revision 20261210
