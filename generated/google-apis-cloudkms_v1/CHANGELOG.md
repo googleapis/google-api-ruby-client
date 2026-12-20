@@ -1,5 +1,9 @@
 # Release history for google-apis-cloudkms_v1
 
+### v0.84.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261210
+
 ### v0.83.0 (2026-12-13)
 
 * Regenerated from discovery document revision 20261207

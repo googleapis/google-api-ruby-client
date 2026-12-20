@@ -16,13 +16,13 @@ module Google
   module Apis
     module CloudkmsV1
       # Version of the google-apis-cloudkms_v1 gem
-      GEM_VERSION = "0.83.0"
+      GEM_VERSION = "0.84.0"
 
       # Version of the code generator used to generate this client
       GENERATOR_VERSION = "0.19.3"
 
       # Revision of the discovery document this client was generated from
-      REVISION = "20261207"
+      REVISION = "20261210"
     end
   end
 end

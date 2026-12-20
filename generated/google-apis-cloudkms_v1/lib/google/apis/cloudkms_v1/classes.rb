@@ -786,7 +786,7 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :labels
       
-        # Output only. The resource name for this CryptoKey in the format `projects/*/
+        # Identifier. The resource name for this CryptoKey in the format `projects/*/
         # locations/*/keyRings/*/cryptoKeys/*`.
         # Corresponds to the JSON property `name`
         # @return [String]
@@ -942,7 +942,7 @@ module Google
         # @return [String]
         attr_accessor :import_time
       
-        # Output only. The resource name for this CryptoKeyVersion in the format `
+        # Identifier. The resource name for this CryptoKeyVersion in the format `
         # projects/*/locations/*/keyRings/*/cryptoKeys/*/cryptoKeyVersions/*`.
         # Corresponds to the JSON property `name`
         # @return [String]
@@ -1344,7 +1344,7 @@ module Google
         # @return [String]
         attr_accessor :default_ekm_connection
       
-        # Output only. The resource name for the EkmConfig in the format `projects/*/
+        # Identifier. The resource name for the EkmConfig in the format `projects/*/
         # locations/*/ekmConfig`.
         # Corresponds to the JSON property `name`
         # @return [String]
@@ -1390,7 +1390,7 @@ module Google
         # @return [String]
         attr_accessor :key_management_mode
       
-        # Output only. The resource name for the EkmConnection in the format `projects/*/
+        # Identifier. The resource name for the EkmConnection in the format `projects/*/
         # locations/*/ekmConnections/*`.
         # Corresponds to the JSON property `name`
         # @return [String]
@@ -1832,8 +1832,8 @@ module Google
         # @return [String]
         attr_accessor :rsa_aes_wrapped_key
       
-        # Optional. Whether trusted wrapping will be enabled on the imported [
-        # CryptoKeyVersion]. This field is only supported for keys with
+        # Optional. Whether trusted wrapping will be enabled on the imported
+        # CryptoKeyVersion. This field is only supported for keys with
         # CryptoKeyVersionTemplate.protection_level HSM_SINGLE_TENANT. This field is
         # supported for all CryptoKeyPurposes besides ENCRYPT_DECRYPT.
         # Corresponds to the JSON property `trustedWrappingEnabled`
@@ -1939,7 +1939,7 @@ module Google
         # @return [String]
         attr_accessor :import_method
       
-        # Output only. The resource name for this ImportJob in the format `projects/*/
+        # Identifier. The resource name for this ImportJob in the format `projects/*/
         # locations/*/keyRings/*/importJobs/*`.
         # Corresponds to the JSON property `name`
         # @return [String]
@@ -2219,7 +2219,7 @@ module Google
         # @return [String]
         attr_accessor :create_time
       
-        # Output only. The resource name for the KeyRing in the format `projects/*/
+        # Identifier. The resource name for the KeyRing in the format `projects/*/
         # locations/*/keyRings/*`.
         # Corresponds to the JSON property `name`
         # @return [String]
