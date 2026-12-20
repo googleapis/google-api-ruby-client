@@ -2637,7 +2637,10 @@ module Google
         # @return [String]
         attr_accessor :province
       
-        # This field can be used in place of the named subject fields.
+        # This field can be used in place of the named subject fields. Note: `
+        # rdn_sequence` is not supported with CEL expressions in
+        # CertificateIdentityConstraints or conditional IAM policies that inspect the
+        # certificate subject; requests that combine them will be rejected.
         # Corresponds to the JSON property `rdnSequence`
         # @return [Array<Google::Apis::PrivatecaV1::RelativeDistinguishedName>]
         attr_accessor :rdn_sequence

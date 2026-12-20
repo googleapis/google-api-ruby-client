@@ -1,8 +1,8 @@
 # Release history for google-apis-privateca_v1
 
-### v0.66.0 (2026-12-13)
+### v0.66.0 (2026-12-20)
 
-* Regenerated from discovery document revision 20261202
+* Regenerated from discovery document revision 20261209
 
 ### v0.65.0 (2026-12-06)
 
