@@ -58,8 +58,8 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :labels
       
-        # Output only. The unique name of the Backup in the form of `projects/`
-        # project_id`/locations/global/domains/`domain_name`/backups/`name``
+        # Identifier. The unique name of the Backup in the form of `projects/`project_id`
+        # /locations/global/domains/`domain_name`/backups/`name``
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name
@@ -1936,7 +1936,7 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :labels
       
-        # Output only. Unique name of the peering in this scope including projects and
+        # Identifier. Unique name of the peering in this scope including projects and
         # location using the form: `projects/`project_id`/locations/global/peerings/`
         # peering_id``.
         # Corresponds to the JSON property `name`
