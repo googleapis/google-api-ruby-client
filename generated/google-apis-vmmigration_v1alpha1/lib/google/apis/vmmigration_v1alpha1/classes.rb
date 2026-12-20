@@ -2363,6 +2363,8 @@ module Google
         attr_accessor :registration_id
       
         # The service account to use in the connector when communicating with the cloud.
+        # The caller must have the `iam.serviceAccounts.actAs` permission on this
+        # service account.
         # Corresponds to the JSON property `serviceAccount`
         # @return [String]
         attr_accessor :service_account
