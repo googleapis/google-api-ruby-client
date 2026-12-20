@@ -727,8 +727,9 @@ module Google
         # @return [String]
         attr_accessor :network
       
-        # Required. Immutable. Particular subnetwork to use, in the format `projects/`
-        # project`/regions/`region`/subnetworks/`subnetwork``.
+        # Optional. Immutable. Particular subnetwork to use, in the format `projects/`
+        # project`/regions/`region`/subnetworks/`subnetwork``. Required unless `
+        # subnetworks` is set; `subnetwork` and `subnetworks` are mutually exclusive.
         # Corresponds to the JSON property `subnetwork`
         # @return [String]
         attr_accessor :subnetwork
@@ -1008,7 +1009,9 @@ module Google
         attr_accessor :network
       
         # Output only. Name of the particular subnetwork being used by the cluster, in
-        # the format `projects/`project`/regions/`region`/subnetworks/`subnetwork``.
+        # the format `projects/`project`/regions/`region`/subnetworks/`subnetwork``. If
+        # the cluster uses multiple subnetworks of this network, this is the primary
+        # subnetwork.
         # Corresponds to the JSON property `subnetwork`
         # @return [String]
         attr_accessor :subnetwork
