@@ -320,7 +320,7 @@ module Google
         # Updates (replaces) autoscaling policy.Disabled check for update_mask, because
         # all updates will be full replacements.
         # @param [String] name
-        #   Output only. The "resource name" of the autoscaling policy, as described in
+        #   Identifier. The "resource name" of the autoscaling policy, as described in
         #   https://cloud.google.com/apis/design/resource_names. For projects.regions.
         #   autoscalingPolicies, the resource name of the policy has the following format:
         #   projects/`project_id`/regions/`region`/autoscalingPolicies/`policy_id` For
@@ -3518,8 +3518,8 @@ module Google
         # Updates (replaces) workflow template. The updated template must contain
         # version that matches the current server version.
         # @param [String] name
-        #   Output only. The resource name of the workflow template, as described in https:
-        #   //cloud.google.com/apis/design/resource_names. For projects.regions.
+        #   Identifier. The resource name of the workflow template, as described in https:/
+        #   /cloud.google.com/apis/design/resource_names. For projects.regions.
         #   workflowTemplates, the resource name of the template has the following format:
         #   projects/`project_id`/regions/`region`/workflowTemplates/`template_id` For
         #   projects.locations.workflowTemplates, the resource name of the template has
@@ -3824,7 +3824,7 @@ module Google
         # Updates (replaces) autoscaling policy.Disabled check for update_mask, because
         # all updates will be full replacements.
         # @param [String] name
-        #   Output only. The "resource name" of the autoscaling policy, as described in
+        #   Identifier. The "resource name" of the autoscaling policy, as described in
         #   https://cloud.google.com/apis/design/resource_names. For projects.regions.
         #   autoscalingPolicies, the resource name of the policy has the following format:
         #   projects/`project_id`/regions/`region`/autoscalingPolicies/`policy_id` For
@@ -5667,8 +5667,8 @@ module Google
         # Updates (replaces) workflow template. The updated template must contain
         # version that matches the current server version.
         # @param [String] name
-        #   Output only. The resource name of the workflow template, as described in https:
-        #   //cloud.google.com/apis/design/resource_names. For projects.regions.
+        #   Identifier. The resource name of the workflow template, as described in https:/
+        #   /cloud.google.com/apis/design/resource_names. For projects.regions.
         #   workflowTemplates, the resource name of the template has the following format:
         #   projects/`project_id`/regions/`region`/workflowTemplates/`template_id` For
         #   projects.locations.workflowTemplates, the resource name of the template has

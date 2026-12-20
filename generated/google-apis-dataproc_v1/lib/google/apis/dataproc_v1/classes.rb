@@ -940,7 +940,7 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :labels
       
-        # Output only. The "resource name" of the autoscaling policy, as described in
+        # Identifier. The "resource name" of the autoscaling policy, as described in
         # https://cloud.google.com/apis/design/resource_names. For projects.regions.
         # autoscalingPolicies, the resource name of the policy has the following format:
         # projects/`project_id`/regions/`region`/autoscalingPolicies/`policy_id` For
@@ -1179,7 +1179,7 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :labels
       
-        # Output only. The resource name of the batch.
+        # Identifier. The resource name of the batch.
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name
@@ -12791,8 +12791,8 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :labels
       
-        # Output only. The resource name of the workflow template, as described in https:
-        # //cloud.google.com/apis/design/resource_names. For projects.regions.
+        # Identifier. The resource name of the workflow template, as described in https:/
+        # /cloud.google.com/apis/design/resource_names. For projects.regions.
         # workflowTemplates, the resource name of the template has the following format:
         # projects/`project_id`/regions/`region`/workflowTemplates/`template_id` For
         # projects.locations.workflowTemplates, the resource name of the template has
