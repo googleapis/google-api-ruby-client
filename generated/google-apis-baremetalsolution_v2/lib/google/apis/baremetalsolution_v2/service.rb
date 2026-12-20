@@ -1162,8 +1162,8 @@ module Google
         
         # Update existing ProvisioningConfig.
         # @param [String] name
-        #   Output only. The system-generated name of the provisioning config. This
-        #   follows the UUID format.
+        #   Identifier. The system-generated name of the provisioning config. This follows
+        #   the UUID format.
         # @param [Google::Apis::BaremetalsolutionV2::ProvisioningConfig] provisioning_config_object
         # @param [String] email
         #   Optional. Email provided to send a confirmation with provisioning config to.
