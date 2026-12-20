@@ -1,5 +1,9 @@
 # Release history for google-apis-drive_v2
 
+### v0.64.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261211
+
 ### v0.63.0 (2026-12-06)
 
 * Regenerated from discovery document revision 20261123
