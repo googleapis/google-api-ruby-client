@@ -105701,7 +105701,9 @@
 "/composer:v1/EnvironmentConfig/privateEnvironmentConfig": private_environment_config
 "/composer:v1/EnvironmentConfig/recoveryConfig": recovery_config
 "/composer:v1/EnvironmentConfig/resilienceMode": resilience_mode
+"/composer:v1/EnvironmentConfig/scheduledHibernationConfig": scheduled_hibernation_config
 "/composer:v1/EnvironmentConfig/softwareConfig": software_config
+"/composer:v1/EnvironmentConfig/userWorkloadsConfig": user_workloads_config
 "/composer:v1/EnvironmentConfig/webServerConfig": web_server_config
 "/composer:v1/EnvironmentConfig/webServerNetworkAccessControl": web_server_network_access_control
 "/composer:v1/EnvironmentConfig/workloadsConfig": workloads_config
@@ -105853,6 +105855,13 @@
 "/composer:v1/SaveSnapshotRequest/snapshotLocation": snapshot_location
 "/composer:v1/SaveSnapshotResponse": save_snapshot_response
 "/composer:v1/SaveSnapshotResponse/snapshotPath": snapshot_path
+"/composer:v1/ScheduledHibernationConfig": scheduled_hibernation_config
+"/composer:v1/ScheduledHibernationConfig/enabled": enabled
+"/composer:v1/ScheduledHibernationConfig/hibernationSchedules": hibernation_schedules
+"/composer:v1/ScheduledHibernationConfig/hibernationSchedules/hibernation_schedule": hibernation_schedule
+"/composer:v1/ScheduledHibernationConfig/resumptionSchedules": resumption_schedules
+"/composer:v1/ScheduledHibernationConfig/resumptionSchedules/resumption_schedule": resumption_schedule
+"/composer:v1/ScheduledHibernationConfig/timeZone": time_zone
 "/composer:v1/ScheduledSnapshotsConfig": scheduled_snapshots_config
 "/composer:v1/ScheduledSnapshotsConfig/enabled": enabled
 "/composer:v1/ScheduledSnapshotsConfig/snapshotCreationSchedule": snapshot_creation_schedule
@@ -105902,6 +105911,9 @@
 "/composer:v1/TriggererResource/count": count
 "/composer:v1/TriggererResource/cpu": cpu
 "/composer:v1/TriggererResource/memoryGb": memory_gb
+"/composer:v1/UserWorkloadsConfig": user_workloads_config
+"/composer:v1/UserWorkloadsConfig/serviceAccounts": service_accounts
+"/composer:v1/UserWorkloadsConfig/serviceAccounts/service_account": service_account
 "/composer:v1/UserWorkloadsConfigMap": user_workloads_config_map
 "/composer:v1/UserWorkloadsConfigMap/data": data
 "/composer:v1/UserWorkloadsConfigMap/data/datum": datum
@@ -105910,6 +105922,9 @@
 "/composer:v1/UserWorkloadsSecret/data": data
 "/composer:v1/UserWorkloadsSecret/data/datum": datum
 "/composer:v1/UserWorkloadsSecret/name": name
+"/composer:v1/UserWorkloadsServiceAccount": user_workloads_service_account
+"/composer:v1/UserWorkloadsServiceAccount/googleServiceAccount": google_service_account
+"/composer:v1/UserWorkloadsServiceAccount/kubernetesServiceAccount": kubernetes_service_account
 "/composer:v1/WebServerConfig": web_server_config
 "/composer:v1/WebServerConfig/machineType": machine_type
 "/composer:v1/WebServerNetworkAccessControl": web_server_network_access_control
