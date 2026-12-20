@@ -196076,6 +196076,7 @@
 "/dataform:v1beta1/CodeCompilationConfig/defaultLocation": default_location
 "/dataform:v1beta1/CodeCompilationConfig/defaultNotebookRuntimeOptions": default_notebook_runtime_options
 "/dataform:v1beta1/CodeCompilationConfig/defaultSchema": default_schema
+"/dataform:v1beta1/CodeCompilationConfig/lineageEnabled": lineage_enabled
 "/dataform:v1beta1/CodeCompilationConfig/pipelineConfig": pipeline_config
 "/dataform:v1beta1/CodeCompilationConfig/schemaSuffix": schema_suffix
 "/dataform:v1beta1/CodeCompilationConfig/tablePrefix": table_prefix
