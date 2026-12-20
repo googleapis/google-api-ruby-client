@@ -100,6 +100,30 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class AcceleratorPodController
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class AcceleratorPodControllersListResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+        
+        class Warning
+          class Representation < Google::Apis::Core::JsonRepresentation; end
+          
+          class Datum
+            class Representation < Google::Apis::Core::JsonRepresentation; end
+          
+            include Google::Apis::Core::JsonObjectSupport
+          end
+        
+          include Google::Apis::Core::JsonObjectSupport
+        end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class AcceleratorTopologiesInfo
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -377,6 +401,12 @@ module Google
       end
       
       class AuditLogConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class AuthenticationConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -3652,6 +3682,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class InstanceManagementInterface
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class InstanceManagementInterfaceAuthenticationConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class InstanceMoveRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -4842,6 +4884,12 @@ module Google
         
           include Google::Apis::Core::JsonObjectSupport
         end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ManagementInterface
+        class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
       end
@@ -9899,6 +9947,54 @@ module Google
         end
       end
       
+      class AcceleratorPodController
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :creation_timestamp, as: 'creationTimestamp'
+          property :description, as: 'description'
+          property :id, :numeric_string => true, as: 'id'
+          property :kind, as: 'kind'
+          hash :management_interfaces, as: 'managementInterfaces', class: Google::Apis::ComputePreview::ManagementInterface, decorator: Google::Apis::ComputePreview::ManagementInterface::Representation
+      
+          property :name, as: 'name'
+          property :self_link, as: 'selfLink'
+          property :self_link_with_id, as: 'selfLinkWithId'
+          property :target, as: 'target'
+          property :zone, as: 'zone'
+        end
+      end
+      
+      class AcceleratorPodControllersListResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :items, as: 'items', class: Google::Apis::ComputePreview::AcceleratorPodController, decorator: Google::Apis::ComputePreview::AcceleratorPodController::Representation
+      
+          property :kind, as: 'kind'
+          property :next_page_token, as: 'nextPageToken'
+          property :self_link, as: 'selfLink'
+          property :warning, as: 'warning', class: Google::Apis::ComputePreview::AcceleratorPodControllersListResponse::Warning, decorator: Google::Apis::ComputePreview::AcceleratorPodControllersListResponse::Warning::Representation
+      
+        end
+        
+        class Warning
+          # @private
+          class Representation < Google::Apis::Core::JsonRepresentation
+            property :code, as: 'code'
+            collection :data, as: 'data', class: Google::Apis::ComputePreview::AcceleratorPodControllersListResponse::Warning::Datum, decorator: Google::Apis::ComputePreview::AcceleratorPodControllersListResponse::Warning::Datum::Representation
+        
+            property :message, as: 'message'
+          end
+          
+          class Datum
+            # @private
+            class Representation < Google::Apis::Core::JsonRepresentation
+              property :key, as: 'key'
+              property :value, as: 'value'
+            end
+          end
+        end
+      end
+      
       class AcceleratorTopologiesInfo
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -10443,6 +10539,13 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :exempted_members, as: 'exemptedMembers'
           property :log_type, as: 'logType'
+        end
+      end
+      
+      class AuthenticationConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :trust_config, as: 'trustConfig'
         end
       end
       
@@ -15437,6 +15540,8 @@ module Google
           property :last_suspended_timestamp, as: 'lastSuspendedTimestamp'
           property :local_ssd_encryption_mode, as: 'localSsdEncryptionMode'
           property :machine_type, as: 'machineType'
+          hash :management_interfaces, as: 'managementInterfaces', class: Google::Apis::ComputePreview::InstanceManagementInterface, decorator: Google::Apis::ComputePreview::InstanceManagementInterface::Representation
+      
           property :metadata, as: 'metadata', class: Google::Apis::ComputePreview::Metadata, decorator: Google::Apis::ComputePreview::Metadata::Representation
       
           property :min_cpu_platform, as: 'minCpuPlatform'
@@ -16560,6 +16665,27 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :code, as: 'code'
           property :message, as: 'message'
+        end
+      end
+      
+      class InstanceManagementInterface
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :authentication_config, as: 'authenticationConfig', class: Google::Apis::ComputePreview::InstanceManagementInterfaceAuthenticationConfig, decorator: Google::Apis::ComputePreview::InstanceManagementInterfaceAuthenticationConfig::Representation
+      
+          property :ipv4_address, as: 'ipv4Address'
+          property :ipv6_address, as: 'ipv6Address'
+          property :network, as: 'network'
+          property :state, as: 'state'
+          property :subnetwork, as: 'subnetwork'
+          property :type, as: 'type'
+        end
+      end
+      
+      class InstanceManagementInterfaceAuthenticationConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :trust_config, as: 'trustConfig'
         end
       end
       
@@ -18783,6 +18909,20 @@ module Google
               property :value, as: 'value'
             end
           end
+        end
+      end
+      
+      class ManagementInterface
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :authentication_config, as: 'authenticationConfig', class: Google::Apis::ComputePreview::AuthenticationConfig, decorator: Google::Apis::ComputePreview::AuthenticationConfig::Representation
+      
+          property :ipv4_address, as: 'ipv4Address'
+          property :ipv6_address, as: 'ipv6Address'
+          property :network, as: 'network'
+          property :state, as: 'state'
+          property :subnetwork, as: 'subnetwork'
+          property :type, as: 'type'
         end
       end
       

@@ -496,6 +496,213 @@ module Google
         end
       end
       
+      # Represents a controller for managing out-of-band access to an accelerator
+      # domain (e.g., NVLink Domain).
+      class AcceleratorPodController
+        include Google::Apis::Core::Hashable
+      
+        # Output only. [Output Only] Creation timestamp inRFC3339 text format.
+        # Corresponds to the JSON property `creationTimestamp`
+        # @return [String]
+        attr_accessor :creation_timestamp
+      
+        # An optional description of this resource.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Output only. [Output Only] The unique identifier for the resource. This
+        # identifier is
+        # defined by the server.
+        # Corresponds to the JSON property `id`
+        # @return [Fixnum]
+        attr_accessor :id
+      
+        # 
+        # Corresponds to the JSON property `kind`
+        # @return [String]
+        attr_accessor :kind
+      
+        # Map of management interfaces. Keys must be valid RFC1035 names and at most
+        # 63 characters long.
+        # For TYPE_NVLINK_SWITCH_MONITORING interfaces, keys must match the pattern
+        # "gnmi-nvswitch-[0-8]" (e.g., "gnmi-nvswitch-0" through "gnmi-nvswitch-8").
+        # For TYPE_NVLINK_SWITCH_DEBUG interfaces, keys must match the pattern
+        # "gnoi-nvswitch-[0-8]" (e.g., "gnoi-nvswitch-0" through "gnoi-nvswitch-8").
+        # Corresponds to the JSON property `managementInterfaces`
+        # @return [Hash<String,Google::Apis::ComputePreview::ManagementInterface>]
+        attr_accessor :management_interfaces
+      
+        # Required. The name of the resource, provided by the client when initially
+        # creating
+        # the resource. The resource name must be 1-63 characters long, and comply
+        # withRFC1035.
+        # Specifically, the name must match the regular expression
+        # `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a
+        # lowercase letter, and all following characters must be a dash, lowercase
+        # letter, or digit, except the last character, which cannot be a dash.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Output only. [Output Only] Server-defined URL for the resource.
+        # Corresponds to the JSON property `selfLink`
+        # @return [String]
+        attr_accessor :self_link
+      
+        # Output only. [Output Only] Server-defined URL for the resource with the
+        # resource ID.
+        # Corresponds to the JSON property `selfLinkWithId`
+        # @return [String]
+        attr_accessor :self_link_with_id
+      
+        # Required. The target accelerator domain this controller manages.
+        # This must be a resolvable identifier for the specific NVLink Domain or
+        # TPU system (e.g., a Reservation Sub-block URI).
+        # Example:
+        # "projects/my-project/reservations/my-reservation/subBlocks/subblock-1".
+        # Corresponds to the JSON property `target`
+        # @return [String]
+        attr_accessor :target
+      
+        # Output only. [Output Only] URL of the zone where the accelerator pod
+        # controller resides.
+        # Corresponds to the JSON property `zone`
+        # @return [String]
+        attr_accessor :zone
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @creation_timestamp = args[:creation_timestamp] if args.key?(:creation_timestamp)
+          @description = args[:description] if args.key?(:description)
+          @id = args[:id] if args.key?(:id)
+          @kind = args[:kind] if args.key?(:kind)
+          @management_interfaces = args[:management_interfaces] if args.key?(:management_interfaces)
+          @name = args[:name] if args.key?(:name)
+          @self_link = args[:self_link] if args.key?(:self_link)
+          @self_link_with_id = args[:self_link_with_id] if args.key?(:self_link_with_id)
+          @target = args[:target] if args.key?(:target)
+          @zone = args[:zone] if args.key?(:zone)
+        end
+      end
+      
+      # 
+      class AcceleratorPodControllersListResponse
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `items`
+        # @return [Array<Google::Apis::ComputePreview::AcceleratorPodController>]
+        attr_accessor :items
+      
+        # 
+        # Corresponds to the JSON property `kind`
+        # @return [String]
+        attr_accessor :kind
+      
+        # 
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # 
+        # Corresponds to the JSON property `selfLink`
+        # @return [String]
+        attr_accessor :self_link
+      
+        # 
+        # Corresponds to the JSON property `warning`
+        # @return [Google::Apis::ComputePreview::AcceleratorPodControllersListResponse::Warning]
+        attr_accessor :warning
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @items = args[:items] if args.key?(:items)
+          @kind = args[:kind] if args.key?(:kind)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @self_link = args[:self_link] if args.key?(:self_link)
+          @warning = args[:warning] if args.key?(:warning)
+        end
+        
+        # 
+        class Warning
+          include Google::Apis::Core::Hashable
+        
+          # [Output Only] A warning code, if applicable. For example, Compute
+          # Engine returns NO_RESULTS_ON_PAGE if there
+          # are no results in the response.
+          # Corresponds to the JSON property `code`
+          # @return [String]
+          attr_accessor :code
+        
+          # [Output Only] Metadata about this warning in key:
+          # value format. For example:
+          # "data": [
+          # `
+          # "key": "scope",
+          # "value": "zones/us-east1-d"
+          # `]
+          # Corresponds to the JSON property `data`
+          # @return [Array<Google::Apis::ComputePreview::AcceleratorPodControllersListResponse::Warning::Datum>]
+          attr_accessor :data
+        
+          # [Output Only] A human-readable description of the warning code.
+          # Corresponds to the JSON property `message`
+          # @return [String]
+          attr_accessor :message
+        
+          def initialize(**args)
+             update!(**args)
+          end
+        
+          # Update properties of this object
+          def update!(**args)
+            @code = args[:code] if args.key?(:code)
+            @data = args[:data] if args.key?(:data)
+            @message = args[:message] if args.key?(:message)
+          end
+          
+          # 
+          class Datum
+            include Google::Apis::Core::Hashable
+          
+            # [Output Only] A key that provides more detail on the warning being
+            # returned. For example, for warnings where there are no results in a list
+            # request for a particular zone, this key might be scope and
+            # the key value might be the zone name. Other examples might be a key
+            # indicating a deprecated resource and a suggested replacement, or a
+            # warning about invalid network settings (for example, if an instance
+            # attempts to perform IP forwarding but is not enabled for IP forwarding).
+            # Corresponds to the JSON property `key`
+            # @return [String]
+            attr_accessor :key
+          
+            # [Output Only] A warning data value corresponding to the key.
+            # Corresponds to the JSON property `value`
+            # @return [String]
+            attr_accessor :value
+          
+            def initialize(**args)
+               update!(**args)
+            end
+          
+            # Update properties of this object
+            def update!(**args)
+              @key = args[:key] if args.key?(:key)
+              @value = args[:value] if args.key?(:value)
+            end
+          end
+        end
+      end
+      
       # Info for accelerator topologies within a densely packed reservation.
       class AcceleratorTopologiesInfo
         include Google::Apis::Core::Hashable
@@ -3054,6 +3261,29 @@ module Google
         def update!(**args)
           @exempted_members = args[:exempted_members] if args.key?(:exempted_members)
           @log_type = args[:log_type] if args.key?(:log_type)
+        end
+      end
+      
+      # Authentication configuration for the management interface, typically using
+      # mTLS.
+      class AuthenticationConfig
+        include Google::Apis::Core::Hashable
+      
+        # Required. Resource name of the Cloud Certificate Manager TrustConfig used to
+        # validate
+        # client certificates for mTLS.
+        # Format: projects/`project`/locations/`location`/trustConfigs/`trust_config`
+        # Corresponds to the JSON property `trustConfig`
+        # @return [String]
+        attr_accessor :trust_config
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @trust_config = args[:trust_config] if args.key?(:trust_config)
         end
       end
       
@@ -25651,6 +25881,12 @@ module Google
         # @return [String]
         attr_accessor :machine_type
       
+        # Map of management interfaces. Keys must be valid RFC1035 names and at most
+        # 63 characters long.
+        # Corresponds to the JSON property `managementInterfaces`
+        # @return [Hash<String,Google::Apis::ComputePreview::InstanceManagementInterface>]
+        attr_accessor :management_interfaces
+      
         # A metadata key/value entry.
         # Corresponds to the JSON property `metadata`
         # @return [Google::Apis::ComputePreview::Metadata]
@@ -25842,6 +26078,7 @@ module Google
           @last_suspended_timestamp = args[:last_suspended_timestamp] if args.key?(:last_suspended_timestamp)
           @local_ssd_encryption_mode = args[:local_ssd_encryption_mode] if args.key?(:local_ssd_encryption_mode)
           @machine_type = args[:machine_type] if args.key?(:machine_type)
+          @management_interfaces = args[:management_interfaces] if args.key?(:management_interfaces)
           @metadata = args[:metadata] if args.key?(:metadata)
           @min_cpu_platform = args[:min_cpu_platform] if args.key?(:min_cpu_platform)
           @name = args[:name] if args.key?(:name)
@@ -30156,6 +30393,95 @@ module Google
         def update!(**args)
           @code = args[:code] if args.key?(:code)
           @message = args[:message] if args.key?(:message)
+        end
+      end
+      
+      # Represents Out-of-Band (OOB) Host Management Interface configuration
+      # details for direct host control.
+      class InstanceManagementInterface
+        include Google::Apis::Core::Hashable
+      
+        # Authentication configuration for the management interface, typically
+        # using mTLS.
+        # Corresponds to the JSON property `authenticationConfig`
+        # @return [Google::Apis::ComputePreview::InstanceManagementInterfaceAuthenticationConfig]
+        attr_accessor :authentication_config
+      
+        # The IPv4 internal IP address assigned to this management interface
+        # endpoint. This address will be used by the customer to route traffic to
+        # the management interface.
+        # Corresponds to the JSON property `ipv4Address`
+        # @return [String]
+        attr_accessor :ipv4_address
+      
+        # The IPv6 internal IP address assigned to this management interface
+        # endpoint. This address will be used by the customer to route traffic to
+        # the management interface if IPv6 is supported and configured.
+        # Corresponds to the JSON property `ipv6Address`
+        # @return [String]
+        attr_accessor :ipv6_address
+      
+        # The URL of the VPC network to which the management interface endpoint is
+        # attached. The customer must ensure that this network is correctly
+        # configured for routing to the instance.
+        # Corresponds to the JSON property `network`
+        # @return [String]
+        attr_accessor :network
+      
+        # Output only. [Output Only] The current state of the management interface
+        # endpoint.
+        # Corresponds to the JSON property `state`
+        # @return [String]
+        attr_accessor :state
+      
+        # The URL of the subnetwork from which to assign the IP address for the
+        # endpoint. The subnetwork must belong to the specified network and have
+        # available IP addresses.
+        # Corresponds to the JSON property `subnetwork`
+        # @return [String]
+        attr_accessor :subnetwork
+      
+        # Required. The type of management service this interface provides.
+        # Supported types include HOST_MANAGEMENT for direct host control.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @authentication_config = args[:authentication_config] if args.key?(:authentication_config)
+          @ipv4_address = args[:ipv4_address] if args.key?(:ipv4_address)
+          @ipv6_address = args[:ipv6_address] if args.key?(:ipv6_address)
+          @network = args[:network] if args.key?(:network)
+          @state = args[:state] if args.key?(:state)
+          @subnetwork = args[:subnetwork] if args.key?(:subnetwork)
+          @type = args[:type] if args.key?(:type)
+        end
+      end
+      
+      # Authentication configuration for the management interface, typically
+      # using mTLS.
+      class InstanceManagementInterfaceAuthenticationConfig
+        include Google::Apis::Core::Hashable
+      
+        # Required. Resource name of the Cloud Certificate Manager TrustConfig used to
+        # validate client certificates for mTLS. Format:
+        # projects/`project`/locations/`location`/trustConfigs/`trust_config`
+        # Corresponds to the JSON property `trustConfig`
+        # @return [String]
+        attr_accessor :trust_config
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @trust_config = args[:trust_config] if args.key?(:trust_config)
         end
       end
       
@@ -39519,6 +39845,74 @@ module Google
               @value = args[:value] if args.key?(:value)
             end
           end
+        end
+      end
+      
+      # Represents a managed interface for an accelerator domain.
+      # It defines the network endpoint and authentication configuration needed to
+      # access specific management services like NMX-C or gNMI.
+      class ManagementInterface
+        include Google::Apis::Core::Hashable
+      
+        # Authentication configuration for the management interface, typically using
+        # mTLS.
+        # Corresponds to the JSON property `authenticationConfig`
+        # @return [Google::Apis::ComputePreview::AuthenticationConfig]
+        attr_accessor :authentication_config
+      
+        # The IPv4 internal IP address assigned to this management interface
+        # endpoint. This address will be used by the customer to route traffic to the
+        # management interface.
+        # Corresponds to the JSON property `ipv4Address`
+        # @return [String]
+        attr_accessor :ipv4_address
+      
+        # The IPv6 internal IP address assigned to this management interface
+        # endpoint. This address will be used by the customer to route traffic to the
+        # management interface if IPv6 is supported and configured.
+        # Corresponds to the JSON property `ipv6Address`
+        # @return [String]
+        attr_accessor :ipv6_address
+      
+        # The URL of the VPC network to which the management interface endpoint is
+        # attached. The customer must ensure that this network is correctly
+        # configured for routing to the accelerator domain.
+        # Corresponds to the JSON property `network`
+        # @return [String]
+        attr_accessor :network
+      
+        # 
+        # Corresponds to the JSON property `state`
+        # @return [String]
+        attr_accessor :state
+      
+        # The URL of the subnetwork from which to assign the IP address for the
+        # endpoint. The subnetwork must belong to the specified network and have
+        # available IP addresses.
+        # Corresponds to the JSON property `subnetwork`
+        # @return [String]
+        attr_accessor :subnetwork
+      
+        # Required. The type of management service this interface provides.
+        # Supported types include NMX-C for partition management and gNMI for switch
+        # monitoring.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @authentication_config = args[:authentication_config] if args.key?(:authentication_config)
+          @ipv4_address = args[:ipv4_address] if args.key?(:ipv4_address)
+          @ipv6_address = args[:ipv6_address] if args.key?(:ipv6_address)
+          @network = args[:network] if args.key?(:network)
+          @state = args[:state] if args.key?(:state)
+          @subnetwork = args[:subnetwork] if args.key?(:subnetwork)
+          @type = args[:type] if args.key?(:type)
         end
       end
       
@@ -68433,7 +68827,9 @@ module Google
       class SubnetworksScopedList
         include Google::Apis::Core::Hashable
       
-        # A list of subnetworks contained in this scope.
+        # A list of subnetworks contained in this scope. If there are no subnetworks
+        # created within the specified scope, then this field is not included in
+        # the results.
         # Corresponds to the JSON property `subnetworks`
         # @return [Array<Google::Apis::ComputePreview::Subnetwork>]
         attr_accessor :subnetworks
@@ -76993,7 +77389,13 @@ module Google
         attr_accessor :identity_certificate_enabled
         alias_method :identity_certificate_enabled?, :identity_certificate_enabled
       
-        # 
+        # The type of identity used by the instance. Supported values:
+        # * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+        # `SERVICE_ACCOUNT`.
+        # * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+        # identity.
+        # * `AGENT_IDENTITY`: The instance uses an agent identity as its default
+        # identity.
         # Corresponds to the JSON property `identityType`
         # @return [String]
         attr_accessor :identity_type
