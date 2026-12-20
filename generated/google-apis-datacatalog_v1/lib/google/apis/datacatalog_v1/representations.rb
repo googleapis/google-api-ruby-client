@@ -436,30 +436,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleCloudDatacatalogV1SearchCatalogRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1SearchCatalogRequestScope
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1SearchCatalogResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1SearchCatalogResult
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleCloudDatacatalogV1SerializedPolicyTag
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -599,18 +575,6 @@ module Google
       end
       
       class GoogleCloudDatacatalogV1ViewSpec
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class ListOperationsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class Operation
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1324,58 +1288,6 @@ module Google
         end
       end
       
-      class GoogleCloudDatacatalogV1SearchCatalogRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :admin_search, as: 'adminSearch'
-          property :order_by, as: 'orderBy'
-          property :page_size, as: 'pageSize'
-          property :page_token, as: 'pageToken'
-          property :query, as: 'query'
-          property :scope, as: 'scope', class: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1SearchCatalogRequestScope, decorator: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1SearchCatalogRequestScope::Representation
-      
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1SearchCatalogRequestScope
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :include_gcp_public_datasets, as: 'includeGcpPublicDatasets'
-          collection :include_org_ids, as: 'includeOrgIds'
-          collection :include_project_ids, as: 'includeProjectIds'
-          property :include_public_tag_templates, as: 'includePublicTagTemplates'
-          collection :restricted_locations, as: 'restrictedLocations'
-          property :starred_only, as: 'starredOnly'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1SearchCatalogResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :next_page_token, as: 'nextPageToken'
-          collection :results, as: 'results', class: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1SearchCatalogResult, decorator: Google::Apis::DatacatalogV1::GoogleCloudDatacatalogV1SearchCatalogResult::Representation
-      
-          property :total_size, as: 'totalSize'
-          collection :unreachable, as: 'unreachable'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1SearchCatalogResult
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :description, as: 'description'
-          property :display_name, as: 'displayName'
-          property :fully_qualified_name, as: 'fullyQualifiedName'
-          property :integrated_system, as: 'integratedSystem'
-          property :linked_resource, as: 'linkedResource'
-          property :modify_time, as: 'modifyTime'
-          property :relative_resource_name, as: 'relativeResourceName'
-          property :search_result_subtype, as: 'searchResultSubtype'
-          property :search_result_type, as: 'searchResultType'
-          property :user_specified_system, as: 'userSpecifiedSystem'
-        end
-      end
-      
       class GoogleCloudDatacatalogV1SerializedPolicyTag
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1606,28 +1518,6 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :view_query, as: 'viewQuery'
-        end
-      end
-      
-      class ListOperationsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :next_page_token, as: 'nextPageToken'
-          collection :operations, as: 'operations', class: Google::Apis::DatacatalogV1::Operation, decorator: Google::Apis::DatacatalogV1::Operation::Representation
-      
-          collection :unreachable, as: 'unreachable'
-        end
-      end
-      
-      class Operation
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :done, as: 'done'
-          property :error, as: 'error', class: Google::Apis::DatacatalogV1::Status, decorator: Google::Apis::DatacatalogV1::Status::Representation
-      
-          hash :metadata, as: 'metadata'
-          property :name, as: 'name'
-          hash :response, as: 'response'
         end
       end
       

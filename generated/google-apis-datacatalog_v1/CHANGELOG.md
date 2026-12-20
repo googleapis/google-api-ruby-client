@@ -1,5 +1,9 @@
 # Release history for google-apis-datacatalog_v1
 
+### v0.70.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261216
+
 ### v0.69.0 (2026-12-06)
 
 * Unspecified changes
