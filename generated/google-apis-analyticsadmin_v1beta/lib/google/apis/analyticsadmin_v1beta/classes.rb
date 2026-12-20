@@ -2296,6 +2296,7 @@ module Google
         attr_accessor :action
       
         # Optional. If set, only return changes if they are made by a user in this list.
+        # At most 100 email addresses can be specified.
         # Corresponds to the JSON property `actorEmail`
         # @return [Array<String>]
         attr_accessor :actor_email

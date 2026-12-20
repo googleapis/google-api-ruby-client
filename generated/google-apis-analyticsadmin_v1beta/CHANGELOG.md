@@ -1,5 +1,9 @@
 # Release history for google-apis-analyticsadmin_v1beta
 
+### v0.32.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261213
+
 ### v0.31.0 (2026-12-06)
 
 * Unspecified changes
