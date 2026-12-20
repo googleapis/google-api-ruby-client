@@ -442,6 +442,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudAiplatformV1beta1ImageMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudAiplatformV1beta1ImageResponseFormat
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -842,6 +848,7 @@ module Google
       class GoogleCloudAiplatformV1beta1AudioTranscription
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :language_code, as: 'languageCode'
           property :speaker_label, as: 'speakerLabel'
           property :text, as: 'text'
           collection :words, as: 'words', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1AudioTranscriptionWordInfo, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1AudioTranscriptionWordInfo::Representation
@@ -1142,6 +1149,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :behavior, as: 'behavior'
           property :description, as: 'description'
+          property :interim_response, as: 'interimResponse'
           property :name, as: 'name'
           property :parameters, as: 'parameters', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1Schema, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1Schema::Representation
       
@@ -1546,11 +1554,13 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :aspect_ratio, as: 'aspectRatio'
+          property :background, as: 'background'
           property :image_output_options, as: 'imageOutputOptions', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1ImageConfigImageOutputOptions, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1ImageConfigImageOutputOptions::Representation
       
           property :image_size, as: 'imageSize'
           property :person_generation, as: 'personGeneration'
           property :prominent_people, as: 'prominentPeople'
+          property :task, as: 'task'
         end
       end
       
@@ -1559,6 +1569,13 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :compression_quality, as: 'compressionQuality'
           property :mime_type, as: 'mimeType'
+        end
+      end
+      
+      class GoogleCloudAiplatformV1beta1ImageMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :reference_type, as: 'referenceType'
         end
       end
       
@@ -1641,6 +1658,8 @@ module Google
           property :function_call, as: 'functionCall', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1FunctionCall, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1FunctionCall::Representation
       
           property :function_response, as: 'functionResponse', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1FunctionResponse, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1FunctionResponse::Representation
+      
+          property :image_metadata, as: 'imageMetadata', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1ImageMetadata, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1ImageMetadata::Representation
       
           property :inline_data, as: 'inlineData', class: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1Blob, decorator: Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1Blob::Representation
       

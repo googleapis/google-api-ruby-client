@@ -182,6 +182,14 @@ module Google
       class GoogleCloudAiplatformV1beta1AudioTranscription
         include Google::Apis::Core::Hashable
       
+        # Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/
+        # IETF_language_tag) language code of the detected language for this audio
+        # segment (e.g. "en", "es"). Populated automatically in `VERBATIM` transcription
+        # mode.
+        # Corresponds to the JSON property `languageCode`
+        # @return [String]
+        attr_accessor :language_code
+      
         # Optional. A label identifying the speaker of this audio segment (e.g. `spk_1`,
         # `spk_2`). Present when `diarization` is set.
         # Corresponds to the JSON property `speakerLabel`
@@ -205,6 +213,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @language_code = args[:language_code] if args.key?(:language_code)
           @speaker_label = args[:speaker_label] if args.key?(:speaker_label)
           @text = args[:text] if args.key?(:text)
           @words = args[:words] if args.key?(:words)
@@ -1295,6 +1304,13 @@ module Google
         # @return [String]
         attr_accessor :description
       
+        # Optional. Specifies whether the model gives an interim response before calling
+        # this function. This is a hint to the model, so the behavior is best effort.
+        # This field is currently only supported by the BidiGenerateContent method.
+        # Corresponds to the JSON property `interimResponse`
+        # @return [String]
+        attr_accessor :interim_response
+      
         # Required. The name of the function to call. Must start with a letter or an
         # underscore. Must be a-z, A-Z, 0-9, or contain underscores, dots, colons and
         # dashes, with a maximum length of 128.
@@ -1339,6 +1355,7 @@ module Google
         def update!(**args)
           @behavior = args[:behavior] if args.key?(:behavior)
           @description = args[:description] if args.key?(:description)
+          @interim_response = args[:interim_response] if args.key?(:interim_response)
           @name = args[:name] if args.key?(:name)
           @parameters = args[:parameters] if args.key?(:parameters)
           @parameters_json_schema = args[:parameters_json_schema] if args.key?(:parameters_json_schema)
@@ -2864,20 +2881,29 @@ module Google
       class GoogleCloudAiplatformV1beta1ImageConfig
         include Google::Apis::Core::Hashable
       
-        # Optional. The desired aspect ratio for the generated images. The following
-        # aspect ratios are supported: "1:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4" "9:
-        # 16", "16:9" "21:9"
+        # Optional. The desired aspect ratio for the generated images. Supported aspect
+        # ratios depend on the model and include: "1:1" "1:4", "4:1" "1:8", "8:1" "2:3",
+        # "3:2" "3:4", "4:3" "4:5", "5:4" "9:16", "16:9" "21:9" Cannot be specified when
+        # `image_size` is set to custom pixel dimensions.
         # Corresponds to the JSON property `aspectRatio`
         # @return [String]
         attr_accessor :aspect_ratio
+      
+        # Optional. Background transparency mode for generated images.
+        # Corresponds to the JSON property `background`
+        # @return [String]
+        attr_accessor :background
       
         # The image output format for generated images.
         # Corresponds to the JSON property `imageOutputOptions`
         # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1ImageConfigImageOutputOptions]
         attr_accessor :image_output_options
       
-        # Optional. Specifies the size of generated images. Supported values are `1K`, `
-        # 2K`, `4K`. If not specified, the model will use default value `1K`.
+        # Optional. Specifies the size of generated images. Supported values depend on
+        # the model and include `512`, `1K`, `2K`, `4K`, `8K`, or custom pixel
+        # dimensions in `x` format (for example, `1024x1024`). Custom pixel dimensions
+        # cannot be combined with `aspect_ratio`. If not specified, the model uses its
+        # default size.
         # Corresponds to the JSON property `imageSize`
         # @return [String]
         attr_accessor :image_size
@@ -2896,6 +2922,12 @@ module Google
         # @return [String]
         attr_accessor :prominent_people
       
+        # Optional. Optional image task. If not set, the model decides what to do from
+        # the prompt and input images.
+        # Corresponds to the JSON property `task`
+        # @return [String]
+        attr_accessor :task
+      
         def initialize(**args)
            update!(**args)
         end
@@ -2903,10 +2935,12 @@ module Google
         # Update properties of this object
         def update!(**args)
           @aspect_ratio = args[:aspect_ratio] if args.key?(:aspect_ratio)
+          @background = args[:background] if args.key?(:background)
           @image_output_options = args[:image_output_options] if args.key?(:image_output_options)
           @image_size = args[:image_size] if args.key?(:image_size)
           @person_generation = args[:person_generation] if args.key?(:person_generation)
           @prominent_people = args[:prominent_people] if args.key?(:prominent_people)
+          @task = args[:task] if args.key?(:task)
         end
       end
       
@@ -2932,6 +2966,25 @@ module Google
         def update!(**args)
           @compression_quality = args[:compression_quality] if args.key?(:compression_quality)
           @mime_type = args[:mime_type] if args.key?(:mime_type)
+        end
+      end
+      
+      # Metadata describing how the model uses an input image.
+      class GoogleCloudAiplatformV1beta1ImageMetadata
+        include Google::Apis::Core::Hashable
+      
+        # Optional. How the model uses this image.
+        # Corresponds to the JSON property `referenceType`
+        # @return [String]
+        attr_accessor :reference_type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @reference_type = args[:reference_type] if args.key?(:reference_type)
         end
       end
       
@@ -3216,6 +3269,11 @@ module Google
         # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1FunctionResponse]
         attr_accessor :function_response
       
+        # Metadata describing how the model uses an input image.
+        # Corresponds to the JSON property `imageMetadata`
+        # @return [Google::Apis::FirebasemlV2beta::GoogleCloudAiplatformV1beta1ImageMetadata]
+        attr_accessor :image_metadata
+      
         # A content blob. A Blob contains data of a specific media type. It is used to
         # represent images, audio, and video.
         # Corresponds to the JSON property `inlineData`
@@ -3306,6 +3364,7 @@ module Google
           @file_data = args[:file_data] if args.key?(:file_data)
           @function_call = args[:function_call] if args.key?(:function_call)
           @function_response = args[:function_response] if args.key?(:function_response)
+          @image_metadata = args[:image_metadata] if args.key?(:image_metadata)
           @inline_data = args[:inline_data] if args.key?(:inline_data)
           @media_processing = args[:media_processing] if args.key?(:media_processing)
           @media_resolution = args[:media_resolution] if args.key?(:media_resolution)
