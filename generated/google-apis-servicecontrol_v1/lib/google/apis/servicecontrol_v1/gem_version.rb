@@ -16,13 +16,13 @@ module Google
   module Apis
     module ServicecontrolV1
       # Version of the google-apis-servicecontrol_v1 gem
-      GEM_VERSION = "0.54.0"
+      GEM_VERSION = "0.55.0"
 
       # Version of the code generator used to generate this client
       GENERATOR_VERSION = "0.19.3"
 
       # Revision of the discovery document this client was generated from
-      REVISION = "20261107"
+      REVISION = "20261210"
     end
   end
 end
