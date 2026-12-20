@@ -3001,6 +3001,11 @@ module Google
         # @return [String]
         attr_accessor :desired_stack_type
       
+        # Optional. The desired target node version for the cluster.
+        # Corresponds to the JSON property `desiredTargetNodeVersion`
+        # @return [String]
+        attr_accessor :desired_target_node_version
+      
         # Configuration for Cloud TPU. This message is deprecated due to the deprecation
         # of 2VM TPU. The end of life date for 2VM TPU is 2025-04-25.
         # Corresponds to the JSON property `desiredTpuConfig`
@@ -3163,6 +3168,7 @@ module Google
           @desired_service_external_ips_config = args[:desired_service_external_ips_config] if args.key?(:desired_service_external_ips_config)
           @desired_shielded_nodes = args[:desired_shielded_nodes] if args.key?(:desired_shielded_nodes)
           @desired_stack_type = args[:desired_stack_type] if args.key?(:desired_stack_type)
+          @desired_target_node_version = args[:desired_target_node_version] if args.key?(:desired_target_node_version)
           @desired_tpu_config = args[:desired_tpu_config] if args.key?(:desired_tpu_config)
           @desired_user_managed_keys_config = args[:desired_user_managed_keys_config] if args.key?(:desired_user_managed_keys_config)
           @desired_vertical_pod_autoscaling = args[:desired_vertical_pod_autoscaling] if args.key?(:desired_vertical_pod_autoscaling)

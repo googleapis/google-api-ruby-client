@@ -178017,6 +178017,7 @@
 "/container:v1beta1/ClusterUpdate/desiredServiceExternalIpsConfig": desired_service_external_ips_config
 "/container:v1beta1/ClusterUpdate/desiredShieldedNodes": desired_shielded_nodes
 "/container:v1beta1/ClusterUpdate/desiredStackType": desired_stack_type
+"/container:v1beta1/ClusterUpdate/desiredTargetNodeVersion": desired_target_node_version
 "/container:v1beta1/ClusterUpdate/desiredTpuConfig": desired_tpu_config
 "/container:v1beta1/ClusterUpdate/desiredUserManagedKeysConfig": desired_user_managed_keys_config
 "/container:v1beta1/ClusterUpdate/desiredVerticalPodAutoscaling": desired_vertical_pod_autoscaling
