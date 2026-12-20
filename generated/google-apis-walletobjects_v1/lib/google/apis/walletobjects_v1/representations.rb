@@ -160,7 +160,19 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class Date
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class DateTime
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class DatedMetric
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -640,6 +652,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class Metric
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ModifyLinkedOfferObjects
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -737,6 +755,12 @@ module Google
       end
       
       class PurchaseDetails
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class QueryAnalyticsResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1208,10 +1232,31 @@ module Google
         end
       end
       
+      class Date
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :day, as: 'day'
+          property :month, as: 'month'
+          property :year, as: 'year'
+        end
+      end
+      
       class DateTime
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :date, as: 'date'
+        end
+      end
+      
+      class DatedMetric
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :end_date, as: 'endDate', class: Google::Apis::WalletobjectsV1::Date, decorator: Google::Apis::WalletobjectsV1::Date::Representation
+      
+          property :metric, as: 'metric', class: Google::Apis::WalletobjectsV1::Metric, decorator: Google::Apis::WalletobjectsV1::Metric::Representation
+      
+          property :start_date, as: 'startDate', class: Google::Apis::WalletobjectsV1::Date, decorator: Google::Apis::WalletobjectsV1::Date::Representation
+      
         end
       end
       
@@ -2547,6 +2592,15 @@ module Google
         end
       end
       
+      class Metric
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :objects_created_count, :numeric_string => true, as: 'objectsCreatedCount'
+          property :pass_views_count, :numeric_string => true, as: 'passViewsCount'
+          property :passes_saved_count, :numeric_string => true, as: 'passesSavedCount'
+        end
+      end
+      
       class ModifyLinkedOfferObjects
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2803,6 +2857,14 @@ module Google
           property :purchase_date_time, as: 'purchaseDateTime'
           property :purchase_receipt_number, as: 'purchaseReceiptNumber'
           property :ticket_cost, as: 'ticketCost', class: Google::Apis::WalletobjectsV1::TicketCost, decorator: Google::Apis::WalletobjectsV1::TicketCost::Representation
+      
+        end
+      end
+      
+      class QueryAnalyticsResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :metrics, as: 'metrics', class: Google::Apis::WalletobjectsV1::DatedMetric, decorator: Google::Apis::WalletobjectsV1::DatedMetric::Representation
       
         end
       end
