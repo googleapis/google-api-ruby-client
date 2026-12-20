@@ -378,6 +378,13 @@ module Google
       class ExportMetadata
         include Google::Apis::Core::Hashable
       
+        # Cloud SQL backup resource name (`projects/`project`/backups/`backup``)
+        # produced by GCP-native Cloud SQL export. When populated, logical MySQL dump
+        # files are omitted and Looker Core restores directly from this backup.
+        # Corresponds to the JSON property `cloudSqlBackup`
+        # @return [String]
+        attr_accessor :cloud_sql_backup
+      
         # Opaque capability token for O2C Elite System Activity (ESA) direct dataset
         # migration, encrypted by the exporter with the export encryption key (base64-
         # encoded Cloud KMS ciphertext). It is minted by the exporter together with the
@@ -452,6 +459,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @cloud_sql_backup = args[:cloud_sql_backup] if args.key?(:cloud_sql_backup)
           @esa_migration_token = args[:esa_migration_token] if args.key?(:esa_migration_token)
           @esa_source_dataset_id = args[:esa_source_dataset_id] if args.key?(:esa_source_dataset_id)
           @export_encryption_key = args[:export_encryption_key] if args.key?(:export_encryption_key)
