@@ -232,6 +232,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterEmptyFilter
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterInListFilter
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -551,6 +557,12 @@ module Google
       end
       
       class GoogleAnalyticsAdminV1alphaExpandedDataSetFilter
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAnalyticsAdminV1alphaExpandedDataSetFilterEmptyFilter
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1309,6 +1321,8 @@ module Google
           property :at_any_point_in_time, as: 'atAnyPointInTime'
           property :between_filter, as: 'betweenFilter', class: Google::Apis::AnalyticsadminV1alpha::GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterBetweenFilter, decorator: Google::Apis::AnalyticsadminV1alpha::GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterBetweenFilter::Representation
       
+          property :empty_filter, as: 'emptyFilter', class: Google::Apis::AnalyticsadminV1alpha::GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterEmptyFilter, decorator: Google::Apis::AnalyticsadminV1alpha::GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterEmptyFilter::Representation
+      
           property :field_name, as: 'fieldName'
           property :in_any_n_day_period, as: 'inAnyNDayPeriod'
           property :in_list_filter, as: 'inListFilter', class: Google::Apis::AnalyticsadminV1alpha::GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterInListFilter, decorator: Google::Apis::AnalyticsadminV1alpha::GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterInListFilter::Representation
@@ -1327,6 +1341,12 @@ module Google
       
           property :to_value, as: 'toValue', class: Google::Apis::AnalyticsadminV1alpha::GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericValue, decorator: Google::Apis::AnalyticsadminV1alpha::GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericValue::Representation
       
+        end
+      end
+      
+      class GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterEmptyFilter
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
         end
       end
       
@@ -1948,11 +1968,19 @@ module Google
       class GoogleAnalyticsAdminV1alphaExpandedDataSetFilter
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :empty_filter, as: 'emptyFilter', class: Google::Apis::AnalyticsadminV1alpha::GoogleAnalyticsAdminV1alphaExpandedDataSetFilterEmptyFilter, decorator: Google::Apis::AnalyticsadminV1alpha::GoogleAnalyticsAdminV1alphaExpandedDataSetFilterEmptyFilter::Representation
+      
           property :field_name, as: 'fieldName'
           property :in_list_filter, as: 'inListFilter', class: Google::Apis::AnalyticsadminV1alpha::GoogleAnalyticsAdminV1alphaExpandedDataSetFilterInListFilter, decorator: Google::Apis::AnalyticsadminV1alpha::GoogleAnalyticsAdminV1alphaExpandedDataSetFilterInListFilter::Representation
       
           property :string_filter, as: 'stringFilter', class: Google::Apis::AnalyticsadminV1alpha::GoogleAnalyticsAdminV1alphaExpandedDataSetFilterStringFilter, decorator: Google::Apis::AnalyticsadminV1alpha::GoogleAnalyticsAdminV1alphaExpandedDataSetFilterStringFilter::Representation
       
+        end
+      end
+      
+      class GoogleAnalyticsAdminV1alphaExpandedDataSetFilterEmptyFilter
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
         end
       end
       
