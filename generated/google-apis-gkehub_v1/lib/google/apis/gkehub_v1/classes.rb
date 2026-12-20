@@ -908,8 +908,12 @@ module Google
         # @return [Google::Apis::GkehubV1::ServiceMeshMembershipSpec]
         attr_accessor :mesh
       
-        # **Policy Controller**: Configuration for a single cluster. Intended to
-        # parallel the PolicyController CR.
+        # Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission,
+        # or self-managed OPA Gatekeeper instead. Policy Controller reaches end of
+        # support on December 31, 2027. For migration steps, see https://cloud.google.
+        # com/kubernetes-engine/docs/deprecations/policy-controller. **Policy Controller*
+        # *: Configuration for a single cluster. Intended to parallel the
+        # PolicyController CR.
         # Corresponds to the JSON property `policycontroller`
         # @return [Google::Apis::GkehubV1::PolicyControllerMembershipSpec]
         attr_accessor :policycontroller
@@ -4436,8 +4440,12 @@ module Google
         # @return [Google::Apis::GkehubV1::Origin]
         attr_accessor :origin
       
-        # **Policy Controller**: Configuration for a single cluster. Intended to
-        # parallel the PolicyController CR.
+        # Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission,
+        # or self-managed OPA Gatekeeper instead. Policy Controller reaches end of
+        # support on December 31, 2027. For migration steps, see https://cloud.google.
+        # com/kubernetes-engine/docs/deprecations/policy-controller. **Policy Controller*
+        # *: Configuration for a single cluster. Intended to parallel the
+        # PolicyController CR.
         # Corresponds to the JSON property `policycontroller`
         # @return [Google::Apis::GkehubV1::PolicyControllerMembershipSpec]
         attr_accessor :policycontroller
@@ -4488,7 +4496,11 @@ module Google
         # @return [Google::Apis::GkehubV1::IdentityServiceMembershipState]
         attr_accessor :identityservice
       
-        # **Policy Controller**: State for a single cluster.
+        # Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission,
+        # or self-managed OPA Gatekeeper instead. Policy Controller reaches end of
+        # support on December 31, 2027. For migration steps, see https://cloud.google.
+        # com/kubernetes-engine/docs/deprecations/policy-controller. **Policy Controller*
+        # *: State for a single cluster.
         # Corresponds to the JSON property `policycontroller`
         # @return [Google::Apis::GkehubV1::PolicyControllerMembershipState]
         attr_accessor :policycontroller
@@ -5219,8 +5231,12 @@ module Google
         end
       end
       
-      # **Policy Controller**: Configuration for a single cluster. Intended to
-      # parallel the PolicyController CR.
+      # Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission,
+      # or self-managed OPA Gatekeeper instead. Policy Controller reaches end of
+      # support on December 31, 2027. For migration steps, see https://cloud.google.
+      # com/kubernetes-engine/docs/deprecations/policy-controller. **Policy Controller*
+      # *: Configuration for a single cluster. Intended to parallel the
+      # PolicyController CR.
       class PolicyControllerMembershipSpec
         include Google::Apis::Core::Hashable
       
@@ -5245,7 +5261,11 @@ module Google
         end
       end
       
-      # **Policy Controller**: State for a single cluster.
+      # Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission,
+      # or self-managed OPA Gatekeeper instead. Policy Controller reaches end of
+      # support on December 31, 2027. For migration steps, see https://cloud.google.
+      # com/kubernetes-engine/docs/deprecations/policy-controller. **Policy Controller*
+      # *: State for a single cluster.
       class PolicyControllerMembershipState
         include Google::Apis::Core::Hashable
       
@@ -6012,7 +6032,7 @@ module Google
         end
       end
       
-      # RolloutSequence defines the desired order of upgrades. Next ID: 22
+      # RolloutSequence defines the desired order of upgrades.
       class RolloutSequence
         include Google::Apis::Core::Hashable
       
