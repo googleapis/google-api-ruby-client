@@ -1,5 +1,9 @@
 # Release history for google-apis-health_v4
 
+### v0.19.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261215
+
 ### v0.18.0 (2026-12-06)
 
 * Regenerated from discovery document revision 20261202
