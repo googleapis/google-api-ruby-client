@@ -526,30 +526,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleCloudDatacatalogV1beta1SearchCatalogRequest
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1SearchCatalogRequestScope
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1SearchCatalogResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudDatacatalogV1beta1SearchCatalogResult
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleCloudDatacatalogV1beta1SerializedPolicyTag
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1431,50 +1407,6 @@ module Google
           property :display_name, as: 'displayName'
           property :name, as: 'name'
           property :parent_policy_tag, as: 'parentPolicyTag'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1SearchCatalogRequest
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :order_by, as: 'orderBy'
-          property :page_size, as: 'pageSize'
-          property :page_token, as: 'pageToken'
-          property :query, as: 'query'
-          property :scope, as: 'scope', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1SearchCatalogRequestScope, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1SearchCatalogRequestScope::Representation
-      
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1SearchCatalogRequestScope
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :include_gcp_public_datasets, as: 'includeGcpPublicDatasets'
-          collection :include_org_ids, as: 'includeOrgIds'
-          collection :include_project_ids, as: 'includeProjectIds'
-          collection :restricted_locations, as: 'restrictedLocations'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1SearchCatalogResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :next_page_token, as: 'nextPageToken'
-          collection :results, as: 'results', class: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1SearchCatalogResult, decorator: Google::Apis::DatacatalogV1beta1::GoogleCloudDatacatalogV1beta1SearchCatalogResult::Representation
-      
-          property :total_size, as: 'totalSize'
-          collection :unreachable, as: 'unreachable'
-        end
-      end
-      
-      class GoogleCloudDatacatalogV1beta1SearchCatalogResult
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :linked_resource, as: 'linkedResource'
-          property :modify_time, as: 'modifyTime'
-          property :relative_resource_name, as: 'relativeResourceName'
-          property :search_result_subtype, as: 'searchResultSubtype'
-          property :search_result_type, as: 'searchResultType'
         end
       end
       
