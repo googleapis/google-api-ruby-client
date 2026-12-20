@@ -4346,6 +4346,41 @@ module Google
         end
       end
       
+      # Response returned by the ListTelemetryPolicies method.
+      class ListTelemetryPoliciesResponse
+        include Google::Apis::Core::Hashable
+      
+        # If there might be more results than those appearing in this response, then `
+        # next_page_token` is included. To get the next set of results, call this method
+        # again using the value of `next_page_token` as `page_token`.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        # List of TelemetryPolicy resources.
+        # Corresponds to the JSON property `telemetryPolicies`
+        # @return [Array<Google::Apis::NetworkservicesV1::TelemetryPolicy>]
+        attr_accessor :telemetry_policies
+      
+        # Unreachable resources. Populated when the request attempts to list all
+        # resources across all supported locations, while some locations are temporarily
+        # unavailable.
+        # Corresponds to the JSON property `unreachable`
+        # @return [Array<String>]
+        attr_accessor :unreachable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @telemetry_policies = args[:telemetry_policies] if args.key?(:telemetry_policies)
+          @unreachable = args[:unreachable] if args.key?(:unreachable)
+        end
+      end
+      
       # Response returned by the ListTlsRoutes method.
       class ListTlsRoutesResponse
         include Google::Apis::Core::Hashable
@@ -5751,6 +5786,125 @@ module Google
         end
       end
       
+      # Provides a configuration for telemetry.
+      class TelemetryPolicy
+        include Google::Apis::Core::Hashable
+      
+        # Optional. User-provided annotations.
+        # Corresponds to the JSON property `annotations`
+        # @return [Hash<String,String>]
+        attr_accessor :annotations
+      
+        # Output only. Indicates the timestamp when the resource was created.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Output only. The time when this resource was soft-deleted. Only populated if
+        # the resource is in the process of being deleted.
+        # Corresponds to the JSON property `deleteTime`
+        # @return [String]
+        attr_accessor :delete_time
+      
+        # Optional. Provides a human-readable name for the policy.
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # Provides a mechanism for optimistic concurrency control. If this is provided,
+        # it must match the server's etag. If the provided etag does not match the
+        # server's etag, the request will fail with a 409 ABORTED error.
+        # Corresponds to the JSON property `etag`
+        # @return [String]
+        attr_accessor :etag
+      
+        # Optional. Set of label tags associated with the TelemetryPolicy resource.
+        # Corresponds to the JSON property `labels`
+        # @return [Hash<String,String>]
+        attr_accessor :labels
+      
+        # Identifier. Represents the resource name of the policy. Format: `projects/`
+        # project`/locations/`location`/telemetryPolicies/`telemetry_policy``
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Output only. If true, the service is currently reconciling the resource to the
+        # desired state.
+        # Corresponds to the JSON property `reconciling`
+        # @return [Boolean]
+        attr_accessor :reconciling
+        alias_method :reconciling?, :reconciling
+      
+        # Specifies the set of targets to which the TelemetryPolicy should be applied.
+        # Corresponds to the JSON property `telemetryTarget`
+        # @return [Google::Apis::NetworkservicesV1::TelemetryTarget]
+        attr_accessor :telemetry_target
+      
+        # Configuration for tracing collection.
+        # Corresponds to the JSON property `tracingConfiguration`
+        # @return [Google::Apis::NetworkservicesV1::TracingConfiguration]
+        attr_accessor :tracing_configuration
+      
+        # Output only. Specifies the server-assigned unique identifier for the policy.
+        # Corresponds to the JSON property `uid`
+        # @return [String]
+        attr_accessor :uid
+      
+        # Output only. Indicates the timestamp when the resource was last updated.
+        # Corresponds to the JSON property `updateTime`
+        # @return [String]
+        attr_accessor :update_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @annotations = args[:annotations] if args.key?(:annotations)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @delete_time = args[:delete_time] if args.key?(:delete_time)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @etag = args[:etag] if args.key?(:etag)
+          @labels = args[:labels] if args.key?(:labels)
+          @name = args[:name] if args.key?(:name)
+          @reconciling = args[:reconciling] if args.key?(:reconciling)
+          @telemetry_target = args[:telemetry_target] if args.key?(:telemetry_target)
+          @tracing_configuration = args[:tracing_configuration] if args.key?(:tracing_configuration)
+          @uid = args[:uid] if args.key?(:uid)
+          @update_time = args[:update_time] if args.key?(:update_time)
+        end
+      end
+      
+      # Specifies the set of targets to which the TelemetryPolicy should be applied.
+      class TelemetryTarget
+        include Google::Apis::Core::Hashable
+      
+        # Required. Lists references to the resources that are targeted by the policy.
+        # Types of resources supported: - `run.googleapis.com/` - `compute.googleapis.
+        # com/` - `networkservices.googleapis.com/` The format must be the full resource
+        # name of a supported resource. Examples: `//run.googleapis.com/projects/`
+        # project`/locations/`location`/services/`service`` `//compute.googleapis.com/
+        # projects/my-project/global/forwardingRules/my-fr-1` `//compute.googleapis.com/
+        # projects/my-project/regions/us-central1/forwardingRules/my-fr-1` `//
+        # networkservices.googleapis.com/projects/my-project/locations/us-central1/
+        # gateways/my-secure-web-proxy-gateway` `//networkservices.googleapis.com/
+        # projects/my-project/locations/us-east1/agentGateways/my-agent-gateway`
+        # Corresponds to the JSON property `resources`
+        # @return [Array<String>]
+        attr_accessor :resources
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @resources = args[:resources] if args.key?(:resources)
+        end
+      end
+      
       # Request message for `TestIamPermissions` method.
       class TestIamPermissionsRequest
         include Google::Apis::Core::Hashable
@@ -5991,6 +6145,106 @@ module Google
         def update!(**args)
           @action = args[:action] if args.key?(:action)
           @matches = args[:matches] if args.key?(:matches)
+        end
+      end
+      
+      # Configuration for tracing collection.
+      class TracingConfiguration
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Provides key-value pairs for adding context to spans. Supports
+        # literalValue (static) and fromHeaderValue (dynamic extraction).
+        # Corresponds to the JSON property `customSpanAttributes`
+        # @return [Array<Google::Apis::NetworkservicesV1::TracingConfigurationCustomSpanAttribute>]
+        attr_accessor :custom_span_attributes
+      
+        # Configures honoring a sampled bit in downstream traceparentID headers.
+        # Corresponds to the JSON property `parentBasedSampling`
+        # @return [Google::Apis::NetworkservicesV1::TracingConfigurationParentBasedSampling]
+        attr_accessor :parent_based_sampling
+      
+        # Optional. Specifies the tracing sampling rate. The sampling rate is a float
+        # number in the interval [0, 1]. The sampling rate is applied to all requests to
+        # the targeted resources. The default value is 0.0.
+        # Corresponds to the JSON property `samplingRate`
+        # @return [Float]
+        attr_accessor :sampling_rate
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @custom_span_attributes = args[:custom_span_attributes] if args.key?(:custom_span_attributes)
+          @parent_based_sampling = args[:parent_based_sampling] if args.key?(:parent_based_sampling)
+          @sampling_rate = args[:sampling_rate] if args.key?(:sampling_rate)
+        end
+      end
+      
+      # Key-value pairs for adding context to spans. Supports literal_value (static)
+      # and from_header_value (dynamic extraction). Note: literal_value and
+      # from_header_value are mutually exclusive, but at least one of them must be set.
+      class TracingConfigurationCustomSpanAttribute
+        include Google::Apis::Core::Hashable
+      
+        # Required. Defines the key for a custom attribute that is added to the trace
+        # spans generated by the Google Cloud Load Balancer (GCLB).
+        # Corresponds to the JSON property `attributeName`
+        # @return [String]
+        attr_accessor :attribute_name
+      
+        # Optional. Specifies an incoming request header name from which the value for
+        # the custom span attribute should be dynamically extracted. Note: the value of
+        # the header might be changed during the request processing; in this case the
+        # resulting value will be stored.
+        # Corresponds to the JSON property `fromHeaderValue`
+        # @return [String]
+        attr_accessor :from_header_value
+      
+        # Optional. Assigns a static, constant value to the custom trace span attribute
+        # defined by the corresponding attribute_name.
+        # Corresponds to the JSON property `literalValue`
+        # @return [String]
+        attr_accessor :literal_value
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @attribute_name = args[:attribute_name] if args.key?(:attribute_name)
+          @from_header_value = args[:from_header_value] if args.key?(:from_header_value)
+          @literal_value = args[:literal_value] if args.key?(:literal_value)
+        end
+      end
+      
+      # Configures honoring a sampled bit in downstream traceparentID headers.
+      class TracingConfigurationParentBasedSampling
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Provides a master switch to respect a sampled bit in incoming
+        # traceparentID headers. Default is false.
+        # Corresponds to the JSON property `enabled`
+        # @return [Boolean]
+        attr_accessor :enabled
+        alias_method :enabled?, :enabled
+      
+        # Optional. Specifies the sampling rate to use when the sampled bit is set in
+        # the incoming traceparentID header.
+        # Corresponds to the JSON property `samplingRate`
+        # @return [Float]
+        attr_accessor :sampling_rate
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @enabled = args[:enabled] if args.key?(:enabled)
+          @sampling_rate = args[:sampling_rate] if args.key?(:sampling_rate)
         end
       end
       
