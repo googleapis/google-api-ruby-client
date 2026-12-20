@@ -1810,8 +1810,8 @@ module Google
         # @return [String]
         attr_accessor :location
       
-        # Output only. The system-generated name of the provisioning config. This
-        # follows the UUID format.
+        # Identifier. The system-generated name of the provisioning config. This follows
+        # the UUID format.
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name

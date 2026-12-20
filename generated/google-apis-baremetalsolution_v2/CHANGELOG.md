@@ -1,5 +1,9 @@
 # Release history for google-apis-baremetalsolution_v2
 
+### v0.60.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261209
+
 ### v0.59.0 (2026-12-13)
 
 * Unspecified changes
