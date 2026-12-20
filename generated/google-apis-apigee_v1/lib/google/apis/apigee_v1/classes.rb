@@ -426,7 +426,7 @@ module Google
         # @return [String]
         attr_accessor :alias
       
-        # Chain of certificates under this alias.
+        # Chain of X.509 certificates.
         # Corresponds to the JSON property `certsInfo`
         # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1Certificate]
         attr_accessor :certs_info
@@ -452,7 +452,30 @@ module Google
       class GoogleCloudApigeeV1AliasRevisionConfig
         include Google::Apis::Core::Hashable
       
-        # Location of the alias file. For example, a Google Cloud Storage URI.
+        # Location of the certificate-only file for an alias whose private key is
+        # provisioned in the hybrid runtime cluster (`key_ref` set, `cert_ref` empty). `
+        # location` is empty for such aliases.
+        # Corresponds to the JSON property `certLocation`
+        # @return [String]
+        attr_accessor :cert_location
+      
+        # Reference to the certificate chain provisioned in the hybrid runtime cluster,
+        # in the same form as `key_ref`. When set, `location` and `cert_location` are
+        # empty and the runtime loads the certificate locally.
+        # Corresponds to the JSON property `certRef`
+        # @return [String]
+        attr_accessor :cert_ref
+      
+        # Reference to the private key provisioned in the hybrid runtime cluster, in the
+        # form `NAME`, `k8s://NAME`, `csi://NAME` or `file:///PATH`. When set, `location`
+        # is empty and the runtime pairs the locally provisioned key with the
+        # certificate at `cert_location`, or with `cert_ref` if that is set.
+        # Corresponds to the JSON property `keyRef`
+        # @return [String]
+        attr_accessor :key_ref
+      
+        # Location of the alias file. For example, a Google Cloud Storage URI. Set only
+        # for aliases without `key_ref` or `cert_ref`.
         # Corresponds to the JSON property `location`
         # @return [String]
         attr_accessor :location
@@ -464,7 +487,7 @@ module Google
         # @return [String]
         attr_accessor :name
       
-        # 
+        # Type of alias.
         # Corresponds to the JSON property `type`
         # @return [String]
         attr_accessor :type
@@ -475,6 +498,9 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @cert_location = args[:cert_location] if args.key?(:cert_location)
+          @cert_ref = args[:cert_ref] if args.key?(:cert_ref)
+          @key_ref = args[:key_ref] if args.key?(:key_ref)
           @location = args[:location] if args.key?(:location)
           @name = args[:name] if args.key?(:name)
           @type = args[:type] if args.key?(:type)
@@ -927,6 +953,40 @@ module Google
         end
       end
       
+      # Binds a verified token claim to an app key (Developer App or AppGroup app).
+      class GoogleCloudApigeeV1ApiKeyBinding
+        include Google::Apis::Core::Hashable
+      
+        # Optional. If true, loads the app and its approved API Products into the
+        # request context.
+        # Corresponds to the JSON property `contextHydrationEnabled`
+        # @return [Boolean]
+        attr_accessor :context_hydration_enabled
+        alias_method :context_hydration_enabled?, :context_hydration_enabled
+      
+        # Optional. Top-level claim name to read. If unset (recommended), the value
+        # mapped by `claim_mappings.client_id` is used.
+        # Corresponds to the JSON property `sourceClaim`
+        # @return [String]
+        attr_accessor :source_claim
+      
+        # Required. The Apigee field to match.
+        # Corresponds to the JSON property `targetField`
+        # @return [String]
+        attr_accessor :target_field
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @context_hydration_enabled = args[:context_hydration_enabled] if args.key?(:context_hydration_enabled)
+          @source_claim = args[:source_claim] if args.key?(:source_claim)
+          @target_field = args[:target_field] if args.key?(:target_field)
+        end
+      end
+      
       # 
       class GoogleCloudApigeeV1ApiProduct
         include Google::Apis::Core::Hashable
@@ -1013,6 +1073,20 @@ module Google
         # Corresponds to the JSON property `grpcOperationGroup`
         # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1GrpcOperationGroup]
         attr_accessor :grpc_operation_group
+      
+        # Optional. Grants this API product to callers that an AuthProvider verifies,
+        # without a developer app. Each binding names an AuthProvider in the
+        # organization's project and a CEL expression over `identity`. The API product
+        # is granted when any binding evaluates to true. Once any API product in the
+        # organization names an AuthProvider, every API proxy that uses that
+        # AuthProvider requires a matching API product ("enforced"). Until then, the
+        # AuthProvider only verifies callers ("verify-only"). AuthProviders with an API
+        # key binding are always enforced. You can specify a maximum of 10 bindings. An
+        # update replaces the whole list: an empty or omitted list removes all bindings
+        # from the API product.
+        # Corresponds to the JSON property `identityBindings`
+        # @return [Array<Google::Apis::ApigeeV1::GoogleCloudApigeeV1IdentityBinding>]
+        attr_accessor :identity_bindings
       
         # Response only. Modified time of this environment as milliseconds since epoch.
         # Corresponds to the JSON property `lastModifiedAt`
@@ -1137,6 +1211,7 @@ module Google
           @environments = args[:environments] if args.key?(:environments)
           @graphql_operation_group = args[:graphql_operation_group] if args.key?(:graphql_operation_group)
           @grpc_operation_group = args[:grpc_operation_group] if args.key?(:grpc_operation_group)
+          @identity_bindings = args[:identity_bindings] if args.key?(:identity_bindings)
           @last_modified_at = args[:last_modified_at] if args.key?(:last_modified_at)
           @llm_operation_group = args[:llm_operation_group] if args.key?(:llm_operation_group)
           @llm_quota = args[:llm_quota] if args.key?(:llm_quota)
@@ -1346,6 +1421,30 @@ module Google
         # @return [Array<String>]
         attr_accessor :proxy_endpoints
       
+        # Output only. Total number of resource file validation findings from the create
+        # or update call that produced this revision, including findings left out of `
+        # resource_file_validation_errors` because of its size limit.
+        # Corresponds to the JSON property `resourceFileValidationErrorCount`
+        # @return [Fixnum]
+        attr_accessor :resource_file_validation_error_count
+      
+        # Output only. Resource file validation findings, such as problems in OpenAPI
+        # specs, from the create or update call that produced this revision. Findings
+        # are stored with the revision and returned on later `Get` calls. Each finding
+        # keeps the severity it had when the upload was checked. Without `
+        # treat_resource_file_validation_errors_as_warnings`, any finding, `WARNING`
+        # included, would have blocked the upload. The severity only says how serious
+        # the problem is. At most 100 findings are returned, errors before warnings. The
+        # total number of findings is in `resource_file_validation_error_count`. Each
+        # entry's `details` include a `google.rpc.ErrorInfo` with domain `apigee.
+        # googleapis.com`. Its `reason` is the finding category in UPPER_SNAKE_CASE (for
+        # example, `PARSE_ERROR`), and its `metadata` has the `file`, the `location` in
+        # the file as an RFC 6901 JSON Pointer (for example, `/paths/~1pets/get`), and
+        # the `severity` (`ERROR` or `WARNING`).
+        # Corresponds to the JSON property `resourceFileValidationErrors`
+        # @return [Array<Google::Apis::ApigeeV1::GoogleRpcStatus>]
+        attr_accessor :resource_file_validation_errors
+      
         # List of resource files.
         # Corresponds to the JSON property `resourceFiles`
         # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1ResourceFiles]
@@ -1427,6 +1526,8 @@ module Google
           @policies = args[:policies] if args.key?(:policies)
           @proxies = args[:proxies] if args.key?(:proxies)
           @proxy_endpoints = args[:proxy_endpoints] if args.key?(:proxy_endpoints)
+          @resource_file_validation_error_count = args[:resource_file_validation_error_count] if args.key?(:resource_file_validation_error_count)
+          @resource_file_validation_errors = args[:resource_file_validation_errors] if args.key?(:resource_file_validation_errors)
           @resource_files = args[:resource_files] if args.key?(:resource_files)
           @resources = args[:resources] if args.key?(:resources)
           @revision = args[:revision] if args.key?(:revision)
@@ -2435,6 +2536,178 @@ module Google
         end
       end
       
+      # A named configuration for one IdP (ingress) or one backend token service (
+      # egress).
+      class GoogleCloudApigeeV1AuthProvider
+        include Google::Apis::Core::Hashable
+      
+        # Configuration for `AWS_IAM`.
+        # Corresponds to the JSON property `awsIamConfig`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1AwsIamConfig]
+        attr_accessor :aws_iam_config
+      
+        # How runtimes cache an egress credential.
+        # Corresponds to the JSON property `caching`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1Caching]
+        attr_accessor :caching
+      
+        # Configuration for `CLIENT_CREDENTIALS`.
+        # Corresponds to the JSON property `clientCredentialsConfig`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1ClientCredentialsConfig]
+        attr_accessor :client_credentials_config
+      
+        # Output only. Creation time.
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # Optional. Egress only. OAuth scopes requested when the binding names none.
+        # Corresponds to the JSON property `defaultScopes`
+        # @return [Array<String>]
+        attr_accessor :default_scopes
+      
+        # How an egress credential is written onto the outbound request. The credential
+        # is written only at send time and never into flow variables.
+        # Corresponds to the JSON property `delivery`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1Delivery]
+        attr_accessor :delivery
+      
+        # Optional. Description, at most 1024 characters.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Optional. Human-readable name, at most 63 characters.
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # Configuration for `ENTRA_OBO`.
+        # Corresponds to the JSON property `entraOboConfig`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1EntraOboConfig]
+        attr_accessor :entra_obo_config
+      
+        # A generic empty message that you can re-use to avoid defining duplicated empty
+        # messages in your APIs. A typical example is to use it as the request or the
+        # response type of an API method. For instance: service Foo ` rpc Bar(google.
+        # protobuf.Empty) returns (google.protobuf.Empty); `
+        # Corresponds to the JSON property `gatewayServiceAccount`
+        # @return [Google::Apis::ApigeeV1::GoogleProtobufEmpty]
+        attr_accessor :gateway_service_account
+      
+        # Email of a service account that the runtime acts as.
+        # Corresponds to the JSON property `gcpServiceAccount`
+        # @return [String]
+        attr_accessor :gcp_service_account
+      
+        # Configuration for `JWT_BEARER_ASSERTION`.
+        # Corresponds to the JSON property `jwtBearerAssertionConfig`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1JwtBearerAssertionConfig]
+        attr_accessor :jwt_bearer_assertion_config
+      
+        # Identifier. Format: `projects/`project`/locations/`location`/authProviders/`
+        # auth_provider``.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Configuration for `OIDC_VERIFIER`. Accepts only asymmetric signing algorithms (
+        # RS*, PS256, ES*).
+        # Corresponds to the JSON property `oidcVerifierConfig`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1OidcVerifierConfig]
+        attr_accessor :oidc_verifier_config
+      
+        # Configuration for `STATIC_SECRET`.
+        # Corresponds to the JSON property `staticSecretConfig`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1StaticSecretConfig]
+        attr_accessor :static_secret_config
+      
+        # Configuration for `TOKEN_EXCHANGE`.
+        # Corresponds to the JSON property `tokenExchangeConfig`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1TokenExchangeConfig]
+        attr_accessor :token_exchange_config
+      
+        # Output only. Last update time.
+        # Corresponds to the JSON property `updateTime`
+        # @return [String]
+        attr_accessor :update_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @aws_iam_config = args[:aws_iam_config] if args.key?(:aws_iam_config)
+          @caching = args[:caching] if args.key?(:caching)
+          @client_credentials_config = args[:client_credentials_config] if args.key?(:client_credentials_config)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @default_scopes = args[:default_scopes] if args.key?(:default_scopes)
+          @delivery = args[:delivery] if args.key?(:delivery)
+          @description = args[:description] if args.key?(:description)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @entra_obo_config = args[:entra_obo_config] if args.key?(:entra_obo_config)
+          @gateway_service_account = args[:gateway_service_account] if args.key?(:gateway_service_account)
+          @gcp_service_account = args[:gcp_service_account] if args.key?(:gcp_service_account)
+          @jwt_bearer_assertion_config = args[:jwt_bearer_assertion_config] if args.key?(:jwt_bearer_assertion_config)
+          @name = args[:name] if args.key?(:name)
+          @oidc_verifier_config = args[:oidc_verifier_config] if args.key?(:oidc_verifier_config)
+          @static_secret_config = args[:static_secret_config] if args.key?(:static_secret_config)
+          @token_exchange_config = args[:token_exchange_config] if args.key?(:token_exchange_config)
+          @update_time = args[:update_time] if args.key?(:update_time)
+        end
+      end
+      
+      # Configuration for `AWS_IAM`.
+      class GoogleCloudApigeeV1AwsIamConfig
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The Google ID token's `aud`. Defaults to `sts.amazonaws.com`.
+        # Corresponds to the JSON property `audience`
+        # @return [String]
+        attr_accessor :audience
+      
+        # Required. How Apigee obtains AWS credentials.
+        # Corresponds to the JSON property `authModel`
+        # @return [String]
+        attr_accessor :auth_model
+      
+        # Optional. Overrides the AuthProvider's `google_identity` for this step.
+        # Corresponds to the JSON property `gcpServiceAccount`
+        # @return [String]
+        attr_accessor :gcp_service_account
+      
+        # Required. AWS region, for example `us-east-1`.
+        # Corresponds to the JSON property `region`
+        # @return [String]
+        attr_accessor :region
+      
+        # Required. The IAM role to assume, for example `arn:aws:iam::123456789012:role/
+        # ApigeeBedrockCallerRole`.
+        # Corresponds to the JSON property `roleArn`
+        # @return [String]
+        attr_accessor :role_arn
+      
+        # Required. SigV4 service name, for example `bedrock` or `s3`.
+        # Corresponds to the JSON property `service`
+        # @return [String]
+        attr_accessor :service
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @audience = args[:audience] if args.key?(:audience)
+          @auth_model = args[:auth_model] if args.key?(:auth_model)
+          @gcp_service_account = args[:gcp_service_account] if args.key?(:gcp_service_account)
+          @region = args[:region] if args.key?(:region)
+          @role_arn = args[:role_arn] if args.key?(:role_arn)
+          @service = args[:service] if args.key?(:service)
+        end
+      end
+      
       # Request for BatchComputeSecurityAssessmentResults.
       class GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequest
         include Google::Apis::Core::Hashable
@@ -2672,6 +2945,47 @@ module Google
         end
       end
       
+      # How runtimes cache an egress credential.
+      class GoogleCloudApigeeV1Caching
+        include Google::Apis::Core::Hashable
+      
+        # Optional. How cache entries are keyed.
+        # Corresponds to the JSON property `keyStrategy`
+        # @return [String]
+        attr_accessor :key_strategy
+      
+        # Optional. Disables background refresh of credentials before they expire.
+        # Defaults to false, so preemptive refresh is enabled.
+        # Corresponds to the JSON property `preemptiveRefreshDisabled`
+        # @return [Boolean]
+        attr_accessor :preemptive_refresh_disabled
+        alias_method :preemptive_refresh_disabled?, :preemptive_refresh_disabled
+      
+        # Optional. Machine-to-machine credentials: refresh at this percentage of their
+        # lifetime. Unset applies the default 80.
+        # Corresponds to the JSON property `refreshThresholdPercent`
+        # @return [Fixnum]
+        attr_accessor :refresh_threshold_percent
+      
+        # Optional. User-delegated credentials: refresh this long before they expire.
+        # Defaults to 60s.
+        # Corresponds to the JSON property `ttlBuffer`
+        # @return [String]
+        attr_accessor :ttl_buffer
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @key_strategy = args[:key_strategy] if args.key?(:key_strategy)
+          @preemptive_refresh_disabled = args[:preemptive_refresh_disabled] if args.key?(:preemptive_refresh_disabled)
+          @refresh_threshold_percent = args[:refresh_threshold_percent] if args.key?(:refresh_threshold_percent)
+          @ttl_buffer = args[:ttl_buffer] if args.key?(:ttl_buffer)
+        end
+      end
+      
       # CanaryEvaluation represents the canary analysis between two versions of the
       # runtime that is serving requests.
       class GoogleCloudApigeeV1CanaryEvaluation
@@ -2853,7 +3167,7 @@ module Google
         end
       end
       
-      # 
+      # Chain of X.509 certificates.
       class GoogleCloudApigeeV1Certificate
         include Google::Apis::Core::Hashable
       
@@ -2869,6 +3183,166 @@ module Google
         # Update properties of this object
         def update!(**args)
           @cert_info = args[:cert_info] if args.key?(:cert_info)
+        end
+      end
+      
+      # Maps verified IdP claims to `identity.*` flow variables. Each value is a claim
+      # name or a JSONPath into the verified claims.
+      class GoogleCloudApigeeV1ClaimMappings
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Claim holding the OAuth client ID, for example `cid`, `client_id`, `
+        # azp` or `appid`. Populates `identity.clientId`.
+        # Corresponds to the JSON property `clientId`
+        # @return [String]
+        attr_accessor :client_id
+      
+        # Optional. Populates `identity.custom.` for each entry.
+        # Corresponds to the JSON property `custom`
+        # @return [Hash<String,String>]
+        attr_accessor :custom
+      
+        # Optional. Populates `identity.displayName`.
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # Optional. Populates `identity.groups`, normalized to a list of at most 1,000
+        # strings.
+        # Corresponds to the JSON property `groups`
+        # @return [String]
+        attr_accessor :groups
+      
+        # Required. Claim holding the caller's stable ID, for example `sub` or `oid`.
+        # Never email. Populates `identity.principal`.
+        # Corresponds to the JSON property `principal`
+        # @return [String]
+        attr_accessor :principal
+      
+        # Optional. Populates `identity.scopes`. If unset, `scope` then `scp` is used.
+        # Corresponds to the JSON property `scopes`
+        # @return [String]
+        attr_accessor :scopes
+      
+        # Optional. Populates `identity.team`, which AX records as `identity_team`.
+        # Corresponds to the JSON property `team`
+        # @return [String]
+        attr_accessor :team
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @client_id = args[:client_id] if args.key?(:client_id)
+          @custom = args[:custom] if args.key?(:custom)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @groups = args[:groups] if args.key?(:groups)
+          @principal = args[:principal] if args.key?(:principal)
+          @scopes = args[:scopes] if args.key?(:scopes)
+          @team = args[:team] if args.key?(:team)
+        end
+      end
+      
+      # How an egress AuthProvider authenticates to its token endpoint. Secrets are
+      # always Secret Manager references, never inline values.
+      class GoogleCloudApigeeV1ClientAuth
+        include Google::Apis::Core::Hashable
+      
+        # Optional. `WORKLOAD_IDENTITY_FEDERATION` only. The Google ID token's `aud`.
+        # Defaults to `api://AzureADTokenExchange`, the Microsoft Entra ID value, so the
+        # default is meaningful only for `ENTRA_OBO`. With `TOKEN_EXCHANGE` or `
+        # CLIENT_CREDENTIALS`, set `audience` explicitly.
+        # Corresponds to the JSON property `audience`
+        # @return [String]
+        attr_accessor :audience
+      
+        # Optional. PEM CA certificates trusted for the token endpoint, in addition to
+        # public roots.
+        # Corresponds to the JSON property `caCertificates`
+        # @return [Array<String>]
+        attr_accessor :ca_certificates
+      
+        # Required. The OAuth client ID.
+        # Corresponds to the JSON property `clientId`
+        # @return [String]
+        attr_accessor :client_id
+      
+        # Optional. Required for `CLIENT_SECRET_*`. Format: `projects/*/secrets/*/
+        # versions/*`.
+        # Corresponds to the JSON property `clientSecret`
+        # @return [String]
+        attr_accessor :client_secret
+      
+        # Optional. Overrides the AuthProvider's `google_identity` for this step.
+        # Corresponds to the JSON property `gcpServiceAccount`
+        # @return [String]
+        attr_accessor :gcp_service_account
+      
+        # Required. The client authentication method.
+        # Corresponds to the JSON property `method`
+        # @return [String]
+        attr_accessor :method_prop
+      
+        # A Cloud KMS signing key.
+        # Corresponds to the JSON property `signingKey`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1SigningKey]
+        attr_accessor :signing_key
+      
+        # Optional. Required for `TLS_CLIENT_AUTH`. Secret version holding the PEM
+        # certificate chain.
+        # Corresponds to the JSON property `tlsClientCertificate`
+        # @return [String]
+        attr_accessor :tls_client_certificate
+      
+        # Optional. Required for `TLS_CLIENT_AUTH`. Secret version holding the PEM
+        # private key.
+        # Corresponds to the JSON property `tlsClientKey`
+        # @return [String]
+        attr_accessor :tls_client_key
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @audience = args[:audience] if args.key?(:audience)
+          @ca_certificates = args[:ca_certificates] if args.key?(:ca_certificates)
+          @client_id = args[:client_id] if args.key?(:client_id)
+          @client_secret = args[:client_secret] if args.key?(:client_secret)
+          @gcp_service_account = args[:gcp_service_account] if args.key?(:gcp_service_account)
+          @method_prop = args[:method_prop] if args.key?(:method_prop)
+          @signing_key = args[:signing_key] if args.key?(:signing_key)
+          @tls_client_certificate = args[:tls_client_certificate] if args.key?(:tls_client_certificate)
+          @tls_client_key = args[:tls_client_key] if args.key?(:tls_client_key)
+        end
+      end
+      
+      # Configuration for `CLIENT_CREDENTIALS`.
+      class GoogleCloudApigeeV1ClientCredentialsConfig
+        include Google::Apis::Core::Hashable
+      
+        # How an egress AuthProvider authenticates to its token endpoint. Secrets are
+        # always Secret Manager references, never inline values.
+        # Corresponds to the JSON property `clientAuth`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1ClientAuth]
+        attr_accessor :client_auth
+      
+        # Required. The token endpoint URL. Must be HTTPS.
+        # Corresponds to the JSON property `tokenEndpoint`
+        # @return [String]
+        attr_accessor :token_endpoint
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @client_auth = args[:client_auth] if args.key?(:client_auth)
+          @token_endpoint = args[:token_endpoint] if args.key?(:token_endpoint)
         end
       end
       
@@ -2895,6 +3369,66 @@ module Google
         def update!(**args)
           @match_wild_cards = args[:match_wild_cards] if args.key?(:match_wild_cards)
           @name = args[:name] if args.key?(:name)
+        end
+      end
+      
+      # Response for ComputeAuthProviders. Contains Secret Manager and Cloud KMS
+      # references, never secret values.
+      class GoogleCloudApigeeV1ComputeAuthProvidersResponse
+        include Google::Apis::Core::Hashable
+      
+        # All AuthProviders in the project and location. Empty when `unchanged` is true.
+        # Corresponds to the JSON property `authProviders`
+        # @return [Array<Google::Apis::ApigeeV1::GoogleCloudApigeeV1ComputeAuthProvidersResponseComputedAuthProvider>]
+        attr_accessor :auth_providers
+      
+        # Opaque unique identifier for the state described by this response.
+        # Corresponds to the JSON property `etag`
+        # @return [String]
+        attr_accessor :etag
+      
+        # The response data were up-to-date as of this time.
+        # Corresponds to the JSON property `readTime`
+        # @return [String]
+        attr_accessor :read_time
+      
+        # True if the request `etag` matched the current state, in which case `
+        # auth_providers` is empty.
+        # Corresponds to the JSON property `unchanged`
+        # @return [Boolean]
+        attr_accessor :unchanged
+        alias_method :unchanged?, :unchanged
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @auth_providers = args[:auth_providers] if args.key?(:auth_providers)
+          @etag = args[:etag] if args.key?(:etag)
+          @read_time = args[:read_time] if args.key?(:read_time)
+          @unchanged = args[:unchanged] if args.key?(:unchanged)
+        end
+      end
+      
+      # Groups an AuthProvider with any future child resources.
+      class GoogleCloudApigeeV1ComputeAuthProvidersResponseComputedAuthProvider
+        include Google::Apis::Core::Hashable
+      
+        # A named configuration for one IdP (ingress) or one backend token service (
+        # egress).
+        # Corresponds to the JSON property `authProvider`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider]
+        attr_accessor :auth_provider
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @auth_provider = args[:auth_provider] if args.key?(:auth_provider)
         end
       end
       
@@ -3813,6 +4347,49 @@ module Google
           @message = args[:message] if args.key?(:message)
           @request_id = args[:request_id] if args.key?(:request_id)
           @status = args[:status] if args.key?(:status)
+        end
+      end
+      
+      # How an egress credential is written onto the outbound request. The credential
+      # is written only at send time and never into flow variables.
+      class GoogleCloudApigeeV1Delivery
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Whether the caller's inbound `Authorization` header is kept on the
+        # outbound request. Defaults to false, so the header is stripped, which enforces
+        # the MCP no-token-passthrough rule.
+        # Corresponds to the JSON property `incomingAuthHeaderPreserved`
+        # @return [Boolean]
+        attr_accessor :incoming_auth_header_preserved
+        alias_method :incoming_auth_header_preserved?, :incoming_auth_header_preserved
+      
+        # Optional. Name of the header, query parameter or cookie. Defaults to `
+        # Authorization`.
+        # Corresponds to the JSON property `parameter`
+        # @return [String]
+        attr_accessor :parameter
+      
+        # Optional. Value prefix. Unset applies the default `Bearer ` for `HEADER`; an
+        # explicit empty string sends the credential with no prefix.
+        # Corresponds to the JSON property `prefix`
+        # @return [String]
+        attr_accessor :prefix
+      
+        # Optional. Where the credential goes.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @incoming_auth_header_preserved = args[:incoming_auth_header_preserved] if args.key?(:incoming_auth_header_preserved)
+          @parameter = args[:parameter] if args.key?(:parameter)
+          @prefix = args[:prefix] if args.key?(:prefix)
+          @type = args[:type] if args.key?(:type)
         end
       end
       
@@ -4860,6 +5437,39 @@ module Google
         end
       end
       
+      # Configuration for `ENTRA_OBO`.
+      class GoogleCloudApigeeV1EntraOboConfig
+        include Google::Apis::Core::Hashable
+      
+        # How an egress AuthProvider authenticates to its token endpoint. Secrets are
+        # always Secret Manager references, never inline values.
+        # Corresponds to the JSON property `clientAuth`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1ClientAuth]
+        attr_accessor :client_auth
+      
+        # Required. The Microsoft Entra directory (tenant) ID.
+        # Corresponds to the JSON property `tenantId`
+        # @return [String]
+        attr_accessor :tenant_id
+      
+        # Optional. The token endpoint URL. Defaults to `https://login.microsoftonline.
+        # com/`tenant_id`/oauth2/v2.0/token`.
+        # Corresponds to the JSON property `tokenEndpoint`
+        # @return [String]
+        attr_accessor :token_endpoint
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @client_auth = args[:client_auth] if args.key?(:client_auth)
+          @tenant_id = args[:tenant_id] if args.key?(:tenant_id)
+          @token_endpoint = args[:token_endpoint] if args.key?(:token_endpoint)
+        end
+      end
+      
       # 
       class GoogleCloudApigeeV1Environment
         include Google::Apis::Core::Hashable
@@ -5032,9 +5642,10 @@ module Google
         # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1RuntimeAddonsConfig]
         attr_accessor :addons_config
       
-        # The location for the config blob of API Runtime Control, aka Envoy Adapter,
-        # for op-based authentication as a URI, e.g. a Cloud Storage URI. This is only
-        # used by Envoy-based gateways.
+        # Deprecated: Envoy-based configurable gateways are no longer supported. The
+        # location for the config blob of API Runtime Control, aka Envoy Adapter, for op-
+        # based authentication as a URI, e.g. a Cloud Storage URI. This is only used by
+        # Envoy-based gateways.
         # Corresponds to the JSON property `arcConfigLocation`
         # @return [String]
         attr_accessor :arc_config_location
@@ -5093,8 +5704,9 @@ module Google
         # @return [String]
         attr_accessor :forward_proxy_uri
       
-        # The location for the gateway config blob as a URI, e.g. a Cloud Storage URI.
-        # This is only used by Envoy-based gateways.
+        # Deprecated: Envoy-based configurable gateways are no longer supported. The
+        # location for the gateway config blob as a URI, e.g. a Cloud Storage URI. This
+        # is only used by Envoy-based gateways.
         # Corresponds to the JSON property `gatewayConfigLocation`
         # @return [String]
         attr_accessor :gateway_config_location
@@ -5536,7 +6148,8 @@ module Google
         end
       end
       
-      # 
+      # A flow hook point in an environment, and the shared flow attached to it. Every
+      # environment has all four flow hook points.
       class GoogleCloudApigeeV1FlowHook
         include Google::Apis::Core::Hashable
       
@@ -5963,6 +6576,40 @@ module Google
         end
       end
       
+      # Grants an API product to the callers that one AuthProvider verifies and that
+      # match a CEL expression.
+      class GoogleCloudApigeeV1IdentityBinding
+        include Google::Apis::Core::Hashable
+      
+        # Required. Resource name of an AuthProvider in the organization's project. Use
+        # the following structure in your request: `projects/`project`/locations/`
+        # location`/authProviders/`auth_provider`` Apigee does not check that the
+        # AuthProvider exists. A binding that names an AuthProvider that does not exist
+        # never matches.
+        # Corresponds to the JSON property `authProvider`
+        # @return [String]
+        attr_accessor :auth_provider
+      
+        # Required. CEL expression that returns a boolean. The only variable is `
+        # identity`, which has the fields `principal`, `clientId`, `displayName`, `
+        # provider`, `issuer`, `team`, `groups`, `scopes`, and `custom`. For example: `"
+        # admins" in identity.groups` The expression can have a maximum of 4,096
+        # characters and a maximum nesting depth of 32.
+        # Corresponds to the JSON property `match`
+        # @return [String]
+        attr_accessor :match
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @auth_provider = args[:auth_provider] if args.key?(:auth_provider)
+          @match = args[:match] if args.key?(:match)
+        end
+      end
+      
       # 
       class GoogleCloudApigeeV1IngressConfig
         include Google::Apis::Core::Hashable
@@ -6310,6 +6957,68 @@ module Google
         # Update properties of this object
         def update!(**args)
           @enabled = args[:enabled] if args.key?(:enabled)
+        end
+      end
+      
+      # Configuration for `JWT_BEARER_ASSERTION`.
+      class GoogleCloudApigeeV1JwtBearerAssertionConfig
+        include Google::Apis::Core::Hashable
+      
+        # Required. The assertion's `aud`.
+        # Corresponds to the JSON property `audience`
+        # @return [String]
+        attr_accessor :audience
+      
+        # How an egress AuthProvider authenticates to its token endpoint. Secrets are
+        # always Secret Manager references, never inline values.
+        # Corresponds to the JSON property `clientAuth`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1ClientAuth]
+        attr_accessor :client_auth
+      
+        # Required. The assertion's `iss`, usually the backend's client ID.
+        # Corresponds to the JSON property `issuer`
+        # @return [String]
+        attr_accessor :issuer
+      
+        # A Cloud KMS signing key.
+        # Corresponds to the JSON property `signingKey`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1SigningKey]
+        attr_accessor :signing_key
+      
+        # Optional. Required for `STATIC_SERVICE_USER`; rejected otherwise.
+        # Corresponds to the JSON property `staticSubject`
+        # @return [String]
+        attr_accessor :static_subject
+      
+        # Selects and rewrites the user's subject for user-delegated archetypes.
+        # Corresponds to the JSON property `subjectMapping`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1SubjectMapping]
+        attr_accessor :subject_mapping
+      
+        # Required. Where the assertion's `sub` comes from.
+        # Corresponds to the JSON property `subjectStrategy`
+        # @return [String]
+        attr_accessor :subject_strategy
+      
+        # Required. The token endpoint URL. Must be HTTPS.
+        # Corresponds to the JSON property `tokenEndpoint`
+        # @return [String]
+        attr_accessor :token_endpoint
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @audience = args[:audience] if args.key?(:audience)
+          @client_auth = args[:client_auth] if args.key?(:client_auth)
+          @issuer = args[:issuer] if args.key?(:issuer)
+          @signing_key = args[:signing_key] if args.key?(:signing_key)
+          @static_subject = args[:static_subject] if args.key?(:static_subject)
+          @subject_mapping = args[:subject_mapping] if args.key?(:subject_mapping)
+          @subject_strategy = args[:subject_strategy] if args.key?(:subject_strategy)
+          @token_endpoint = args[:token_endpoint] if args.key?(:token_endpoint)
         end
       end
       
@@ -6799,6 +7508,31 @@ module Google
         # Update properties of this object
         def update!(**args)
           @queries = args[:queries] if args.key?(:queries)
+        end
+      end
+      
+      # Response for ListAuthProviders.
+      class GoogleCloudApigeeV1ListAuthProvidersResponse
+        include Google::Apis::Core::Hashable
+      
+        # The AuthProviders.
+        # Corresponds to the JSON property `authProviders`
+        # @return [Array<Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider>]
+        attr_accessor :auth_providers
+      
+        # Token for the next page. Empty if there are no more pages.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @auth_providers = args[:auth_providers] if args.key?(:auth_providers)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
         end
       end
       
@@ -8082,6 +8816,58 @@ module Google
         def update!(**args)
           @format = args[:format] if args.key?(:format)
           @spec = args[:spec] if args.key?(:spec)
+        end
+      end
+      
+      # Configuration for `OIDC_VERIFIER`. Accepts only asymmetric signing algorithms (
+      # RS*, PS256, ES*).
+      class GoogleCloudApigeeV1OidcVerifierConfig
+        include Google::Apis::Core::Hashable
+      
+        # Binds a verified token claim to an app key (Developer App or AppGroup app).
+        # Corresponds to the JSON property `apiKeyBinding`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1ApiKeyBinding]
+        attr_accessor :api_key_binding
+      
+        # Maps verified IdP claims to `identity.*` flow variables. Each value is a claim
+        # name or a JSONPath into the verified claims.
+        # Corresponds to the JSON property `claimMappings`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1ClaimMappings]
+        attr_accessor :claim_mappings
+      
+        # Optional. Allowed clock skew for `exp`, `nbf` and `iat`. Defaults to 60s; at
+        # most 300s.
+        # Corresponds to the JSON property `clockSkew`
+        # @return [String]
+        attr_accessor :clock_skew
+      
+        # Required. URL of the IdP's OIDC discovery document. Must be HTTPS.
+        # Corresponds to the JSON property `discoveryUri`
+        # @return [String]
+        attr_accessor :discovery_uri
+      
+        # Optional. Accepted `aud` values, at most 20. A proxy can override them with ``.
+        # Corresponds to the JSON property `expectedAudiences`
+        # @return [Array<String>]
+        attr_accessor :expected_audiences
+      
+        # Required. Accepted `iss` values.
+        # Corresponds to the JSON property `requiredIssuers`
+        # @return [Array<String>]
+        attr_accessor :required_issuers
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @api_key_binding = args[:api_key_binding] if args.key?(:api_key_binding)
+          @claim_mappings = args[:claim_mappings] if args.key?(:claim_mappings)
+          @clock_skew = args[:clock_skew] if args.key?(:clock_skew)
+          @discovery_uri = args[:discovery_uri] if args.key?(:discovery_uri)
+          @expected_audiences = args[:expected_audiences] if args.key?(:expected_audiences)
+          @required_issuers = args[:required_issuers] if args.key?(:required_issuers)
         end
       end
       
@@ -12687,6 +13473,30 @@ module Google
         # @return [Array<String>]
         attr_accessor :policies
       
+        # Output only. Total number of resource file validation findings from the create
+        # or update call that produced this revision, including findings left out of `
+        # resource_file_validation_errors` because of its size limit.
+        # Corresponds to the JSON property `resourceFileValidationErrorCount`
+        # @return [Fixnum]
+        attr_accessor :resource_file_validation_error_count
+      
+        # Output only. Resource file validation findings, such as problems in OpenAPI
+        # specs, from the create or update call that produced this revision. Findings
+        # are stored with the revision and returned on later `Get` calls. Each finding
+        # keeps the severity it had when the upload was checked. Without `
+        # treat_resource_file_validation_errors_as_warnings`, any finding, `WARNING`
+        # included, would have blocked the upload. The severity only says how serious
+        # the problem is. At most 100 findings are returned, errors before warnings. The
+        # total number of findings is in `resource_file_validation_error_count`. Each
+        # entry's `details` include a `google.rpc.ErrorInfo` with domain `apigee.
+        # googleapis.com`. Its `reason` is the finding category in UPPER_SNAKE_CASE (for
+        # example, `PARSE_ERROR`), and its `metadata` has the `file`, the `location` in
+        # the file as an RFC 6901 JSON Pointer (for example, `/paths/~1pets/get`), and
+        # the `severity` (`ERROR` or `WARNING`).
+        # Corresponds to the JSON property `resourceFileValidationErrors`
+        # @return [Array<Google::Apis::ApigeeV1::GoogleRpcStatus>]
+        attr_accessor :resource_file_validation_errors
+      
         # List of resource files.
         # Corresponds to the JSON property `resourceFiles`
         # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1ResourceFiles]
@@ -12728,11 +13538,46 @@ module Google
           @last_modified_at = args[:last_modified_at] if args.key?(:last_modified_at)
           @name = args[:name] if args.key?(:name)
           @policies = args[:policies] if args.key?(:policies)
+          @resource_file_validation_error_count = args[:resource_file_validation_error_count] if args.key?(:resource_file_validation_error_count)
+          @resource_file_validation_errors = args[:resource_file_validation_errors] if args.key?(:resource_file_validation_errors)
           @resource_files = args[:resource_files] if args.key?(:resource_files)
           @resources = args[:resources] if args.key?(:resources)
           @revision = args[:revision] if args.key?(:revision)
           @shared_flows = args[:shared_flows] if args.key?(:shared_flows)
           @type = args[:type] if args.key?(:type)
+        end
+      end
+      
+      # A Cloud KMS signing key.
+      class GoogleCloudApigeeV1SigningKey
+        include Google::Apis::Core::Hashable
+      
+        # Required. The JWS signing algorithm. Must match the key version.
+        # Corresponds to the JSON property `algorithm`
+        # @return [String]
+        attr_accessor :algorithm
+      
+        # Required. Format: `projects/*/locations/*/keyRings/*/cryptoKeys/*/
+        # cryptoKeyVersions/*`.
+        # Corresponds to the JSON property `kmsKeyVersion`
+        # @return [String]
+        attr_accessor :kms_key_version
+      
+        # Optional. SHA-256 certificate thumbprint, sent as the JWS `x5t#S256` header.
+        # Required by Microsoft Entra ID.
+        # Corresponds to the JSON property `x5tS256`
+        # @return [String]
+        attr_accessor :x5t_s256
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @algorithm = args[:algorithm] if args.key?(:algorithm)
+          @kms_key_version = args[:kms_key_version] if args.key?(:kms_key_version)
+          @x5t_s256 = args[:x5t_s256] if args.key?(:x5t_s256)
         end
       end
       
@@ -12771,6 +13616,27 @@ module Google
           @display_name = args[:display_name] if args.key?(:display_name)
           @name = args[:name] if args.key?(:name)
           @update_time = args[:update_time] if args.key?(:update_time)
+        end
+      end
+      
+      # Configuration for `STATIC_SECRET`.
+      class GoogleCloudApigeeV1StaticSecretConfig
+        include Google::Apis::Core::Hashable
+      
+        # Required. The Secret Manager secret version holding the API key or token.
+        # Format: `projects/*/secrets/*/versions/*`. `versions/latest` is polled for
+        # rotation.
+        # Corresponds to the JSON property `secretVersion`
+        # @return [String]
+        attr_accessor :secret_version
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @secret_version = args[:secret_version] if args.key?(:secret_version)
         end
       end
       
@@ -12884,6 +13750,88 @@ module Google
           @dimensions = args[:dimensions] if args.key?(:dimensions)
           @metrics = args[:metrics] if args.key?(:metrics)
           @name = args[:name] if args.key?(:name)
+        end
+      end
+      
+      # Selects and rewrites the user's subject for user-delegated archetypes.
+      class GoogleCloudApigeeV1SubjectMapping
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Claims tried in order when `source_claim` is absent.
+        # Corresponds to the JSON property `fallbackClaims`
+        # @return [Array<String>]
+        attr_accessor :fallback_claims
+      
+        # Optional. If set, the mapped subject is also sent in this request parameter,
+        # for example `requested_subject`.
+        # Corresponds to the JSON property `requestParam`
+        # @return [String]
+        attr_accessor :request_param
+      
+        # Required. A claim verified at ingress, for example `email`.
+        # Corresponds to the JSON property `sourceClaim`
+        # @return [String]
+        attr_accessor :source_claim
+      
+        # Optional. RFC 8693 `subject_token_type`. Defaults to `urn:ietf:params:oauth:
+        # token-type:jwt`.
+        # Corresponds to the JSON property `subjectTokenType`
+        # @return [String]
+        attr_accessor :subject_token_type
+      
+        # An in-memory rewrite of the selected claim value.
+        # Corresponds to the JSON property `transform`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1SubjectMappingTransform]
+        attr_accessor :transform
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @fallback_claims = args[:fallback_claims] if args.key?(:fallback_claims)
+          @request_param = args[:request_param] if args.key?(:request_param)
+          @source_claim = args[:source_claim] if args.key?(:source_claim)
+          @subject_token_type = args[:subject_token_type] if args.key?(:subject_token_type)
+          @transform = args[:transform] if args.key?(:transform)
+        end
+      end
+      
+      # An in-memory rewrite of the selected claim value.
+      class GoogleCloudApigeeV1SubjectMappingTransform
+        include Google::Apis::Core::Hashable
+      
+        # Optional. `REGEX` only. RE2 pattern.
+        # Corresponds to the JSON property `pattern`
+        # @return [String]
+        attr_accessor :pattern
+      
+        # Optional. `REGEX` only. Replacement string.
+        # Corresponds to the JSON property `replacement`
+        # @return [String]
+        attr_accessor :replacement
+      
+        # Optional. `TEMPLATE` only, for example ``claim`@salesforce.corp.com`.
+        # Corresponds to the JSON property `templateValue`
+        # @return [String]
+        attr_accessor :template_value
+      
+        # Required. The rewrite type.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @pattern = args[:pattern] if args.key?(:pattern)
+          @replacement = args[:replacement] if args.key?(:replacement)
+          @template_value = args[:template_value] if args.key?(:template_value)
+          @type = args[:type] if args.key?(:type)
         end
       end
       
@@ -13284,6 +14232,76 @@ module Google
           @key_alias_reference = args[:key_alias_reference] if args.key?(:key_alias_reference)
           @protocols = args[:protocols] if args.key?(:protocols)
           @trust_store = args[:trust_store] if args.key?(:trust_store)
+        end
+      end
+      
+      # Configuration for `TOKEN_EXCHANGE`.
+      class GoogleCloudApigeeV1TokenExchangeConfig
+        include Google::Apis::Core::Hashable
+      
+        # Optional. `DELEGATION` only. Service account for the actor token. Overrides
+        # the AuthProvider's `google_identity`.
+        # Corresponds to the JSON property `actorServiceAccount`
+        # @return [String]
+        attr_accessor :actor_service_account
+      
+        # How an egress AuthProvider authenticates to its token endpoint. Secrets are
+        # always Secret Manager references, never inline values.
+        # Corresponds to the JSON property `clientAuth`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1ClientAuth]
+        attr_accessor :client_auth
+      
+        # Required. Delegation or impersonation.
+        # Corresponds to the JSON property `delegationMode`
+        # @return [String]
+        attr_accessor :delegation_mode
+      
+        # Optional. The exchange protocol.
+        # Corresponds to the JSON property `exchangeProtocol`
+        # @return [String]
+        attr_accessor :exchange_protocol
+      
+        # Optional. RFC 8693 `requested_token_type`. Defaults to `urn:ietf:params:oauth:
+        # token-type:access_token`.
+        # Corresponds to the JSON property `requestedTokenType`
+        # @return [String]
+        attr_accessor :requested_token_type
+      
+        # Selects and rewrites the user's subject for user-delegated archetypes.
+        # Corresponds to the JSON property `subjectMapping`
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1SubjectMapping]
+        attr_accessor :subject_mapping
+      
+        # Optional. RFC 8693 `audience` parameter.
+        # Corresponds to the JSON property `targetAudience`
+        # @return [String]
+        attr_accessor :target_audience
+      
+        # Optional. RFC 8693 / RFC 8707 `resource` parameters.
+        # Corresponds to the JSON property `targetResources`
+        # @return [Array<String>]
+        attr_accessor :target_resources
+      
+        # Required. The token endpoint URL. Must be HTTPS.
+        # Corresponds to the JSON property `tokenEndpoint`
+        # @return [String]
+        attr_accessor :token_endpoint
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @actor_service_account = args[:actor_service_account] if args.key?(:actor_service_account)
+          @client_auth = args[:client_auth] if args.key?(:client_auth)
+          @delegation_mode = args[:delegation_mode] if args.key?(:delegation_mode)
+          @exchange_protocol = args[:exchange_protocol] if args.key?(:exchange_protocol)
+          @requested_token_type = args[:requested_token_type] if args.key?(:requested_token_type)
+          @subject_mapping = args[:subject_mapping] if args.key?(:subject_mapping)
+          @target_audience = args[:target_audience] if args.key?(:target_audience)
+          @target_resources = args[:target_resources] if args.key?(:target_resources)
+          @token_endpoint = args[:token_endpoint] if args.key?(:token_endpoint)
         end
       end
       

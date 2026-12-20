@@ -1,5 +1,9 @@
 # Release history for google-apis-apigee_v1
 
+### v0.133.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261212
+
 ### v0.132.0 (2026-12-06)
 
 * Regenerated from discovery document revision 20261201

@@ -166,6 +166,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudApigeeV1ApiKeyBinding
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudApigeeV1ApiProduct
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -310,6 +316,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudApigeeV1AuthProvider
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudApigeeV1AwsIamConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -364,6 +382,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudApigeeV1Caching
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudApigeeV1CanaryEvaluation
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -388,7 +412,37 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudApigeeV1ClaimMappings
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudApigeeV1ClientAuth
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudApigeeV1ClientCredentialsConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudApigeeV1CommonNameConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudApigeeV1ComputeAuthProvidersResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudApigeeV1ComputeAuthProvidersResponseComputedAuthProvider
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -515,6 +569,12 @@ module Google
       end
       
       class GoogleCloudApigeeV1DeleteResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudApigeeV1Delivery
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -653,6 +713,12 @@ module Google
       end
       
       class GoogleCloudApigeeV1EntityMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudApigeeV1EntraOboConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -826,6 +892,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudApigeeV1IdentityBinding
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudApigeeV1IngressConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -863,6 +935,12 @@ module Google
       end
       
       class GoogleCloudApigeeV1IntegrationConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudApigeeV1JwtBearerAssertionConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -965,6 +1043,12 @@ module Google
       end
       
       class GoogleCloudApigeeV1ListAsyncQueriesResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudApigeeV1ListAuthProvidersResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1259,6 +1343,12 @@ module Google
       end
       
       class GoogleCloudApigeeV1OasDocumentation
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudApigeeV1OidcVerifierConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1900,7 +1990,19 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudApigeeV1SigningKey
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudApigeeV1Space
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudApigeeV1StaticSecretConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1919,6 +2021,18 @@ module Google
       end
       
       class GoogleCloudApigeeV1StatsHostStats
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudApigeeV1SubjectMapping
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudApigeeV1SubjectMappingTransform
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1967,6 +2081,12 @@ module Google
       end
       
       class GoogleCloudApigeeV1TlsInfoConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudApigeeV1TokenExchangeConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -2254,6 +2374,9 @@ module Google
       class GoogleCloudApigeeV1AliasRevisionConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :cert_location, as: 'certLocation'
+          property :cert_ref, as: 'certRef'
+          property :key_ref, as: 'keyRef'
           property :location, as: 'location'
           property :name, as: 'name'
           property :type, as: 'type'
@@ -2361,6 +2484,15 @@ module Google
         end
       end
       
+      class GoogleCloudApigeeV1ApiKeyBinding
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :context_hydration_enabled, as: 'contextHydrationEnabled'
+          property :source_claim, as: 'sourceClaim'
+          property :target_field, as: 'targetField'
+        end
+      end
+      
       class GoogleCloudApigeeV1ApiProduct
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2375,6 +2507,8 @@ module Google
           property :graphql_operation_group, as: 'graphqlOperationGroup', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1GraphQlOperationGroup, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1GraphQlOperationGroup::Representation
       
           property :grpc_operation_group, as: 'grpcOperationGroup', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1GrpcOperationGroup, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1GrpcOperationGroup::Representation
+      
+          collection :identity_bindings, as: 'identityBindings', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1IdentityBinding, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1IdentityBinding::Representation
       
           property :last_modified_at, :numeric_string => true, as: 'lastModifiedAt'
           property :llm_operation_group, as: 'llmOperationGroup', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1LlmOperationGroup, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1LlmOperationGroup::Representation
@@ -2440,6 +2574,9 @@ module Google
           collection :policies, as: 'policies'
           collection :proxies, as: 'proxies'
           collection :proxy_endpoints, as: 'proxyEndpoints'
+          property :resource_file_validation_error_count, as: 'resourceFileValidationErrorCount'
+          collection :resource_file_validation_errors, as: 'resourceFileValidationErrors', class: Google::Apis::ApigeeV1::GoogleRpcStatus, decorator: Google::Apis::ApigeeV1::GoogleRpcStatus::Representation
+      
           property :resource_files, as: 'resourceFiles', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1ResourceFiles, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1ResourceFiles::Representation
       
           collection :resources, as: 'resources'
@@ -2701,6 +2838,51 @@ module Google
         end
       end
       
+      class GoogleCloudApigeeV1AuthProvider
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :aws_iam_config, as: 'awsIamConfig', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1AwsIamConfig, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1AwsIamConfig::Representation
+      
+          property :caching, as: 'caching', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1Caching, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1Caching::Representation
+      
+          property :client_credentials_config, as: 'clientCredentialsConfig', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1ClientCredentialsConfig, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1ClientCredentialsConfig::Representation
+      
+          property :create_time, as: 'createTime'
+          collection :default_scopes, as: 'defaultScopes'
+          property :delivery, as: 'delivery', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1Delivery, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1Delivery::Representation
+      
+          property :description, as: 'description'
+          property :display_name, as: 'displayName'
+          property :entra_obo_config, as: 'entraOboConfig', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1EntraOboConfig, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1EntraOboConfig::Representation
+      
+          property :gateway_service_account, as: 'gatewayServiceAccount', class: Google::Apis::ApigeeV1::GoogleProtobufEmpty, decorator: Google::Apis::ApigeeV1::GoogleProtobufEmpty::Representation
+      
+          property :gcp_service_account, as: 'gcpServiceAccount'
+          property :jwt_bearer_assertion_config, as: 'jwtBearerAssertionConfig', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1JwtBearerAssertionConfig, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1JwtBearerAssertionConfig::Representation
+      
+          property :name, as: 'name'
+          property :oidc_verifier_config, as: 'oidcVerifierConfig', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1OidcVerifierConfig, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1OidcVerifierConfig::Representation
+      
+          property :static_secret_config, as: 'staticSecretConfig', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1StaticSecretConfig, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1StaticSecretConfig::Representation
+      
+          property :token_exchange_config, as: 'tokenExchangeConfig', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1TokenExchangeConfig, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1TokenExchangeConfig::Representation
+      
+          property :update_time, as: 'updateTime'
+        end
+      end
+      
+      class GoogleCloudApigeeV1AwsIamConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :audience, as: 'audience'
+          property :auth_model, as: 'authModel'
+          property :gcp_service_account, as: 'gcpServiceAccount'
+          property :region, as: 'region'
+          property :role_arn, as: 'roleArn'
+          property :service, as: 'service'
+        end
+      end
+      
       class GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2781,6 +2963,16 @@ module Google
         end
       end
       
+      class GoogleCloudApigeeV1Caching
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :key_strategy, as: 'keyStrategy'
+          property :preemptive_refresh_disabled, as: 'preemptiveRefreshDisabled'
+          property :refresh_threshold_percent, as: 'refreshThresholdPercent'
+          property :ttl_buffer, as: 'ttlBuffer'
+        end
+      end
+      
       class GoogleCloudApigeeV1CanaryEvaluation
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2831,11 +3023,68 @@ module Google
         end
       end
       
+      class GoogleCloudApigeeV1ClaimMappings
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :client_id, as: 'clientId'
+          hash :custom, as: 'custom'
+          property :display_name, as: 'displayName'
+          property :groups, as: 'groups'
+          property :principal, as: 'principal'
+          property :scopes, as: 'scopes'
+          property :team, as: 'team'
+        end
+      end
+      
+      class GoogleCloudApigeeV1ClientAuth
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :audience, as: 'audience'
+          collection :ca_certificates, as: 'caCertificates'
+          property :client_id, as: 'clientId'
+          property :client_secret, as: 'clientSecret'
+          property :gcp_service_account, as: 'gcpServiceAccount'
+          property :method_prop, as: 'method'
+          property :signing_key, as: 'signingKey', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1SigningKey, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1SigningKey::Representation
+      
+          property :tls_client_certificate, as: 'tlsClientCertificate'
+          property :tls_client_key, as: 'tlsClientKey'
+        end
+      end
+      
+      class GoogleCloudApigeeV1ClientCredentialsConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :client_auth, as: 'clientAuth', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1ClientAuth, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1ClientAuth::Representation
+      
+          property :token_endpoint, as: 'tokenEndpoint'
+        end
+      end
+      
       class GoogleCloudApigeeV1CommonNameConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :match_wild_cards, as: 'matchWildCards'
           property :name, as: 'name'
+        end
+      end
+      
+      class GoogleCloudApigeeV1ComputeAuthProvidersResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :auth_providers, as: 'authProviders', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1ComputeAuthProvidersResponseComputedAuthProvider, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1ComputeAuthProvidersResponseComputedAuthProvider::Representation
+      
+          property :etag, as: 'etag'
+          property :read_time, as: 'readTime'
+          property :unchanged, as: 'unchanged'
+        end
+      end
+      
+      class GoogleCloudApigeeV1ComputeAuthProvidersResponseComputedAuthProvider
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :auth_provider, as: 'authProvider', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider::Representation
+      
         end
       end
       
@@ -3069,6 +3318,16 @@ module Google
           property :message, as: 'message'
           property :request_id, as: 'requestId'
           property :status, as: 'status'
+        end
+      end
+      
+      class GoogleCloudApigeeV1Delivery
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :incoming_auth_header_preserved, as: 'incomingAuthHeaderPreserved'
+          property :parameter, as: 'parameter'
+          property :prefix, as: 'prefix'
+          property :type, as: 'type'
         end
       end
       
@@ -3335,6 +3594,16 @@ module Google
           property :created_at, :numeric_string => true, as: 'createdAt'
           property :last_modified_at, :numeric_string => true, as: 'lastModifiedAt'
           property :sub_type, as: 'subType'
+        end
+      end
+      
+      class GoogleCloudApigeeV1EntraOboConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :client_auth, as: 'clientAuth', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1ClientAuth, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1ClientAuth::Representation
+      
+          property :tenant_id, as: 'tenantId'
+          property :token_endpoint, as: 'tokenEndpoint'
         end
       end
       
@@ -3639,6 +3908,14 @@ module Google
         end
       end
       
+      class GoogleCloudApigeeV1IdentityBinding
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :auth_provider, as: 'authProvider'
+          property :match, as: 'match'
+        end
+      end
+      
       class GoogleCloudApigeeV1IngressConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -3721,6 +3998,23 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :enabled, as: 'enabled'
+        end
+      end
+      
+      class GoogleCloudApigeeV1JwtBearerAssertionConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :audience, as: 'audience'
+          property :client_auth, as: 'clientAuth', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1ClientAuth, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1ClientAuth::Representation
+      
+          property :issuer, as: 'issuer'
+          property :signing_key, as: 'signingKey', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1SigningKey, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1SigningKey::Representation
+      
+          property :static_subject, as: 'staticSubject'
+          property :subject_mapping, as: 'subjectMapping', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1SubjectMapping, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1SubjectMapping::Representation
+      
+          property :subject_strategy, as: 'subjectStrategy'
+          property :token_endpoint, as: 'tokenEndpoint'
         end
       end
       
@@ -3877,6 +4171,15 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :queries, as: 'queries', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1AsyncQuery, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1AsyncQuery::Representation
       
+        end
+      end
+      
+      class GoogleCloudApigeeV1ListAuthProvidersResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :auth_providers, as: 'authProviders', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider::Representation
+      
+          property :next_page_token, as: 'nextPageToken'
         end
       end
       
@@ -4303,6 +4606,20 @@ module Google
           property :format, as: 'format'
           property :spec, as: 'spec', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1DocumentationFile, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1DocumentationFile::Representation
       
+        end
+      end
+      
+      class GoogleCloudApigeeV1OidcVerifierConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :api_key_binding, as: 'apiKeyBinding', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1ApiKeyBinding, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1ApiKeyBinding::Representation
+      
+          property :claim_mappings, as: 'claimMappings', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1ClaimMappings, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1ClaimMappings::Representation
+      
+          property :clock_skew, as: 'clockSkew'
+          property :discovery_uri, as: 'discoveryUri'
+          collection :expected_audiences, as: 'expectedAudiences'
+          collection :required_issuers, as: 'requiredIssuers'
         end
       end
       
@@ -5486,12 +5803,24 @@ module Google
           property :last_modified_at, :numeric_string => true, as: 'lastModifiedAt'
           property :name, as: 'name'
           collection :policies, as: 'policies'
+          property :resource_file_validation_error_count, as: 'resourceFileValidationErrorCount'
+          collection :resource_file_validation_errors, as: 'resourceFileValidationErrors', class: Google::Apis::ApigeeV1::GoogleRpcStatus, decorator: Google::Apis::ApigeeV1::GoogleRpcStatus::Representation
+      
           property :resource_files, as: 'resourceFiles', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1ResourceFiles, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1ResourceFiles::Representation
       
           collection :resources, as: 'resources'
           property :revision, as: 'revision'
           collection :shared_flows, as: 'sharedFlows'
           property :type, as: 'type'
+        end
+      end
+      
+      class GoogleCloudApigeeV1SigningKey
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :algorithm, as: 'algorithm'
+          property :kms_key_version, as: 'kmsKeyVersion'
+          property :x5t_s256, as: 'x5tS256'
         end
       end
       
@@ -5502,6 +5831,13 @@ module Google
           property :display_name, as: 'displayName'
           property :name, as: 'name'
           property :update_time, as: 'updateTime'
+        end
+      end
+      
+      class GoogleCloudApigeeV1StaticSecretConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :secret_version, as: 'secretVersion'
         end
       end
       
@@ -5536,6 +5872,28 @@ module Google
           collection :metrics, as: 'metrics', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1Metric, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1Metric::Representation
       
           property :name, as: 'name'
+        end
+      end
+      
+      class GoogleCloudApigeeV1SubjectMapping
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :fallback_claims, as: 'fallbackClaims'
+          property :request_param, as: 'requestParam'
+          property :source_claim, as: 'sourceClaim'
+          property :subject_token_type, as: 'subjectTokenType'
+          property :transform, as: 'transform', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1SubjectMappingTransform, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1SubjectMappingTransform::Representation
+      
+        end
+      end
+      
+      class GoogleCloudApigeeV1SubjectMappingTransform
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :pattern, as: 'pattern'
+          property :replacement, as: 'replacement'
+          property :template_value, as: 'templateValue'
+          property :type, as: 'type'
         end
       end
       
@@ -5629,6 +5987,23 @@ module Google
       
           collection :protocols, as: 'protocols'
           property :trust_store, as: 'trustStore'
+        end
+      end
+      
+      class GoogleCloudApigeeV1TokenExchangeConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :actor_service_account, as: 'actorServiceAccount'
+          property :client_auth, as: 'clientAuth', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1ClientAuth, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1ClientAuth::Representation
+      
+          property :delegation_mode, as: 'delegationMode'
+          property :exchange_protocol, as: 'exchangeProtocol'
+          property :requested_token_type, as: 'requestedTokenType'
+          property :subject_mapping, as: 'subjectMapping', class: Google::Apis::ApigeeV1::GoogleCloudApigeeV1SubjectMapping, decorator: Google::Apis::ApigeeV1::GoogleCloudApigeeV1SubjectMapping::Representation
+      
+          property :target_audience, as: 'targetAudience'
+          collection :target_resources, as: 'targetResources'
+          property :token_endpoint, as: 'tokenEndpoint'
         end
       end
       
