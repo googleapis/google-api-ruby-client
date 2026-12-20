@@ -1,5 +1,9 @@
 # Release history for google-apis-compute_beta
 
+### v0.154.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261210
+
 ### v0.153.0 (2026-12-06)
 
 * Regenerated from discovery document revision 20261130
