@@ -437685,6 +437685,7 @@
 "/sheets:v4/BigQueryTableSpec/tableId": table_id
 "/sheets:v4/BigQueryTableSpec/tableProjectId": table_project_id
 "/sheets:v4/BooleanCondition": boolean_condition
+"/sheets:v4/BooleanCondition/allowMultipleSelections": allow_multiple_selections
 "/sheets:v4/BooleanCondition/type": type
 "/sheets:v4/BooleanCondition/values": values
 "/sheets:v4/BooleanCondition/values/value": value
@@ -437850,6 +437851,7 @@
 "/sheets:v4/CommentThread/replies/reply": reply
 "/sheets:v4/CommentThread/status": status
 "/sheets:v4/ConditionValue": condition_value
+"/sheets:v4/ConditionValue/dropdownStyle": dropdown_style
 "/sheets:v4/ConditionValue/relativeDate": relative_date
 "/sheets:v4/ConditionValue/userEnteredValue": user_entered_value
 "/sheets:v4/ConditionalFormatRule": conditional_format_rule
@@ -437966,6 +437968,7 @@
 "/sheets:v4/DataSourceTable/sortSpecs/sort_spec": sort_spec
 "/sheets:v4/DataValidationRule": data_validation_rule
 "/sheets:v4/DataValidationRule/condition": condition
+"/sheets:v4/DataValidationRule/customUiMode": custom_ui_mode
 "/sheets:v4/DataValidationRule/inputMessage": input_message
 "/sheets:v4/DataValidationRule/showCustomUi": show_custom_ui
 "/sheets:v4/DataValidationRule/strict": strict
@@ -438056,6 +438059,9 @@
 "/sheets:v4/Drawing": drawing
 "/sheets:v4/Drawing/drawingId": drawing_id
 "/sheets:v4/Drawing/position": position
+"/sheets:v4/DropdownStyle": dropdown_style
+"/sheets:v4/DropdownStyle/backgroundColorStyle": background_color_style
+"/sheets:v4/DropdownStyle/foregroundColorStyle": foreground_color_style
 "/sheets:v4/DuplicateFilterViewRequest": duplicate_filter_view_request
 "/sheets:v4/DuplicateFilterViewRequest/filterId": filter_id
 "/sheets:v4/DuplicateFilterViewResponse": duplicate_filter_view_response

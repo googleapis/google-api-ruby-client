@@ -2177,6 +2177,13 @@ module Google
       class BooleanCondition
         include Google::Apis::Core::Hashable
       
+        # Optional. Whether multiple selections are allowed. Supported for data
+        # validation ONE_OF_LIST and ONE_OF_RANGE conditions with chip custom UI mode.
+        # Corresponds to the JSON property `allowMultipleSelections`
+        # @return [Boolean]
+        attr_accessor :allow_multiple_selections
+        alias_method :allow_multiple_selections?, :allow_multiple_selections
+      
         # The type of condition.
         # Corresponds to the JSON property `type`
         # @return [String]
@@ -2195,6 +2202,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @allow_multiple_selections = args[:allow_multiple_selections] if args.key?(:allow_multiple_selections)
           @type = args[:type] if args.key?(:type)
           @values = args[:values] if args.key?(:values)
         end
@@ -3718,6 +3726,11 @@ module Google
       class ConditionValue
         include Google::Apis::Core::Hashable
       
+        # Styling for dropdowns.
+        # Corresponds to the JSON property `dropdownStyle`
+        # @return [Google::Apis::SheetsV4::DropdownStyle]
+        attr_accessor :dropdown_style
+      
         # A relative date (based on the current date). Valid only if the type is
         # DATE_BEFORE, DATE_AFTER, DATE_ON_OR_BEFORE or DATE_ON_OR_AFTER. Relative dates
         # are not supported in data validation. They are supported only in conditional
@@ -3738,6 +3751,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @dropdown_style = args[:dropdown_style] if args.key?(:dropdown_style)
           @relative_date = args[:relative_date] if args.key?(:relative_date)
           @user_entered_value = args[:user_entered_value] if args.key?(:user_entered_value)
         end
@@ -4703,6 +4717,12 @@ module Google
         # @return [Google::Apis::SheetsV4::BooleanCondition]
         attr_accessor :condition
       
+        # Optional. The custom UI mode to use for dropdowns. Will only be used if
+        # show_custom_ui is true.
+        # Corresponds to the JSON property `customUiMode`
+        # @return [String]
+        attr_accessor :custom_ui_mode
+      
         # A message to show the user when adding data to the cell.
         # Corresponds to the JSON property `inputMessage`
         # @return [String]
@@ -4728,6 +4748,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @condition = args[:condition] if args.key?(:condition)
+          @custom_ui_mode = args[:custom_ui_mode] if args.key?(:custom_ui_mode)
           @input_message = args[:input_message] if args.key?(:input_message)
           @show_custom_ui = args[:show_custom_ui] if args.key?(:show_custom_ui)
           @strict = args[:strict] if args.key?(:strict)
@@ -5541,6 +5562,31 @@ module Google
         def update!(**args)
           @drawing_id = args[:drawing_id] if args.key?(:drawing_id)
           @position = args[:position] if args.key?(:position)
+        end
+      end
+      
+      # Styling for dropdowns.
+      class DropdownStyle
+        include Google::Apis::Core::Hashable
+      
+        # A color value.
+        # Corresponds to the JSON property `backgroundColorStyle`
+        # @return [Google::Apis::SheetsV4::ColorStyle]
+        attr_accessor :background_color_style
+      
+        # A color value.
+        # Corresponds to the JSON property `foregroundColorStyle`
+        # @return [Google::Apis::SheetsV4::ColorStyle]
+        attr_accessor :foreground_color_style
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @background_color_style = args[:background_color_style] if args.key?(:background_color_style)
+          @foreground_color_style = args[:foreground_color_style] if args.key?(:foreground_color_style)
         end
       end
       
