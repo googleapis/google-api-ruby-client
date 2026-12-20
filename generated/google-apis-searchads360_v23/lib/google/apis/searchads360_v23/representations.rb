@@ -6442,6 +6442,180 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleAdsSearchads360V26CommonPolicyTopicConstraintCountryConstraint
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicConstraintCountryConstraintList
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicConstraintResellerConstraint
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicEvidenceDestinationMismatch
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicEvidenceDestinationNotWorking
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicEvidenceDestinationTextList
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicEvidenceTextList
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicEvidenceWebsiteList
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicConstraint
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicEntry
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicEvidence
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyViolationKey
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26CommonValue
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsErrorLocationFieldPathElement
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsBudgetPerDayMinimumErrorDetails
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsErrorCode
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsErrorDetails
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsErrorLocation
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsIncompatibleCloGoalsErrorDetails
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsPolicyFindingDetails
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsPolicyViolationDetails
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsQuotaErrorDetails
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsResourceCountDetails
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsSearchAds360Error
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsSearchAds360Failure
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26ResourcesBatchJobBatchJobMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26ResourcesOfflineUserDataJobMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26ServicesPromoteExperimentMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleAdsSearchads360V26ServicesScheduleExperimentMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleLongrunningOperation
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -8405,12 +8579,21 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :absolute_top_impression_percentage, as: 'absoluteTopImpressionPercentage'
+          property :all_average_cart_size, as: 'allAverageCartSize'
+          property :all_average_order_value_micros, :numeric_string => true, as: 'allAverageOrderValueMicros'
           property :all_conversions, as: 'allConversions'
           property :all_conversions_by_conversion_date, as: 'allConversionsByConversionDate'
           property :all_conversions_from_click_to_call, as: 'allConversionsFromClickToCall'
           property :all_conversions_from_directions, as: 'allConversionsFromDirections'
           property :all_conversions_from_interactions_rate, as: 'allConversionsFromInteractionsRate'
           property :all_conversions_from_interactions_value_per_interaction, as: 'allConversionsFromInteractionsValuePerInteraction'
+          property :all_conversions_from_location_asset_click_to_call, as: 'allConversionsFromLocationAssetClickToCall'
+          property :all_conversions_from_location_asset_directions, as: 'allConversionsFromLocationAssetDirections'
+          property :all_conversions_from_location_asset_menu, as: 'allConversionsFromLocationAssetMenu'
+          property :all_conversions_from_location_asset_order, as: 'allConversionsFromLocationAssetOrder'
+          property :all_conversions_from_location_asset_other_engagement, as: 'allConversionsFromLocationAssetOtherEngagement'
+          property :all_conversions_from_location_asset_store_visits, as: 'allConversionsFromLocationAssetStoreVisits'
+          property :all_conversions_from_location_asset_website, as: 'allConversionsFromLocationAssetWebsite'
           property :all_conversions_from_menu, as: 'allConversionsFromMenu'
           property :all_conversions_from_order, as: 'allConversionsFromOrder'
           property :all_conversions_from_other_engagement, as: 'allConversionsFromOtherEngagement'
@@ -8419,6 +8602,21 @@ module Google
           property :all_conversions_value, as: 'allConversionsValue'
           property :all_conversions_value_by_conversion_date, as: 'allConversionsValueByConversionDate'
           property :all_conversions_value_per_cost, as: 'allConversionsValuePerCost'
+          property :all_cost_of_goods_sold_micros, :numeric_string => true, as: 'allCostOfGoodsSoldMicros'
+          property :all_cross_sell_cost_of_goods_sold_micros, :numeric_string => true, as: 'allCrossSellCostOfGoodsSoldMicros'
+          property :all_cross_sell_gross_profit_micros, :numeric_string => true, as: 'allCrossSellGrossProfitMicros'
+          property :all_cross_sell_revenue_micros, :numeric_string => true, as: 'allCrossSellRevenueMicros'
+          property :all_cross_sell_units_sold, as: 'allCrossSellUnitsSold'
+          property :all_gross_profit_margin, as: 'allGrossProfitMargin'
+          property :all_gross_profit_micros, :numeric_string => true, as: 'allGrossProfitMicros'
+          property :all_lead_cost_of_goods_sold_micros, :numeric_string => true, as: 'allLeadCostOfGoodsSoldMicros'
+          property :all_lead_gross_profit_micros, :numeric_string => true, as: 'allLeadGrossProfitMicros'
+          property :all_lead_revenue_micros, :numeric_string => true, as: 'allLeadRevenueMicros'
+          property :all_lead_units_sold, as: 'allLeadUnitsSold'
+          property :all_orders, as: 'allOrders'
+          property :all_revenue_micros, :numeric_string => true, as: 'allRevenueMicros'
+          property :all_units_sold, as: 'allUnitsSold'
+          property :all_value_adjustment, as: 'allValueAdjustment'
           property :average_cart_size, as: 'averageCartSize'
           property :average_cost, as: 'averageCost'
           property :average_cpc, as: 'averageCpc'
@@ -8426,23 +8624,41 @@ module Google
           property :average_impression_frequency_per_user, as: 'averageImpressionFrequencyPerUser'
           property :average_order_value_micros, :numeric_string => true, as: 'averageOrderValueMicros'
           property :average_quality_score, as: 'averageQualityScore'
+          property :average_target_cpa_micros, :numeric_string => true, as: 'averageTargetCpaMicros'
+          property :average_target_roas, as: 'averageTargetRoas'
+          property :benchmark_average_max_cpc, as: 'benchmarkAverageMaxCpc'
+          property :benchmark_ctr, as: 'benchmarkCtr'
           property :clicks, :numeric_string => true, as: 'clicks'
+          property :clicks_unique_query_clusters, :numeric_string => true, as: 'clicksUniqueQueryClusters'
           property :client_account_conversions, as: 'clientAccountConversions'
+          property :client_account_conversions_unique_query_clusters, :numeric_string => true, as: 'clientAccountConversionsUniqueQueryClusters'
           property :client_account_conversions_value, as: 'clientAccountConversionsValue'
           property :client_account_cross_sell_cost_of_goods_sold_micros, :numeric_string => true, as: 'clientAccountCrossSellCostOfGoodsSoldMicros'
           property :client_account_cross_sell_gross_profit_micros, :numeric_string => true, as: 'clientAccountCrossSellGrossProfitMicros'
           property :client_account_cross_sell_revenue_micros, :numeric_string => true, as: 'clientAccountCrossSellRevenueMicros'
           property :client_account_cross_sell_units_sold, as: 'clientAccountCrossSellUnitsSold'
+          property :client_account_current_model_attributed_conversions, as: 'clientAccountCurrentModelAttributedConversions'
+          property :client_account_current_model_attributed_conversions_value, as: 'clientAccountCurrentModelAttributedConversionsValue'
+          property :client_account_current_model_attributed_conversions_value_per_cost, as: 'clientAccountCurrentModelAttributedConversionsValuePerCost'
           property :client_account_lead_cost_of_goods_sold_micros, :numeric_string => true, as: 'clientAccountLeadCostOfGoodsSoldMicros'
           property :client_account_lead_gross_profit_micros, :numeric_string => true, as: 'clientAccountLeadGrossProfitMicros'
           property :client_account_lead_revenue_micros, :numeric_string => true, as: 'clientAccountLeadRevenueMicros'
           property :client_account_lead_units_sold, as: 'clientAccountLeadUnitsSold'
+          property :client_account_store_visits_last_click_model_attributed_conversions, as: 'clientAccountStoreVisitsLastClickModelAttributedConversions'
+          property :client_account_value_adjustment, as: 'clientAccountValueAdjustment'
+          property :client_account_value_per_current_model_attributed_conversion, as: 'clientAccountValuePerCurrentModelAttributedConversion'
           property :client_account_view_through_conversions, :numeric_string => true, as: 'clientAccountViewThroughConversions'
+          property :client_account_view_through_conversions_from_location_asset_directions, as: 'clientAccountViewThroughConversionsFromLocationAssetDirections'
+          property :client_account_view_through_conversions_from_location_asset_menu, as: 'clientAccountViewThroughConversionsFromLocationAssetMenu'
+          property :client_account_view_through_conversions_from_location_asset_order, as: 'clientAccountViewThroughConversionsFromLocationAssetOrder'
+          property :client_account_view_through_conversions_from_location_asset_website, as: 'clientAccountViewThroughConversionsFromLocationAssetWebsite'
           property :content_budget_lost_impression_share, as: 'contentBudgetLostImpressionShare'
           property :content_impression_share, as: 'contentImpressionShare'
           property :content_rank_lost_impression_share, as: 'contentRankLostImpressionShare'
           collection :conversion_custom_metrics, as: 'conversionCustomMetrics', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonValue, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonValue::Representation
       
+          property :conversion_last_conversion_date, as: 'conversionLastConversionDate'
+          property :conversion_last_received_request_date_time, as: 'conversionLastReceivedRequestDateTime'
           property :conversions, as: 'conversions'
           property :conversions_by_conversion_date, as: 'conversionsByConversionDate'
           property :conversions_from_interactions_rate, as: 'conversionsFromInteractionsRate'
@@ -8464,6 +8680,7 @@ module Google
           property :cross_sell_revenue_micros, :numeric_string => true, as: 'crossSellRevenueMicros'
           property :cross_sell_units_sold, as: 'crossSellUnitsSold'
           property :ctr, as: 'ctr'
+          property :eligible_impressions_from_location_asset_store_reach, :numeric_string => true, as: 'eligibleImpressionsFromLocationAssetStoreReach'
           property :general_invalid_click_rate, as: 'generalInvalidClickRate'
           property :general_invalid_clicks, :numeric_string => true, as: 'generalInvalidClicks'
           property :gross_profit_margin, as: 'grossProfitMargin'
@@ -8473,6 +8690,7 @@ module Google
           property :historical_quality_score, :numeric_string => true, as: 'historicalQualityScore'
           property :historical_search_predicted_ctr, as: 'historicalSearchPredictedCtr'
           property :impressions, :numeric_string => true, as: 'impressions'
+          property :impressions_unique_query_clusters, :numeric_string => true, as: 'impressionsUniqueQueryClusters'
           collection :interaction_event_types, as: 'interactionEventTypes'
           property :interaction_rate, as: 'interactionRate'
           property :interactions, :numeric_string => true, as: 'interactions'
@@ -8484,10 +8702,20 @@ module Google
           property :lead_units_sold, as: 'leadUnitsSold'
           property :mobile_friendly_clicks_percentage, as: 'mobileFriendlyClicksPercentage'
           property :orders, as: 'orders'
+          property :phone_calls, :numeric_string => true, as: 'phoneCalls'
+          property :phone_impressions, :numeric_string => true, as: 'phoneImpressions'
+          property :phone_through_rate, as: 'phoneThroughRate'
           collection :raw_event_conversion_metrics, as: 'rawEventConversionMetrics', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonValue, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonValue::Representation
       
           property :revenue_micros, :numeric_string => true, as: 'revenueMicros'
           property :search_absolute_top_impression_share, as: 'searchAbsoluteTopImpressionShare'
+          property :search_ads360_average_cart_size, as: 'searchAds360AverageCartSize'
+          property :search_ads360_average_order_value_micros, :numeric_string => true, as: 'searchAds360AverageOrderValueMicros'
+          property :search_ads360_cost_of_goods_sold_micros, :numeric_string => true, as: 'searchAds360CostOfGoodsSoldMicros'
+          property :search_ads360_gross_profit_micros, :numeric_string => true, as: 'searchAds360GrossProfitMicros'
+          property :search_ads360_orders, as: 'searchAds360Orders'
+          property :search_ads360_revenue_micros, :numeric_string => true, as: 'searchAds360RevenueMicros'
+          property :search_ads360_units_sold, as: 'searchAds360UnitsSold'
           property :search_budget_lost_absolute_top_impression_share, as: 'searchBudgetLostAbsoluteTopImpressionShare'
           property :search_budget_lost_impression_share, as: 'searchBudgetLostImpressionShare'
           property :search_budget_lost_top_impression_share, as: 'searchBudgetLostTopImpressionShare'
@@ -8498,9 +8726,11 @@ module Google
           property :search_rank_lost_impression_share, as: 'searchRankLostImpressionShare'
           property :search_rank_lost_top_impression_share, as: 'searchRankLostTopImpressionShare'
           property :search_top_impression_share, as: 'searchTopImpressionShare'
+          property :speed_score, :numeric_string => true, as: 'speedScore'
           property :top_impression_percentage, as: 'topImpressionPercentage'
           property :unique_users, :numeric_string => true, as: 'uniqueUsers'
           property :units_sold, as: 'unitsSold'
+          property :valid_accelerated_mobile_pages_clicks_percentage, as: 'validAcceleratedMobilePagesClicksPercentage'
           property :value_per_all_conversions, as: 'valuePerAllConversions'
           property :value_per_all_conversions_by_conversion_date, as: 'valuePerAllConversionsByConversionDate'
           property :value_per_conversion, as: 'valuePerConversion'
@@ -9011,10 +9241,14 @@ module Google
       class GoogleAdsSearchads360V23CommonSegments
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :ad_destination_type, as: 'adDestinationType'
           property :ad_format_type, as: 'adFormatType'
           property :ad_network_type, as: 'adNetworkType'
+          property :ad_using_product_data, as: 'adUsingProductData'
+          property :ad_using_video, as: 'adUsingVideo'
           property :asset_interaction_target, as: 'assetInteractionTarget', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAssetInteractionTarget, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonAssetInteractionTarget::Representation
       
+          property :click_type, as: 'clickType'
           property :conversion_action, as: 'conversionAction'
           property :conversion_action_category, as: 'conversionActionCategory'
           property :conversion_action_name, as: 'conversionActionName'
@@ -9023,16 +9257,26 @@ module Google
           property :date, as: 'date'
           property :day_of_week, as: 'dayOfWeek'
           property :device, as: 'device'
+          property :geo_target_airport, as: 'geoTargetAirport'
+          property :geo_target_canton, as: 'geoTargetCanton'
           property :geo_target_city, as: 'geoTargetCity'
           property :geo_target_country, as: 'geoTargetCountry'
+          property :geo_target_county, as: 'geoTargetCounty'
+          property :geo_target_district, as: 'geoTargetDistrict'
           property :geo_target_metro, as: 'geoTargetMetro'
+          property :geo_target_most_specific_location, as: 'geoTargetMostSpecificLocation'
           property :geo_target_postal_code, as: 'geoTargetPostalCode'
+          property :geo_target_province, as: 'geoTargetProvince'
           property :geo_target_region, as: 'geoTargetRegion'
+          property :geo_target_state, as: 'geoTargetState'
           property :hour, as: 'hour'
           property :keyword, as: 'keyword', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeyword, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonKeyword::Representation
       
+          property :match_type, as: 'matchType'
           property :mobile_device_platform, as: 'mobileDevicePlatform'
           property :month, as: 'month'
+          property :month_of_year, as: 'monthOfYear'
+          property :product_aggregator_id, :numeric_string => true, as: 'productAggregatorId'
           property :product_bidding_category_level1, as: 'productBiddingCategoryLevel1'
           property :product_bidding_category_level2, as: 'productBiddingCategoryLevel2'
           property :product_bidding_category_level3, as: 'productBiddingCategoryLevel3'
@@ -9048,8 +9292,10 @@ module Google
           property :product_custom_attribute2, as: 'productCustomAttribute2'
           property :product_custom_attribute3, as: 'productCustomAttribute3'
           property :product_custom_attribute4, as: 'productCustomAttribute4'
+          property :product_feed_label, as: 'productFeedLabel'
           property :product_item_id, as: 'productItemId'
           property :product_language, as: 'productLanguage'
+          property :product_merchant_id, :numeric_string => true, as: 'productMerchantId'
           property :product_sold_bidding_category_level1, as: 'productSoldBiddingCategoryLevel1'
           property :product_sold_bidding_category_level2, as: 'productSoldBiddingCategoryLevel2'
           property :product_sold_bidding_category_level3, as: 'productSoldBiddingCategoryLevel3'
@@ -9079,6 +9325,8 @@ module Google
           property :quarter, as: 'quarter'
           collection :raw_event_conversion_dimensions, as: 'rawEventConversionDimensions', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonValue, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23CommonValue::Representation
       
+          property :search_term_match_type, as: 'searchTermMatchType'
+          property :slot, as: 'slot'
           property :vertical_ads_event_participant_display_names, as: 'verticalAdsEventParticipantDisplayNames'
           property :vertical_ads_hotel_class, :numeric_string => true, as: 'verticalAdsHotelClass'
           property :vertical_ads_listing, as: 'verticalAdsListing'
@@ -9090,6 +9338,7 @@ module Google
           property :vertical_ads_listing_venue, as: 'verticalAdsListingVenue'
           property :vertical_ads_partner_account, :numeric_string => true, as: 'verticalAdsPartnerAccount'
           property :vertical_ads_vertical, as: 'verticalAdsVertical'
+          property :webpage, as: 'webpage'
           property :week, as: 'week'
           property :year, as: 'year'
         end
@@ -19024,6 +19273,455 @@ module Google
           property :update, as: 'update', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesUserList, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V23ResourcesUserList::Representation
       
           property :update_mask, as: 'updateMask'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicConstraintCountryConstraint
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :country_criterion, as: 'countryCriterion'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicConstraintCountryConstraintList
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :countries, as: 'countries', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicConstraintCountryConstraint, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicConstraintCountryConstraint::Representation
+      
+          property :total_targeted_countries, as: 'totalTargetedCountries'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicConstraintResellerConstraint
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicEvidenceDestinationMismatch
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :url_types, as: 'urlTypes'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicEvidenceDestinationNotWorking
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :device, as: 'device'
+          property :dns_error_type, as: 'dnsErrorType'
+          property :expanded_url, as: 'expandedUrl'
+          property :http_error_code, :numeric_string => true, as: 'httpErrorCode'
+          property :last_checked_date_time, as: 'lastCheckedDateTime'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicEvidenceDestinationTextList
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :destination_texts, as: 'destinationTexts'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicEvidenceTextList
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :texts, as: 'texts'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicEvidenceWebsiteList
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :websites, as: 'websites'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicConstraint
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :certificate_domain_mismatch_in_country_list, as: 'certificateDomainMismatchInCountryList', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicConstraintCountryConstraintList, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicConstraintCountryConstraintList::Representation
+      
+          property :certificate_missing_in_country_list, as: 'certificateMissingInCountryList', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicConstraintCountryConstraintList, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicConstraintCountryConstraintList::Representation
+      
+          property :country_constraint_list, as: 'countryConstraintList', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicConstraintCountryConstraintList, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicConstraintCountryConstraintList::Representation
+      
+          property :reseller_constraint, as: 'resellerConstraint', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicConstraintResellerConstraint, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicConstraintResellerConstraint::Representation
+      
+        end
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicEntry
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :constraints, as: 'constraints', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicConstraint, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicConstraint::Representation
+      
+          collection :evidences, as: 'evidences', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicEvidence, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicEvidence::Representation
+      
+          property :topic, as: 'topic'
+          property :type, as: 'type'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyTopicEvidence
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :destination_mismatch, as: 'destinationMismatch', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicEvidenceDestinationMismatch, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicEvidenceDestinationMismatch::Representation
+      
+          property :destination_not_working, as: 'destinationNotWorking', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicEvidenceDestinationNotWorking, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicEvidenceDestinationNotWorking::Representation
+      
+          property :destination_text_list, as: 'destinationTextList', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicEvidenceDestinationTextList, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicEvidenceDestinationTextList::Representation
+      
+          property :language_code, as: 'languageCode'
+          property :text_list, as: 'textList', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicEvidenceTextList, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicEvidenceTextList::Representation
+      
+          property :website_list, as: 'websiteList', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicEvidenceWebsiteList, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicEvidenceWebsiteList::Representation
+      
+        end
+      end
+      
+      class GoogleAdsSearchads360V26CommonPolicyViolationKey
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :policy_name, as: 'policyName'
+          property :violating_text, as: 'violatingText'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26CommonValue
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :boolean_value, as: 'booleanValue'
+          property :double_value, as: 'doubleValue'
+          property :float_value, as: 'floatValue'
+          property :int64_value, :numeric_string => true, as: 'int64Value'
+          property :string_value, as: 'stringValue'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsErrorLocationFieldPathElement
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :field_name, as: 'fieldName'
+          property :index, as: 'index'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsBudgetPerDayMinimumErrorDetails
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :budget_per_day_minimum_micros, :numeric_string => true, as: 'budgetPerDayMinimumMicros'
+          property :currency_code, as: 'currencyCode'
+          property :failed_budget_amount_micros, :numeric_string => true, as: 'failedBudgetAmountMicros'
+          property :failed_budget_total_amount_micros, :numeric_string => true, as: 'failedBudgetTotalAmountMicros'
+          property :minimum_budget_amount_micros, :numeric_string => true, as: 'minimumBudgetAmountMicros'
+          property :minimum_budget_total_amount_micros, :numeric_string => true, as: 'minimumBudgetTotalAmountMicros'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsErrorCode
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :access_invitation_error, as: 'accessInvitationError'
+          property :account_budget_proposal_error, as: 'accountBudgetProposalError'
+          property :account_link_error, as: 'accountLinkError'
+          property :action_error, as: 'actionError'
+          property :ad_customizer_error, as: 'adCustomizerError'
+          property :ad_error, as: 'adError'
+          property :ad_group_ad_error, as: 'adGroupAdError'
+          property :ad_group_bid_modifier_error, as: 'adGroupBidModifierError'
+          property :ad_group_criterion_customizer_error, as: 'adGroupCriterionCustomizerError'
+          property :ad_group_criterion_error, as: 'adGroupCriterionError'
+          property :ad_group_customizer_error, as: 'adGroupCustomizerError'
+          property :ad_group_error, as: 'adGroupError'
+          property :ad_group_feed_error, as: 'adGroupFeedError'
+          property :ad_parameter_error, as: 'adParameterError'
+          property :ad_sharing_error, as: 'adSharingError'
+          property :adx_error, as: 'adxError'
+          property :asset_error, as: 'assetError'
+          property :asset_generation_error, as: 'assetGenerationError'
+          property :asset_group_asset_error, as: 'assetGroupAssetError'
+          property :asset_group_error, as: 'assetGroupError'
+          property :asset_group_listing_group_filter_error, as: 'assetGroupListingGroupFilterError'
+          property :asset_group_signal_error, as: 'assetGroupSignalError'
+          property :asset_link_error, as: 'assetLinkError'
+          property :asset_set_asset_error, as: 'assetSetAssetError'
+          property :asset_set_error, as: 'assetSetError'
+          property :asset_set_link_error, as: 'assetSetLinkError'
+          property :audience_error, as: 'audienceError'
+          property :audience_insights_error, as: 'audienceInsightsError'
+          property :authentication_error, as: 'authenticationError'
+          property :authorization_error, as: 'authorizationError'
+          property :automatically_created_asset_removal_error, as: 'automaticallyCreatedAssetRemovalError'
+          property :batch_job_error, as: 'batchJobError'
+          property :benchmarks_error, as: 'benchmarksError'
+          property :bidding_error, as: 'biddingError'
+          property :bidding_strategy_error, as: 'biddingStrategyError'
+          property :billing_setup_error, as: 'billingSetupError'
+          property :brand_guidelines_migration_error, as: 'brandGuidelinesMigrationError'
+          property :business_profile_location_sync_error, as: 'businessProfileLocationSyncError'
+          property :campaign_budget_error, as: 'campaignBudgetError'
+          property :campaign_conversion_goal_error, as: 'campaignConversionGoalError'
+          property :campaign_criterion_error, as: 'campaignCriterionError'
+          property :campaign_customizer_error, as: 'campaignCustomizerError'
+          property :campaign_draft_error, as: 'campaignDraftError'
+          property :campaign_error, as: 'campaignError'
+          property :campaign_experiment_error, as: 'campaignExperimentError'
+          property :campaign_feed_error, as: 'campaignFeedError'
+          property :campaign_goal_config_error, as: 'campaignGoalConfigError'
+          property :campaign_shared_set_error, as: 'campaignSharedSetError'
+          property :change_event_error, as: 'changeEventError'
+          property :change_status_error, as: 'changeStatusError'
+          property :click_view_error, as: 'clickViewError'
+          property :collection_size_error, as: 'collectionSizeError'
+          property :content_creator_insights_error, as: 'contentCreatorInsightsError'
+          property :context_error, as: 'contextError'
+          property :conversion_action_error, as: 'conversionActionError'
+          property :conversion_adjustment_upload_error, as: 'conversionAdjustmentUploadError'
+          property :conversion_custom_variable_error, as: 'conversionCustomVariableError'
+          property :conversion_goal_campaign_config_error, as: 'conversionGoalCampaignConfigError'
+          property :conversion_upload_error, as: 'conversionUploadError'
+          property :conversion_value_rule_error, as: 'conversionValueRuleError'
+          property :conversion_value_rule_set_error, as: 'conversionValueRuleSetError'
+          property :country_code_error, as: 'countryCodeError'
+          property :criterion_error, as: 'criterionError'
+          property :currency_code_error, as: 'currencyCodeError'
+          property :currency_error, as: 'currencyError'
+          property :custom_audience_error, as: 'customAudienceError'
+          property :custom_column_error, as: 'customColumnError'
+          property :custom_conversion_goal_error, as: 'customConversionGoalError'
+          property :custom_interest_error, as: 'customInterestError'
+          property :customer_client_link_error, as: 'customerClientLinkError'
+          property :customer_customizer_error, as: 'customerCustomizerError'
+          property :customer_error, as: 'customerError'
+          property :customer_feed_error, as: 'customerFeedError'
+          property :customer_manager_link_error, as: 'customerManagerLinkError'
+          property :customer_sk_ad_network_conversion_value_schema_error, as: 'customerSkAdNetworkConversionValueSchemaError'
+          property :customer_user_access_error, as: 'customerUserAccessError'
+          property :customizer_attribute_error, as: 'customizerAttributeError'
+          property :data_link_error, as: 'dataLinkError'
+          property :database_error, as: 'databaseError'
+          property :date_error, as: 'dateError'
+          property :date_range_error, as: 'dateRangeError'
+          property :distinct_error, as: 'distinctError'
+          property :enum_error, as: 'enumError'
+          property :experiment_arm_error, as: 'experimentArmError'
+          property :experiment_error, as: 'experimentError'
+          property :extension_feed_item_error, as: 'extensionFeedItemError'
+          property :extension_setting_error, as: 'extensionSettingError'
+          property :feed_attribute_reference_error, as: 'feedAttributeReferenceError'
+          property :feed_error, as: 'feedError'
+          property :feed_item_error, as: 'feedItemError'
+          property :feed_item_set_error, as: 'feedItemSetError'
+          property :feed_item_set_link_error, as: 'feedItemSetLinkError'
+          property :feed_item_target_error, as: 'feedItemTargetError'
+          property :feed_item_validation_error, as: 'feedItemValidationError'
+          property :feed_mapping_error, as: 'feedMappingError'
+          property :field_error, as: 'fieldError'
+          property :field_mask_error, as: 'fieldMaskError'
+          property :final_url_expansion_asset_view_error, as: 'finalUrlExpansionAssetViewError'
+          property :function_error, as: 'functionError'
+          property :function_parsing_error, as: 'functionParsingError'
+          property :geo_target_constant_suggestion_error, as: 'geoTargetConstantSuggestionError'
+          property :goal_error, as: 'goalError'
+          property :header_error, as: 'headerError'
+          property :id_error, as: 'idError'
+          property :identity_verification_error, as: 'identityVerificationError'
+          property :image_error, as: 'imageError'
+          property :incentive_error, as: 'incentiveError'
+          property :internal_error, as: 'internalError'
+          property :invalid_parameter_error, as: 'invalidParameterError'
+          property :invoice_error, as: 'invoiceError'
+          property :keyword_plan_ad_group_error, as: 'keywordPlanAdGroupError'
+          property :keyword_plan_ad_group_keyword_error, as: 'keywordPlanAdGroupKeywordError'
+          property :keyword_plan_campaign_error, as: 'keywordPlanCampaignError'
+          property :keyword_plan_campaign_keyword_error, as: 'keywordPlanCampaignKeywordError'
+          property :keyword_plan_error, as: 'keywordPlanError'
+          property :keyword_plan_idea_error, as: 'keywordPlanIdeaError'
+          property :label_error, as: 'labelError'
+          property :language_code_error, as: 'languageCodeError'
+          property :list_operation_error, as: 'listOperationError'
+          property :manager_link_error, as: 'managerLinkError'
+          property :media_bundle_error, as: 'mediaBundleError'
+          property :media_file_error, as: 'mediaFileError'
+          property :media_upload_error, as: 'mediaUploadError'
+          property :merchant_center_error, as: 'merchantCenterError'
+          property :multiplier_error, as: 'multiplierError'
+          property :mutate_error, as: 'mutateError'
+          property :new_resource_creation_error, as: 'newResourceCreationError'
+          property :not_allowlisted_error, as: 'notAllowlistedError'
+          property :not_empty_error, as: 'notEmptyError'
+          property :null_error, as: 'nullError'
+          property :offline_user_data_job_error, as: 'offlineUserDataJobError'
+          property :operation_access_denied_error, as: 'operationAccessDeniedError'
+          property :operator_error, as: 'operatorError'
+          property :partial_failure_error, as: 'partialFailureError'
+          property :payments_account_error, as: 'paymentsAccountError'
+          property :policy_finding_error, as: 'policyFindingError'
+          property :policy_validation_parameter_error, as: 'policyValidationParameterError'
+          property :policy_violation_error, as: 'policyViolationError'
+          property :product_link_error, as: 'productLinkError'
+          property :product_link_invitation_error, as: 'productLinkInvitationError'
+          property :query_error, as: 'queryError'
+          property :quota_error, as: 'quotaError'
+          property :range_error, as: 'rangeError'
+          property :reach_plan_error, as: 'reachPlanError'
+          property :recommendation_error, as: 'recommendationError'
+          property :recommendation_subscription_error, as: 'recommendationSubscriptionError'
+          property :region_code_error, as: 'regionCodeError'
+          property :request_error, as: 'requestError'
+          property :resource_access_denied_error, as: 'resourceAccessDeniedError'
+          property :resource_count_limit_exceeded_error, as: 'resourceCountLimitExceededError'
+          property :search_term_insight_error, as: 'searchTermInsightError'
+          property :setting_error, as: 'settingError'
+          property :shareable_preview_error, as: 'shareablePreviewError'
+          property :shared_criterion_error, as: 'sharedCriterionError'
+          property :shared_set_error, as: 'sharedSetError'
+          property :shopping_product_error, as: 'shoppingProductError'
+          property :size_limit_error, as: 'sizeLimitError'
+          property :smart_campaign_error, as: 'smartCampaignError'
+          property :string_format_error, as: 'stringFormatError'
+          property :string_length_error, as: 'stringLengthError'
+          property :third_party_app_analytics_link_error, as: 'thirdPartyAppAnalyticsLinkError'
+          property :time_zone_error, as: 'timeZoneError'
+          property :url_field_error, as: 'urlFieldError'
+          property :user_data_error, as: 'userDataError'
+          property :user_list_customer_type_error, as: 'userListCustomerTypeError'
+          property :user_list_error, as: 'userListError'
+          property :video_campaign_error, as: 'videoCampaignError'
+          property :youtube_video_registration_error, as: 'youtubeVideoRegistrationError'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsErrorDetails
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :budget_per_day_minimum_error_details, as: 'budgetPerDayMinimumErrorDetails', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsBudgetPerDayMinimumErrorDetails, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsBudgetPerDayMinimumErrorDetails::Representation
+      
+          property :incompatible_clo_goal_error_details, as: 'incompatibleCloGoalErrorDetails', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsIncompatibleCloGoalsErrorDetails, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsIncompatibleCloGoalsErrorDetails::Representation
+      
+          property :policy_finding_details, as: 'policyFindingDetails', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsPolicyFindingDetails, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsPolicyFindingDetails::Representation
+      
+          property :policy_violation_details, as: 'policyViolationDetails', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsPolicyViolationDetails, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsPolicyViolationDetails::Representation
+      
+          property :quota_error_details, as: 'quotaErrorDetails', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsQuotaErrorDetails, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsQuotaErrorDetails::Representation
+      
+          property :resource_count_details, as: 'resourceCountDetails', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsResourceCountDetails, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsResourceCountDetails::Representation
+      
+          property :unpublished_error_code, as: 'unpublishedErrorCode'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsErrorLocation
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :field_path_elements, as: 'fieldPathElements', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsErrorLocationFieldPathElement, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsErrorLocationFieldPathElement::Representation
+      
+        end
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsIncompatibleCloGoalsErrorDetails
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :clo_goal_sub_type1, as: 'cloGoalSubType1'
+          property :clo_goal_sub_type2, as: 'cloGoalSubType2'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsPolicyFindingDetails
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :policy_topic_entries, as: 'policyTopicEntries', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicEntry, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyTopicEntry::Representation
+      
+        end
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsPolicyViolationDetails
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :external_policy_description, as: 'externalPolicyDescription'
+          property :external_policy_name, as: 'externalPolicyName'
+          property :is_exemptible, as: 'isExemptible'
+          property :key, as: 'key', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyViolationKey, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonPolicyViolationKey::Representation
+      
+        end
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsQuotaErrorDetails
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :rate_name, as: 'rateName'
+          property :rate_scope, as: 'rateScope'
+          property :retry_delay, as: 'retryDelay'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsResourceCountDetails
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :enclosing_id, as: 'enclosingId'
+          property :enclosing_resource, as: 'enclosingResource'
+          property :existing_count, as: 'existingCount'
+          property :limit, as: 'limit'
+          property :limit_type, as: 'limitType'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsSearchAds360Error
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :details, as: 'details', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsErrorDetails, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsErrorDetails::Representation
+      
+          property :error_code, as: 'errorCode', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsErrorCode, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsErrorCode::Representation
+      
+          property :location, as: 'location', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsErrorLocation, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsErrorLocation::Representation
+      
+          property :message, as: 'message'
+          property :trigger, as: 'trigger', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonValue, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26CommonValue::Representation
+      
+        end
+      end
+      
+      class GoogleAdsSearchads360V26ErrorsSearchAds360Failure
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :errors, as: 'errors', class: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsSearchAds360Error, decorator: Google::Apis::Searchads360V23::GoogleAdsSearchads360V26ErrorsSearchAds360Error::Representation
+      
+          property :request_id, as: 'requestId'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26ResourcesBatchJobBatchJobMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :completion_date_time, as: 'completionDateTime'
+          property :creation_date_time, as: 'creationDateTime'
+          property :estimated_completion_ratio, as: 'estimatedCompletionRatio'
+          property :executed_operation_count, :numeric_string => true, as: 'executedOperationCount'
+          property :execution_limit_seconds, as: 'executionLimitSeconds'
+          property :operation_count, :numeric_string => true, as: 'operationCount'
+          property :start_date_time, as: 'startDateTime'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26ResourcesOfflineUserDataJobMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :match_rate_range, as: 'matchRateRange'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26ServicesPromoteExperimentMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :experiment, as: 'experiment'
+        end
+      end
+      
+      class GoogleAdsSearchads360V26ServicesScheduleExperimentMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :experiment, as: 'experiment'
         end
       end
       

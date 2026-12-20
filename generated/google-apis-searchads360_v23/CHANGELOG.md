@@ -1,5 +1,9 @@
 # Release history for google-apis-searchads360_v23
 
+### v0.8.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261215
+
 ### v0.7.0 (2026-12-06)
 
 * Unspecified changes
