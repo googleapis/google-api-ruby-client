@@ -91,10 +91,9 @@ module Google
         # provided, they will be merged together with the `saved_analysis_query` as base
         # and the `analysis_query` as overrides. For more details of the merge behavior,
         # refer to the [MergeFrom](https://developers.google.com/protocol-buffers/docs/
-        # reference/cpp/google.protobuf.message#Message.MergeFrom.details) doc. Note
-        # that you cannot override primitive fields with default value, such as 0 or
-        # empty string, etc., because we use proto3, which doesn't support field
-        # presence yet.
+        # reference/cpp/google.protobuf.message#Message.MergeFrom.details) doc. You can'
+        # t override scalar fields with their default value (such as `0` or an empty
+        # string) because proto3 doesn't support field presence for these fields.
         # Corresponds to the JSON property `savedAnalysisQuery`
         # @return [String]
         attr_accessor :saved_analysis_query
@@ -4297,12 +4296,12 @@ module Google
       class IdentitySelector
         include Google::Apis::Core::Hashable
       
-        # Required. The identity appear in the form of principals in [IAM policy binding]
-        # (https://cloud.google.com/iam/reference/rest/v1/Binding). The examples of
-        # supported forms are: "user:mike@example.com", "group:admins@example.com", "
-        # domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com".
-        # Notice that wildcard characters (such as * and ?) are not supported. You must
-        # give a specific identity.
+        # Required. The identity, specified in the form of a principal in an [IAM policy
+        # binding](https://cloud.google.com/iam/reference/rest/v1/Binding). Examples of
+        # supported forms are: `"user:mike@example.com"`, `"group:admins@example.com"`, `
+        # "domain:google.com"`, `"serviceAccount:my-project-id@appspot.gserviceaccount.
+        # com"`. Wildcard characters (such as `*` and `?`) aren't supported. You must
+        # provide a specific identity.
         # Corresponds to the JSON property `identity`
         # @return [String]
         attr_accessor :identity
@@ -4644,25 +4643,24 @@ module Google
       class Options
         include Google::Apis::Core::Hashable
       
-        # Optional. If true, the response will include access analysis from identities
-        # to resources via service account impersonation. This is a very expensive
-        # operation, because many derived queries will be executed. We highly recommend
-        # you use AssetService.AnalyzeIamPolicyLongrunning RPC instead. For example, if
-        # the request analyzes for which resources user A has permission P, and there's
-        # an IAM policy states user A has iam.serviceAccounts.getAccessToken permission
-        # to a service account SA, and there's another IAM policy states service account
-        # SA has permission P to a Google Cloud folder F, then user A potentially has
-        # access to the Google Cloud folder F. And those advanced analysis results will
-        # be included in AnalyzeIamPolicyResponse.service_account_impersonation_analysis.
-        # Another example, if the request analyzes for who has permission P to a Google
-        # Cloud folder F, and there's an IAM policy states user A has iam.
-        # serviceAccounts.actAs permission to a service account SA, and there's another
-        # IAM policy states service account SA has permission P to the Google Cloud
-        # folder F, then user A potentially has access to the Google Cloud folder F. And
-        # those advanced analysis results will be included in AnalyzeIamPolicyResponse.
-        # service_account_impersonation_analysis. Only the following permissions are
-        # considered in this analysis: * `iam.serviceAccounts.actAs` * `iam.
-        # serviceAccounts.signBlob` * `iam.serviceAccounts.signJwt` * `iam.
+        # Optional. If `true`, the response includes access analysis from identities to
+        # resources through service account impersonation. This is a very expensive
+        # operation because many derived queries are run. Using the AssetService.
+        # AnalyzeIamPolicyLongrunning RPC instead is strongly recommended. For example,
+        # suppose a request analyzes which resources user A has permission P on. If an
+        # IAM policy grants user A the `iam.serviceAccounts.getAccessToken` permission
+        # on a service account SA, and another IAM policy grants service account SA
+        # permission P on a Google Cloud folder F, then user A potentially has access to
+        # folder F. These advanced analysis results are included in
+        # AnalyzeIamPolicyResponse.service_account_impersonation_analysis. As another
+        # example, suppose a request analyzes who has permission P on a Google Cloud
+        # folder F. If an IAM policy grants user A the `iam.serviceAccounts.actAs`
+        # permission on a service account SA, and another IAM policy grants service
+        # account SA permission P on folder F, then user A potentially has access to
+        # folder F. These advanced analysis results are included in
+        # AnalyzeIamPolicyResponse.service_account_impersonation_analysis. Only the
+        # following permissions are considered in this analysis: * `iam.serviceAccounts.
+        # actAs` * `iam.serviceAccounts.signBlob` * `iam.serviceAccounts.signJwt` * `iam.
         # serviceAccounts.getAccessToken` * `iam.serviceAccounts.getOpenIdToken` * `iam.
         # serviceAccounts.implicitDelegation` Default is false.
         # Corresponds to the JSON property `analyzeServiceAccountImpersonation`
@@ -5654,13 +5652,13 @@ module Google
         # The Cloud KMS [CryptoKey](https://cloud.google.com/kms/docs/reference/rest/v1/
         # projects.locations.keyRings.cryptoKeys) name or [CryptoKeyVersion](https://
         # cloud.google.com/kms/docs/reference/rest/v1/projects.locations.keyRings.
-        # cryptoKeys.cryptoKeyVersions) name. This field only presents for the purpose
-        # of backward compatibility. Use the `kms_keys` field to retrieve Cloud KMS key
-        # information. This field is available only when the resource's Protobuf
-        # contains it and will only be populated for [these resource types](https://
-        # cloud.google.com/asset-inventory/docs/legacy-field-names#
-        # resource_types_with_the_to_be_deprecated_kmskey_field) for backward compatible
-        # purposes. To search against the `kms_key`: * Use a field query. Example: `
+        # cryptoKeys.cryptoKeyVersions) name. This field is only present for backward
+        # compatibility. Use the `kms_keys` field to retrieve Cloud KMS key information.
+        # This field is available only when the resource's Protobuf contains it and is
+        # only populated for [these resource types](https://cloud.google.com/asset-
+        # inventory/docs/legacy-field-names#
+        # resource_types_with_the_to_be_deprecated_kmskey_field) for backward
+        # compatibility. To search against the `kms_key`: * Use a field query. Example: `
         # kmsKey:key` * Use a free text query. Example: `key`
         # Corresponds to the JSON property `kmsKey`
         # @return [String]
