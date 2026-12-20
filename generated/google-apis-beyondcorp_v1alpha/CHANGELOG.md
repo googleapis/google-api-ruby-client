@@ -1,5 +1,9 @@
 # Release history for google-apis-beyondcorp_v1alpha
 
+### v0.69.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261209
+
 ### v0.68.0 (2026-12-06)
 
 * Regenerated from discovery document revision 20261130

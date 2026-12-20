@@ -82,30 +82,6 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
-      class GoogleCloudBeyondcorpSaasplatformSubscriptionsV1alphaCancelSubscriptionResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudBeyondcorpSaasplatformSubscriptionsV1alphaListSubscriptionsResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudBeyondcorpSaasplatformSubscriptionsV1alphaRestartSubscriptionResponse
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
-      class GoogleCloudBeyondcorpSaasplatformSubscriptionsV1alphaSubscription
-        class Representation < Google::Apis::Core::JsonRepresentation; end
-      
-        include Google::Apis::Core::JsonObjectSupport
-      end
-      
       class GoogleCloudBeyondcorpSecuritygatewaysV1SecurityGatewayOperationMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -435,47 +411,6 @@ module Google
           property :filter_alias, as: 'filterAlias'
           property :id, as: 'id'
           property :value, as: 'value'
-        end
-      end
-      
-      class GoogleCloudBeyondcorpSaasplatformSubscriptionsV1alphaCancelSubscriptionResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :effective_cancellation_time, as: 'effectiveCancellationTime'
-        end
-      end
-      
-      class GoogleCloudBeyondcorpSaasplatformSubscriptionsV1alphaListSubscriptionsResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :next_page_token, as: 'nextPageToken'
-          collection :subscriptions, as: 'subscriptions', class: Google::Apis::BeyondcorpV1alpha::GoogleCloudBeyondcorpSaasplatformSubscriptionsV1alphaSubscription, decorator: Google::Apis::BeyondcorpV1alpha::GoogleCloudBeyondcorpSaasplatformSubscriptionsV1alphaSubscription::Representation
-      
-        end
-      end
-      
-      class GoogleCloudBeyondcorpSaasplatformSubscriptionsV1alphaRestartSubscriptionResponse
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-        end
-      end
-      
-      class GoogleCloudBeyondcorpSaasplatformSubscriptionsV1alphaSubscription
-        # @private
-        class Representation < Google::Apis::Core::JsonRepresentation
-          property :auto_renew_enabled, as: 'autoRenewEnabled'
-          property :billing_account, as: 'billingAccount'
-          property :create_time, as: 'createTime'
-          property :csg_customer, as: 'csgCustomer'
-          property :end_time, as: 'endTime'
-          property :name, as: 'name'
-          property :seat_count, :numeric_string => true, as: 'seatCount'
-          property :signup_source, as: 'signupSource'
-          property :sku, as: 'sku'
-          property :start_time, as: 'startTime'
-          property :state, as: 'state'
-          property :subscriber_type, as: 'subscriberType'
-          property :type, as: 'type'
         end
       end
       
