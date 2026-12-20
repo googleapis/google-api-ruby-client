@@ -296,7 +296,7 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :labels
       
-        # Output only. The resource name for this CryptoKey in the format `projects/*/
+        # Identifier. The resource name for this CryptoKey in the format `projects/*/
         # locations/*/keyRings/*/cryptoKeys/*`.
         # Corresponds to the JSON property `name`
         # @return [String]
@@ -452,7 +452,7 @@ module Google
         # @return [String]
         attr_accessor :import_time
       
-        # Output only. The resource name for this CryptoKeyVersion in the format `
+        # Identifier. The resource name for this CryptoKeyVersion in the format `
         # projects/*/locations/*/keyRings/*/cryptoKeys/*/cryptoKeyVersions/*`.
         # Corresponds to the JSON property `name`
         # @return [String]

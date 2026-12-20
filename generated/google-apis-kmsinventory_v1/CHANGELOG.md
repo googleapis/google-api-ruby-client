@@ -1,5 +1,9 @@
 # Release history for google-apis-kmsinventory_v1
 
+### v0.22.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261213
+
 ### v0.21.0 (2026-12-06)
 
 * Unspecified changes
