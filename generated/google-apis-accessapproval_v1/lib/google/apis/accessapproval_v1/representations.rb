@@ -76,6 +76,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class DataAccessPermissionRules
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class DismissApprovalRequestMessage
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -136,10 +142,14 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :active_key_version, as: 'activeKeyVersion'
+          property :agent_approval_policy, as: 'agentApprovalPolicy', class: Google::Apis::AccessapprovalV1::CustomerApprovalApprovalPolicy, decorator: Google::Apis::AccessapprovalV1::CustomerApprovalApprovalPolicy::Representation
+      
           property :ancestor_has_active_key_version, as: 'ancestorHasActiveKeyVersion'
           collection :ancestors_enrolled_services, as: 'ancestorsEnrolledServices', class: Google::Apis::AccessapprovalV1::EnrolledService, decorator: Google::Apis::AccessapprovalV1::EnrolledService::Representation
       
           property :approval_policy, as: 'approvalPolicy', class: Google::Apis::AccessapprovalV1::CustomerApprovalApprovalPolicy, decorator: Google::Apis::AccessapprovalV1::CustomerApprovalApprovalPolicy::Representation
+      
+          property :effective_agent_approval_policy, as: 'effectiveAgentApprovalPolicy', class: Google::Apis::AccessapprovalV1::CustomerApprovalApprovalPolicy, decorator: Google::Apis::AccessapprovalV1::CustomerApprovalApprovalPolicy::Representation
       
           property :effective_approval_policy, as: 'effectiveApprovalPolicy', class: Google::Apis::AccessapprovalV1::CustomerApprovalApprovalPolicy, decorator: Google::Apis::AccessapprovalV1::CustomerApprovalApprovalPolicy::Representation
       
@@ -188,6 +198,9 @@ module Google
           property :requested_expiration, as: 'requestedExpiration'
           property :requested_locations, as: 'requestedLocations', class: Google::Apis::AccessapprovalV1::AccessLocations, decorator: Google::Apis::AccessapprovalV1::AccessLocations::Representation
       
+          property :requested_permission_rules, as: 'requestedPermissionRules', class: Google::Apis::AccessapprovalV1::DataAccessPermissionRules, decorator: Google::Apis::AccessapprovalV1::DataAccessPermissionRules::Representation
+      
+          property :requested_principal_type, as: 'requestedPrincipalType'
           property :requested_reason, as: 'requestedReason', class: Google::Apis::AccessapprovalV1::AccessReason, decorator: Google::Apis::AccessapprovalV1::AccessReason::Representation
       
           property :requested_resource_name, as: 'requestedResourceName'
@@ -200,6 +213,8 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :expire_time, as: 'expireTime'
+          property :permission_rules, as: 'permissionRules', class: Google::Apis::AccessapprovalV1::DataAccessPermissionRules, decorator: Google::Apis::AccessapprovalV1::DataAccessPermissionRules::Representation
+      
         end
       end
       
@@ -210,6 +225,8 @@ module Google
           property :auto_approved, as: 'autoApproved'
           property :expire_time, as: 'expireTime'
           property :invalidate_time, as: 'invalidateTime'
+          property :permission_rules, as: 'permissionRules', class: Google::Apis::AccessapprovalV1::DataAccessPermissionRules, decorator: Google::Apis::AccessapprovalV1::DataAccessPermissionRules::Representation
+      
           property :policy_approved, as: 'policyApproved'
           property :signature_info, as: 'signatureInfo', class: Google::Apis::AccessapprovalV1::SignatureInfo, decorator: Google::Apis::AccessapprovalV1::SignatureInfo::Representation
       
@@ -226,7 +243,19 @@ module Google
       class CustomerApprovalApprovalPolicy
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :config_and_metadata_permission_rule, as: 'configAndMetadataPermissionRule'
+          property :customer_data_logs_permission_rule, as: 'customerDataLogsPermissionRule'
+          property :customer_data_permission_rule, as: 'customerDataPermissionRule'
           property :justification_based_approval_policy, as: 'justificationBasedApprovalPolicy'
+        end
+      end
+      
+      class DataAccessPermissionRules
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :customer_data_logs_permission_rule, as: 'customerDataLogsPermissionRule'
+          property :customer_data_rule, as: 'customerDataRule'
+          property :metadata_rule, as: 'metadataRule'
         end
       end
       

@@ -1,5 +1,9 @@
 # Release history for google-apis-accessapproval_v1
 
+### v0.49.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261214
+
 ### v0.48.0 (2026-12-06)
 
 * Unspecified changes

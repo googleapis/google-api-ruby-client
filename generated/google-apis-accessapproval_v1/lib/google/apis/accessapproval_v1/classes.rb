@@ -61,6 +61,11 @@ module Google
         # @return [String]
         attr_accessor :active_key_version
       
+        # Represents all the policies that can be set for Customer Approval.
+        # Corresponds to the JSON property `agentApprovalPolicy`
+        # @return [Google::Apis::AccessapprovalV1::CustomerApprovalApprovalPolicy]
+        attr_accessor :agent_approval_policy
+      
         # Output only. This field is read only (not settable via
         # UpdateAccessApprovalSettings method). If the field is true, that indicates
         # that an ancestor of this Project or Folder has set active_key_version (this
@@ -81,6 +86,11 @@ module Google
         # Corresponds to the JSON property `approvalPolicy`
         # @return [Google::Apis::AccessapprovalV1::CustomerApprovalApprovalPolicy]
         attr_accessor :approval_policy
+      
+        # Represents all the policies that can be set for Customer Approval.
+        # Corresponds to the JSON property `effectiveAgentApprovalPolicy`
+        # @return [Google::Apis::AccessapprovalV1::CustomerApprovalApprovalPolicy]
+        attr_accessor :effective_agent_approval_policy
       
         # Represents all the policies that can be set for Customer Approval.
         # Corresponds to the JSON property `effectiveApprovalPolicy`
@@ -179,9 +189,11 @@ module Google
         # Update properties of this object
         def update!(**args)
           @active_key_version = args[:active_key_version] if args.key?(:active_key_version)
+          @agent_approval_policy = args[:agent_approval_policy] if args.key?(:agent_approval_policy)
           @ancestor_has_active_key_version = args[:ancestor_has_active_key_version] if args.key?(:ancestor_has_active_key_version)
           @ancestors_enrolled_services = args[:ancestors_enrolled_services] if args.key?(:ancestors_enrolled_services)
           @approval_policy = args[:approval_policy] if args.key?(:approval_policy)
+          @effective_agent_approval_policy = args[:effective_agent_approval_policy] if args.key?(:effective_agent_approval_policy)
           @effective_approval_policy = args[:effective_approval_policy] if args.key?(:effective_approval_policy)
           @enrolled_ancestor = args[:enrolled_ancestor] if args.key?(:enrolled_ancestor)
           @enrolled_services = args[:enrolled_services] if args.key?(:enrolled_services)
@@ -305,6 +317,16 @@ module Google
         # @return [Google::Apis::AccessapprovalV1::AccessLocations]
         attr_accessor :requested_locations
       
+        # Rules defining data access permissions for an access ticket or request.
+        # Corresponds to the JSON property `requestedPermissionRules`
+        # @return [Google::Apis::AccessapprovalV1::DataAccessPermissionRules]
+        attr_accessor :requested_permission_rules
+      
+        # The type of principal initiating access.
+        # Corresponds to the JSON property `requestedPrincipalType`
+        # @return [String]
+        attr_accessor :requested_principal_type
+      
         # The access reason for which approval is being requested.
         # Corresponds to the JSON property `requestedReason`
         # @return [Google::Apis::AccessapprovalV1::AccessReason]
@@ -338,6 +360,8 @@ module Google
           @requested_duration = args[:requested_duration] if args.key?(:requested_duration)
           @requested_expiration = args[:requested_expiration] if args.key?(:requested_expiration)
           @requested_locations = args[:requested_locations] if args.key?(:requested_locations)
+          @requested_permission_rules = args[:requested_permission_rules] if args.key?(:requested_permission_rules)
+          @requested_principal_type = args[:requested_principal_type] if args.key?(:requested_principal_type)
           @requested_reason = args[:requested_reason] if args.key?(:requested_reason)
           @requested_resource_name = args[:requested_resource_name] if args.key?(:requested_resource_name)
           @requested_resource_properties = args[:requested_resource_properties] if args.key?(:requested_resource_properties)
@@ -353,6 +377,11 @@ module Google
         # @return [String]
         attr_accessor :expire_time
       
+        # Rules defining data access permissions for an access ticket or request.
+        # Corresponds to the JSON property `permissionRules`
+        # @return [Google::Apis::AccessapprovalV1::DataAccessPermissionRules]
+        attr_accessor :permission_rules
+      
         def initialize(**args)
            update!(**args)
         end
@@ -360,6 +389,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @expire_time = args[:expire_time] if args.key?(:expire_time)
+          @permission_rules = args[:permission_rules] if args.key?(:permission_rules)
         end
       end
       
@@ -388,6 +418,11 @@ module Google
         # @return [String]
         attr_accessor :invalidate_time
       
+        # Rules defining data access permissions for an access ticket or request.
+        # Corresponds to the JSON property `permissionRules`
+        # @return [Google::Apis::AccessapprovalV1::DataAccessPermissionRules]
+        attr_accessor :permission_rules
+      
         # True when the request has been approved by the customer's defined policy.
         # Corresponds to the JSON property `policyApproved`
         # @return [Boolean]
@@ -409,6 +444,7 @@ module Google
           @auto_approved = args[:auto_approved] if args.key?(:auto_approved)
           @expire_time = args[:expire_time] if args.key?(:expire_time)
           @invalidate_time = args[:invalidate_time] if args.key?(:invalidate_time)
+          @permission_rules = args[:permission_rules] if args.key?(:permission_rules)
           @policy_approved = args[:policy_approved] if args.key?(:policy_approved)
           @signature_info = args[:signature_info] if args.key?(:signature_info)
         end
@@ -439,6 +475,22 @@ module Google
       class CustomerApprovalApprovalPolicy
         include Google::Apis::Core::Hashable
       
+        # Optional. Permission Rule tiers governing Config and Metadata access requests.
+        # Corresponds to the JSON property `configAndMetadataPermissionRule`
+        # @return [String]
+        attr_accessor :config_and_metadata_permission_rule
+      
+        # Optional. Controls whether Customer Data logs are governed by Metadata rules
+        # or Customer Data rules.
+        # Corresponds to the JSON property `customerDataLogsPermissionRule`
+        # @return [String]
+        attr_accessor :customer_data_logs_permission_rule
+      
+        # Optional. Permission Rule tiers governing Customer Data access requests.
+        # Corresponds to the JSON property `customerDataPermissionRule`
+        # @return [String]
+        attr_accessor :customer_data_permission_rule
+      
         # Optional. Policy for approval based on the justification given.
         # Corresponds to the JSON property `justificationBasedApprovalPolicy`
         # @return [String]
@@ -450,7 +502,43 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @config_and_metadata_permission_rule = args[:config_and_metadata_permission_rule] if args.key?(:config_and_metadata_permission_rule)
+          @customer_data_logs_permission_rule = args[:customer_data_logs_permission_rule] if args.key?(:customer_data_logs_permission_rule)
+          @customer_data_permission_rule = args[:customer_data_permission_rule] if args.key?(:customer_data_permission_rule)
           @justification_based_approval_policy = args[:justification_based_approval_policy] if args.key?(:justification_based_approval_policy)
+        end
+      end
+      
+      # Rules defining data access permissions for an access ticket or request.
+      class DataAccessPermissionRules
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Permission rule governing Customer Data Logs access requests.
+        # Corresponds to the JSON property `customerDataLogsPermissionRule`
+        # @return [String]
+        attr_accessor :customer_data_logs_permission_rule
+      
+        # Optional. Permission rule for accessing customer data on an access ticket or
+        # request.
+        # Corresponds to the JSON property `customerDataRule`
+        # @return [String]
+        attr_accessor :customer_data_rule
+      
+        # Optional. Permission rule for accessing config and metadata on an access
+        # ticket or request.
+        # Corresponds to the JSON property `metadataRule`
+        # @return [String]
+        attr_accessor :metadata_rule
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @customer_data_logs_permission_rule = args[:customer_data_logs_permission_rule] if args.key?(:customer_data_logs_permission_rule)
+          @customer_data_rule = args[:customer_data_rule] if args.key?(:customer_data_rule)
+          @metadata_rule = args[:metadata_rule] if args.key?(:metadata_rule)
         end
       end
       
