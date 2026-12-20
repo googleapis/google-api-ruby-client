@@ -1,5 +1,9 @@
 # Release history for google-apis-compute_preview
 
+### v0.7.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261210
+
 ### v0.6.0 (2026-12-06)
 
 * Regenerated from discovery document revision 20261130
