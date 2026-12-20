@@ -4166,6 +4166,10 @@ module Google
         #   The maximum number of items to return.
         # @param [String] page_token
         #   The next_page_token value returned from a previous List request, if any.
+        # @param [Boolean] return_partial_success
+        #   Optional. If true, allow partial responses for requests that span multiple
+        #   locations. Otherwise, if one of the locations is unavailable, the request
+        #   fails.
         # @param [String] view
         #   Specifies which parts of the Scan should be returned in the response. Note,
         #   only the SUMMARY view (the default) is currently supported for ListScans.
@@ -4186,7 +4190,7 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def list_scans(parent, filter: nil, page_size: nil, page_token: nil, view: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def list_scans(parent, filter: nil, page_size: nil, page_token: nil, return_partial_success: nil, view: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:get, 'v1/{+parent}', options)
           command.response_representation = Google::Apis::SpannerV1::ListScansResponse::Representation
           command.response_class = Google::Apis::SpannerV1::ListScansResponse
@@ -4194,6 +4198,7 @@ module Google
           command.query['filter'] = filter unless filter.nil?
           command.query['pageSize'] = page_size unless page_size.nil?
           command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['returnPartialSuccess'] = return_partial_success unless return_partial_success.nil?
           command.query['view'] = view unless view.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?

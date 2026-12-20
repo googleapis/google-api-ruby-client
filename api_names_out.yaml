@@ -440637,6 +440637,8 @@
 "/spanner:v1/ListScansResponse/nextPageToken": next_page_token
 "/spanner:v1/ListScansResponse/scans": scans
 "/spanner:v1/ListScansResponse/scans/scan": scan
+"/spanner:v1/ListScansResponse/unreachable": unreachable
+"/spanner:v1/ListScansResponse/unreachable/unreachable": unreachable
 "/spanner:v1/ListSessionsResponse": list_sessions_response
 "/spanner:v1/ListSessionsResponse/nextPageToken": next_page_token
 "/spanner:v1/ListSessionsResponse/sessions": sessions
@@ -441336,6 +441338,7 @@
 "/spanner:v1/spanner.scans.list/pageSize": page_size
 "/spanner:v1/spanner.scans.list/pageToken": page_token
 "/spanner:v1/spanner.scans.list/parent": parent
+"/spanner:v1/spanner.scans.list/returnPartialSuccess": return_partial_success
 "/spanner:v1/spanner.scans.list/view": view
 "/spectrum:v1explorer/AntennaCharacteristics": antenna_characteristics
 "/spectrum:v1explorer/AntennaCharacteristics/height": height
