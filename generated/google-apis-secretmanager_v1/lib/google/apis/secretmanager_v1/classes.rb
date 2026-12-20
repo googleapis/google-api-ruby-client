@@ -1362,8 +1362,8 @@ module Google
         # @return [Hash<String,String>]
         attr_accessor :labels
       
-        # Output only. The resource name of the Secret in the format `projects/*/secrets/
-        # *`.
+        # Identifier. The resource name of the Secret in the format `projects/*/secrets/*
+        # `.
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name

@@ -751,8 +751,8 @@ module Google
         
         # Updates metadata of an existing Secret.
         # @param [String] name
-        #   Output only. The resource name of the Secret in the format `projects/*/secrets/
-        #   *`.
+        #   Identifier. The resource name of the Secret in the format `projects/*/secrets/*
+        #   `.
         # @param [Google::Apis::SecretmanagerV1::Secret] secret_object
         # @param [String] update_mask
         #   Required. Specifies the fields to be updated.
@@ -1390,8 +1390,8 @@ module Google
         
         # Updates metadata of an existing Secret.
         # @param [String] name
-        #   Output only. The resource name of the Secret in the format `projects/*/secrets/
-        #   *`.
+        #   Identifier. The resource name of the Secret in the format `projects/*/secrets/*
+        #   `.
         # @param [Google::Apis::SecretmanagerV1::Secret] secret_object
         # @param [String] update_mask
         #   Required. Specifies the fields to be updated.
