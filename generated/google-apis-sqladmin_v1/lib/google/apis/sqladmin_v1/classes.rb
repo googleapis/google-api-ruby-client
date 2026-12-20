@@ -149,6 +149,28 @@ module Google
         end
       end
       
+      # Configuration for automatic CMEK re-encryption when the primary version of the
+      # instance's Cloud KMS key rotates.
+      class AutoReencryptConfig
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The resources to re-encrypt automatically when the key rotates. An
+        # empty list disables automatic re-encryption. Duplicates are rejected. Order is
+        # not significant.
+        # Corresponds to the JSON property `resources`
+        # @return [Array<String>]
+        attr_accessor :resources
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @resources = args[:resources] if args.key?(:resources)
+        end
+      end
+      
       # An available database version. It can be a major or a minor version.
       class AvailableDatabaseVersion
         include Google::Apis::Core::Hashable
@@ -1227,6 +1249,107 @@ module Google
         end
       end
       
+      # A single certificate or key in a customer managed certificate bundle.
+      class CustomerManagedCertificate
+        include Google::Apis::Core::Hashable
+      
+        # Required. The certificate type.
+        # Corresponds to the JSON property `certificateType`
+        # @return [String]
+        attr_accessor :certificate_type
+      
+        # Required. Input only. The PEM-encoded certificate or key content in base64
+        # format.
+        # Corresponds to the JSON property `content`
+        # NOTE: Values are automatically base64 encoded/decoded in the client library.
+        # @return [String]
+        attr_accessor :content
+      
+        # Output only. File path of the PEM-encoded certificate or key content on the
+        # database virtual machine. This path can be used by database extensions or
+        # plugins (for example, to configure `pglogical` in PostgreSQL) that need to
+        # reference the certificate or key file directly on the VM's filesystem, ex:
+        # certs/c1/server-ca.pem
+        # Corresponds to the JSON property `filePath`
+        # @return [String]
+        attr_accessor :file_path
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @certificate_type = args[:certificate_type] if args.key?(:certificate_type)
+          @content = args[:content] if args.key?(:content)
+          @file_path = args[:file_path] if args.key?(:file_path)
+        end
+      end
+      
+      # Customer managed certificate SSL configuration.
+      class CustomerManagedCertificateConfig
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The name of the customer managed certificate configuration. This
+        # name will be used to identify a certificate bundle.
+        # Corresponds to the JSON property `bundle`
+        # @return [String]
+        attr_accessor :bundle
+      
+        # Required. The server CA certificate, client key and client certificate. You
+        # can specify up to 3 certificates in a bundle.
+        # Corresponds to the JSON property `customerManagedCertificates`
+        # @return [Array<Google::Apis::SqladminV1::CustomerManagedCertificate>]
+        attr_accessor :customer_managed_certificates
+      
+        # Required. The intent for this customer managed certificate configuration.
+        # Corresponds to the JSON property `intent`
+        # @return [String]
+        attr_accessor :intent
+      
+        # DNS Entry for the primary instance in a replication topology.
+        # Corresponds to the JSON property `primaryDnsRecord`
+        # @return [Google::Apis::SqladminV1::DnsEntry]
+        attr_accessor :primary_dns_record
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @bundle = args[:bundle] if args.key?(:bundle)
+          @customer_managed_certificates = args[:customer_managed_certificates] if args.key?(:customer_managed_certificates)
+          @intent = args[:intent] if args.key?(:intent)
+          @primary_dns_record = args[:primary_dns_record] if args.key?(:primary_dns_record)
+        end
+      end
+      
+      # DNS Entry for the primary instance in a replication topology.
+      class DnsEntry
+        include Google::Apis::Core::Hashable
+      
+        # Required. The DNS name.
+        # Corresponds to the JSON property `dns`
+        # @return [String]
+        attr_accessor :dns
+      
+        # Required. The IP address.
+        # Corresponds to the JSON property `ipv4Address`
+        # @return [String]
+        attr_accessor :ipv4_address
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @dns = args[:dns] if args.key?(:dns)
+          @ipv4_address = args[:ipv4_address] if args.key?(:ipv4_address)
+        end
+      end
+      
       # Data cache configurations.
       class DataCacheConfig
         include Google::Apis::Core::Hashable
@@ -1667,6 +1790,16 @@ module Google
         # @return [Array<Google::Apis::SqladminV1::AvailableDatabaseVersion>]
         attr_accessor :upgradable_database_versions
       
+        # The workload capture configuration for a Cloud SQL primary instance.
+        # Corresponds to the JSON property `workloadCaptureConfig`
+        # @return [Google::Apis::SqladminV1::WorkloadCaptureConfig]
+        attr_accessor :workload_capture_config
+      
+        # The workload replay configuration for a Cloud SQL replay instance.
+        # Corresponds to the JSON property `workloadReplayConfig`
+        # @return [Google::Apis::SqladminV1::WorkloadReplayConfig]
+        attr_accessor :workload_replay_config
+      
         # Output only. The dns name of the primary instance in a replication group.
         # Corresponds to the JSON property `writeEndpoint`
         # @return [String]
@@ -1732,6 +1865,8 @@ module Google
           @switch_transaction_logs_to_cloud_storage_enabled = args[:switch_transaction_logs_to_cloud_storage_enabled] if args.key?(:switch_transaction_logs_to_cloud_storage_enabled)
           @tags = args[:tags] if args.key?(:tags)
           @upgradable_database_versions = args[:upgradable_database_versions] if args.key?(:upgradable_database_versions)
+          @workload_capture_config = args[:workload_capture_config] if args.key?(:workload_capture_config)
+          @workload_replay_config = args[:workload_replay_config] if args.key?(:workload_replay_config)
           @write_endpoint = args[:write_endpoint] if args.key?(:write_endpoint)
         end
         
@@ -2051,6 +2186,12 @@ module Google
       class DiskEncryptionConfiguration
         include Google::Apis::Core::Hashable
       
+        # Configuration for automatic CMEK re-encryption when the primary version of the
+        # instance's Cloud KMS key rotates.
+        # Corresponds to the JSON property `autoReencryptConfig`
+        # @return [Google::Apis::SqladminV1::AutoReencryptConfig]
+        attr_accessor :auto_reencrypt_config
+      
         # Optional. Whether to enforce CMEK log encryption at source. When enforced,
         # transaction logs are encrypted prior to being uploaded to Cloud Storage. If
         # not enforced, then CMEK logs are encrypted by the Cloud Storage service.
@@ -2082,6 +2223,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @auto_reencrypt_config = args[:auto_reencrypt_config] if args.key?(:auto_reencrypt_config)
           @cmek_source_log_encryption_enforced = args[:cmek_source_log_encryption_enforced] if args.key?(:cmek_source_log_encryption_enforced)
           @confidential_mode = args[:confidential_mode] if args.key?(:confidential_mode)
           @kind = args[:kind] if args.key?(:kind)
@@ -2238,6 +2380,68 @@ module Google
           @auto_iam_authn = args[:auto_iam_authn] if args.key?(:auto_iam_authn)
           @database = args[:database] if args.key?(:database)
           @partial_result_mode = args[:partial_result_mode] if args.key?(:partial_result_mode)
+          @password_secret_version = args[:password_secret_version] if args.key?(:password_secret_version)
+          @row_limit = args[:row_limit] if args.key?(:row_limit)
+          @sql_statement = args[:sql_statement] if args.key?(:sql_statement)
+          @user = args[:user] if args.key?(:user)
+        end
+      end
+      
+      # The request payload used to execute SQL statements in read-only mode.
+      class ExecuteSqlReadOnlyPayload
+        include Google::Apis::Core::Hashable
+      
+        # Optional. When set to true, the API caller identity associated with the
+        # request is used for database authentication. The API caller must be an IAM
+        # user in the database.
+        # Corresponds to the JSON property `autoIamAuthn`
+        # @return [Boolean]
+        attr_accessor :auto_iam_authn
+        alias_method :auto_iam_authn?, :auto_iam_authn
+      
+        # Optional. Name of the database on which the statement will be executed. For
+        # Postgres and SQL Server it's required, for MySQL it's optional.
+        # Corresponds to the JSON property `database`
+        # @return [String]
+        attr_accessor :database
+      
+        # Optional. The resource name of the Secret Manager secret holding the password
+        # for the user to log into the database. The secret should be created using the
+        # regional endpoint (for API) or from the Regional Secrets page (for UI), and
+        # stored in the same region as the Cloud SQL instance. The expected resource
+        # name format is `projects/`project`/locations/`location`/secrets/`secret`/
+        # versions/`secret_version``. This field is used together with the `user` field.
+        # The secret resource name will not be stored.
+        # Corresponds to the JSON property `passwordSecretVersion`
+        # @return [String]
+        attr_accessor :password_secret_version
+      
+        # Optional. The maximum number of rows returned per SQL statement.
+        # Corresponds to the JSON property `rowLimit`
+        # @return [Fixnum]
+        attr_accessor :row_limit
+      
+        # Required. SQL statements to run on the database. It can be a single statement
+        # or a sequence of statements separated by semicolons.
+        # Corresponds to the JSON property `sqlStatement`
+        # @return [String]
+        attr_accessor :sql_statement
+      
+        # Optional. The name of an existing database user to connect to the database.
+        # When `auto_iam_authn` is set to true, this field is ignored and the API caller'
+        # s IAM user is used.
+        # Corresponds to the JSON property `user`
+        # @return [String]
+        attr_accessor :user
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @auto_iam_authn = args[:auto_iam_authn] if args.key?(:auto_iam_authn)
+          @database = args[:database] if args.key?(:database)
           @password_secret_version = args[:password_secret_version] if args.key?(:password_secret_version)
           @row_limit = args[:row_limit] if args.key?(:row_limit)
           @sql_statement = args[:sql_statement] if args.key?(:sql_statement)
@@ -2862,7 +3066,8 @@ module Google
         # @return [String]
         attr_accessor :read_time
       
-        # Optional. If set, it will contain the cert valid duration.
+        # Optional. The valid duration of the certificate. The maximum duration is 25
+        # hours.
         # Corresponds to the JSON property `validDuration`
         # @return [String]
         attr_accessor :valid_duration
@@ -3237,6 +3442,58 @@ module Google
             @private_key_password = args[:private_key_password] if args.key?(:private_key_password)
             @private_key_path = args[:private_key_path] if args.key?(:private_key_path)
           end
+        end
+      end
+      
+      # Configuration for an IAM user created during instance creation.
+      class InitialUser
+        include Google::Apis::Core::Hashable
+      
+        # Required. The name of the user in the Cloud SQL instance.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Optional. The database roles to be assigned to the user. If empty, will grant
+        # role `cloudsqlsuperuser`.
+        # Corresponds to the JSON property `roles`
+        # @return [Array<String>]
+        attr_accessor :roles
+      
+        # Required. The user type. Cannot be BUILT_IN.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @name = args[:name] if args.key?(:name)
+          @roles = args[:roles] if args.key?(:roles)
+          @type = args[:type] if args.key?(:type)
+        end
+      end
+      
+      # Configuration for users created during instance creation.
+      class InitialUsersConfig
+        include Google::Apis::Core::Hashable
+      
+        # Optional. List of IAM users to be created during instance creation. A maximum
+        # of 5 users are allowed.
+        # Corresponds to the JSON property `initialUsers`
+        # @return [Array<Google::Apis::SqladminV1::InitialUser>]
+        attr_accessor :initial_users
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @initial_users = args[:initial_users] if args.key?(:initial_users)
         end
       end
       
@@ -3845,10 +4102,9 @@ module Google
         attr_accessor :ipv4_enabled
         alias_method :ipv4_enabled?, :ipv4_enabled
       
-        # The resource link for the VPC network from which the Cloud SQL instance is
-        # accessible for private IP. For example, `/projects/myProject/global/networks/
-        # default`. This setting can be updated, but it cannot be removed after it is
-        # set.
+        # The resource name for the VPC network that your Cloud SQL instance uses for
+        # private IP connectivity. For example: `projects/myProject/global/networks/
+        # default`. After you set this field, you can update it, but you can't remove it.
         # Corresponds to the JSON property `privateNetwork`
         # @return [String]
         attr_accessor :private_network
@@ -4022,6 +4278,26 @@ module Google
         def update!(**args)
           @blue_green_deployments = args[:blue_green_deployments] if args.key?(:blue_green_deployments)
           @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+        end
+      end
+      
+      # Response message for SqlSslCertsService.ListCustomerManagedCertificates.
+      class ListCustomerManagedCertificatesResponse
+        include Google::Apis::Core::Hashable
+      
+        # Required. List of customer managed SSL configurations for the instance. Note:
+        # Sensitive private keys (e.g., PEER_CLIENT_KEY) are redacted in this response.
+        # Corresponds to the JSON property `customerManagedCertificates`
+        # @return [Array<Google::Apis::SqladminV1::CustomerManagedCertificateConfig>]
+        attr_accessor :customer_managed_certificates
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @customer_managed_certificates = args[:customer_managed_certificates] if args.key?(:customer_managed_certificates)
         end
       end
       
@@ -4985,9 +5261,9 @@ module Google
         # @return [String]
         attr_accessor :preferred_zone
       
-        # Optional. The resource link for the VPC network from which the Cloud SQL
-        # instance is accessible for private IP. For example, `/projects/myProject/
-        # global/networks/default`.
+        # Optional. The resource name for the VPC network that your Cloud SQL instance
+        # uses for private IP connectivity. For example: `projects/myProject/global/
+        # networks/default`.
         # Corresponds to the JSON property `privateNetwork`
         # @return [String]
         attr_accessor :private_network
@@ -5315,6 +5591,41 @@ module Google
           @psc_auto_dns_enabled = args[:psc_auto_dns_enabled] if args.key?(:psc_auto_dns_enabled)
           @psc_enabled = args[:psc_enabled] if args.key?(:psc_enabled)
           @psc_write_endpoint_dns_enabled = args[:psc_write_endpoint_dns_enabled] if args.key?(:psc_write_endpoint_dns_enabled)
+        end
+      end
+      
+      # Request parameters specific to PSC DNS networking reconciliation.
+      class PscDnsReconcileNetworkingRequest
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Set `true` to force the reset and reapplication of Private Service
+        # Connect connectivity infrastructure if standard reconciliation does not
+        # resolve automated DNS issues. This operation might cause a brief disruption in
+        # network connectivity for connected VPC networks while settings are reapplied.
+        # Use this option only when standard reconciliation fails to resolve networking
+        # issues (for example, if connectivity resources are stuck in an updating or
+        # creating state).
+        # Corresponds to the JSON property `force`
+        # @return [Boolean]
+        attr_accessor :force
+        alias_method :force?, :force
+      
+        # Optional. List of specific consumer VPC networks to reconcile. They must be
+        # specified as full resource names (e.g., "projects/my-consumer-project/global/
+        # networks/prod-vpc"). If empty, recreates Write Endpoints for all the consumer
+        # networks associated with this instance.
+        # Corresponds to the JSON property `networks`
+        # @return [Array<String>]
+        attr_accessor :networks
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @force = args[:force] if args.key?(:force)
+          @networks = args[:networks] if args.key?(:networks)
         end
       end
       
@@ -5786,6 +6097,14 @@ module Google
         # @return [String]
         attr_accessor :collation
       
+        # Optional. Controls whether to allow connecting to the instance using the
+        # managed connect tunnel. When `ENABLED`, authorized users can connect to the
+        # instance through the managed connect tunnel. When `DISABLED` (the default),
+        # connections through the managed connect tunnel are rejected.
+        # Corresponds to the JSON property `connectTunnelAccess`
+        # @return [String]
+        attr_accessor :connect_tunnel_access
+      
         # The managed connection pooling configuration.
         # Corresponds to the JSON property `connectionPoolConfig`
         # @return [Google::Apis::SqladminV1::ConnectionPoolConfig]
@@ -5899,6 +6218,11 @@ module Google
         # @return [Google::Apis::SqladminV1::FinalBackupConfig]
         attr_accessor :final_backup_config
       
+        # Configuration for users created during instance creation.
+        # Corresponds to the JSON property `initialUsersConfig`
+        # @return [Google::Apis::SqladminV1::InitialUsersConfig]
+        attr_accessor :initial_users_config
+      
         # Insights configuration. This specifies when Cloud SQL Insights feature is
         # enabled and optional configuration.
         # Corresponds to the JSON property `insightsConfig`
@@ -5927,6 +6251,21 @@ module Google
         # Corresponds to the JSON property `maintenanceWindow`
         # @return [Google::Apis::SqladminV1::MaintenanceWindow]
         attr_accessor :maintenance_window
+      
+        # Optional. Whether Microsoft Distributed Transaction Coordinator (MSDTC) is
+        # enabled for the instance. MSDTC is supported only for Cloud SQL for SQL Server
+        # instances that use private services access, with public IP and Private Service
+        # Connect disabled.
+        # Corresponds to the JSON property `msdtcEnabled`
+        # @return [Boolean]
+        attr_accessor :msdtc_enabled
+        alias_method :msdtc_enabled?, :msdtc_enabled
+      
+        # Optional. The RPC authentication mode for Microsoft Distributed Transaction
+        # Coordinator (MSDTC). Takes effect only when `msdtc_enabled` is `true`.
+        # Corresponds to the JSON property `msdtcRpcAuthMode`
+        # @return [String]
+        attr_accessor :msdtc_rpc_auth_mode
       
         # Database instance local user password validation policy. This message defines
         # the password policy for local database users. When enabled, it enforces
@@ -5987,6 +6326,12 @@ module Google
         # @return [Google::Apis::SqladminV1::SqlServerAuditConfig]
         attr_accessor :sql_server_audit_config
       
+        # Represents instance-level password validation policy configurations for SQL
+        # Server local logins.
+        # Corresponds to the JSON property `sqlServerPasswordValidationPolicy`
+        # @return [Google::Apis::SqladminV1::SqlServerPasswordValidationPolicy]
+        attr_accessor :sql_server_password_validation_policy
+      
         # Configuration to increase storage size automatically. The default value is
         # true.
         # Corresponds to the JSON property `storageAutoResize`
@@ -6032,6 +6377,7 @@ module Google
           @availability_type = args[:availability_type] if args.key?(:availability_type)
           @backup_configuration = args[:backup_configuration] if args.key?(:backup_configuration)
           @collation = args[:collation] if args.key?(:collation)
+          @connect_tunnel_access = args[:connect_tunnel_access] if args.key?(:connect_tunnel_access)
           @connection_pool_config = args[:connection_pool_config] if args.key?(:connection_pool_config)
           @connector_enforcement = args[:connector_enforcement] if args.key?(:connector_enforcement)
           @crash_safe_replication_enabled = args[:crash_safe_replication_enabled] if args.key?(:crash_safe_replication_enabled)
@@ -6050,11 +6396,14 @@ module Google
           @enable_google_ml_integration = args[:enable_google_ml_integration] if args.key?(:enable_google_ml_integration)
           @entraid_config = args[:entraid_config] if args.key?(:entraid_config)
           @final_backup_config = args[:final_backup_config] if args.key?(:final_backup_config)
+          @initial_users_config = args[:initial_users_config] if args.key?(:initial_users_config)
           @insights_config = args[:insights_config] if args.key?(:insights_config)
           @ip_configuration = args[:ip_configuration] if args.key?(:ip_configuration)
           @kind = args[:kind] if args.key?(:kind)
           @location_preference = args[:location_preference] if args.key?(:location_preference)
           @maintenance_window = args[:maintenance_window] if args.key?(:maintenance_window)
+          @msdtc_enabled = args[:msdtc_enabled] if args.key?(:msdtc_enabled)
+          @msdtc_rpc_auth_mode = args[:msdtc_rpc_auth_mode] if args.key?(:msdtc_rpc_auth_mode)
           @password_validation_policy = args[:password_validation_policy] if args.key?(:password_validation_policy)
           @performance_capture_config = args[:performance_capture_config] if args.key?(:performance_capture_config)
           @pricing_plan = args[:pricing_plan] if args.key?(:pricing_plan)
@@ -6064,6 +6413,7 @@ module Google
           @retain_backups_on_delete = args[:retain_backups_on_delete] if args.key?(:retain_backups_on_delete)
           @settings_version = args[:settings_version] if args.key?(:settings_version)
           @sql_server_audit_config = args[:sql_server_audit_config] if args.key?(:sql_server_audit_config)
+          @sql_server_password_validation_policy = args[:sql_server_password_validation_policy] if args.key?(:sql_server_password_validation_policy)
           @storage_auto_resize = args[:storage_auto_resize] if args.key?(:storage_auto_resize)
           @storage_auto_resize_limit = args[:storage_auto_resize_limit] if args.key?(:storage_auto_resize_limit)
           @tier = args[:tier] if args.key?(:tier)
@@ -6230,6 +6580,54 @@ module Google
         end
       end
       
+      # Execute SQL statements response. Execute SQL statements in read-only mode
+      # response.
+      class SqlInstancesExecuteSqlReadOnlyResponse
+        include Google::Apis::Core::Hashable
+      
+        # A list of notices and warnings generated during query execution. For
+        # PostgreSQL, this includes all notices and warnings. For MySQL, this includes
+        # warnings generated by the last executed statement. To retrieve all warnings
+        # for a multi-statement query, `SHOW WARNINGS` must be executed after each
+        # statement.
+        # Corresponds to the JSON property `messages`
+        # @return [Array<Google::Apis::SqladminV1::Message>]
+        attr_accessor :messages
+      
+        # The additional metadata information regarding the execution of the SQL
+        # statements.
+        # Corresponds to the JSON property `metadata`
+        # @return [Google::Apis::SqladminV1::Metadata]
+        attr_accessor :metadata
+      
+        # The list of results after executing all the SQL statements.
+        # Corresponds to the JSON property `results`
+        # @return [Array<Google::Apis::SqladminV1::QueryResult>]
+        attr_accessor :results
+      
+        # The `Status` type defines a logical error model that is suitable for different
+        # programming environments, including REST APIs and RPC APIs. It is used by [
+        # gRPC](https://github.com/grpc). Each `Status` message contains three pieces of
+        # data: error code, error message, and error details. You can find out more
+        # about this error model and how to work with it in the [API Design Guide](https:
+        # //cloud.google.com/apis/design/errors).
+        # Corresponds to the JSON property `status`
+        # @return [Google::Apis::SqladminV1::Status]
+        attr_accessor :status
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @messages = args[:messages] if args.key?(:messages)
+          @metadata = args[:metadata] if args.key?(:metadata)
+          @results = args[:results] if args.key?(:results)
+          @status = args[:status] if args.key?(:status)
+        end
+      end
+      
       # 
       class SqlInstancesExecuteSqlResponse
         include Google::Apis::Core::Hashable
@@ -6336,6 +6734,31 @@ module Google
           @earliest_recovery_time = args[:earliest_recovery_time] if args.key?(:earliest_recovery_time)
           @kind = args[:kind] if args.key?(:kind)
           @latest_recovery_time = args[:latest_recovery_time] if args.key?(:latest_recovery_time)
+        end
+      end
+      
+      # Request message for SqlInstancesService.ReconcileNetworking.
+      class SqlInstancesReconcileNetworkingRequest
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Region of the Cloud SQL instance.
+        # Corresponds to the JSON property `location`
+        # @return [String]
+        attr_accessor :location
+      
+        # Request parameters specific to PSC DNS networking reconciliation.
+        # Corresponds to the JSON property `pscDns`
+        # @return [Google::Apis::SqladminV1::PscDnsReconcileNetworkingRequest]
+        attr_accessor :psc_dns
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @location = args[:location] if args.key?(:location)
+          @psc_dns = args[:psc_dns] if args.key?(:psc_dns)
         end
       end
       
@@ -6717,6 +7140,76 @@ module Google
         end
       end
       
+      # Represents instance-level password validation policy configurations for SQL
+      # Server local logins.
+      class SqlServerPasswordValidationPolicy
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Enables password policy enforcement for SQL Server logins created
+        # via Cloud SQL APIs. When set to `true`, Cloud SQL enforces default password
+        # policy rules when creating or altering logins via the Control Plane: - Minimum
+        # length of 8 characters (can be overridden by `password_minimum_length`). -
+        # Character complexity (password must contain characters from at least 3 of 4
+        # categories: uppercase, lowercase, numbers, and special characters). - Password
+        # must not contain the SQL Server login name. Setting this flag to `true` also
+        # allows configuring custom password policy rules on the instance (such as
+        # history length, minimum age, and maximum age). Note: Password policies are
+        # already enforced by default for logins created directly within SQL Server T-
+        # SQL. Setting this flag to `true` will also enable password policy enforcement
+        # for logins created via Cloud SQL APIs.
+        # Corresponds to the JSON property `enablePasswordPolicy`
+        # @return [Boolean]
+        attr_accessor :enable_password_policy
+        alias_method :enable_password_policy?, :enable_password_policy
+      
+        # Optional. Specifies the number of previously used passwords that cannot be
+        # reused when creating or updating a password for a local login. Allowed values
+        # range from 1 to 24. If set to `null`, password history validation is disabled
+        # for the instance. Requires `enable_password_policy` to be `true`.
+        # Corresponds to the JSON property `passwordHistoryLength`
+        # @return [Fixnum]
+        attr_accessor :password_history_length
+      
+        # Optional. Specifies the maximum duration that a password remains valid before
+        # it expires for a local login. Allowed values range from 1 to 999 days (must be
+        # a whole number of days; sub-day values are not supported). If set to `null`,
+        # password expiration validation is disabled for the instance. Requires `
+        # enable_password_policy` to be `true`.
+        # Corresponds to the JSON property `passwordMaximumAge`
+        # @return [String]
+        attr_accessor :password_maximum_age
+      
+        # Optional. Specifies the minimum duration that must pass before a password can
+        # be changed for a local login. Allowed values range from 1 to 999 days (must be
+        # a whole number of days; sub-day values are not supported). If set to `null`,
+        # minimum age validation is disabled for the instance. Requires `
+        # enable_password_policy` to be `true`.
+        # Corresponds to the JSON property `passwordMinimumAge`
+        # @return [String]
+        attr_accessor :password_minimum_age
+      
+        # Optional. Specifies the minimum number of characters required for passwords on
+        # local logins. Allowed values range from 8 to 14 for SQL Server 2022, and 8 to
+        # 128 for SQL Server 2025. If unspecified, defaults to 8. Requires `
+        # enable_password_policy` to be `true`.
+        # Corresponds to the JSON property `passwordMinimumLength`
+        # @return [Fixnum]
+        attr_accessor :password_minimum_length
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @enable_password_policy = args[:enable_password_policy] if args.key?(:enable_password_policy)
+          @password_history_length = args[:password_history_length] if args.key?(:password_history_length)
+          @password_maximum_age = args[:password_maximum_age] if args.key?(:password_maximum_age)
+          @password_minimum_age = args[:password_minimum_age] if args.key?(:password_minimum_age)
+          @password_minimum_length = args[:password_minimum_length] if args.key?(:password_minimum_length)
+        end
+      end
+      
       # Represents a Sql Server user on the Cloud SQL instance.
       class SqlServerUserDetails
         include Google::Apis::Core::Hashable
@@ -6726,6 +7219,12 @@ module Google
         # @return [Boolean]
         attr_accessor :disabled
         alias_method :disabled?, :disabled
+      
+        # Represents password policy boolean flags for a SQL Server login that control
+        # whether instance-level password policy and expiration rules apply to this user.
+        # Corresponds to the JSON property `passwordPolicy`
+        # @return [Google::Apis::SqladminV1::SqlServerUserPasswordPolicy]
+        attr_accessor :password_policy
       
         # Indicates the server roles for this user.
         # Corresponds to the JSON property `serverRoles`
@@ -6739,7 +7238,44 @@ module Google
         # Update properties of this object
         def update!(**args)
           @disabled = args[:disabled] if args.key?(:disabled)
+          @password_policy = args[:password_policy] if args.key?(:password_policy)
           @server_roles = args[:server_roles] if args.key?(:server_roles)
+        end
+      end
+      
+      # Represents password policy boolean flags for a SQL Server login that control
+      # whether instance-level password policy and expiration rules apply to this user.
+      class SqlServerUserPasswordPolicy
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Indicates whether the SQL Server `CHECK_EXPIRATION` policy is
+        # enforced for this login. If set to `true`, the login follows the password
+        # expiration rules configured on the instance, and the password periodically
+        # expires, requiring the user to change it to maintain access. If set to `false`,
+        # expiration rules are ignored for this login.
+        # Corresponds to the JSON property `checkExpiry`
+        # @return [Boolean]
+        attr_accessor :check_expiry
+        alias_method :check_expiry?, :check_expiry
+      
+        # Optional. Indicates whether the SQL Server `CHECK_POLICY` policy is enforced
+        # for this login. If set to `true`, the login follows the custom password policy
+        # configured on the instance (or the default policy if no custom policy is
+        # configured). If set to `false`, password policy rules are ignored for this
+        # login.
+        # Corresponds to the JSON property `checkPolicy`
+        # @return [Boolean]
+        attr_accessor :check_policy
+        alias_method :check_policy?, :check_policy
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @check_expiry = args[:check_expiry] if args.key?(:check_expiry)
+          @check_policy = args[:check_policy] if args.key?(:check_policy)
         end
       end
       
@@ -7020,6 +7556,12 @@ module Google
         # @return [String]
         attr_accessor :replay_instance
       
+        # Output only. The name of the source Cloud SQL instance where the workload was
+        # captured, excluding the project ID (for example, `my-source-instance`).
+        # Corresponds to the JSON property `sourceInstance`
+        # @return [String]
+        attr_accessor :source_instance
+      
         # Output only. The ID of the workload to start executing on the replay instance.
         # Each workload capture generates a unique ID in the format `workload-` (for
         # example, `workload-1786046400`). Use this ID to start executing the recorded
@@ -7035,6 +7577,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @replay_instance = args[:replay_instance] if args.key?(:replay_instance)
+          @source_instance = args[:source_instance] if args.key?(:source_instance)
           @workload_id = args[:workload_id] if args.key?(:workload_id)
         end
       end
@@ -7296,6 +7839,40 @@ module Google
         end
       end
       
+      # Request message for SqlSslCertsService.UpdateCustomerManagedCertificate.
+      class UpdateCustomerManagedCertificateRequest
+        include Google::Apis::Core::Hashable
+      
+        # Optional. If set to true, and the customer managed certificate bundle
+        # configuration is not found, a new customer managed certificate bundle
+        # configuration will be created. In this situation, `update_mask` is ignored.
+        # Corresponds to the JSON property `allowMissing`
+        # @return [Boolean]
+        attr_accessor :allow_missing
+        alias_method :allow_missing?, :allow_missing
+      
+        # Customer managed certificate SSL configuration.
+        # Corresponds to the JSON property `customerManagedCertificateConfig`
+        # @return [Google::Apis::SqladminV1::CustomerManagedCertificateConfig]
+        attr_accessor :customer_managed_certificate_config
+      
+        # Optional. The list of fields to be updated.
+        # Corresponds to the JSON property `updateMask`
+        # @return [String]
+        attr_accessor :update_mask
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @allow_missing = args[:allow_missing] if args.key?(:allow_missing)
+          @customer_managed_certificate_config = args[:customer_managed_certificate_config] if args.key?(:customer_managed_certificate_config)
+          @update_mask = args[:update_mask] if args.key?(:update_mask)
+        end
+      end
+      
       # A Cloud SQL user resource.
       class User
         include Google::Apis::Core::Hashable
@@ -7521,10 +8098,20 @@ module Google
         # @return [String]
         attr_accessor :backup_id
       
+        # Output only. The capture mode of the workload capture.
+        # Corresponds to the JSON property `captureMode`
+        # @return [String]
+        attr_accessor :capture_mode
+      
         # Output only. The end time of the workload capture.
         # Corresponds to the JSON property `endTime`
         # @return [String]
         attr_accessor :end_time
+      
+        # Output only. The maximum duration for this workload capture.
+        # Corresponds to the JSON property `maxCaptureDuration`
+        # @return [String]
+        attr_accessor :max_capture_duration
       
         # Output only. The name of the replay instance, if live replay was enabled.
         # Corresponds to the JSON property `replayInstance`
@@ -7563,12 +8150,83 @@ module Google
         # Update properties of this object
         def update!(**args)
           @backup_id = args[:backup_id] if args.key?(:backup_id)
+          @capture_mode = args[:capture_mode] if args.key?(:capture_mode)
           @end_time = args[:end_time] if args.key?(:end_time)
+          @max_capture_duration = args[:max_capture_duration] if args.key?(:max_capture_duration)
           @replay_instance = args[:replay_instance] if args.key?(:replay_instance)
           @retention_days = args[:retention_days] if args.key?(:retention_days)
           @source_instance = args[:source_instance] if args.key?(:source_instance)
           @start_time = args[:start_time] if args.key?(:start_time)
           @workload_capture_state = args[:workload_capture_state] if args.key?(:workload_capture_state)
+          @workload_id = args[:workload_id] if args.key?(:workload_id)
+        end
+      end
+      
+      # The workload capture configuration for a Cloud SQL primary instance.
+      class WorkloadCaptureConfig
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The base backup ID associated with the workload capture.
+        # Corresponds to the JSON property `backupId`
+        # @return [String]
+        attr_accessor :backup_id
+      
+        # Output only. The mode of the workload capture.
+        # Corresponds to the JSON property `captureMode`
+        # @return [String]
+        attr_accessor :capture_mode
+      
+        # Output only. The end time of the workload capture. This field is unset while
+        # the capture is running.
+        # Corresponds to the JSON property `endTime`
+        # @return [String]
+        attr_accessor :end_time
+      
+        # Output only. The maximum duration for this workload capture.
+        # Corresponds to the JSON property `maxCaptureDuration`
+        # @return [String]
+        attr_accessor :max_capture_duration
+      
+        # Output only. The name of the replay instance, excluding the project ID, if
+        # live replay is enabled.
+        # Corresponds to the JSON property `replayInstance`
+        # @return [String]
+        attr_accessor :replay_instance
+      
+        # Output only. The retention period in days for the captured workload.
+        # Corresponds to the JSON property `retentionDays`
+        # @return [Fixnum]
+        attr_accessor :retention_days
+      
+        # Output only. The start time of the workload capture.
+        # Corresponds to the JSON property `startTime`
+        # @return [String]
+        attr_accessor :start_time
+      
+        # Output only. The state of the workload capture.
+        # Corresponds to the JSON property `state`
+        # @return [String]
+        attr_accessor :state
+      
+        # Output only. The ID of the captured workload.
+        # Corresponds to the JSON property `workloadId`
+        # @return [String]
+        attr_accessor :workload_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @backup_id = args[:backup_id] if args.key?(:backup_id)
+          @capture_mode = args[:capture_mode] if args.key?(:capture_mode)
+          @end_time = args[:end_time] if args.key?(:end_time)
+          @max_capture_duration = args[:max_capture_duration] if args.key?(:max_capture_duration)
+          @replay_instance = args[:replay_instance] if args.key?(:replay_instance)
+          @retention_days = args[:retention_days] if args.key?(:retention_days)
+          @start_time = args[:start_time] if args.key?(:start_time)
+          @state = args[:state] if args.key?(:state)
           @workload_id = args[:workload_id] if args.key?(:workload_id)
         end
       end
@@ -7681,6 +8339,57 @@ module Google
         # Update properties of this object
         def update!(**args)
           @stop_workload_capture_context = args[:stop_workload_capture_context] if args.key?(:stop_workload_capture_context)
+        end
+      end
+      
+      # The workload replay configuration for a Cloud SQL replay instance.
+      class WorkloadReplayConfig
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The end time of the workload replay. This field is unset while
+        # the replay is running.
+        # Corresponds to the JSON property `endTime`
+        # @return [String]
+        attr_accessor :end_time
+      
+        # Output only. The mode of the workload replay.
+        # Corresponds to the JSON property `replayMode`
+        # @return [String]
+        attr_accessor :replay_mode
+      
+        # Output only. The name of the source instance, excluding the project ID, where
+        # the workload was captured.
+        # Corresponds to the JSON property `sourceInstance`
+        # @return [String]
+        attr_accessor :source_instance
+      
+        # Output only. The start time of the workload replay.
+        # Corresponds to the JSON property `startTime`
+        # @return [String]
+        attr_accessor :start_time
+      
+        # Output only. The state of the workload replay.
+        # Corresponds to the JSON property `state`
+        # @return [String]
+        attr_accessor :state
+      
+        # Output only. The ID of the captured workload being replayed.
+        # Corresponds to the JSON property `workloadId`
+        # @return [String]
+        attr_accessor :workload_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @end_time = args[:end_time] if args.key?(:end_time)
+          @replay_mode = args[:replay_mode] if args.key?(:replay_mode)
+          @source_instance = args[:source_instance] if args.key?(:source_instance)
+          @start_time = args[:start_time] if args.key?(:start_time)
+          @state = args[:state] if args.key?(:state)
+          @workload_id = args[:workload_id] if args.key?(:workload_id)
         end
       end
     end
