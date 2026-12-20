@@ -1,8 +1,8 @@
 # Release history for google-apis-chat_v1
 
-### v0.162.0 (2026-12-13)
+### v0.162.0 (2026-12-20)
 
-* Regenerated from discovery document revision 20261208
+* Regenerated from discovery document revision 20261213
 
 ### v0.161.0 (2026-12-06)
 
