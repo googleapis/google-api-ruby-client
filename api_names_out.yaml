@@ -93824,10 +93824,12 @@
 "/cloudidentity:v1beta1/AntivirusInfo/displayName": display_name
 "/cloudidentity:v1beta1/AntivirusInfo/productGuid": product_guid
 "/cloudidentity:v1beta1/AntivirusInfo/productState": product_state
+"/cloudidentity:v1beta1/ApproveDeviceUserMetadata": approve_device_user_metadata
 "/cloudidentity:v1beta1/ApproveDeviceUserRequest": approve_device_user_request
 "/cloudidentity:v1beta1/ApproveDeviceUserRequest/customer": customer
 "/cloudidentity:v1beta1/ApproveDeviceUserResponse": approve_device_user_response
 "/cloudidentity:v1beta1/ApproveDeviceUserResponse/deviceUser": device_user
+"/cloudidentity:v1beta1/BlockDeviceUserMetadata": block_device_user_metadata
 "/cloudidentity:v1beta1/BlockDeviceUserRequest": block_device_user_request
 "/cloudidentity:v1beta1/BlockDeviceUserRequest/customer": customer
 "/cloudidentity:v1beta1/BlockDeviceUserResponse": block_device_user_response
@@ -93854,10 +93856,12 @@
 "/cloudidentity:v1beta1/BrowserInfo/policies/policy": policy
 "/cloudidentity:v1beta1/BrowserInfo/safeBrowsingProtectionLevel": safe_browsing_protection_level
 "/cloudidentity:v1beta1/CancelUserInvitationRequest": cancel_user_invitation_request
+"/cloudidentity:v1beta1/CancelWipeDeviceMetadata": cancel_wipe_device_metadata
 "/cloudidentity:v1beta1/CancelWipeDeviceRequest": cancel_wipe_device_request
 "/cloudidentity:v1beta1/CancelWipeDeviceRequest/customer": customer
 "/cloudidentity:v1beta1/CancelWipeDeviceResponse": cancel_wipe_device_response
 "/cloudidentity:v1beta1/CancelWipeDeviceResponse/device": device
+"/cloudidentity:v1beta1/CancelWipeDeviceUserMetadata": cancel_wipe_device_user_metadata
 "/cloudidentity:v1beta1/CancelWipeDeviceUserRequest": cancel_wipe_device_user_request
 "/cloudidentity:v1beta1/CancelWipeDeviceUserRequest/customer": customer
 "/cloudidentity:v1beta1/CancelWipeDeviceUserResponse": cancel_wipe_device_user_response
@@ -93910,6 +93914,7 @@
 "/cloudidentity:v1beta1/ClientState/name": name
 "/cloudidentity:v1beta1/ClientState/ownerType": owner_type
 "/cloudidentity:v1beta1/ClientState/scoreReason": score_reason
+"/cloudidentity:v1beta1/CreateDeviceMetadata": create_device_metadata
 "/cloudidentity:v1beta1/CreateDeviceRequest": create_device_request
 "/cloudidentity:v1beta1/CreateDeviceRequest/customer": customer
 "/cloudidentity:v1beta1/CreateDeviceRequest/device": device
@@ -93922,6 +93927,8 @@
 "/cloudidentity:v1beta1/CustomAttributeValue/boolValue": bool_value
 "/cloudidentity:v1beta1/CustomAttributeValue/numberValue": number_value
 "/cloudidentity:v1beta1/CustomAttributeValue/stringValue": string_value
+"/cloudidentity:v1beta1/DeleteDeviceMetadata": delete_device_metadata
+"/cloudidentity:v1beta1/DeleteDeviceUserMetadata": delete_device_user_metadata
 "/cloudidentity:v1beta1/DeleteIdpCredentialOperationMetadata": delete_idp_credential_operation_metadata
 "/cloudidentity:v1beta1/DeleteInboundOidcSsoProfileOperationMetadata": delete_inbound_oidc_sso_profile_operation_metadata
 "/cloudidentity:v1beta1/DeleteInboundSamlSsoProfileOperationMetadata": delete_inbound_saml_sso_profile_operation_metadata
@@ -94159,6 +94166,7 @@
 : certificate_attribute
 "/cloudidentity:v1beta1/GoogleAppsCloudidentityDevicesV1ListEndpointAppsMetadata": google_apps_cloudidentity_devices_v1_list_endpoint_apps_metadata
 "/cloudidentity:v1beta1/GoogleAppsCloudidentityDevicesV1SignoutDeviceUserMetadata": google_apps_cloudidentity_devices_v1_signout_device_user_metadata
+"/cloudidentity:v1beta1/GoogleAppsCloudidentityDevicesV1SignoutDeviceUserResponse": google_apps_cloudidentity_devices_v1_signout_device_user_response
 "/cloudidentity:v1beta1/GoogleAppsCloudidentityDevicesV1UpdateClientStateMetadata": google_apps_cloudidentity_devices_v1_update_client_state_metadata
 "/cloudidentity:v1beta1/GoogleAppsCloudidentityDevicesV1UpdateDeviceMetadata": google_apps_cloudidentity_devices_v1_update_device_metadata
 "/cloudidentity:v1beta1/GoogleAppsCloudidentityDevicesV1WipeDeviceMetadata": google_apps_cloudidentity_devices_v1_wipe_device_metadata
@@ -94243,6 +94251,7 @@
 "/cloudidentity:v1beta1/ListDevicesResponse/devices": devices
 "/cloudidentity:v1beta1/ListDevicesResponse/devices/device": device
 "/cloudidentity:v1beta1/ListDevicesResponse/nextPageToken": next_page_token
+"/cloudidentity:v1beta1/ListEndpointAppsMetadata": list_endpoint_apps_metadata
 "/cloudidentity:v1beta1/ListEndpointAppsResponse": list_endpoint_apps_response
 "/cloudidentity:v1beta1/ListEndpointAppsResponse/endpointApps": endpoint_apps
 "/cloudidentity:v1beta1/ListEndpointAppsResponse/endpointApps/endpoint_app": endpoint_app
@@ -94429,6 +94438,8 @@
 "/cloudidentity:v1beta1/Setting/value/value": value
 "/cloudidentity:v1beta1/SignInBehavior": sign_in_behavior
 "/cloudidentity:v1beta1/SignInBehavior/redirectCondition": redirect_condition
+"/cloudidentity:v1beta1/SignoutDeviceUserMetadata": signout_device_user_metadata
+"/cloudidentity:v1beta1/SignoutDeviceUserResponse": signout_device_user_response
 "/cloudidentity:v1beta1/Status": status
 "/cloudidentity:v1beta1/Status/code": code
 "/cloudidentity:v1beta1/Status/details": details
@@ -94437,6 +94448,8 @@
 "/cloudidentity:v1beta1/Status/message": message
 "/cloudidentity:v1beta1/TransitiveMembershipRole": transitive_membership_role
 "/cloudidentity:v1beta1/TransitiveMembershipRole/role": role
+"/cloudidentity:v1beta1/UpdateClientStateMetadata": update_client_state_metadata
+"/cloudidentity:v1beta1/UpdateDeviceMetadata": update_device_metadata
 "/cloudidentity:v1beta1/UpdateInboundOidcSsoProfileOperationMetadata": update_inbound_oidc_sso_profile_operation_metadata
 "/cloudidentity:v1beta1/UpdateInboundOidcSsoProfileOperationMetadata/state": state
 "/cloudidentity:v1beta1/UpdateInboundSamlSsoProfileOperationMetadata": update_inbound_saml_sso_profile_operation_metadata
@@ -94456,11 +94469,13 @@
 "/cloudidentity:v1beta1/WindowsSpecificDeviceAttributes/secureBootMode": secure_boot_mode
 "/cloudidentity:v1beta1/WindowsSpecificDeviceAttributes/windowsMachineDomain": windows_machine_domain
 "/cloudidentity:v1beta1/WindowsSpecificDeviceAttributes/windowsUserDomain": windows_user_domain
+"/cloudidentity:v1beta1/WipeDeviceMetadata": wipe_device_metadata
 "/cloudidentity:v1beta1/WipeDeviceRequest": wipe_device_request
 "/cloudidentity:v1beta1/WipeDeviceRequest/customer": customer
 "/cloudidentity:v1beta1/WipeDeviceRequest/removeResetLock": remove_reset_lock
 "/cloudidentity:v1beta1/WipeDeviceResponse": wipe_device_response
 "/cloudidentity:v1beta1/WipeDeviceResponse/device": device
+"/cloudidentity:v1beta1/WipeDeviceUserMetadata": wipe_device_user_metadata
 "/cloudidentity:v1beta1/WipeDeviceUserRequest": wipe_device_user_request
 "/cloudidentity:v1beta1/WipeDeviceUserRequest/customer": customer
 "/cloudidentity:v1beta1/WipeDeviceUserResponse": wipe_device_user_response
@@ -94679,6 +94694,7 @@
 "/cloudidentity:v1beta1/cloudidentity.policies.list/filter": filter
 "/cloudidentity:v1beta1/cloudidentity.policies.list/pageSize": page_size
 "/cloudidentity:v1beta1/cloudidentity.policies.list/pageToken": page_token
+"/cloudidentity:v1beta1/cloudidentity.policies.list/returnAccessibleResources": return_accessible_resources
 "/cloudidentity:v1beta1/cloudidentity.policies.patch": patch_policy
 "/cloudidentity:v1beta1/cloudidentity.policies.patch/name": name
 "/cloudidentity:v1beta1/fields": fields

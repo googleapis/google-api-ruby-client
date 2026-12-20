@@ -194,6 +194,19 @@ module Google
         end
       end
       
+      # Metadata for ApproveDeviceUser LRO.
+      class ApproveDeviceUserMetadata
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
       # Request message for approving the device to access user data.
       class ApproveDeviceUserRequest
         include Google::Apis::Core::Hashable
@@ -234,6 +247,19 @@ module Google
         # Update properties of this object
         def update!(**args)
           @device_user = args[:device_user] if args.key?(:device_user)
+        end
+      end
+      
+      # Metadata for BlockDeviceUser LRO.
+      class BlockDeviceUserMetadata
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
         end
       end
       
@@ -465,6 +491,19 @@ module Google
         end
       end
       
+      # Metadata for CancelWipeDevice LRO.
+      class CancelWipeDeviceMetadata
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
       # Request message for cancelling an unfinished device wipe.
       class CancelWipeDeviceRequest
         include Google::Apis::Core::Hashable
@@ -509,6 +548,19 @@ module Google
         # Update properties of this object
         def update!(**args)
           @device = args[:device] if args.key?(:device)
+        end
+      end
+      
+      # Metadata for CancelWipeDeviceUser LRO.
+      class CancelWipeDeviceUserMetadata
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
         end
       end
       
@@ -819,6 +871,19 @@ module Google
         end
       end
       
+      # Metadata for CreateDevice LRO.
+      class CreateDeviceMetadata
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
       # Request message for creating a Company Owned device.
       class CreateDeviceRequest
         include Google::Apis::Core::Hashable
@@ -940,6 +1005,32 @@ module Google
           @bool_value = args[:bool_value] if args.key?(:bool_value)
           @number_value = args[:number_value] if args.key?(:number_value)
           @string_value = args[:string_value] if args.key?(:string_value)
+        end
+      end
+      
+      # Metadata for DeleteDevice LRO.
+      class DeleteDeviceMetadata
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
+      # Metadata for DeleteDeviceUser LRO.
+      class DeleteDeviceUserMetadata
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
         end
       end
       
@@ -2587,6 +2678,19 @@ module Google
         end
       end
       
+      # Response message for signing out of the device.
+      class GoogleAppsCloudidentityDevicesV1SignoutDeviceUserResponse
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
       # Metadata for UpdateClientState LRO.
       class GoogleAppsCloudidentityDevicesV1UpdateClientStateMetadata
         include Google::Apis::Core::Hashable
@@ -3161,6 +3265,19 @@ module Google
         def update!(**args)
           @devices = args[:devices] if args.key?(:devices)
           @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+        end
+      end
+      
+      # Metadata for ListEndpointApps LRO.
+      class ListEndpointAppsMetadata
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
         end
       end
       
@@ -4562,6 +4679,32 @@ module Google
         end
       end
       
+      # Metadata for SignoutDeviceUser LRO.
+      class SignoutDeviceUserMetadata
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
+      # Response message for signing out of the device.
+      class SignoutDeviceUserResponse
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
       # The `Status` type defines a logical error model that is suitable for different
       # programming environments, including REST APIs and RPC APIs. It is used by [
       # gRPC](https://github.com/grpc). Each `Status` message contains three pieces of
@@ -4618,6 +4761,32 @@ module Google
         # Update properties of this object
         def update!(**args)
           @role = args[:role] if args.key?(:role)
+        end
+      end
+      
+      # Metadata for UpdateClientState LRO.
+      class UpdateClientStateMetadata
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
+      # Metadata for UpdateDevice LRO.
+      class UpdateDeviceMetadata
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
         end
       end
       
@@ -4788,6 +4957,19 @@ module Google
         end
       end
       
+      # Metadata for WipeDevice LRO.
+      class WipeDeviceMetadata
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
       # Request message for wiping all data on the device.
       class WipeDeviceRequest
         include Google::Apis::Core::Hashable
@@ -4843,6 +5025,19 @@ module Google
         # Update properties of this object
         def update!(**args)
           @device = args[:device] if args.key?(:device)
+        end
+      end
+      
+      # Metadata for WipeDeviceUser LRO.
+      class WipeDeviceUserMetadata
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
         end
       end
       

@@ -52,6 +52,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ApproveDeviceUserMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ApproveDeviceUserRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -59,6 +65,12 @@ module Google
       end
       
       class ApproveDeviceUserResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class BlockDeviceUserMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -94,6 +106,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class CancelWipeDeviceMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class CancelWipeDeviceRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -101,6 +119,12 @@ module Google
       end
       
       class CancelWipeDeviceResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class CancelWipeDeviceUserMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -148,6 +172,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class CreateDeviceMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class CreateDeviceRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -173,6 +203,18 @@ module Google
       end
       
       class CustomAttributeValue
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class DeleteDeviceMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class DeleteDeviceUserMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -406,6 +448,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleAppsCloudidentityDevicesV1SignoutDeviceUserResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleAppsCloudidentityDevicesV1UpdateClientStateMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -503,6 +551,12 @@ module Google
       end
       
       class ListDevicesResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ListEndpointAppsMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -778,6 +832,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class SignoutDeviceUserMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class SignoutDeviceUserResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Status
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -785,6 +851,18 @@ module Google
       end
       
       class TransitiveMembershipRole
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class UpdateClientStateMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class UpdateDeviceMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -826,6 +904,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class WipeDeviceMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class WipeDeviceRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -833,6 +917,12 @@ module Google
       end
       
       class WipeDeviceResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class WipeDeviceUserMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -895,6 +985,12 @@ module Google
         end
       end
       
+      class ApproveDeviceUserMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
       class ApproveDeviceUserRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -907,6 +1003,12 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :device_user, as: 'deviceUser', class: Google::Apis::CloudidentityV1beta1::DeviceUser, decorator: Google::Apis::CloudidentityV1beta1::DeviceUser::Representation
       
+        end
+      end
+      
+      class BlockDeviceUserMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
         end
       end
       
@@ -963,6 +1065,12 @@ module Google
         end
       end
       
+      class CancelWipeDeviceMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
       class CancelWipeDeviceRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -975,6 +1083,12 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :device, as: 'device', class: Google::Apis::CloudidentityV1beta1::Device, decorator: Google::Apis::CloudidentityV1beta1::Device::Representation
       
+        end
+      end
+      
+      class CancelWipeDeviceUserMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
         end
       end
       
@@ -1056,6 +1170,12 @@ module Google
         end
       end
       
+      class CreateDeviceMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
       class CreateDeviceRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1091,6 +1211,18 @@ module Google
           property :bool_value, as: 'boolValue'
           property :number_value, as: 'numberValue'
           property :string_value, as: 'stringValue'
+        end
+      end
+      
+      class DeleteDeviceMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class DeleteDeviceUserMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
         end
       end
       
@@ -1509,6 +1641,12 @@ module Google
         end
       end
       
+      class GoogleAppsCloudidentityDevicesV1SignoutDeviceUserResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
       class GoogleAppsCloudidentityDevicesV1UpdateClientStateMetadata
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1682,6 +1820,12 @@ module Google
           collection :devices, as: 'devices', class: Google::Apis::CloudidentityV1beta1::Device, decorator: Google::Apis::CloudidentityV1beta1::Device::Representation
       
           property :next_page_token, as: 'nextPageToken'
+        end
+      end
+      
+      class ListEndpointAppsMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
         end
       end
       
@@ -2096,6 +2240,18 @@ module Google
         end
       end
       
+      class SignoutDeviceUserMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class SignoutDeviceUserResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
       class Status
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2109,6 +2265,18 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :role, as: 'role'
+        end
+      end
+      
+      class UpdateClientStateMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class UpdateDeviceMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
         end
       end
       
@@ -2161,6 +2329,12 @@ module Google
         end
       end
       
+      class WipeDeviceMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
       class WipeDeviceRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2174,6 +2348,12 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :device, as: 'device', class: Google::Apis::CloudidentityV1beta1::Device, decorator: Google::Apis::CloudidentityV1beta1::Device::Representation
       
+        end
+      end
+      
+      class WipeDeviceUserMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
         end
       end
       
