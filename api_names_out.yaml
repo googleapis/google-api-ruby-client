@@ -46891,6 +46891,7 @@
 "/androidpublisher:v3/CatalogAppView/excludedDevicesBySelector": excluded_devices_by_selector
 "/androidpublisher:v3/CatalogAppView/excludedDevicesBySelector/excluded_devices_by_selector": excluded_devices_by_selector
 "/androidpublisher:v3/CatalogAppView/firstReleaseDate": first_release_date
+"/androidpublisher:v3/CatalogAppView/firstReleaseDateInTheUnitedStates": first_release_date_in_the_united_states
 "/androidpublisher:v3/CatalogAppView/hasInAppAds": has_in_app_ads
 "/androidpublisher:v3/CatalogAppView/hasInAppPurchases": has_in_app_purchases
 "/androidpublisher:v3/CatalogAppView/iarcCertificateId": iarc_certificate_id

@@ -1,8 +1,8 @@
 # Release history for google-apis-androidpublisher_v3
 
-### v0.114.0 (2026-12-13)
+### v0.114.0 (2026-12-20)
 
-* Regenerated from discovery document revision 20261208
+* Regenerated from discovery document revision 20261216
 
 ### v0.113.0 (2026-12-06)
 
