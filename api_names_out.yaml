@@ -195137,6 +195137,7 @@
 "/dataform:v1/CodeCompilationConfig/defaultLocation": default_location
 "/dataform:v1/CodeCompilationConfig/defaultNotebookRuntimeOptions": default_notebook_runtime_options
 "/dataform:v1/CodeCompilationConfig/defaultSchema": default_schema
+"/dataform:v1/CodeCompilationConfig/lineageEnabled": lineage_enabled
 "/dataform:v1/CodeCompilationConfig/pipelineConfig": pipeline_config
 "/dataform:v1/CodeCompilationConfig/schemaSuffix": schema_suffix
 "/dataform:v1/CodeCompilationConfig/tablePrefix": table_prefix

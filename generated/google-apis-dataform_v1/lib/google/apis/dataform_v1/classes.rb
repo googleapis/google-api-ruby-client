@@ -510,6 +510,13 @@ module Google
         # @return [String]
         attr_accessor :default_schema
       
+        # Output only. Whether OpenLineage events are emitted for actions in this
+        # workflow. Reflects the `lineage.enabled` setting from `workflow_settings.yaml`.
+        # Corresponds to the JSON property `lineageEnabled`
+        # @return [Boolean]
+        attr_accessor :lineage_enabled
+        alias_method :lineage_enabled?, :lineage_enabled
+      
         # Defines the pipeline type and path within the Git repository.
         # Corresponds to the JSON property `pipelineConfig`
         # @return [Google::Apis::DataformV1::PipelineConfig]
@@ -545,6 +552,7 @@ module Google
           @default_location = args[:default_location] if args.key?(:default_location)
           @default_notebook_runtime_options = args[:default_notebook_runtime_options] if args.key?(:default_notebook_runtime_options)
           @default_schema = args[:default_schema] if args.key?(:default_schema)
+          @lineage_enabled = args[:lineage_enabled] if args.key?(:lineage_enabled)
           @pipeline_config = args[:pipeline_config] if args.key?(:pipeline_config)
           @schema_suffix = args[:schema_suffix] if args.key?(:schema_suffix)
           @table_prefix = args[:table_prefix] if args.key?(:table_prefix)
