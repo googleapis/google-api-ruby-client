@@ -358,6 +358,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleAppsCloudidentityDevicesV1SignoutDeviceUserResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleAppsCloudidentityDevicesV1UpdateClientStateMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1226,6 +1232,12 @@ module Google
       end
       
       class GoogleAppsCloudidentityDevicesV1SignoutDeviceUserMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class GoogleAppsCloudidentityDevicesV1SignoutDeviceUserResponse
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
         end

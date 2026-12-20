@@ -93317,6 +93317,7 @@
 "/cloudidentity:v1/GoogleAppsCloudidentityDevicesV1LookupSelfDeviceUsersResponse/names/name": name
 "/cloudidentity:v1/GoogleAppsCloudidentityDevicesV1LookupSelfDeviceUsersResponse/nextPageToken": next_page_token
 "/cloudidentity:v1/GoogleAppsCloudidentityDevicesV1SignoutDeviceUserMetadata": google_apps_cloudidentity_devices_v1_signout_device_user_metadata
+"/cloudidentity:v1/GoogleAppsCloudidentityDevicesV1SignoutDeviceUserResponse": google_apps_cloudidentity_devices_v1_signout_device_user_response
 "/cloudidentity:v1/GoogleAppsCloudidentityDevicesV1UpdateClientStateMetadata": google_apps_cloudidentity_devices_v1_update_client_state_metadata
 "/cloudidentity:v1/GoogleAppsCloudidentityDevicesV1UpdateDeviceMetadata": google_apps_cloudidentity_devices_v1_update_device_metadata
 "/cloudidentity:v1/GoogleAppsCloudidentityDevicesV1WipeDeviceMetadata": google_apps_cloudidentity_devices_v1_wipe_device_metadata
@@ -93775,6 +93776,7 @@
 "/cloudidentity:v1/cloudidentity.policies.list/filter": filter
 "/cloudidentity:v1/cloudidentity.policies.list/pageSize": page_size
 "/cloudidentity:v1/cloudidentity.policies.list/pageToken": page_token
+"/cloudidentity:v1/cloudidentity.policies.list/returnAccessibleResources": return_accessible_resources
 "/cloudidentity:v1/cloudidentity.policies.patch": patch_policy
 "/cloudidentity:v1/cloudidentity.policies.patch/name": name
 "/cloudidentity:v1/fields": fields

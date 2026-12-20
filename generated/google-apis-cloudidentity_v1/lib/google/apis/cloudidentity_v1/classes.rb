@@ -1732,6 +1732,19 @@ module Google
         end
       end
       
+      # Response message for signing out of the device.
+      class GoogleAppsCloudidentityDevicesV1SignoutDeviceUserResponse
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
       # Metadata for UpdateClientState LRO.
       class GoogleAppsCloudidentityDevicesV1UpdateClientStateMetadata
         include Google::Apis::Core::Hashable
