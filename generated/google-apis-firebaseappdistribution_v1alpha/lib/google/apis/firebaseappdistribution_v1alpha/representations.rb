@@ -761,6 +761,7 @@ module Google
       
           property :google, as: 'google'
           property :password, as: 'password'
+          property :password_set, as: 'passwordSet'
           property :username, as: 'username'
         end
       end

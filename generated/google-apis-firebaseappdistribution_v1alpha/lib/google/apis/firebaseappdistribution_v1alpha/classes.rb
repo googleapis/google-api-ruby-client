@@ -1318,6 +1318,12 @@ module Google
         # @return [String]
         attr_accessor :password
       
+        # Output only. Whether a password is saved for this credential.
+        # Corresponds to the JSON property `passwordSet`
+        # @return [Boolean]
+        attr_accessor :password_set
+        alias_method :password_set?, :password_set
+      
         # Optional. Username for automated tests
         # Corresponds to the JSON property `username`
         # @return [String]
@@ -1332,6 +1338,7 @@ module Google
           @field_hints = args[:field_hints] if args.key?(:field_hints)
           @google = args[:google] if args.key?(:google)
           @password = args[:password] if args.key?(:password)
+          @password_set = args[:password_set] if args.key?(:password_set)
           @username = args[:username] if args.key?(:username)
         end
       end

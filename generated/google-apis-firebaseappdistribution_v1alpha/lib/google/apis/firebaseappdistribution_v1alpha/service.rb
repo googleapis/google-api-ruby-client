@@ -439,6 +439,10 @@ module Google
         #   the test's resource name. This value should be 4-63 characters, and valid
         #   characters are /a-z-/. If it is not provided one will be automatically
         #   generated.
+        # @param [Boolean] use_test_config_login_credentials
+        #   Optional. If true, uses the login credentials from the app's stored TestConfig
+        #   verbatim. Must not be set if `release_test.login_credential` is set. Fails
+        #   with `FAILED_PRECONDITION` if no credentials are saved in the TestConfig.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -456,7 +460,7 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def create_project_app_release_test(parent, google_firebase_appdistro_v1alpha_release_test_object = nil, release_test_id: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def create_project_app_release_test(parent, google_firebase_appdistro_v1alpha_release_test_object = nil, release_test_id: nil, use_test_config_login_credentials: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:post, 'v1alpha/{+parent}/tests', options)
           command.request_representation = Google::Apis::FirebaseappdistributionV1alpha::GoogleFirebaseAppdistroV1alphaReleaseTest::Representation
           command.request_object = google_firebase_appdistro_v1alpha_release_test_object
@@ -464,6 +468,7 @@ module Google
           command.response_class = Google::Apis::FirebaseappdistributionV1alpha::GoogleFirebaseAppdistroV1alphaReleaseTest
           command.params['parent'] = parent unless parent.nil?
           command.query['releaseTestId'] = release_test_id unless release_test_id.nil?
+          command.query['useTestConfigLoginCredentials'] = use_test_config_login_credentials unless use_test_config_login_credentials.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)

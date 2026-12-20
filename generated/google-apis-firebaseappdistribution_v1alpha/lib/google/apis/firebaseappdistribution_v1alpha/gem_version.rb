@@ -16,13 +16,13 @@ module Google
   module Apis
     module FirebaseappdistributionV1alpha
       # Version of the google-apis-firebaseappdistribution_v1alpha gem
-      GEM_VERSION = "0.32.0"
+      GEM_VERSION = "0.33.0"
 
       # Version of the code generator used to generate this client
       GENERATOR_VERSION = "0.19.3"
 
       # Revision of the discovery document this client was generated from
-      REVISION = "20260803"
+      REVISION = "20261217"
     end
   end
 end

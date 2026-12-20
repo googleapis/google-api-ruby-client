@@ -1,5 +1,9 @@
 # Release history for google-apis-firebaseappdistribution_v1alpha
 
+### v0.33.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261217
+
 ### v0.32.0 (2026-12-06)
 
 * Unspecified changes
