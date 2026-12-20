@@ -3243,6 +3243,8 @@ module Google
       
           property :first_release_date, as: 'firstReleaseDate', class: Google::Apis::AndroidpublisherV3::Date, decorator: Google::Apis::AndroidpublisherV3::Date::Representation
       
+          property :first_release_date_in_the_united_states, as: 'firstReleaseDateInTheUnitedStates', class: Google::Apis::AndroidpublisherV3::Date, decorator: Google::Apis::AndroidpublisherV3::Date::Representation
+      
           property :has_in_app_ads, as: 'hasInAppAds'
           property :has_in_app_purchases, as: 'hasInAppPurchases'
           property :iarc_certificate_id, as: 'iarcCertificateId'

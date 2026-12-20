@@ -2271,6 +2271,18 @@ module Google
         # @return [Google::Apis::AndroidpublisherV3::Date]
         attr_accessor :first_release_date
       
+        # Represents a whole or partial calendar date, such as a birthday. The time of
+        # day and time zone are either specified elsewhere or are insignificant. The
+        # date is relative to the Gregorian Calendar. This can represent one of the
+        # following: * A full date, with non-zero year, month, and day values. * A month
+        # and day, with a zero year (for example, an anniversary). * A year on its own,
+        # with a zero month and a zero day. * A year and month, with a zero day (for
+        # example, a credit card expiration date). Related types: * google.type.
+        # TimeOfDay * google.type.DateTime * google.protobuf.Timestamp
+        # Corresponds to the JSON property `firstReleaseDateInTheUnitedStates`
+        # @return [Google::Apis::AndroidpublisherV3::Date]
+        attr_accessor :first_release_date_in_the_united_states
+      
         # Whether the app has ads.
         # Corresponds to the JSON property `hasInAppAds`
         # @return [Boolean]
@@ -2352,6 +2364,7 @@ module Google
           @excluded_devices_by_identifier = args[:excluded_devices_by_identifier] if args.key?(:excluded_devices_by_identifier)
           @excluded_devices_by_selector = args[:excluded_devices_by_selector] if args.key?(:excluded_devices_by_selector)
           @first_release_date = args[:first_release_date] if args.key?(:first_release_date)
+          @first_release_date_in_the_united_states = args[:first_release_date_in_the_united_states] if args.key?(:first_release_date_in_the_united_states)
           @has_in_app_ads = args[:has_in_app_ads] if args.key?(:has_in_app_ads)
           @has_in_app_purchases = args[:has_in_app_purchases] if args.key?(:has_in_app_purchases)
           @iarc_certificate_id = args[:iarc_certificate_id] if args.key?(:iarc_certificate_id)
@@ -6040,7 +6053,8 @@ module Google
       end
       
       # Response listing all releases for a given track that are either ready to be
-      # sent for review, in review, approved, not approved or available.
+      # sent for review, queued for review, in review, approved, not approved or
+      # available.
       class ListReleaseSummariesResponse
         include Google::Apis::Core::Hashable
       
