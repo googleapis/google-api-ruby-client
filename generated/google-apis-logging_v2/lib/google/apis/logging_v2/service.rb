@@ -3691,7 +3691,7 @@ module Google
         
         # Updates a log scope.
         # @param [String] name
-        #   Output only. The resource name of the log scope.Log scopes are only available
+        #   Identifier. The resource name of the log scope.Log scopes are only available
         #   in the global location. For example:projects/my-project/locations/global/
         #   logScopes/my-log-scope
         # @param [Google::Apis::LoggingV2::LogScope] log_scope_object
@@ -7137,7 +7137,7 @@ module Google
         
         # Updates a log scope.
         # @param [String] name
-        #   Output only. The resource name of the log scope.Log scopes are only available
+        #   Identifier. The resource name of the log scope.Log scopes are only available
         #   in the global location. For example:projects/my-project/locations/global/
         #   logScopes/my-log-scope
         # @param [Google::Apis::LoggingV2::LogScope] log_scope_object
@@ -9345,7 +9345,7 @@ module Google
         
         # Updates a log scope.
         # @param [String] name
-        #   Output only. The resource name of the log scope.Log scopes are only available
+        #   Identifier. The resource name of the log scope.Log scopes are only available
         #   in the global location. For example:projects/my-project/locations/global/
         #   logScopes/my-log-scope
         # @param [Google::Apis::LoggingV2::LogScope] log_scope_object
