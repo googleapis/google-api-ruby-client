@@ -28,6 +28,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class Date
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class Deadline
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class DriveResourceInfo
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -82,6 +94,23 @@ module Google
         end
       end
       
+      class Date
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :day, as: 'day'
+          property :month, as: 'month'
+          property :year, as: 'year'
+        end
+      end
+      
+      class Deadline
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :date, as: 'date', class: Google::Apis::TasksV1::Date, decorator: Google::Apis::TasksV1::Date::Representation
+      
+        end
+      end
+      
       class DriveResourceInfo
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -103,6 +132,8 @@ module Google
           property :assignment_info, as: 'assignmentInfo', class: Google::Apis::TasksV1::AssignmentInfo, decorator: Google::Apis::TasksV1::AssignmentInfo::Representation
       
           property :completed, as: 'completed'
+          property :deadline, as: 'deadline', class: Google::Apis::TasksV1::Deadline, decorator: Google::Apis::TasksV1::Deadline::Representation
+      
           property :deleted, as: 'deleted'
           property :due, as: 'due'
           property :etag, as: 'etag'

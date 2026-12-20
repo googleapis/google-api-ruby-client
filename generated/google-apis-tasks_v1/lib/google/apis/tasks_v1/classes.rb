@@ -62,6 +62,73 @@ module Google
         end
       end
       
+      # Represents a whole or partial calendar date, such as a birthday. The time of
+      # day and time zone are either specified elsewhere or are insignificant. The
+      # date is relative to the Gregorian Calendar. This can represent one of the
+      # following: * A full date, with non-zero year, month, and day values. * A month
+      # and day, with a zero year (for example, an anniversary). * A year on its own,
+      # with a zero month and a zero day. * A year and month, with a zero day (for
+      # example, a credit card expiration date). Related types: * google.type.
+      # TimeOfDay * google.type.DateTime * google.protobuf.Timestamp
+      class Date
+        include Google::Apis::Core::Hashable
+      
+        # Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to
+        # specify a year by itself or a year and month where the day isn't significant.
+        # Corresponds to the JSON property `day`
+        # @return [Fixnum]
+        attr_accessor :day
+      
+        # Month of a year. Must be from 1 to 12, or 0 to specify a year without a month
+        # and day.
+        # Corresponds to the JSON property `month`
+        # @return [Fixnum]
+        attr_accessor :month
+      
+        # Year of the date. Must be from 1 to 9999, or 0 to specify a date without a
+        # year.
+        # Corresponds to the JSON property `year`
+        # @return [Fixnum]
+        attr_accessor :year
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @day = args[:day] if args.key?(:day)
+          @month = args[:month] if args.key?(:month)
+          @year = args[:year] if args.key?(:year)
+        end
+      end
+      
+      # Deadline information for a task.
+      class Deadline
+        include Google::Apis::Core::Hashable
+      
+        # Represents a whole or partial calendar date, such as a birthday. The time of
+        # day and time zone are either specified elsewhere or are insignificant. The
+        # date is relative to the Gregorian Calendar. This can represent one of the
+        # following: * A full date, with non-zero year, month, and day values. * A month
+        # and day, with a zero year (for example, an anniversary). * A year on its own,
+        # with a zero month and a zero day. * A year and month, with a zero day (for
+        # example, a credit card expiration date). Related types: * google.type.
+        # TimeOfDay * google.type.DateTime * google.protobuf.Timestamp
+        # Corresponds to the JSON property `date`
+        # @return [Google::Apis::TasksV1::Date]
+        attr_accessor :date
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @date = args[:date] if args.key?(:date)
+        end
+      end
+      
       # Information about the Drive resource where a task was assigned from (the
       # document, sheet, etc.).
       class DriveResourceInfo
@@ -119,28 +186,33 @@ module Google
         # @return [Google::Apis::TasksV1::AssignmentInfo]
         attr_accessor :assignment_info
       
-        # Completion date of the task (as a RFC 3339 timestamp). This field is omitted
-        # if the task has not been completed.
+        # Optional. Completion date of the task (as a RFC 3339 timestamp). This field is
+        # omitted if the task has not been completed.
         # Corresponds to the JSON property `completed`
         # @return [String]
         attr_accessor :completed
       
-        # Flag indicating whether the task has been deleted. For assigned tasks this
-        # field is read-only. They can only be deleted by calling tasks.delete, in which
-        # case both the assigned task and the original task (in Docs or Chat Spaces) are
-        # deleted. To delete the assigned task only, navigate to the assignment surface
-        # and unassign the task from there. The default is False.
+        # Deadline information for a task.
+        # Corresponds to the JSON property `deadline`
+        # @return [Google::Apis::TasksV1::Deadline]
+        attr_accessor :deadline
+      
+        # Optional. Flag indicating whether the task has been deleted. For assigned
+        # tasks this field is read-only. They can only be deleted by calling tasks.
+        # delete, in which case both the assigned task and the original task (in Docs or
+        # Chat Spaces) are deleted. To delete the assigned task only, navigate to the
+        # assignment surface and unassign the task from there. The default is False.
         # Corresponds to the JSON property `deleted`
         # @return [Boolean]
         attr_accessor :deleted
         alias_method :deleted?, :deleted
       
-        # Scheduled date for the task (as an RFC 3339 timestamp). Optional. This
+        # Optional. Scheduled date for the task (as an RFC 3339 timestamp). This
         # represents the day that the task should be done, or that the task is visible
-        # on the calendar grid. It doesn't represent the deadline of the task. Only date
-        # information is recorded; the time portion of the timestamp is discarded when
-        # setting this field. It isn't possible to read or write the time that a task is
-        # scheduled for using the API.
+        # on the calendar grid. It doesn't represent the deadline of the task; use `
+        # deadline` for that. Only date information is recorded; the time portion of the
+        # timestamp is discarded when setting this field. It isn't possible to read or
+        # write the time that a task is scheduled for using the API.
         # Corresponds to the JSON property `due`
         # @return [String]
         attr_accessor :due
@@ -173,8 +245,8 @@ module Google
         # @return [Array<Google::Apis::TasksV1::Task::Link>]
         attr_accessor :links
       
-        # Notes describing the task. Tasks assigned from Google Docs cannot have notes.
-        # Optional. Maximum length allowed: 8192 characters.
+        # Optional. Notes describing the task. Tasks assigned from Google Docs cannot
+        # have notes. Maximum length allowed: 8192 characters.
         # Corresponds to the JSON property `notes`
         # @return [String]
         attr_accessor :notes
@@ -203,12 +275,12 @@ module Google
         # @return [String]
         attr_accessor :self_link
       
-        # Status of the task. This is either "needsAction" or "completed".
+        # Optional. Status of the task. This is either "needsAction" or "completed".
         # Corresponds to the JSON property `status`
         # @return [String]
         attr_accessor :status
       
-        # Title of the task. Maximum length allowed: 1024 characters.
+        # Optional. Title of the task. Maximum length allowed: 1024 characters.
         # Corresponds to the JSON property `title`
         # @return [String]
         attr_accessor :title
@@ -231,6 +303,7 @@ module Google
         def update!(**args)
           @assignment_info = args[:assignment_info] if args.key?(:assignment_info)
           @completed = args[:completed] if args.key?(:completed)
+          @deadline = args[:deadline] if args.key?(:deadline)
           @deleted = args[:deleted] if args.key?(:deleted)
           @due = args[:due] if args.key?(:due)
           @etag = args[:etag] if args.key?(:etag)
@@ -306,7 +379,7 @@ module Google
         # @return [String]
         attr_accessor :self_link
       
-        # Title of the task list. Maximum length allowed: 1024 characters.
+        # Optional. Title of the task list. Maximum length allowed: 1024 characters.
         # Corresponds to the JSON property `title`
         # @return [String]
         attr_accessor :title

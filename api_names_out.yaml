@@ -449867,6 +449867,12 @@
 "/tasks:v1/AssignmentInfo/linkToTask": link_to_task
 "/tasks:v1/AssignmentInfo/spaceInfo": space_info
 "/tasks:v1/AssignmentInfo/surfaceType": surface_type
+"/tasks:v1/Date": date
+"/tasks:v1/Date/day": day
+"/tasks:v1/Date/month": month
+"/tasks:v1/Date/year": year
+"/tasks:v1/Deadline": deadline
+"/tasks:v1/Deadline/date": date
 "/tasks:v1/DriveResourceInfo": drive_resource_info
 "/tasks:v1/DriveResourceInfo/driveFileId": drive_file_id
 "/tasks:v1/DriveResourceInfo/resourceKey": resource_key
@@ -449875,6 +449881,7 @@
 "/tasks:v1/Task": task
 "/tasks:v1/Task/assignmentInfo": assignment_info
 "/tasks:v1/Task/completed": completed
+"/tasks:v1/Task/deadline": deadline
 "/tasks:v1/Task/deleted": deleted
 "/tasks:v1/Task/due": due
 "/tasks:v1/Task/etag": etag
