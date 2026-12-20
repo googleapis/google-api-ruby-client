@@ -1122,6 +1122,7 @@ module Google
             property :target_id, as: 'targetId'
             property :target_mime_type, as: 'targetMimeType'
             property :target_resource_key, as: 'targetResourceKey'
+            property :target_url, as: 'targetUrl'
           end
         end
         

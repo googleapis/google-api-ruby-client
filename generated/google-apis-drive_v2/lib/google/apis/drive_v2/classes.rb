@@ -2298,8 +2298,9 @@ module Google
         attr_accessor :sharing_user
       
         # Shortcut file details. Only populated for shortcut files, which have the
-        # mimeType field set to `application/vnd.google-apps.shortcut`. Can only be set
-        # on `files.insert` requests.
+        # mimeType field set to `application/vnd.google-apps.shortcut` or `application/
+        # vnd.google-apps.external-shortcut`. Can only be set on `files.insert` requests
+        # for `application/vnd.google-apps.shortcut`.
         # Corresponds to the JSON property `shortcutDetails`
         # @return [Google::Apis::DriveV2::File::ShortcutDetails]
         attr_accessor :shortcut_details
@@ -3134,8 +3135,9 @@ module Google
         end
         
         # Shortcut file details. Only populated for shortcut files, which have the
-        # mimeType field set to `application/vnd.google-apps.shortcut`. Can only be set
-        # on `files.insert` requests.
+        # mimeType field set to `application/vnd.google-apps.shortcut` or `application/
+        # vnd.google-apps.external-shortcut`. Can only be set on `files.insert` requests
+        # for `application/vnd.google-apps.shortcut`.
         class ShortcutDetails
           include Google::Apis::Core::Hashable
         
@@ -3147,7 +3149,9 @@ module Google
         
           # Output only. The MIME type of the file that this shortcut points to. The value
           # of this field is a snapshot of the target's MIME type, captured when the
-          # shortcut is created.
+          # shortcut is created. For external shortcuts, the MIME type of the linked
+          # resource, such as `text/x-url`. You can't search for external shortcuts by `
+          # targetMimeType`.
           # Corresponds to the JSON property `targetMimeType`
           # @return [String]
           attr_accessor :target_mime_type
@@ -3156,6 +3160,13 @@ module Google
           # Corresponds to the JSON property `targetResourceKey`
           # @return [String]
           attr_accessor :target_resource_key
+        
+          # Output only. The URL that this shortcut points to. Only populated for
+          # shortcuts with the MIME type `application/vnd.google-apps.external-shortcut`.
+          # Never set together with `targetId`.
+          # Corresponds to the JSON property `targetUrl`
+          # @return [String]
+          attr_accessor :target_url
         
           def initialize(**args)
              update!(**args)
@@ -3166,6 +3177,7 @@ module Google
             @target_id = args[:target_id] if args.key?(:target_id)
             @target_mime_type = args[:target_mime_type] if args.key?(:target_mime_type)
             @target_resource_key = args[:target_resource_key] if args.key?(:target_resource_key)
+            @target_url = args[:target_url] if args.key?(:target_url)
           end
         end
         
