@@ -2071,7 +2071,8 @@ module Google
       class YoutubeCampaignProductsStatsView
         include Google::Apis::Core::Hashable
       
-        # Required. The id of the campaign. Required filter in `WHERE` clause.
+        # Required. The id of the campaign. Required filter in `WHERE` clause. Cannot be
+        # selected.
         # Corresponds to the JSON property `campaignId`
         # @return [String]
         attr_accessor :campaign_id
@@ -2190,12 +2191,13 @@ module Google
       class YoutubeCampaignVideosStatsView
         include Google::Apis::Core::Hashable
       
-        # The ID of the campaign. Required filter in `WHERE` clause.
+        # The ID of the campaign. Required filter in `WHERE` clause. Cannot be selected.
         # Corresponds to the JSON property `campaignId`
         # @return [String]
         attr_accessor :campaign_id
       
-        # The ID of the creator channel. Required filter in `WHERE` clause.
+        # The ID of the creator channel. Required filter in `WHERE` clause. Cannot be
+        # selected.
         # Corresponds to the JSON property `channelId`
         # @return [String]
         attr_accessor :channel_id
@@ -2622,6 +2624,12 @@ module Google
         # @return [Google::Apis::MerchantapiReportsV1::Price]
         attr_accessor :gross_sales
       
+        # Optional. The number of product impressions, which is the number of times your
+        # tagged products were shown to viewers on the creator's YouTube content.
+        # Corresponds to the JSON property `impressions`
+        # @return [Fixnum]
+        attr_accessor :impressions
+      
         # The price represented as a number and currency.
         # Corresponds to the JSON property `netSales`
         # @return [Google::Apis::MerchantapiReportsV1::Price]
@@ -2661,6 +2669,7 @@ module Google
           @conversion_rate = args[:conversion_rate] if args.key?(:conversion_rate)
           @date = args[:date] if args.key?(:date)
           @gross_sales = args[:gross_sales] if args.key?(:gross_sales)
+          @impressions = args[:impressions] if args.key?(:impressions)
           @net_sales = args[:net_sales] if args.key?(:net_sales)
           @orders = args[:orders] if args.key?(:orders)
           @subscriber_count = args[:subscriber_count] if args.key?(:subscriber_count)
@@ -2677,7 +2686,7 @@ module Google
         include Google::Apis::Core::Hashable
       
         # The ID of the campaign. **Condition on `campaign_id` is required in the `WHERE`
-        # clause.**
+        # clause.** Cannot be selected.
         # Corresponds to the JSON property `campaignId`
         # @return [String]
         attr_accessor :campaign_id

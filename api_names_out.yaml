@@ -356064,6 +356064,7 @@
 "/merchantapi:reports_v1/YoutubeCreatorPerformanceView/conversionRate": conversion_rate
 "/merchantapi:reports_v1/YoutubeCreatorPerformanceView/date": date
 "/merchantapi:reports_v1/YoutubeCreatorPerformanceView/grossSales": gross_sales
+"/merchantapi:reports_v1/YoutubeCreatorPerformanceView/impressions": impressions
 "/merchantapi:reports_v1/YoutubeCreatorPerformanceView/netSales": net_sales
 "/merchantapi:reports_v1/YoutubeCreatorPerformanceView/orders": orders
 "/merchantapi:reports_v1/YoutubeCreatorPerformanceView/subscriberCount": subscriber_count

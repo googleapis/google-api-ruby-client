@@ -712,6 +712,7 @@ module Google
       
           property :gross_sales, as: 'grossSales', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
       
+          property :impressions, :numeric_string => true, as: 'impressions'
           property :net_sales, as: 'netSales', class: Google::Apis::MerchantapiReportsV1::Price, decorator: Google::Apis::MerchantapiReportsV1::Price::Representation
       
           property :orders, :numeric_string => true, as: 'orders'
