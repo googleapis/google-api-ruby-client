@@ -1,5 +1,9 @@
 # Release history for google-apis-vmmigration_v1alpha1
 
+### v0.76.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261213
+
 ### v0.75.0 (2026-12-13)
 
 * Regenerated from discovery document revision 20261203
