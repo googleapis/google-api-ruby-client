@@ -976,6 +976,18 @@ module Google
         # @return [String]
         attr_accessor :proxy
       
+        # Optional. The base path at which the MCP server is served, for example `/
+        # payments/mcp`. The base path must: * Start with `/`. * Contain only ASCII
+        # letters, digits, `-`, `.`, `_` and `~` in each segment. * Not contain empty, `.
+        # ` or `..` segments. * Not have `.well-known` (case-insensitive) as its first
+        # segment. * Be at most 255 characters long. If empty, a new proxy is served at `
+        # /mcp` and an existing MCP proxy keeps its current base path. The OAuth
+        # protected resource metadata endpoint is served at `/.well-known/oauth-
+        # protected-resource` followed by the base path.
+        # Corresponds to the JSON property `proxyBasePath`
+        # @return [String]
+        attr_accessor :proxy_base_path
+      
         # Required. The runtime project that hosts the Apigee X organization. This must
         # be one of the runtime projects attached to the API Hub host project.
         # Corresponds to the JSON property `targetProject`
@@ -992,6 +1004,7 @@ module Google
           @environment = args[:environment] if args.key?(:environment)
           @metadata = args[:metadata] if args.key?(:metadata)
           @proxy = args[:proxy] if args.key?(:proxy)
+          @proxy_base_path = args[:proxy_base_path] if args.key?(:proxy_base_path)
           @target_project = args[:target_project] if args.key?(:target_project)
         end
       end

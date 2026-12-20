@@ -2545,8 +2545,17 @@ module Google
         #   https://tools.ietf.org/html/rfc3339] format. Allowed comparison operators: `>`
         #   and `<`. * `resource_uri` - A URI to the deployment resource. Allowed
         #   comparison operators: `=`. * `api_versions` - The API versions linked to this
-        #   deployment. Allowed comparison operators: `:`. * `source_project` - The
-        #   project/organization at source for the deployment. Allowed comparison
+        #   deployment. Allowed comparison operators: `:`. * `specs` - The specs linked to
+        #   this deployment. Supports exact spec resource names (`projects/`project`/
+        #   locations/`location`/apis/`api`/versions/`version`/specs/`spec``) and version-
+        #   scoped prefix wildcards (`projects/`project`/locations/`location`/apis/`api`/
+        #   versions/`version`/specs/*`). Allowed comparison operators: `:`. * `
+        #   api_operations` - The API operations linked to this deployment. Supports exact
+        #   operation resource names (`projects/`project`/locations/`location`/apis/`api`/
+        #   versions/`version`/operations/`operation``) and version-scoped prefix
+        #   wildcards (`projects/`project`/locations/`location`/apis/`api`/versions/`
+        #   version`/operations/*`). Allowed comparison operators: `:`. * `source_project`
+        #   - The project/organization at source for the deployment. Allowed comparison
         #   operators: `=`. * `source_environment` - The environment at source for the
         #   deployment. Allowed comparison operators: `=`. * `deployment_type.enum_values.
         #   values.id` - The allowed value id of the deployment_type attribute associated
@@ -3187,6 +3196,40 @@ module Google
           command.response_class = Google::Apis::ApihubV1::GoogleCloudApihubV1HostProjectRegistration
           command.params['parent'] = parent unless parent.nil?
           command.query['hostProjectRegistrationId'] = host_project_registration_id unless host_project_registration_id.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Deletes a host project registration. The registration can be deleted only if
+        # no runtime projects are attached to the host project and the host project has
+        # no API hub instance.
+        # @param [String] name
+        #   Required. The name of the Host Project Registration to delete. Format: `
+        #   projects/`project`/locations/`location`/hostProjectRegistrations/`
+        #   host_project_registration``
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ApihubV1::Empty] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ApihubV1::Empty]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def delete_project_location_host_project_registration(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:delete, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::ApihubV1::Empty::Representation
+          command.response_class = Google::Apis::ApihubV1::Empty
+          command.params['name'] = name unless name.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)

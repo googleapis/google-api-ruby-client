@@ -1245,6 +1245,7 @@ module Google
           property :metadata, as: 'metadata', class: Google::Apis::ApihubV1::GoogleCloudApihubV1MetaData, decorator: Google::Apis::ApihubV1::GoogleCloudApihubV1MetaData::Representation
       
           property :proxy, as: 'proxy'
+          property :proxy_base_path, as: 'proxyBasePath'
           property :target_project, as: 'targetProject'
         end
       end
