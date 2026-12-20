@@ -52842,6 +52842,7 @@
 "/apihub:v1/GoogleCloudApihubV1ApigeeXTargetDetails/environment": environment
 "/apihub:v1/GoogleCloudApihubV1ApigeeXTargetDetails/metadata": metadata
 "/apihub:v1/GoogleCloudApihubV1ApigeeXTargetDetails/proxy": proxy
+"/apihub:v1/GoogleCloudApihubV1ApigeeXTargetDetails/proxyBasePath": proxy_base_path
 "/apihub:v1/GoogleCloudApihubV1ApigeeXTargetDetails/targetProject": target_project
 "/apihub:v1/GoogleCloudApihubV1ApplicationIntegrationEndpointDetails": google_cloud_apihub_v1_application_integration_endpoint_details
 "/apihub:v1/GoogleCloudApihubV1ApplicationIntegrationEndpointDetails/triggerId": trigger_id
@@ -53742,6 +53743,8 @@
 "/apihub:v1/apihub.projects.locations.hostProjectRegistrations.create": create_project_location_host_project_registration
 "/apihub:v1/apihub.projects.locations.hostProjectRegistrations.create/hostProjectRegistrationId": host_project_registration_id
 "/apihub:v1/apihub.projects.locations.hostProjectRegistrations.create/parent": parent
+"/apihub:v1/apihub.projects.locations.hostProjectRegistrations.delete": delete_project_location_host_project_registration
+"/apihub:v1/apihub.projects.locations.hostProjectRegistrations.delete/name": name
 "/apihub:v1/apihub.projects.locations.hostProjectRegistrations.get": get_project_location_host_project_registration
 "/apihub:v1/apihub.projects.locations.hostProjectRegistrations.get/name": name
 "/apihub:v1/apihub.projects.locations.hostProjectRegistrations.list": list_project_location_host_project_registrations
