@@ -2170,6 +2170,12 @@ module Google
         #   The value returned by the last `ListAuthorizationPoliciesResponse` Indicates
         #   that this is a continuation of a prior `ListAuthorizationPolicies` call, and
         #   that the system should return the next page of data.
+        # @param [Boolean] return_partial_success
+        #   Optional. Setting this field to `true` will opt the request into returning the
+        #   resources that are reachable, and into including the names of those that were
+        #   unreachable in the [ListAuthorizationPoliciesResponse.unreachable] field. This
+        #   can only be `true` when reading across collections e.g. when `parent` is set
+        #   to `"projects/example/locations/-"`.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -2187,13 +2193,14 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def list_project_location_authorization_policies(parent, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def list_project_location_authorization_policies(parent, page_size: nil, page_token: nil, return_partial_success: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:get, 'v1/{+parent}/authorizationPolicies', options)
           command.response_representation = Google::Apis::NetworksecurityV1::ListAuthorizationPoliciesResponse::Representation
           command.response_class = Google::Apis::NetworksecurityV1::ListAuthorizationPoliciesResponse
           command.params['parent'] = parent unless parent.nil?
           command.query['pageSize'] = page_size unless page_size.nil?
           command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['returnPartialSuccess'] = return_partial_success unless return_partial_success.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
@@ -7292,8 +7299,8 @@ module Google
         # @param [String] name
         #   Required. Name of the resource. Name is of the form projects/`project`/
         #   locations/`location`/tlsInspectionPolicies/`tls_inspection_policy`
-        #   tls_inspection_policy should match the pattern:(^[a-z]([a-z0-9-]`0,61`[a-z0-9])
-        #   ?$).
+        #   tls_inspection_policy should match the pattern: `(^[a-z]([a-z0-9-]`0,61`[a-z0-
+        #   9])?$)`.
         # @param [Google::Apis::NetworksecurityV1::TlsInspectionPolicy] tls_inspection_policy_object
         # @param [String] update_mask
         #   Optional. Field mask is used to specify the fields to be overwritten in the

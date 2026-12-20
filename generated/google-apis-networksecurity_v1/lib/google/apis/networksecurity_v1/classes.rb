@@ -1379,6 +1379,14 @@ module Google
         # @return [Google::Apis::NetworksecurityV1::FirewallEndpointEndpointSettings]
         attr_accessor :endpoint_settings
       
+        # Optional. Immutable. The resource name of the KMS key used for CMEK encryption.
+        # If no key is specified, Google-managed encryption keys are used. The key must
+        # be in the same region as the endpoint. Format: `projects/`project`/locations/`
+        # location`/keyRings/`key_ring`/cryptoKeys/`key``.
+        # Corresponds to the JSON property `kmsKey`
+        # @return [String]
+        attr_accessor :kms_key
+      
         # Optional. Labels as key-value pairs.
         # Corresponds to the JSON property `labels`
         # @return [Hash<String,String>]
@@ -1435,6 +1443,7 @@ module Google
           @create_time = args[:create_time] if args.key?(:create_time)
           @description = args[:description] if args.key?(:description)
           @endpoint_settings = args[:endpoint_settings] if args.key?(:endpoint_settings)
+          @kms_key = args[:kms_key] if args.key?(:kms_key)
           @labels = args[:labels] if args.key?(:labels)
           @name = args[:name] if args.key?(:name)
           @reconciling = args[:reconciling] if args.key?(:reconciling)
@@ -2886,6 +2895,13 @@ module Google
         # @return [String]
         attr_accessor :next_page_token
       
+        # Unordered list. Unreachable resources. Populated when the request opts into `
+        # return_partial_success` and reading across collections e.g. when attempting to
+        # list all resources across all supported locations.
+        # Corresponds to the JSON property `unreachable`
+        # @return [Array<String>]
+        attr_accessor :unreachable
+      
         def initialize(**args)
            update!(**args)
         end
@@ -2894,6 +2910,7 @@ module Google
         def update!(**args)
           @authorization_policies = args[:authorization_policies] if args.key?(:authorization_policies)
           @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+          @unreachable = args[:unreachable] if args.key?(:unreachable)
         end
       end
       
@@ -5147,8 +5164,8 @@ module Google
       
         # Required. Name of the resource. Name is of the form projects/`project`/
         # locations/`location`/tlsInspectionPolicies/`tls_inspection_policy`
-        # tls_inspection_policy should match the pattern:(^[a-z]([a-z0-9-]`0,61`[a-z0-9])
-        # ?$).
+        # tls_inspection_policy should match the pattern: `(^[a-z]([a-z0-9-]`0,61`[a-z0-
+        # 9])?$)`.
         # Corresponds to the JSON property `name`
         # @return [String]
         attr_accessor :name
