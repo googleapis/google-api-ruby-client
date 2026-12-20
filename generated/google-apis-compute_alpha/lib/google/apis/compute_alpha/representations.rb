@@ -2488,6 +2488,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class HaControllerParams
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class HaControllerStatus
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -15530,6 +15536,8 @@ module Google
           property :name, as: 'name'
           property :networking_auto_configuration, as: 'networkingAutoConfiguration', class: Google::Apis::ComputeAlpha::HaControllerNetworkingAutoConfiguration, decorator: Google::Apis::ComputeAlpha::HaControllerNetworkingAutoConfiguration::Representation
       
+          property :params, as: 'params', class: Google::Apis::ComputeAlpha::HaControllerParams, decorator: Google::Apis::ComputeAlpha::HaControllerParams::Representation
+      
           property :region, as: 'region'
           property :self_link, as: 'selfLink'
           property :self_link_with_id, as: 'selfLinkWithId'
@@ -15555,6 +15563,13 @@ module Google
           property :ip_address, as: 'ipAddress'
           property :ipv6_address, as: 'ipv6Address'
           property :stack_type, as: 'stackType'
+        end
+      end
+      
+      class HaControllerParams
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :migrate_disks_to_regional, as: 'migrateDisksToRegional'
         end
       end
       
