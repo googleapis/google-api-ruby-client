@@ -22,8 +22,10 @@ module Google
     module FirebasecrashlyticsV1alpha
       # Firebase Crashlytics API
       #
-      # This service provides an API for mobile app developers to request deletion of
-      #  user's crash reports.
+      # Provides programmatic access to Firebase Crashlytics reports, issues, retained
+      #  events, notes, alert policies, and user crash report deletion. Mirrors
+      #  Firebase console operational views (up to 90 days of retention); for complete
+      #  event-level exports and reconciliation, use the Crashlytics BigQuery export.
       #
       # @example
       #    require 'google/apis/firebasecrashlytics_v1alpha'
@@ -123,7 +125,7 @@ module Google
         #   projects/`project`/apps/`app`/profilingManagerConfig".
         # @param [Google::Apis::FirebasecrashlyticsV1alpha::ProfilingManagerConfig] profiling_manager_config_object
         # @param [String] update_mask
-        #   Optional. The list of ProfilingManagerConfig fields to update (`gcs_bucket`, `
+        #   Optional. The list of ProfilingManagerConfig fields to update (`bucket`, `
         #   heap_dump_collection_enabled`). If omitted, all populated (non-default) fields
         #   are updated; specify an explicit `update_mask` (or `*`) when clearing a field
         #   to its default value (such as `""` or `false`).
@@ -157,7 +159,13 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Fetch a batch of up to 100 events by name.
+        # Fetch a batch of up to 100 events by name. Every entry in `names` must match
+        # the `parent` app and project (`project` may be `-`), or the entire request
+        # fails with `INVALID_ARGUMENT`. Requested event IDs that do not exist for the `
+        # parent` app (including IDs belonging to another app) or lack retained details (
+        # for example, not sampled for detailed storage on mobile, deleted via `
+        # DeleteUserCrashReports`, or past the 90-day retention window) are omitted from
+        # the response.
         # @param [String] parent
         #   Required. The firebase application. Format: "projects/`project`/apps/`app_id`".
         # @param [Array<String>, String] names
@@ -198,7 +206,17 @@ module Google
         end
         
         # List the events for an issue matching filter criteria, sorted in descending
-        # order by timestamp.
+        # order by timestamp. For mobile apps, this method mirrors the Firebase console
+        # and returns only events for which full event details were retained within the
+        # 90-day retention window. When an issue and app version generate high event
+        # volume, Crashlytics retains full details for a representative sample of events
+        # rather than every occurrence; events deleted via `DeleteUserCrashReports` are
+        # also omitted. All processed events remain counted in `GetReport` aggregate
+        # metrics and exported to BigQuery, so use the [Crashlytics BigQuery export](
+        # https://firebase.google.com/docs/crashlytics/bigquery-export) for complete
+        # event-level exports or reconciliation. For web apps, this method returns up to
+        # 10,000 matching events from Cloud Logging and is subject to any configured web
+        # session sampling.
         # @param [String] parent
         #   Required. The Firebase application. Format: "projects/`project`/apps/`app_id`".
         # @param [Array<String>, String] filter_browser_display_names
@@ -220,35 +238,45 @@ module Google
         #   Optional. Inclusive start of the interval. If specified, a Timestamp matching
         #   this interval will have to be the same or after the start.
         # @param [String] filter_issue_content
-        #   Optional. A space separated list of filter terms matched against the contents
-        #   of the issue. Contents include the title and the stack trace. Matches must
-        #   begin at alphanumeric tokens, i.e., 'util.Sorted' matches 'java.util.SortedSet'
-        #   but not 'myutil.SortedArray'. The filter matches if all filter terms match.
-        #   All non-alphanumeric characters are ignored for matching. Filtering is assumed
-        #   to be prefix-search and order-independent unless phrases are surrounded by "".
-        #   Any terms contained in quotes are searched using exact-match (given filter
-        #   term "foo", we will not return "foobar"), and must appear in the order given
-        #   exactly. To get order-dependence but prefix-search, use a * within the quotes (
-        #   "abc foo*" will match "abc foobar", but not "foo abc" "abcd foobar", or "abc
-        #   xyz foobar").
+        #   Optional. Only available for `topIssues` reports; ignored on other reports and
+        #   `ListEvents`. For mobile apps, matches substrings of the issue title and
+        #   subtitle. For web apps, a space-separated list of filter terms matched against
+        #   the contents of the issue (including the title and the stack trace): Matches
+        #   must begin at alphanumeric tokens, i.e., 'util.Sorted' matches 'java.util.
+        #   SortedSet' but not 'myutil.SortedArray'. The filter matches if all filter
+        #   terms match. All non-alphanumeric characters are ignored for matching.
+        #   Filtering is assumed to be prefix-search and order-independent unless phrases
+        #   are surrounded by "". Any terms contained in quotes are searched using exact-
+        #   match (given filter term "foo", we will not return "foobar"), and must appear
+        #   in the order given exactly. To get order-dependence but prefix-search, use a *
+        #   within the quotes ("abc foo*" will match "abc foobar", but not "foo abc" "abcd
+        #   foobar", or "abc xyz foobar").
         # @param [Array<String>, String] filter_issue_error_types
-        #   Optional. Only counts events of the given error types. This field matches [
-        #   Issue.error_type].
+        #   Optional. Only counts events of the given error types. Mobile apps only;
+        #   rejected with `INVALID_ARGUMENT` for web apps. This field matches Issue.
+        #   error_type.
         # @param [String] filter_issue_id
-        #   Optional. Only counts events in the given issue ID. This field matches [Issue.
-        #   id].
+        #   Optional. Only counts events in the given issue ID. This field matches Issue.
+        #   id.
         # @param [Array<String>, String] filter_issue_signals
-        #   Optional. Only returns issues currently marked with the given signals. This
-        #   field matches [Issue.signals.signal].
+        #   Optional. Only returns issues currently marked with the given signals. Mobile `
+        #   topIssues` reports only; ignored on other mobile reports and mobile `
+        #   ListEvents`, and rejected with `INVALID_ARGUMENT` for web apps. This field
+        #   matches IssueSignals.signal.
         # @param [String] filter_issue_state
         #   Optional. Deprecated: Prefer `states` field. Only includes events for issues
-        #   with the given issue state. Only available for `topIssues` reports.
+        #   with the given issue state. Only available for `topIssues` reports; ignored on
+        #   other reports and `ListEvents`.
         # @param [Array<String>, String] filter_issue_states
         #   Optional. Only includes events for issues with the given issue states. Only
-        #   available for `topIssues` reports.
+        #   available for `topIssues` reports; ignored on other reports and `ListEvents`.
+        #   If omitted on `topIssues`: mobile apps default to `OPEN` issues only (specify `
+        #   OPEN`, `CLOSED`, and `MUTED` to include all states), while web apps include
+        #   all issue states by default.
         # @param [String] filter_issue_variant_id
-        #   Optional. Only counts events for the given issue variant ID. This field
-        #   matches [IssueVariant.id].
+        #   Optional. Only counts events for the given issue variant ID. Mobile apps only;
+        #   rejected with `INVALID_ARGUMENT` for web apps. This field matches IssueVariant.
+        #   id.
         # @param [Array<String>, String] filter_operating_system_display_names
         #   Only counts events in the given operating system and version. This string
         #   matches OperatingSystem.display_name. Format: "osName (osVersion)" e.g. "
@@ -257,7 +285,7 @@ module Google
         #   Only counts events in the given app version. This string matches Version.
         #   display_name. Format: "display_version (build_version)" e.g. "1.2.3 (456)".
         # @param [String] filter_expression
-        #   Optional. Filters events by `crashlytics_session_id` and/or `custom_keys` (
+        #   Optional. Filters events by `crashlytics_session_id` and/or [`custom_keys`](
         #   https://firebase.google.com/docs/crashlytics/customize-crash-reports#add-keys).
         #   Supported fields and forms: * `crashlytics_session_id` (mobile apps only;
         #   matches Event.crashlytics_session_id): * Equality: `crashlytics_session_id = "
@@ -279,15 +307,17 @@ module Google
         #   and comparators other than `=` and `:` are rejected with INVALID_ARGUMENT.
         #   Wildcards are not supported in values; for custom keys, use `custom_keys.:*`
         #   to match events that set a key to any value. This filter expression applies in
-        #   addition to the `filter` field above. The syntax is a subset of AIP-160 (https:
-        #   //google.aip.dev/160).
+        #   addition to the `filter` field above. The syntax is a subset of [AIP-160](
+        #   https://google.aip.dev/160).
         # @param [Fixnum] page_size
-        #   Optional. The maximum number of events per page. If omitted, defaults to 10.
+        #   Optional. The maximum number of events per page. If omitted, defaults to 25
+        #   for mobile apps and 10 for web apps.
         # @param [String] page_token
-        #   Optional. A page token, received from a previous calls.
+        #   Optional. A page token, received from a previous call. For mobile apps, this
+        #   token is valid for 10 minutes after it is issued.
         # @param [String] read_mask
-        #   Optional. The list of Event fields to include in the response. If omitted, the
-        #   full event is returned.
+        #   Optional. The list of Event fields to include in the response (mobile apps
+        #   only; ignored for web apps). If omitted, the full event is returned.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -541,7 +571,18 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Get a report with its computed results.
+        # Get a report with its computed results. Reports aggregate all processed events
+        # matching the requested filters within the last 90 days (defaulting to the
+        # previous 7 days when `filter.interval` is omitted). On mobile apps, `
+        # events_count` reflects all processed events (including events whose detailed
+        # payloads were not retained), while distinct user and session counts are
+        # approximate. On web apps, use `metrics_mode` to choose between observed and
+        # extrapolated counts. Individual reports may cap the number of returned groups
+        # or apply default filters (for example, `topIssues` defaults to `OPEN` issues
+        # on mobile apps); check each report's `usage` field from `ListReports` or `
+        # GetReport` for report-specific behavior and limits. For complete event-level
+        # exports and reconciliation, use the [Crashlytics BigQuery export](https://
+        # firebase.google.com/docs/crashlytics/bigquery-export).
         # @param [String] name
         #   Required. The report name. Format: "projects/`project`/apps/`app_id`/reports/`
         #   report`".
@@ -564,35 +605,45 @@ module Google
         #   Optional. Inclusive start of the interval. If specified, a Timestamp matching
         #   this interval will have to be the same or after the start.
         # @param [String] filter_issue_content
-        #   Optional. A space separated list of filter terms matched against the contents
-        #   of the issue. Contents include the title and the stack trace. Matches must
-        #   begin at alphanumeric tokens, i.e., 'util.Sorted' matches 'java.util.SortedSet'
-        #   but not 'myutil.SortedArray'. The filter matches if all filter terms match.
-        #   All non-alphanumeric characters are ignored for matching. Filtering is assumed
-        #   to be prefix-search and order-independent unless phrases are surrounded by "".
-        #   Any terms contained in quotes are searched using exact-match (given filter
-        #   term "foo", we will not return "foobar"), and must appear in the order given
-        #   exactly. To get order-dependence but prefix-search, use a * within the quotes (
-        #   "abc foo*" will match "abc foobar", but not "foo abc" "abcd foobar", or "abc
-        #   xyz foobar").
+        #   Optional. Only available for `topIssues` reports; ignored on other reports and
+        #   `ListEvents`. For mobile apps, matches substrings of the issue title and
+        #   subtitle. For web apps, a space-separated list of filter terms matched against
+        #   the contents of the issue (including the title and the stack trace): Matches
+        #   must begin at alphanumeric tokens, i.e., 'util.Sorted' matches 'java.util.
+        #   SortedSet' but not 'myutil.SortedArray'. The filter matches if all filter
+        #   terms match. All non-alphanumeric characters are ignored for matching.
+        #   Filtering is assumed to be prefix-search and order-independent unless phrases
+        #   are surrounded by "". Any terms contained in quotes are searched using exact-
+        #   match (given filter term "foo", we will not return "foobar"), and must appear
+        #   in the order given exactly. To get order-dependence but prefix-search, use a *
+        #   within the quotes ("abc foo*" will match "abc foobar", but not "foo abc" "abcd
+        #   foobar", or "abc xyz foobar").
         # @param [Array<String>, String] filter_issue_error_types
-        #   Optional. Only counts events of the given error types. This field matches [
-        #   Issue.error_type].
+        #   Optional. Only counts events of the given error types. Mobile apps only;
+        #   rejected with `INVALID_ARGUMENT` for web apps. This field matches Issue.
+        #   error_type.
         # @param [String] filter_issue_id
-        #   Optional. Only counts events in the given issue ID. This field matches [Issue.
-        #   id].
+        #   Optional. Only counts events in the given issue ID. This field matches Issue.
+        #   id.
         # @param [Array<String>, String] filter_issue_signals
-        #   Optional. Only returns issues currently marked with the given signals. This
-        #   field matches [Issue.signals.signal].
+        #   Optional. Only returns issues currently marked with the given signals. Mobile `
+        #   topIssues` reports only; ignored on other mobile reports and mobile `
+        #   ListEvents`, and rejected with `INVALID_ARGUMENT` for web apps. This field
+        #   matches IssueSignals.signal.
         # @param [String] filter_issue_state
         #   Optional. Deprecated: Prefer `states` field. Only includes events for issues
-        #   with the given issue state. Only available for `topIssues` reports.
+        #   with the given issue state. Only available for `topIssues` reports; ignored on
+        #   other reports and `ListEvents`.
         # @param [Array<String>, String] filter_issue_states
         #   Optional. Only includes events for issues with the given issue states. Only
-        #   available for `topIssues` reports.
+        #   available for `topIssues` reports; ignored on other reports and `ListEvents`.
+        #   If omitted on `topIssues`: mobile apps default to `OPEN` issues only (specify `
+        #   OPEN`, `CLOSED`, and `MUTED` to include all states), while web apps include
+        #   all issue states by default.
         # @param [String] filter_issue_variant_id
-        #   Optional. Only counts events for the given issue variant ID. This field
-        #   matches [IssueVariant.id].
+        #   Optional. Only counts events for the given issue variant ID. Mobile apps only;
+        #   rejected with `INVALID_ARGUMENT` for web apps. This field matches IssueVariant.
+        #   id.
         # @param [Array<String>, String] filter_operating_system_display_names
         #   Only counts events in the given operating system and version. This string
         #   matches OperatingSystem.display_name. Format: "osName (osVersion)" e.g. "

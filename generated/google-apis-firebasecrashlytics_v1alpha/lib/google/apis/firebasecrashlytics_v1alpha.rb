@@ -21,8 +21,10 @@ module Google
   module Apis
     # Firebase Crashlytics API
     #
-    # This service provides an API for mobile app developers to request deletion of
-    # user's crash reports.
+    # Provides programmatic access to Firebase Crashlytics reports, issues, retained
+    # events, notes, alert policies, and user crash report deletion. Mirrors
+    # Firebase console operational views (up to 90 days of retention); for complete
+    # event-level exports and reconciliation, use the Crashlytics BigQuery export.
     #
     # @see https://firebase.google.com/docs/crashlytics
     module FirebasecrashlyticsV1alpha
