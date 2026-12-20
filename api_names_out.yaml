@@ -85762,6 +85762,7 @@
 "/cloudbuild:v1/BuildOptions/logStreamingOption": log_streaming_option
 "/cloudbuild:v1/BuildOptions/logging": logging
 "/cloudbuild:v1/BuildOptions/machineType": machine_type
+"/cloudbuild:v1/BuildOptions/metrics": metrics
 "/cloudbuild:v1/BuildOptions/pool": pool
 "/cloudbuild:v1/BuildOptions/pubsubTopic": pubsub_topic
 "/cloudbuild:v1/BuildOptions/rankedMachineSeries": ranked_machine_series
@@ -86117,6 +86118,8 @@
 "/cloudbuild:v1/MavenArtifact/path": path
 "/cloudbuild:v1/MavenArtifact/repository": repository
 "/cloudbuild:v1/MavenArtifact/version": version
+"/cloudbuild:v1/Metrics": metrics
+"/cloudbuild:v1/Metrics/samplingInterval": sampling_interval
 "/cloudbuild:v1/NetworkConfig": network_config
 "/cloudbuild:v1/NetworkConfig/egressOption": egress_option
 "/cloudbuild:v1/NetworkConfig/peeredNetwork": peered_network
