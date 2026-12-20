@@ -26,7 +26,9 @@ module Google
       class BatchGetEventsResponse
         include Google::Apis::Core::Hashable
       
-        # The list of retrieved events.
+        # The list of retrieved events. Requested event IDs that do not exist for the
+        # parent app (including IDs belonging to another app), or that lack retained
+        # details, are expired, or were deleted, are omitted.
         # Corresponds to the JSON property `events`
         # @return [Array<Google::Apis::FirebasecrashlyticsV1alpha::Event>]
         attr_accessor :events
@@ -1073,7 +1075,9 @@ module Google
       class ListEventsResponse
         include Google::Apis::Core::Hashable
       
-        # Returns one element per event, in descending order the by event timestamp.
+        # Returns one element per retained event, in descending order by event timestamp.
+        # On mobile apps, high-volume issues return a representative sample of retained
+        # events rather than every processed event.
         # Corresponds to the JSON property `events`
         # @return [Array<Google::Apis::FirebasecrashlyticsV1alpha::Event>]
         attr_accessor :events
@@ -1352,7 +1356,10 @@ module Google
       # a query over an application's events. The events may be filtered by various
       # criteria defined in the filters proto. The result will consist of a number of
       # paginated groups, of a type relevant to the report such as issues or device
-      # models.
+      # models. On mobile apps, `events_count` is an exact count across all processed
+      # events matching the filters, while distinct user and session counts (`
+      # impacted_users_count`, `total_users_count`, `impacted_sessions_count`, and `
+      # total_sessions_count`) are approximate.
       class Report
         include Google::Apis::Core::Hashable
       
