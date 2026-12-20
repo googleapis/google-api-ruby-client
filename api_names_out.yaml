@@ -306407,6 +306407,7 @@
 "/drive:v3/File/shortcutDetails/targetId": target_id
 "/drive:v3/File/shortcutDetails/targetMimeType": target_mime_type
 "/drive:v3/File/shortcutDetails/targetResourceKey": target_resource_key
+"/drive:v3/File/shortcutDetails/targetUrl": target_url
 "/drive:v3/File/size": size
 "/drive:v3/File/spaces": spaces
 "/drive:v3/File/spaces/space": space
