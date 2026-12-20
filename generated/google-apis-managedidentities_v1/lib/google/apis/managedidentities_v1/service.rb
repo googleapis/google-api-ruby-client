@@ -1094,8 +1094,8 @@ module Google
         
         # Updates the labels for specified Backup.
         # @param [String] name
-        #   Output only. The unique name of the Backup in the form of `projects/`
-        #   project_id`/locations/global/domains/`domain_name`/backups/`name``
+        #   Identifier. The unique name of the Backup in the form of `projects/`project_id`
+        #   /locations/global/domains/`domain_name`/backups/`name``
         # @param [Google::Apis::ManagedidentitiesV1::Backup] backup_object
         # @param [String] update_mask
         #   Required. Mask of fields to update. At least one path must be supplied in this
@@ -1638,7 +1638,7 @@ module Google
         
         # Updates the labels for specified Peering.
         # @param [String] name
-        #   Output only. Unique name of the peering in this scope including projects and
+        #   Identifier. Unique name of the peering in this scope including projects and
         #   location using the form: `projects/`project_id`/locations/global/peerings/`
         #   peering_id``.
         # @param [Google::Apis::ManagedidentitiesV1::Peering] peering_object
