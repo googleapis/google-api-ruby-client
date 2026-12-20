@@ -553,12 +553,12 @@ module Google
       class GooglePlayDeveloperReportingV1alpha1DeviceId
         include Google::Apis::Core::Hashable
       
-        # Value of Build.BRAND.
+        # Output only. Value of Build.BRAND.
         # Corresponds to the JSON property `buildBrand`
         # @return [String]
         attr_accessor :build_brand
       
-        # Value of Build.DEVICE.
+        # Output only. Value of Build.DEVICE.
         # Corresponds to the JSON property `buildDevice`
         # @return [String]
         attr_accessor :build_device
@@ -583,12 +583,12 @@ module Google
         # @return [Google::Apis::PlaydeveloperreportingV1alpha1::GooglePlayDeveloperReportingV1alpha1DeviceId]
         attr_accessor :device_id
       
-        # Link to the device in Play Device Catalog.
+        # Output only. Link to the device in Play Device Catalog.
         # Corresponds to the JSON property `deviceUri`
         # @return [String]
         attr_accessor :device_uri
       
-        # Display name of the device.
+        # Output only. Display name of the device.
         # Corresponds to the JSON property `marketingName`
         # @return [String]
         attr_accessor :marketing_name
