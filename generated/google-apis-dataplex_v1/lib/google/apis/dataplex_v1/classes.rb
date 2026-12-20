@@ -672,6 +672,11 @@ module Google
         # @return [Fixnum]
         attr_accessor :display_order
       
+        # The Search annotation defines how a field is indexed and retrieved in search.
+        # Corresponds to the JSON property `search`
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch]
+        attr_accessor :search
+      
         # Optional. You can use String Type annotations to specify special meaning to
         # string fields. The following values are supported: richText: The field must be
         # interpreted as a rich text field. markdown: The field must be interpreted as a
@@ -697,8 +702,33 @@ module Google
           @description = args[:description] if args.key?(:description)
           @display_name = args[:display_name] if args.key?(:display_name)
           @display_order = args[:display_order] if args.key?(:display_order)
+          @search = args[:search] if args.key?(:search)
           @string_type = args[:string_type] if args.key?(:string_type)
           @string_values = args[:string_values] if args.key?(:string_values)
+        end
+      end
+      
+      # The Search annotation defines how a field is indexed and retrieved in search.
+      class GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Marks a field as retrievable so that its value is returned in
+        # SearchEntriesResult.aspect_field_values of semantic search results (
+        # SearchEntriesRequest.semantic_search set to true). Can only be set on
+        # primitive and enum fields, including the items of arrays and maps. Ignored for
+        # aspect types whose data_classification is METADATA_AND_DATA.
+        # Corresponds to the JSON property `retrievable`
+        # @return [Boolean]
+        attr_accessor :retrievable
+        alias_method :retrievable?, :retrievable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @retrievable = args[:retrievable] if args.key?(:retrievable)
         end
       end
       
@@ -1519,6 +1549,120 @@ module Google
         end
       end
       
+      # A change event represents a single change to a resource in the Knowledge
+      # Catalog.The old_state and new_state fields (of type ResourceState) represent
+      # the state of the resource before and after the change, respectively. For
+      # CREATE events, old_state is not set. For DELETE events, new_state is not set.
+      # These states are not full copies of the resource, but are stripped down to
+      # contain only: The fields that were actually modified in this change, as
+      # specified in the change_mask. Resource identifiers and required fields
+      # necessary to identify and interpret the resource: For EntryGroup: name is
+      # omitted as it is already present in ChangeEvent.resource. For Entry:
+      # entry_type (Required). name is omitted as it is already present in ChangeEvent.
+      # resource. For EntryLink: entry_link_type (Required). entry_references is
+      # included for CREATE and DELETE events. name is omitted as it is already
+      # present in ChangeEvent.resource. Modified aspects (contained within Entry or
+      # EntryLink), whose keys are listed in aspect_keys. The populated fields of each
+      # Aspect depend on how the aspect changed: For created aspects (present only in
+      # new_state): only data and, if set, aspect_source are populated. Other fields
+      # such as aspect_type and path are omitted (they can be derived from the aspect
+      # map key). For updated aspects (present in old_state and new_state): only the
+      # modified fields among data and aspect_source are populated. For example, an
+      # aspect_source-only update populates only aspect_source and omits data (
+      # omitting data does not indicate that data was cleared). Other fields such as
+      # aspect_type and path are omitted. For deleted aspects (present only in
+      # old_state): the full Aspect before deletion is populated, including
+      # aspect_type, path (for Entry), data, aspect_source (if set), and output-only
+      # metadata fields (create_time and update_time).Output-only metadata fields of
+      # the resource, create_time and update_time, are excluded from old_state and
+      # new_state as they are redundant with the ChangeEvent's own event_time.
+      class GoogleCloudDataplexV1ChangeEvent
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The type of action that triggered this change event.
+        # Corresponds to the JSON property `actionType`
+        # @return [String]
+        attr_accessor :action_type
+      
+        # Output only. The keys of the Aspects that were modified in this change. Only
+        # populated if the changed resource is an Entry or EntryLink. Uses the same key
+        # format as Entry.aspects and EntryLink.aspects: `project_number`.`location_id`.`
+        # aspect_type_id` for top-level aspects, or `project_number`.`location_id`.`
+        # aspect_type_id`@`path` for path-level Entry aspects.
+        # Corresponds to the JSON property `aspectKeys`
+        # @return [Array<String>]
+        attr_accessor :aspect_keys
+      
+        # Output only. The email address of the user or service account that initiated
+        # the change.
+        # Corresponds to the JSON property `author`
+        # @return [String]
+        attr_accessor :author
+      
+        # Output only. The field mask containing the paths of the fields modified in
+        # this change. For CREATE and DELETE actions, this mask contains a single path '*
+        # ' representing a full change of all fields in the resource.
+        # Corresponds to the JSON property `changeMask`
+        # @return [String]
+        attr_accessor :change_mask
+      
+        # Output only. The time when the change was applied to the catalog.
+        # Corresponds to the JSON property `eventTime`
+        # @return [String]
+        attr_accessor :event_time
+      
+        # Output only. Identifier. The relative resource name of the change event, in
+        # the format: projects/`project_id_or_number`/locations/`location_id`/
+        # entryGroups/`entry_group_id`/changeEvents/`change_event_id`.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Wrapper for polymorphic resource payloads. Represents a partial state of a
+        # resource in a ChangeEvent. See the ChangeEvent documentation for details on
+        # which fields are populated in this message.
+        # Corresponds to the JSON property `newState`
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1ResourceState]
+        attr_accessor :new_state
+      
+        # Wrapper for polymorphic resource payloads. Represents a partial state of a
+        # resource in a ChangeEvent. See the ChangeEvent documentation for details on
+        # which fields are populated in this message.
+        # Corresponds to the JSON property `oldState`
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1ResourceState]
+        attr_accessor :old_state
+      
+        # Output only. The relative resource name of the resource that was changed, e.g.:
+        # projects/`project_id`/locations/`location_id`/entryGroups/`entry_group_id`/
+        # entries/`entry_id`.
+        # Corresponds to the JSON property `resource`
+        # @return [String]
+        attr_accessor :resource
+      
+        # Output only. The type of resource that was changed.
+        # Corresponds to the JSON property `resourceType`
+        # @return [String]
+        attr_accessor :resource_type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @action_type = args[:action_type] if args.key?(:action_type)
+          @aspect_keys = args[:aspect_keys] if args.key?(:aspect_keys)
+          @author = args[:author] if args.key?(:author)
+          @change_mask = args[:change_mask] if args.key?(:change_mask)
+          @event_time = args[:event_time] if args.key?(:event_time)
+          @name = args[:name] if args.key?(:name)
+          @new_state = args[:new_state] if args.key?(:new_state)
+          @old_state = args[:old_state] if args.key?(:old_state)
+          @resource = args[:resource] if args.key?(:resource)
+          @resource_type = args[:resource_type] if args.key?(:resource_type)
+        end
+      end
+      
       # Represents a proposed change to a metadata resource.
       class GoogleCloudDataplexV1ChangeRequest
         include Google::Apis::Core::Hashable
@@ -1743,19 +1887,21 @@ module Google
       class GoogleCloudDataplexV1ContactIdentity
         include Google::Apis::Core::Hashable
       
-        # Optional. Email ID or freeform ID of the Contact person.
+        # Optional. Email ID or freeform ID of the Contact person. If provided, must not
+        # be blank and cannot have leading or trailing whitespace.
         # Corresponds to the JSON property `contactId`
         # @return [String]
         attr_accessor :contact_id
       
-        # Required. Name of the contact person for the Data Domain; unvalidated freeform
-        # text.
+        # Required. Name of the contact person for the Data Domain; freeform text. Must
+        # not be blank and cannot have leading or trailing whitespace.
         # Corresponds to the JSON property `contactName`
         # @return [String]
         attr_accessor :contact_name
       
         # Required. Designation of the person i.e. Data Steward or Data Analyst. Example
-        # values: owner, steward, producer, admin.
+        # values: owner, steward, producer, admin. Must not be blank and cannot have
+        # leading or trailing whitespace.
         # Corresponds to the JSON property `contactRole`
         # @return [String]
         attr_accessor :contact_role
@@ -1777,7 +1923,8 @@ module Google
       class GoogleCloudDataplexV1Contacts
         include Google::Apis::Core::Hashable
       
-        # Required. Identities of the business contacts.
+        # Required. Identities of the business contacts. Must not be empty, and at least
+        # one contact must have the role owner.
         # Corresponds to the JSON property `identities`
         # @return [Array<Google::Apis::DataplexV1::GoogleCloudDataplexV1ContactIdentity>]
         attr_accessor :identities
@@ -1996,6 +2143,11 @@ module Google
         # @return [Hash<String,Google::Apis::DataplexV1::GoogleCloudDataplexV1DataAssetAccessGroupConfig>]
         attr_accessor :access_group_configs
       
+        # Output only. Type of the data asset.
+        # Corresponds to the JSON property `assetType`
+        # @return [String]
+        attr_accessor :asset_type
+      
         # Output only. The time at which the data asset was created.
         # Corresponds to the JSON property `createTime`
         # @return [String]
@@ -2052,6 +2204,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @access_group_configs = args[:access_group_configs] if args.key?(:access_group_configs)
+          @asset_type = args[:asset_type] if args.key?(:asset_type)
           @create_time = args[:create_time] if args.key?(:create_time)
           @etag = args[:etag] if args.key?(:etag)
           @labels = args[:labels] if args.key?(:labels)
@@ -3941,6 +4094,147 @@ module Google
         end
       end
       
+      # DataQualityRollupDimensionResult provides a per-dimension view of the rollup
+      # results.
+      class GoogleCloudDataplexV1DataQualityRollupDimensionResult
+        include Google::Apis::Core::Hashable
+      
+        # DataQualityRollupDimensionThreshold provides a threshold for a dimension.
+        # Corresponds to the JSON property `dimension`
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupDimensionThreshold]
+        attr_accessor :dimension
+      
+        # Output only. Number of member assets evaluated for this dimension in a Data
+        # Product scan.
+        # Corresponds to the JSON property `evaluatedAssetCount`
+        # @return [Fixnum]
+        attr_accessor :evaluated_asset_count
+      
+        # Output only. Whether the dimension passed or failed.
+        # Corresponds to the JSON property `passed`
+        # @return [Boolean]
+        attr_accessor :passed
+        alias_method :passed?, :passed
+      
+        # Output only. The dimension-level data quality score for this data scan job.The
+        # score ranges between 0.0, 100.0.
+        # Corresponds to the JSON property `score`
+        # @return [Float]
+        attr_accessor :score
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @dimension = args[:dimension] if args.key?(:dimension)
+          @evaluated_asset_count = args[:evaluated_asset_count] if args.key?(:evaluated_asset_count)
+          @passed = args[:passed] if args.key?(:passed)
+          @score = args[:score] if args.key?(:score)
+        end
+      end
+      
+      # DataQualityRollupDimensionThreshold provides a threshold for a dimension.
+      class GoogleCloudDataplexV1DataQualityRollupDimensionThreshold
+        include Google::Apis::Core::Hashable
+      
+        # Required. The name of the dimension. Only predefined dimensions are supported.
+        # Allowed values are: COMPLETENESS, ACCURACY, CONSISTENCY, VALIDITY, UNIQUENESS,
+        # FRESHNESS, and VOLUME.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Required. The minimum passing quality score threshold in 0.0, 100.0.
+        # Corresponds to the JSON property `threshold`
+        # @return [Float]
+        attr_accessor :threshold
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @name = args[:name] if args.key?(:name)
+          @threshold = args[:threshold] if args.key?(:threshold)
+        end
+      end
+      
+      # The output of a data quality rollup scan.
+      class GoogleCloudDataplexV1DataQualityRollupResult
+        include Google::Apis::Core::Hashable
+      
+        # The status of publishing the data scan result as Dataplex Universal Catalog
+        # metadata. Multiple DataScan log events may exist, each with different
+        # publishing information depending on the type of publishing triggered.
+        # Corresponds to the JSON property `catalogPublishingStatus`
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1DataScanCatalogPublishingStatus]
+        attr_accessor :catalog_publishing_status
+      
+        # Output only. A list of results at the dimension level.
+        # Corresponds to the JSON property `dimensionResults`
+        # @return [Array<Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupDimensionResult>]
+        attr_accessor :dimension_results
+      
+        # Output only. Overall data quality result -- true if all thresholds passed.
+        # Corresponds to the JSON property `passed`
+        # @return [Boolean]
+        attr_accessor :passed
+        alias_method :passed?, :passed
+      
+        # Output only. The overall data quality score in 0.0, 100.0.
+        # Corresponds to the JSON property `score`
+        # @return [Float]
+        attr_accessor :score
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @catalog_publishing_status = args[:catalog_publishing_status] if args.key?(:catalog_publishing_status)
+          @dimension_results = args[:dimension_results] if args.key?(:dimension_results)
+          @passed = args[:passed] if args.key?(:passed)
+          @score = args[:score] if args.key?(:score)
+        end
+      end
+      
+      # Settings for a data quality rollup scan.
+      class GoogleCloudDataplexV1DataQualityRollupSpec
+        include Google::Apis::Core::Hashable
+      
+        # Optional. If set, the latest DataScan job result will be published as Dataplex
+        # Universal Catalog metadata.
+        # Corresponds to the JSON property `catalogPublishingEnabled`
+        # @return [Boolean]
+        attr_accessor :catalog_publishing_enabled
+        alias_method :catalog_publishing_enabled?, :catalog_publishing_enabled
+      
+        # Optional. The dimension thresholds for the data quality rollup scan.
+        # Corresponds to the JSON property `dimensionThresholds`
+        # @return [Array<Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupDimensionThreshold>]
+        attr_accessor :dimension_thresholds
+      
+        # Optional. The minimum passing quality score threshold in 0.0, 100.0.
+        # Corresponds to the JSON property `overallScoreThreshold`
+        # @return [Float]
+        attr_accessor :overall_score_threshold
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @catalog_publishing_enabled = args[:catalog_publishing_enabled] if args.key?(:catalog_publishing_enabled)
+          @dimension_thresholds = args[:dimension_thresholds] if args.key?(:dimension_thresholds)
+          @overall_score_threshold = args[:overall_score_threshold] if args.key?(:overall_score_threshold)
+        end
+      end
+      
       # A rule captures data quality intent about a data source.
       class GoogleCloudDataplexV1DataQualityRule
         include Google::Apis::Core::Hashable
@@ -5131,7 +5425,9 @@ module Google
       # For tables, insights include descriptions and sample SQL queries. For datasets,
       # insights include descriptions, schema relationships and sample SQL queries.
       # For more information, see Generate data insights in BigQuery (https://cloud.
-      # google.com/bigquery/docs/data-insights).
+      # google.com/bigquery/docs/data-insights). Data quality rollup: computes overall
+      # and per-dimension data quality scores for a data product and evaluates them
+      # against the configured thresholds.
       class GoogleCloudDataplexV1DataScan
         include Google::Apis::Core::Hashable
       
@@ -5180,6 +5476,16 @@ module Google
         # Corresponds to the JSON property `dataQualityResult`
         # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityResult]
         attr_accessor :data_quality_result
+      
+        # The output of a data quality rollup scan.
+        # Corresponds to the JSON property `dataQualityRollupResult`
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupResult]
+        attr_accessor :data_quality_rollup_result
+      
+        # Settings for a data quality rollup scan.
+        # Corresponds to the JSON property `dataQualityRollupSpec`
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupSpec]
+        attr_accessor :data_quality_rollup_spec
       
         # DataQualityScan related setting.
         # Corresponds to the JSON property `dataQualitySpec`
@@ -5260,6 +5566,8 @@ module Google
           @data_profile_result = args[:data_profile_result] if args.key?(:data_profile_result)
           @data_profile_spec = args[:data_profile_spec] if args.key?(:data_profile_spec)
           @data_quality_result = args[:data_quality_result] if args.key?(:data_quality_result)
+          @data_quality_rollup_result = args[:data_quality_rollup_result] if args.key?(:data_quality_rollup_result)
+          @data_quality_rollup_spec = args[:data_quality_rollup_spec] if args.key?(:data_quality_rollup_spec)
           @data_quality_spec = args[:data_quality_spec] if args.key?(:data_quality_spec)
           @description = args[:description] if args.key?(:description)
           @display_name = args[:display_name] if args.key?(:display_name)
@@ -5793,6 +6101,16 @@ module Google
         # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityResult]
         attr_accessor :data_quality_result
       
+        # The output of a data quality rollup scan.
+        # Corresponds to the JSON property `dataQualityRollupResult`
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupResult]
+        attr_accessor :data_quality_rollup_result
+      
+        # Settings for a data quality rollup scan.
+        # Corresponds to the JSON property `dataQualityRollupSpec`
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupSpec]
+        attr_accessor :data_quality_rollup_spec
+      
         # DataQualityScan related setting.
         # Corresponds to the JSON property `dataQualitySpec`
         # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualitySpec]
@@ -5855,6 +6173,8 @@ module Google
           @data_profile_result = args[:data_profile_result] if args.key?(:data_profile_result)
           @data_profile_spec = args[:data_profile_spec] if args.key?(:data_profile_spec)
           @data_quality_result = args[:data_quality_result] if args.key?(:data_quality_result)
+          @data_quality_rollup_result = args[:data_quality_rollup_result] if args.key?(:data_quality_rollup_result)
+          @data_quality_rollup_spec = args[:data_quality_rollup_spec] if args.key?(:data_quality_rollup_spec)
           @data_quality_spec = args[:data_quality_spec] if args.key?(:data_quality_spec)
           @end_time = args[:end_time] if args.key?(:end_time)
           @message = args[:message] if args.key?(:message)
@@ -5886,7 +6206,9 @@ module Google
         # DataProfileScan/DataQualityScan/DataDocumentationScan Format: //bigquery.
         # googleapis.com/projects/PROJECT_ID/datasets/DATASET_ID/tables/TABLE_ID or
         # BigQuery dataset for DataDocumentationScan only Format: //bigquery.googleapis.
-        # com/projects/PROJECT_ID/datasets/DATASET_ID
+        # com/projects/PROJECT_ID/datasets/DATASET_ID or Data product for
+        # DataQualityRollupScan only Format: //dataplex.googleapis.com/projects/
+        # PROJECT_ID/locations/LOCATION_ID/dataProducts/DATA_PRODUCT_ID
         # Corresponds to the JSON property `resource`
         # @return [String]
         attr_accessor :resource
@@ -8222,6 +8544,32 @@ module Google
         end
       end
       
+      # Response message for ListChangeEvents.
+      class GoogleCloudDataplexV1ListChangeEventsResponse
+        include Google::Apis::Core::Hashable
+      
+        # The list of ChangeEvents.
+        # Corresponds to the JSON property `changeEvents`
+        # @return [Array<Google::Apis::DataplexV1::GoogleCloudDataplexV1ChangeEvent>]
+        attr_accessor :change_events
+      
+        # A token, which can be sent as page_token to retrieve the next page. If this
+        # field is omitted, there are no subsequent pages.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @change_events = args[:change_events] if args.key?(:change_events)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+        end
+      end
+      
       # Response message for ListChangeRequests.
       class GoogleCloudDataplexV1ListChangeRequestsResponse
         include Google::Apis::Core::Hashable
@@ -9924,6 +10272,40 @@ module Google
         end
       end
       
+      # Wrapper for polymorphic resource payloads. Represents a partial state of a
+      # resource in a ChangeEvent. See the ChangeEvent documentation for details on
+      # which fields are populated in this message.
+      class GoogleCloudDataplexV1ResourceState
+        include Google::Apis::Core::Hashable
+      
+        # An entry is a representation of a data resource that can be described by
+        # various metadata.
+        # Corresponds to the JSON property `entry`
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1Entry]
+        attr_accessor :entry
+      
+        # An Entry Group represents a logical grouping of one or more Entries.
+        # Corresponds to the JSON property `entryGroup`
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryGroup]
+        attr_accessor :entry_group
+      
+        # EntryLink represents a link between two Entries.
+        # Corresponds to the JSON property `entryLink`
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLink]
+        attr_accessor :entry_link
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @entry = args[:entry] if args.key?(:entry)
+          @entry_group = args[:entry_group] if args.key?(:entry_group)
+          @entry_link = args[:entry_link] if args.key?(:entry_link)
+        end
+      end
+      
       # Run DataScan Request
       class GoogleCloudDataplexV1RunDataScanRequest
         include Google::Apis::Core::Hashable
@@ -10231,6 +10613,12 @@ module Google
       class GoogleCloudDataplexV1SearchEntriesResult
         include Google::Apis::Core::Hashable
       
+        # Values of the retrievable fields of the aspects of the entry, populated for
+        # semantic search (SearchEntriesRequest.semantic_search set to true).
+        # Corresponds to the JSON property `aspectFieldValues`
+        # @return [Array<Google::Apis::DataplexV1::GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue>]
+        attr_accessor :aspect_field_values
+      
         # An entry is a representation of a data resource that can be described by
         # various metadata.
         # Corresponds to the JSON property `dataplexEntry`
@@ -10254,9 +10642,38 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @aspect_field_values = args[:aspect_field_values] if args.key?(:aspect_field_values)
           @dataplex_entry = args[:dataplex_entry] if args.key?(:dataplex_entry)
           @linked_resource = args[:linked_resource] if args.key?(:linked_resource)
           @snippets = args[:snippets] if args.key?(:snippets)
+        end
+      end
+      
+      # Represents a single value from an aspect.
+      class GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue
+        include Google::Apis::Core::Hashable
+      
+        # Canonical path of the aspect field. For struct_value, the aspect key: `
+        # project_id`.`location`.`aspect_type_id`, followed by @`path` for an aspect on
+        # a path of the entry, such as a column.
+        # Corresponds to the JSON property `path`
+        # @return [String]
+        attr_accessor :path
+      
+        # The retrievable fields of an aspect, keyed by field name, with nested records
+        # as structs and arrays as lists.
+        # Corresponds to the JSON property `structValue`
+        # @return [Hash<String,Object>]
+        attr_accessor :struct_value
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @path = args[:path] if args.key?(:path)
+          @struct_value = args[:struct_value] if args.key?(:struct_value)
         end
       end
       
