@@ -1,0 +1,7 @@
+{
+    "api_id": "weather:v1",
+    "name_pretty": "Weather API",
+    "distribution_name": "google-apis-weather_v1",
+    "language": "ruby",
+    "library_type": "REST"
+}
