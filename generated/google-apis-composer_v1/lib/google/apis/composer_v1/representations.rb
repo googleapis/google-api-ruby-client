@@ -340,6 +340,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ScheduledHibernationConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class ScheduledSnapshotsConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -394,6 +400,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class UserWorkloadsConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class UserWorkloadsConfigMap
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -401,6 +413,12 @@ module Google
       end
       
       class UserWorkloadsSecret
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class UserWorkloadsServiceAccount
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -637,7 +655,11 @@ module Google
           property :recovery_config, as: 'recoveryConfig', class: Google::Apis::ComposerV1::RecoveryConfig, decorator: Google::Apis::ComposerV1::RecoveryConfig::Representation
       
           property :resilience_mode, as: 'resilienceMode'
+          property :scheduled_hibernation_config, as: 'scheduledHibernationConfig', class: Google::Apis::ComposerV1::ScheduledHibernationConfig, decorator: Google::Apis::ComposerV1::ScheduledHibernationConfig::Representation
+      
           property :software_config, as: 'softwareConfig', class: Google::Apis::ComposerV1::SoftwareConfig, decorator: Google::Apis::ComposerV1::SoftwareConfig::Representation
+      
+          property :user_workloads_config, as: 'userWorkloadsConfig', class: Google::Apis::ComposerV1::UserWorkloadsConfig, decorator: Google::Apis::ComposerV1::UserWorkloadsConfig::Representation
       
           property :web_server_config, as: 'webServerConfig', class: Google::Apis::ComposerV1::WebServerConfig, decorator: Google::Apis::ComposerV1::WebServerConfig::Representation
       
@@ -956,6 +978,16 @@ module Google
         end
       end
       
+      class ScheduledHibernationConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :enabled, as: 'enabled'
+          collection :hibernation_schedules, as: 'hibernationSchedules'
+          collection :resumption_schedules, as: 'resumptionSchedules'
+          property :time_zone, as: 'timeZone'
+        end
+      end
+      
       class ScheduledSnapshotsConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1046,6 +1078,14 @@ module Google
         end
       end
       
+      class UserWorkloadsConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :service_accounts, as: 'serviceAccounts', class: Google::Apis::ComposerV1::UserWorkloadsServiceAccount, decorator: Google::Apis::ComposerV1::UserWorkloadsServiceAccount::Representation
+      
+        end
+      end
+      
       class UserWorkloadsConfigMap
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1059,6 +1099,14 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           hash :data, as: 'data'
           property :name, as: 'name'
+        end
+      end
+      
+      class UserWorkloadsServiceAccount
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :google_service_account, as: 'googleServiceAccount'
+          property :kubernetes_service_account, as: 'kubernetesServiceAccount'
         end
       end
       
