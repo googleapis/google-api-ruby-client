@@ -1768,6 +1768,13 @@ module Google
         #   applied to the space will affect access to this proxy. Note that this field is
         #   only respected when creating a new proxy. It has no effect when creating a new
         #   revision for an existing proxy.
+        # @param [Boolean] treat_resource_file_validation_errors_as_warnings
+        #   Optional. If true, OpenAPI spec validation findings that are returned in `
+        #   resource_file_validation_errors` don't reject the request. They're saved in
+        #   that field of the created revision, each with its original severity.
+        #   Validation still runs. Not every validation error is covered: other bundle and
+        #   spec errors, including some OpenAPI spec errors, still reject the request. If
+        #   validation can't run, the request fails.
         # @param [Boolean] validate
         #   Ignored. All uploads are validated regardless of the value of this field.
         #   Maintained for compatibility with Apigee Edge API.
@@ -1788,7 +1795,7 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def create_organization_api(parent, google_api_http_body_object = nil, action: nil, name: nil, space: nil, validate: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def create_organization_api(parent, google_api_http_body_object = nil, action: nil, name: nil, space: nil, treat_resource_file_validation_errors_as_warnings: nil, validate: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:post, 'v1/{+parent}/apis', options)
           command.request_representation = Google::Apis::ApigeeV1::GoogleApiHttpBody::Representation
           command.request_object = google_api_http_body_object
@@ -1798,6 +1805,7 @@ module Google
           command.query['action'] = action unless action.nil?
           command.query['name'] = name unless name.nil?
           command.query['space'] = space unless space.nil?
+          command.query['treatResourceFileValidationErrorsAsWarnings'] = treat_resource_file_validation_errors_as_warnings unless treat_resource_file_validation_errors_as_warnings.nil?
           command.query['validate'] = validate unless validate.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
@@ -2531,6 +2539,13 @@ module Google
         #   learn more, read the [Apigee Spaces Overview](https://cloud.google.com/apigee/
         #   docs/api-platform/system-administration/spaces/apigee-spaces-overview).
         # @param [Google::Apis::ApigeeV1::GoogleApiHttpBody] google_api_http_body_object
+        # @param [Boolean] treat_resource_file_validation_errors_as_warnings
+        #   Optional. If true, OpenAPI spec validation findings that are returned in `
+        #   resource_file_validation_errors` don't reject the request. They're saved in
+        #   that field of the updated revision, each with its original severity.
+        #   Validation still runs. Not every validation error is covered: other bundle and
+        #   spec errors, including some OpenAPI spec errors, still reject the request. If
+        #   validation can't run, the request fails.
         # @param [Boolean] validate
         #   Ignored. All uploads are validated regardless of the value of this field.
         #   Maintained for compatibility with Apigee Edge API.
@@ -2551,13 +2566,14 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def update_organization_api_revision_api_proxy_revision(name, google_api_http_body_object = nil, validate: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def update_organization_api_revision_api_proxy_revision(name, google_api_http_body_object = nil, treat_resource_file_validation_errors_as_warnings: nil, validate: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:post, 'v1/{+name}', options)
           command.request_representation = Google::Apis::ApigeeV1::GoogleApiHttpBody::Representation
           command.request_object = google_api_http_body_object
           command.response_representation = Google::Apis::ApigeeV1::GoogleCloudApigeeV1ApiProxyRevision::Representation
           command.response_class = Google::Apis::ApigeeV1::GoogleCloudApigeeV1ApiProxyRevision
           command.params['name'] = name unless name.nil?
+          command.query['treatResourceFileValidationErrorsAsWarnings'] = treat_resource_file_validation_errors_as_warnings unless treat_resource_file_validation_errors_as_warnings.nil?
           command.query['validate'] = validate unless validate.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
@@ -13255,6 +13271,13 @@ module Google
         #   policies applied to the space will affect access to this shared flow. Note
         #   that this field is only respected when creating a new shared flow. It has no
         #   effect when creating a new revision for an existing shared flow.
+        # @param [Boolean] treat_resource_file_validation_errors_as_warnings
+        #   Optional. If true, OpenAPI spec validation findings that are returned in `
+        #   resource_file_validation_errors` don't reject the request. They're saved in
+        #   that field of the created revision, each with its original severity.
+        #   Validation still runs. Not every validation error is covered: other bundle and
+        #   spec errors, including some OpenAPI spec errors, still reject the request. If
+        #   validation can't run, the request fails.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -13272,7 +13295,7 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def create_organization_sharedflow(parent, google_api_http_body_object = nil, action: nil, name: nil, space: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def create_organization_sharedflow(parent, google_api_http_body_object = nil, action: nil, name: nil, space: nil, treat_resource_file_validation_errors_as_warnings: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:post, 'v1/{+parent}/sharedflows', options)
           command.request_representation = Google::Apis::ApigeeV1::GoogleApiHttpBody::Representation
           command.request_object = google_api_http_body_object
@@ -13282,6 +13305,7 @@ module Google
           command.query['action'] = action unless action.nil?
           command.query['name'] = name unless name.nil?
           command.query['space'] = space unless space.nil?
+          command.query['treatResourceFileValidationErrorsAsWarnings'] = treat_resource_file_validation_errors_as_warnings unless treat_resource_file_validation_errors_as_warnings.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
@@ -13570,6 +13594,13 @@ module Google
         #   Spaces Overview](https://cloud.google.com/apigee/docs/api-platform/system-
         #   administration/spaces/apigee-spaces-overview).
         # @param [Google::Apis::ApigeeV1::GoogleApiHttpBody] google_api_http_body_object
+        # @param [Boolean] treat_resource_file_validation_errors_as_warnings
+        #   Optional. If true, OpenAPI spec validation findings that are returned in `
+        #   resource_file_validation_errors` don't reject the request. They're saved in
+        #   that field of the updated revision, each with its original severity.
+        #   Validation still runs. Not every validation error is covered: other bundle and
+        #   spec errors, including some OpenAPI spec errors, still reject the request. If
+        #   validation can't run, the request fails.
         # @param [Boolean] validate
         #   Ignored. All uploads are validated regardless of the value of this field. It
         #   is kept for compatibility with existing APIs. Must be `true` or `false` if
@@ -13591,13 +13622,14 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def update_organization_sharedflow_revision_shared_flow_revision(name, google_api_http_body_object = nil, validate: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def update_organization_sharedflow_revision_shared_flow_revision(name, google_api_http_body_object = nil, treat_resource_file_validation_errors_as_warnings: nil, validate: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:post, 'v1/{+name}', options)
           command.request_representation = Google::Apis::ApigeeV1::GoogleApiHttpBody::Representation
           command.request_object = google_api_http_body_object
           command.response_representation = Google::Apis::ApigeeV1::GoogleCloudApigeeV1SharedFlowRevision::Representation
           command.response_class = Google::Apis::ApigeeV1::GoogleCloudApigeeV1SharedFlowRevision
           command.params['name'] = name unless name.nil?
+          command.query['treatResourceFileValidationErrorsAsWarnings'] = treat_resource_file_validation_errors_as_warnings unless treat_resource_file_validation_errors_as_warnings.nil?
           command.query['validate'] = validate unless validate.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
@@ -14360,6 +14392,221 @@ module Google
           command.response_representation = Google::Apis::ApigeeV1::GoogleLongrunningOperation::Representation
           command.response_class = Google::Apis::ApigeeV1::GoogleLongrunningOperation
           command.params['project'] = project unless project.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Computes and returns a single data structure representing all AuthProviders in
+        # a project and location. Runtime PDPs poll this method. The result can lag
+        # recent writes by a few seconds; `read_time` in the response says how current
+        # it is.
+        # @param [String] parent
+        #   Required. Format: `projects/`project`/locations/`location``.
+        # @param [String] etag
+        #   Optional. The `etag` from the caller's previous response. If it still matches,
+        #   the server returns `unchanged = true` and no AuthProviders, so polls with
+        #   nothing new stay cheap.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ApigeeV1::GoogleCloudApigeeV1ComputeAuthProvidersResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1ComputeAuthProvidersResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def compute_project_location_auth_provider(parent, etag: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/authProviders:compute', options)
+          command.response_representation = Google::Apis::ApigeeV1::GoogleCloudApigeeV1ComputeAuthProvidersResponse::Representation
+          command.response_class = Google::Apis::ApigeeV1::GoogleCloudApigeeV1ComputeAuthProvidersResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['etag'] = etag unless etag.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Creates an AuthProvider.
+        # @param [String] parent
+        #   Required. The project and location to create the AuthProvider in. Format: `
+        #   projects/`project`/locations/`location``.
+        # @param [Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider] google_cloud_apigee_v1_auth_provider_object
+        # @param [String] auth_provider_id
+        #   Required. The ID to use for the AuthProvider, which becomes the final
+        #   component of its resource name. Must be 1-63 characters, start with a
+        #   lowercase letter, end with a lowercase letter or digit, and contain only
+        #   lowercase letters, digits and hyphens.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def create_project_location_auth_provider(parent, google_cloud_apigee_v1_auth_provider_object = nil, auth_provider_id: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+parent}/authProviders', options)
+          command.request_representation = Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider::Representation
+          command.request_object = google_cloud_apigee_v1_auth_provider_object
+          command.response_representation = Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider::Representation
+          command.response_class = Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider
+          command.params['parent'] = parent unless parent.nil?
+          command.query['authProviderId'] = auth_provider_id unless auth_provider_id.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Deletes an AuthProvider.
+        # @param [String] name
+        #   Required. Format: `projects/`project`/locations/`location`/authProviders/`
+        #   auth_provider``.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ApigeeV1::GoogleProtobufEmpty] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ApigeeV1::GoogleProtobufEmpty]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def delete_project_location_auth_provider(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:delete, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::ApigeeV1::GoogleProtobufEmpty::Representation
+          command.response_class = Google::Apis::ApigeeV1::GoogleProtobufEmpty
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Gets an AuthProvider.
+        # @param [String] name
+        #   Required. Format: `projects/`project`/locations/`location`/authProviders/`
+        #   auth_provider``.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def get_project_location_auth_provider(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider::Representation
+          command.response_class = Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Lists AuthProviders in a project and location.
+        # @param [String] parent
+        #   Required. Format: `projects/`project`/locations/`location``.
+        # @param [Fixnum] page_size
+        #   Optional. Maximum number of AuthProviders to return. Defaults to 50; values
+        #   above 1000 are coerced to 1000.
+        # @param [String] page_token
+        #   Optional. Page token from a previous `ListAuthProviders` call.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ApigeeV1::GoogleCloudApigeeV1ListAuthProvidersResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1ListAuthProvidersResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_auth_providers(parent, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/authProviders', options)
+          command.response_representation = Google::Apis::ApigeeV1::GoogleCloudApigeeV1ListAuthProvidersResponse::Representation
+          command.response_class = Google::Apis::ApigeeV1::GoogleCloudApigeeV1ListAuthProvidersResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Updates an AuthProvider.
+        # @param [String] name
+        #   Identifier. Format: `projects/`project`/locations/`location`/authProviders/`
+        #   auth_provider``.
+        # @param [Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider] google_cloud_apigee_v1_auth_provider_object
+        # @param [String] update_mask
+        #   Optional. Fields to update. If unset, all populated mutable fields are updated.
+        #   `*` replaces all mutable fields.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def patch_project_location_auth_provider(name, google_cloud_apigee_v1_auth_provider_object = nil, update_mask: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:patch, 'v1/{+name}', options)
+          command.request_representation = Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider::Representation
+          command.request_object = google_cloud_apigee_v1_auth_provider_object
+          command.response_representation = Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider::Representation
+          command.response_class = Google::Apis::ApigeeV1::GoogleCloudApigeeV1AuthProvider
+          command.params['name'] = name unless name.nil?
+          command.query['updateMask'] = update_mask unless update_mask.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
