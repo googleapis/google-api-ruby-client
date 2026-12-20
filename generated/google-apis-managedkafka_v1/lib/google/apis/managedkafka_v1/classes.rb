@@ -55,7 +55,7 @@ module Google
         include Google::Apis::Core::Hashable
       
         # Required. The ACL entries that apply to the resource pattern. The maximum
-        # number of allowed entries 100.
+        # number of allowed entries is 1000.
         # Corresponds to the JSON property `aclEntries`
         # @return [Array<Google::Apis::ManagedkafkaV1::AclEntry>]
         attr_accessor :acl_entries
@@ -379,7 +379,7 @@ module Google
         # nol2mecj8p94jhx2ge2rg54579a.c0aad26f.europe-west1.managedkafka.s.cloud.goog` -
         # `bootstrap.my-cluster.us-central1.managedkafka.my-project.cloud.goog` The port
         # number is omitted so clients can connect to their target listener (for example,
-        # `:9092` for TLS or `:9094` for mTLS).
+        # `:9092` for TLS or `:9192` for mTLS).
         # Corresponds to the JSON property `bootstrapAddress`
         # @return [String]
         attr_accessor :bootstrap_address
