@@ -2763,7 +2763,7 @@ module Google
         # @return [String]
         attr_accessor :description
       
-        # Output only. The resource name of the log scope.Log scopes are only available
+        # Identifier. The resource name of the log scope.Log scopes are only available
         # in the global location. For example:projects/my-project/locations/global/
         # logScopes/my-log-scope
         # Corresponds to the JSON property `name`
@@ -3017,7 +3017,7 @@ module Google
         # @return [String]
         attr_accessor :filter
       
-        # Output only. The resource name of the view.For example:projects/my-project/
+        # Identifier. The resource name of the view.For example:projects/my-project/
         # locations/global/buckets/my-bucket/views/my-view
         # Corresponds to the JSON property `name`
         # @return [String]
