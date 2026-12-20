@@ -990,6 +990,12 @@ module Google
         # @return [Google::Apis::AnalyticsadminV1alpha::GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterBetweenFilter]
         attr_accessor :between_filter
       
+        # A filter for empty values. Matches dimension values that are `""` or `(not set)
+        # `.
+        # Corresponds to the JSON property `emptyFilter`
+        # @return [Google::Apis::AnalyticsadminV1alpha::GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterEmptyFilter]
+        attr_accessor :empty_filter
+      
         # Required. Immutable. The dimension name or metric name to filter. If the field
         # name refers to a custom dimension or metric, a scope prefix will be added to
         # the front of the custom dimensions or metric name. For more on scope prefixes
@@ -1033,6 +1039,7 @@ module Google
         def update!(**args)
           @at_any_point_in_time = args[:at_any_point_in_time] if args.key?(:at_any_point_in_time)
           @between_filter = args[:between_filter] if args.key?(:between_filter)
+          @empty_filter = args[:empty_filter] if args.key?(:empty_filter)
           @field_name = args[:field_name] if args.key?(:field_name)
           @in_any_n_day_period = args[:in_any_n_day_period] if args.key?(:in_any_n_day_period)
           @in_list_filter = args[:in_list_filter] if args.key?(:in_list_filter)
@@ -1064,6 +1071,20 @@ module Google
         def update!(**args)
           @from_value = args[:from_value] if args.key?(:from_value)
           @to_value = args[:to_value] if args.key?(:to_value)
+        end
+      end
+      
+      # A filter for empty values. Matches dimension values that are `""` or `(not set)
+      # `.
+      class GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterEmptyFilter
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
         end
       end
       
@@ -3378,6 +3399,12 @@ module Google
       class GoogleAnalyticsAdminV1alphaExpandedDataSetFilter
         include Google::Apis::Core::Hashable
       
+        # A filter for empty values. Matches dimension values that are `""` or `(not set)
+        # `.
+        # Corresponds to the JSON property `emptyFilter`
+        # @return [Google::Apis::AnalyticsadminV1alpha::GoogleAnalyticsAdminV1alphaExpandedDataSetFilterEmptyFilter]
+        attr_accessor :empty_filter
+      
         # Required. The dimension name to filter.
         # Corresponds to the JSON property `fieldName`
         # @return [String]
@@ -3399,9 +3426,24 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @empty_filter = args[:empty_filter] if args.key?(:empty_filter)
           @field_name = args[:field_name] if args.key?(:field_name)
           @in_list_filter = args[:in_list_filter] if args.key?(:in_list_filter)
           @string_filter = args[:string_filter] if args.key?(:string_filter)
+        end
+      end
+      
+      # A filter for empty values. Matches dimension values that are `""` or `(not set)
+      # `.
+      class GoogleAnalyticsAdminV1alphaExpandedDataSetFilterEmptyFilter
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
         end
       end
       
@@ -5478,6 +5520,7 @@ module Google
         attr_accessor :action
       
         # Optional. If set, only return changes if they are made by a user in this list.
+        # At most 100 email addresses can be specified.
         # Corresponds to the JSON property `actorEmail`
         # @return [Array<String>]
         attr_accessor :actor_email
