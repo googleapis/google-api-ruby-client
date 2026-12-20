@@ -2398,7 +2398,8 @@ module Google
         include Google::Apis::Core::Hashable
       
         # URI of the Xunit XML files to publish. The maximum size of the file this
-        # reference is pointing to is 50MB. Required.
+        # reference is pointing to is 50MB. The maximum number of files per request is
+        # 20. Required.
         # Corresponds to the JSON property `xunitXmlFiles`
         # @return [Array<Google::Apis::ToolresultsV1beta3::FileReference>]
         attr_accessor :xunit_xml_files
