@@ -1924,6 +1924,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudDialogflowV2MessageEntry
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudDialogflowV2OriginalDetectIntentRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -2111,6 +2117,12 @@ module Google
       end
       
       class GoogleCloudDialogflowV2ToolCallSuggestion
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDialogflowV2TranslationSuggestion
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -2885,6 +2897,12 @@ module Google
       end
       
       class GoogleCloudDialogflowV2beta1HumanAgentAssistantConfigMessageAnalysisConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDialogflowV2beta1HumanAgentAssistantConfigMessageAnalysisConfigSentimentAnalysisConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -4313,6 +4331,30 @@ module Google
       end
       
       class GoogleCloudDialogflowV2beta1TrainAgentRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDialogflowV2beta1TranslationContext
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDialogflowV2beta1TranslationCustomization
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDialogflowV2beta1TranslationCustomizationGlossaryTerm
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDialogflowV2beta1TranslationSuggestion
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -6939,6 +6981,8 @@ module Google
       
           collection :tool_call_info, as: 'toolCallInfo', class: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo, decorator: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo::Representation
       
+          property :translation_suggestion, as: 'translationSuggestion', class: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2TranslationSuggestion, decorator: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2TranslationSuggestion::Representation
+      
         end
       end
       
@@ -7641,6 +7685,16 @@ module Google
         end
       end
       
+      class GoogleCloudDialogflowV2MessageEntry
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :create_time, as: 'createTime'
+          property :language_code, as: 'languageCode'
+          property :role, as: 'role'
+          property :text, as: 'text'
+        end
+      end
+      
       class GoogleCloudDialogflowV2OriginalDetectIntentRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -7975,6 +8029,16 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :text_update, as: 'textUpdate'
           property :tool_call_info, as: 'toolCallInfo', class: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo, decorator: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo::Representation
+      
+        end
+      end
+      
+      class GoogleCloudDialogflowV2TranslationSuggestion
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :original_message, as: 'originalMessage', class: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2MessageEntry, decorator: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2MessageEntry::Representation
+      
+          property :translated_message, as: 'translatedMessage', class: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2MessageEntry, decorator: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2MessageEntry::Representation
       
         end
       end
@@ -9173,6 +9237,8 @@ module Google
           collection :tools, as: 'tools'
           collection :toolset_tools, as: 'toolsetTools', class: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2beta1ToolsetTool, decorator: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2beta1ToolsetTool::Representation
       
+          property :translation_context, as: 'translationContext', class: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2beta1TranslationContext, decorator: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2beta1TranslationContext::Representation
+      
           property :trigger_event, as: 'triggerEvent'
           property :update_time, as: 'updateTime'
         end
@@ -9261,6 +9327,8 @@ module Google
           property :summary_suggestion, as: 'summarySuggestion', class: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2beta1SummarySuggestion, decorator: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2beta1SummarySuggestion::Representation
       
           collection :tool_call_info, as: 'toolCallInfo', class: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo, decorator: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo::Representation
+      
+          property :translation_suggestion, as: 'translationSuggestion', class: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2beta1TranslationSuggestion, decorator: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2beta1TranslationSuggestion::Representation
       
         end
       end
@@ -9372,6 +9440,15 @@ module Google
           property :enable_entity_extraction, as: 'enableEntityExtraction'
           property :enable_sentiment_analysis, as: 'enableSentimentAnalysis'
           property :enable_sentiment_analysis_v3, as: 'enableSentimentAnalysisV3'
+          property :sentiment_analysis_config, as: 'sentimentAnalysisConfig', class: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2beta1HumanAgentAssistantConfigMessageAnalysisConfigSentimentAnalysisConfig, decorator: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2beta1HumanAgentAssistantConfigMessageAnalysisConfigSentimentAnalysisConfig::Representation
+      
+        end
+      end
+      
+      class GoogleCloudDialogflowV2beta1HumanAgentAssistantConfigMessageAnalysisConfigSentimentAnalysisConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :version, as: 'version'
         end
       end
       
@@ -11863,6 +11940,43 @@ module Google
       class GoogleCloudDialogflowV2beta1TrainAgentRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class GoogleCloudDialogflowV2beta1TranslationContext
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :agent_language_code, as: 'agentLanguageCode'
+          property :customer_language_code, as: 'customerLanguageCode'
+          property :translation_customization, as: 'translationCustomization', class: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2beta1TranslationCustomization, decorator: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2beta1TranslationCustomization::Representation
+      
+          property :version, as: 'version'
+        end
+      end
+      
+      class GoogleCloudDialogflowV2beta1TranslationCustomization
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :glossary_terms, as: 'glossaryTerms', class: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2beta1TranslationCustomizationGlossaryTerm, decorator: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2beta1TranslationCustomizationGlossaryTerm::Representation
+      
+        end
+      end
+      
+      class GoogleCloudDialogflowV2beta1TranslationCustomizationGlossaryTerm
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :agent_language_glossary, as: 'agentLanguageGlossary'
+          property :customer_language_glossary, as: 'customerLanguageGlossary'
+        end
+      end
+      
+      class GoogleCloudDialogflowV2beta1TranslationSuggestion
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :original_message, as: 'originalMessage', class: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2beta1MessageEntry, decorator: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2beta1MessageEntry::Representation
+      
+          property :translated_message, as: 'translatedMessage', class: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2beta1MessageEntry, decorator: Google::Apis::DialogflowV2beta1::GoogleCloudDialogflowV2beta1MessageEntry::Representation
+      
         end
       end
       
