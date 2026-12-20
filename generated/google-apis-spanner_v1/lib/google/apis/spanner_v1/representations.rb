@@ -2196,6 +2196,7 @@ module Google
           property :next_page_token, as: 'nextPageToken'
           collection :scans, as: 'scans', class: Google::Apis::SpannerV1::Scan, decorator: Google::Apis::SpannerV1::Scan::Representation
       
+          collection :unreachable, as: 'unreachable'
         end
       end
       

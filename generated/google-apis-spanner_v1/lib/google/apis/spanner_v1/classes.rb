@@ -4469,6 +4469,12 @@ module Google
         # @return [Array<Google::Apis::SpannerV1::Scan>]
         attr_accessor :scans
       
+        # Unordered list. Locations that could not be reached. Populated when the
+        # request sets `return_partial_success` to true.
+        # Corresponds to the JSON property `unreachable`
+        # @return [Array<String>]
+        attr_accessor :unreachable
+      
         def initialize(**args)
            update!(**args)
         end
@@ -4477,6 +4483,7 @@ module Google
         def update!(**args)
           @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
           @scans = args[:scans] if args.key?(:scans)
+          @unreachable = args[:unreachable] if args.key?(:unreachable)
         end
       end
       
