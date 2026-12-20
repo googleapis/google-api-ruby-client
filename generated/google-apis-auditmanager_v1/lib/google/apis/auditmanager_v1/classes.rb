@@ -452,6 +452,49 @@ module Google
         end
       end
       
+      # The request message for DownloadCertifications.
+      class DownloadCertificationsRequest
+        include Google::Apis::Core::Hashable
+      
+        # Required. The certification framework to download. Supported values: `fedramp-
+        # 20x-class-b`. Values are case-insensitive. Unsupported values return an `
+        # INVALID_ARGUMENT` error.
+        # Corresponds to the JSON property `certificationFramework`
+        # @return [String]
+        attr_accessor :certification_framework
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @certification_framework = args[:certification_framework] if args.key?(:certification_framework)
+        end
+      end
+      
+      # The response message for DownloadCertifications. The message includes the
+      # signed URI for the Cloud Storage bucket that the compliance documents are
+      # stored in.
+      class DownloadCertificationsResponse
+        include Google::Apis::Core::Hashable
+      
+        # The URL for the ZIP file that includes the compliance documents of the
+        # selected frameworks.
+        # Corresponds to the JSON property `signedUrl`
+        # @return [String]
+        attr_accessor :signed_url
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @signed_url = args[:signed_url] if args.key?(:signed_url)
+        end
+      end
+      
       # Details about the bucket where you want to upload the audit report.
       class EligibleDestination
         include Google::Apis::Core::Hashable

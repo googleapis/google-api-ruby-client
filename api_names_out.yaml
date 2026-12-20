@@ -60960,6 +60960,10 @@
 "/auditmanager:v1/ControlFamily/familyId": family_id
 "/auditmanager:v1/DestinationDetails": destination_details
 "/auditmanager:v1/DestinationDetails/gcsBucketUri": gcs_bucket_uri
+"/auditmanager:v1/DownloadCertificationsRequest": download_certifications_request
+"/auditmanager:v1/DownloadCertificationsRequest/certificationFramework": certification_framework
+"/auditmanager:v1/DownloadCertificationsResponse": download_certifications_response
+"/auditmanager:v1/DownloadCertificationsResponse/signedUrl": signed_url
 "/auditmanager:v1/EligibleDestination": eligible_destination
 "/auditmanager:v1/EligibleDestination/eligibleGcsBucket": eligible_gcs_bucket
 "/auditmanager:v1/Empty": empty
@@ -61113,6 +61117,8 @@
 "/auditmanager:v1/auditmanager.folders.locations.auditSchedules.patch/validateOnly": validate_only
 "/auditmanager:v1/auditmanager.folders.locations.auditScopeReports.generate": generate_folder_location_audit_scope_report
 "/auditmanager:v1/auditmanager.folders.locations.auditScopeReports.generate/scope": scope
+"/auditmanager:v1/auditmanager.folders.locations.downloadCertifications": download_folder_location_certifications
+"/auditmanager:v1/auditmanager.folders.locations.downloadCertifications/name": name
 "/auditmanager:v1/auditmanager.folders.locations.enrollResource": enroll_folder_location_resource
 "/auditmanager:v1/auditmanager.folders.locations.enrollResource/scope": scope
 "/auditmanager:v1/auditmanager.folders.locations.operationDetails.get": get_folder_location_operation_detail
@@ -61153,6 +61159,8 @@
 "/auditmanager:v1/auditmanager.organizations.locations.auditSchedules.patch/validateOnly": validate_only
 "/auditmanager:v1/auditmanager.organizations.locations.auditScopeReports.generate": generate_organization_location_audit_scope_report
 "/auditmanager:v1/auditmanager.organizations.locations.auditScopeReports.generate/scope": scope
+"/auditmanager:v1/auditmanager.organizations.locations.downloadCertifications": download_organization_location_certifications
+"/auditmanager:v1/auditmanager.organizations.locations.downloadCertifications/name": name
 "/auditmanager:v1/auditmanager.organizations.locations.enrollResource": enroll_organization_location_resource
 "/auditmanager:v1/auditmanager.organizations.locations.enrollResource/scope": scope
 "/auditmanager:v1/auditmanager.organizations.locations.operationDetails.get": get_organization_location_operation_detail
@@ -61205,6 +61213,8 @@
 "/auditmanager:v1/auditmanager.projects.locations.auditSchedules.patch/validateOnly": validate_only
 "/auditmanager:v1/auditmanager.projects.locations.auditScopeReports.generate": generate_project_location_audit_scope_report
 "/auditmanager:v1/auditmanager.projects.locations.auditScopeReports.generate/scope": scope
+"/auditmanager:v1/auditmanager.projects.locations.downloadCertifications": download_project_location_certifications
+"/auditmanager:v1/auditmanager.projects.locations.downloadCertifications/name": name
 "/auditmanager:v1/auditmanager.projects.locations.enrollResource": enroll_project_location_resource
 "/auditmanager:v1/auditmanager.projects.locations.enrollResource/scope": scope
 "/auditmanager:v1/auditmanager.projects.locations.get": get_project_location

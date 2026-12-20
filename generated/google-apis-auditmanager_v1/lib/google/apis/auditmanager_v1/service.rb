@@ -51,6 +51,42 @@ module Google
           @batch_path = 'batch'
         end
         
+        # Download multiple compliance documents in a single zip file.
+        # @param [String] name
+        #   Required. The name of the organization, folder, or project that you want to
+        #   download compliance documents for. Supported formats include: `organizations/`
+        #   organization`/locations/global` `folders/`folder`/locations/global` `projects/`
+        #   project`/locations/global`
+        # @param [Google::Apis::AuditmanagerV1::DownloadCertificationsRequest] download_certifications_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AuditmanagerV1::DownloadCertificationsResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AuditmanagerV1::DownloadCertificationsResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def download_folder_location_certifications(name, download_certifications_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+name}:downloadCertifications', options)
+          command.request_representation = Google::Apis::AuditmanagerV1::DownloadCertificationsRequest::Representation
+          command.request_object = download_certifications_request_object
+          command.response_representation = Google::Apis::AuditmanagerV1::DownloadCertificationsResponse::Representation
+          command.response_class = Google::Apis::AuditmanagerV1::DownloadCertificationsResponse
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Adds your project, folder, or organization to Audit Manager. This method
         # creates the Audit Manager service agent in your workload and grants required
         # permissions to the service agent. If you make this request on a workload that'
@@ -600,6 +636,42 @@ module Google
           command.params['parent'] = parent unless parent.nil?
           command.query['pageSize'] = page_size unless page_size.nil?
           command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Download multiple compliance documents in a single zip file.
+        # @param [String] name
+        #   Required. The name of the organization, folder, or project that you want to
+        #   download compliance documents for. Supported formats include: `organizations/`
+        #   organization`/locations/global` `folders/`folder`/locations/global` `projects/`
+        #   project`/locations/global`
+        # @param [Google::Apis::AuditmanagerV1::DownloadCertificationsRequest] download_certifications_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AuditmanagerV1::DownloadCertificationsResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AuditmanagerV1::DownloadCertificationsResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def download_organization_location_certifications(name, download_certifications_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+name}:downloadCertifications', options)
+          command.request_representation = Google::Apis::AuditmanagerV1::DownloadCertificationsRequest::Representation
+          command.request_object = download_certifications_request_object
+          command.response_representation = Google::Apis::AuditmanagerV1::DownloadCertificationsResponse::Representation
+          command.response_class = Google::Apis::AuditmanagerV1::DownloadCertificationsResponse
+          command.params['name'] = name unless name.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
@@ -1307,6 +1379,42 @@ module Google
           command.params['parent'] = parent unless parent.nil?
           command.query['pageSize'] = page_size unless page_size.nil?
           command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Download multiple compliance documents in a single zip file.
+        # @param [String] name
+        #   Required. The name of the organization, folder, or project that you want to
+        #   download compliance documents for. Supported formats include: `organizations/`
+        #   organization`/locations/global` `folders/`folder`/locations/global` `projects/`
+        #   project`/locations/global`
+        # @param [Google::Apis::AuditmanagerV1::DownloadCertificationsRequest] download_certifications_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AuditmanagerV1::DownloadCertificationsResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AuditmanagerV1::DownloadCertificationsResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def download_project_location_certifications(name, download_certifications_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+name}:downloadCertifications', options)
+          command.request_representation = Google::Apis::AuditmanagerV1::DownloadCertificationsRequest::Representation
+          command.request_object = download_certifications_request_object
+          command.response_representation = Google::Apis::AuditmanagerV1::DownloadCertificationsResponse::Representation
+          command.response_class = Google::Apis::AuditmanagerV1::DownloadCertificationsResponse
+          command.params['name'] = name unless name.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
