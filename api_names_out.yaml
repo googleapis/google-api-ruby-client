@@ -256460,6 +256460,7 @@
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2GeneratorSuggestion/summarySuggestion": summary_suggestion
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2GeneratorSuggestion/toolCallInfo": tool_call_info
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2GeneratorSuggestion/toolCallInfo/tool_call_info": tool_call_info
+"/dialogflow:v3beta1/GoogleCloudDialogflowV2GeneratorSuggestion/translationSuggestion": translation_suggestion
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo": google_cloud_dialogflow_v2_generator_suggestion_tool_call_info
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo/toolCall": tool_call
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo/toolCallResult": tool_call_result
@@ -256801,6 +256802,11 @@
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2MessageAnnotation/containEntities": contain_entities
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2MessageAnnotation/parts": parts
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2MessageAnnotation/parts/part": part
+"/dialogflow:v3beta1/GoogleCloudDialogflowV2MessageEntry": google_cloud_dialogflow_v2_message_entry
+"/dialogflow:v3beta1/GoogleCloudDialogflowV2MessageEntry/createTime": create_time
+"/dialogflow:v3beta1/GoogleCloudDialogflowV2MessageEntry/languageCode": language_code
+"/dialogflow:v3beta1/GoogleCloudDialogflowV2MessageEntry/role": role
+"/dialogflow:v3beta1/GoogleCloudDialogflowV2MessageEntry/text": text
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2OriginalDetectIntentRequest": google_cloud_dialogflow_v2_original_detect_intent_request
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2OriginalDetectIntentRequest/payload": payload
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2OriginalDetectIntentRequest/payload/payload": payload
@@ -256969,6 +256975,9 @@
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2ToolCallSuggestion": google_cloud_dialogflow_v2_tool_call_suggestion
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2ToolCallSuggestion/textUpdate": text_update
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2ToolCallSuggestion/toolCallInfo": tool_call_info
+"/dialogflow:v3beta1/GoogleCloudDialogflowV2TranslationSuggestion": google_cloud_dialogflow_v2_translation_suggestion
+"/dialogflow:v3beta1/GoogleCloudDialogflowV2TranslationSuggestion/originalMessage": original_message
+"/dialogflow:v3beta1/GoogleCloudDialogflowV2TranslationSuggestion/translatedMessage": translated_message
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2UndeployConversationModelOperationMetadata": google_cloud_dialogflow_v2_undeploy_conversation_model_operation_metadata
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2UndeployConversationModelOperationMetadata/conversationModel": conversation_model
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2UndeployConversationModelOperationMetadata/createTime": create_time
@@ -257164,6 +257173,7 @@
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1GeneratorSuggestion/summarySuggestion": summary_suggestion
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1GeneratorSuggestion/toolCallInfo": tool_call_info
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1GeneratorSuggestion/toolCallInfo/tool_call_info": tool_call_info
+"/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1GeneratorSuggestion/translationSuggestion": translation_suggestion
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo": google_cloud_dialogflow_v2beta1_generator_suggestion_tool_call_info
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo/toolCall": tool_call
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo/toolCallResult": tool_call_result
@@ -257565,6 +257575,11 @@
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1MessageAnnotation/containEntities": contain_entities
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1MessageAnnotation/parts": parts
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1MessageAnnotation/parts/part": part
+"/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1MessageEntry": google_cloud_dialogflow_v2beta1_message_entry
+"/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1MessageEntry/createTime": create_time
+"/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1MessageEntry/languageCode": language_code
+"/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1MessageEntry/role": role
+"/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1MessageEntry/text": text
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1OriginalDetectIntentRequest": google_cloud_dialogflow_v2beta1_original_detect_intent_request
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1OriginalDetectIntentRequest/payload": payload
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1OriginalDetectIntentRequest/payload/payload": payload
@@ -257753,6 +257768,9 @@
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1ToolCallSuggestion": google_cloud_dialogflow_v2beta1_tool_call_suggestion
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1ToolCallSuggestion/textUpdate": text_update
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1ToolCallSuggestion/toolCallInfo": tool_call_info
+"/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1TranslationSuggestion": google_cloud_dialogflow_v2beta1_translation_suggestion
+"/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1TranslationSuggestion/originalMessage": original_message
+"/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1TranslationSuggestion/translatedMessage": translated_message
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1WebhookRequest": google_cloud_dialogflow_v2beta1_webhook_request
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1WebhookRequest/alternativeQueryResults": alternative_query_results
 "/dialogflow:v3beta1/GoogleCloudDialogflowV2beta1WebhookRequest/alternativeQueryResults/alternative_query_result": alternative_query_result
