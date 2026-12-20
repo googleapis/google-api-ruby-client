@@ -10845,6 +10845,11 @@ module Google
         attr_accessor :toolset_tools
       
         # 
+        # Corresponds to the JSON property `translationContext`
+        # @return [Google::Apis::DialogflowV2::GoogleCloudDialogflowV2TranslationContext]
+        attr_accessor :translation_context
+      
+        # 
         # Corresponds to the JSON property `triggerEvent`
         # @return [String]
         attr_accessor :trigger_event
@@ -10873,6 +10878,7 @@ module Google
           @summarization_context = args[:summarization_context] if args.key?(:summarization_context)
           @tools = args[:tools] if args.key?(:tools)
           @toolset_tools = args[:toolset_tools] if args.key?(:toolset_tools)
+          @translation_context = args[:translation_context] if args.key?(:translation_context)
           @trigger_event = args[:trigger_event] if args.key?(:trigger_event)
           @update_time = args[:update_time] if args.key?(:update_time)
         end
@@ -11159,6 +11165,11 @@ module Google
         # @return [Array<Google::Apis::DialogflowV2::GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo>]
         attr_accessor :tool_call_info
       
+        # 
+        # Corresponds to the JSON property `translationSuggestion`
+        # @return [Google::Apis::DialogflowV2::GoogleCloudDialogflowV2TranslationSuggestion]
+        attr_accessor :translation_suggestion
+      
         def initialize(**args)
            update!(**args)
         end
@@ -11169,6 +11180,7 @@ module Google
           @free_form_suggestion = args[:free_form_suggestion] if args.key?(:free_form_suggestion)
           @summary_suggestion = args[:summary_suggestion] if args.key?(:summary_suggestion)
           @tool_call_info = args[:tool_call_info] if args.key?(:tool_call_info)
+          @translation_suggestion = args[:translation_suggestion] if args.key?(:translation_suggestion)
         end
       end
       
@@ -11518,6 +11530,11 @@ module Google
         attr_accessor :enable_sentiment_analysis_v3
         alias_method :enable_sentiment_analysis_v3?, :enable_sentiment_analysis_v3
       
+        # 
+        # Corresponds to the JSON property `sentimentAnalysisConfig`
+        # @return [Google::Apis::DialogflowV2::GoogleCloudDialogflowV2HumanAgentAssistantConfigMessageAnalysisConfigSentimentAnalysisConfig]
+        attr_accessor :sentiment_analysis_config
+      
         def initialize(**args)
            update!(**args)
         end
@@ -11527,6 +11544,26 @@ module Google
           @enable_entity_extraction = args[:enable_entity_extraction] if args.key?(:enable_entity_extraction)
           @enable_sentiment_analysis = args[:enable_sentiment_analysis] if args.key?(:enable_sentiment_analysis)
           @enable_sentiment_analysis_v3 = args[:enable_sentiment_analysis_v3] if args.key?(:enable_sentiment_analysis_v3)
+          @sentiment_analysis_config = args[:sentiment_analysis_config] if args.key?(:sentiment_analysis_config)
+        end
+      end
+      
+      # 
+      class GoogleCloudDialogflowV2HumanAgentAssistantConfigMessageAnalysisConfigSentimentAnalysisConfig
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `version`
+        # @return [String]
+        attr_accessor :version
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @version = args[:version] if args.key?(:version)
         end
       end
       
@@ -19013,6 +19050,112 @@ module Google
       end
       
       # 
+      class GoogleCloudDialogflowV2TranslationContext
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `agentLanguageCode`
+        # @return [String]
+        attr_accessor :agent_language_code
+      
+        # 
+        # Corresponds to the JSON property `customerLanguageCode`
+        # @return [String]
+        attr_accessor :customer_language_code
+      
+        # 
+        # Corresponds to the JSON property `translationCustomization`
+        # @return [Google::Apis::DialogflowV2::GoogleCloudDialogflowV2TranslationCustomization]
+        attr_accessor :translation_customization
+      
+        # 
+        # Corresponds to the JSON property `version`
+        # @return [String]
+        attr_accessor :version
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @agent_language_code = args[:agent_language_code] if args.key?(:agent_language_code)
+          @customer_language_code = args[:customer_language_code] if args.key?(:customer_language_code)
+          @translation_customization = args[:translation_customization] if args.key?(:translation_customization)
+          @version = args[:version] if args.key?(:version)
+        end
+      end
+      
+      # 
+      class GoogleCloudDialogflowV2TranslationCustomization
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `glossaryTerms`
+        # @return [Array<Google::Apis::DialogflowV2::GoogleCloudDialogflowV2TranslationCustomizationGlossaryTerm>]
+        attr_accessor :glossary_terms
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @glossary_terms = args[:glossary_terms] if args.key?(:glossary_terms)
+        end
+      end
+      
+      # 
+      class GoogleCloudDialogflowV2TranslationCustomizationGlossaryTerm
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `agentLanguageGlossary`
+        # @return [String]
+        attr_accessor :agent_language_glossary
+      
+        # 
+        # Corresponds to the JSON property `customerLanguageGlossary`
+        # @return [String]
+        attr_accessor :customer_language_glossary
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @agent_language_glossary = args[:agent_language_glossary] if args.key?(:agent_language_glossary)
+          @customer_language_glossary = args[:customer_language_glossary] if args.key?(:customer_language_glossary)
+        end
+      end
+      
+      # 
+      class GoogleCloudDialogflowV2TranslationSuggestion
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `originalMessage`
+        # @return [Google::Apis::DialogflowV2::GoogleCloudDialogflowV2MessageEntry]
+        attr_accessor :original_message
+      
+        # 
+        # Corresponds to the JSON property `translatedMessage`
+        # @return [Google::Apis::DialogflowV2::GoogleCloudDialogflowV2MessageEntry]
+        attr_accessor :translated_message
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @original_message = args[:original_message] if args.key?(:original_message)
+          @translated_message = args[:translated_message] if args.key?(:translated_message)
+        end
+      end
+      
+      # 
       class GoogleCloudDialogflowV2UndeployConversationModelOperationMetadata
         include Google::Apis::Core::Hashable
       
@@ -20284,6 +20427,11 @@ module Google
         # @return [Array<Google::Apis::DialogflowV2::GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo>]
         attr_accessor :tool_call_info
       
+        # 
+        # Corresponds to the JSON property `translationSuggestion`
+        # @return [Google::Apis::DialogflowV2::GoogleCloudDialogflowV2beta1TranslationSuggestion]
+        attr_accessor :translation_suggestion
+      
         def initialize(**args)
            update!(**args)
         end
@@ -20294,6 +20442,7 @@ module Google
           @free_form_suggestion = args[:free_form_suggestion] if args.key?(:free_form_suggestion)
           @summary_suggestion = args[:summary_suggestion] if args.key?(:summary_suggestion)
           @tool_call_info = args[:tool_call_info] if args.key?(:tool_call_info)
+          @translation_suggestion = args[:translation_suggestion] if args.key?(:translation_suggestion)
         end
       end
       
@@ -22981,6 +23130,43 @@ module Google
       end
       
       # 
+      class GoogleCloudDialogflowV2beta1MessageEntry
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `createTime`
+        # @return [String]
+        attr_accessor :create_time
+      
+        # 
+        # Corresponds to the JSON property `languageCode`
+        # @return [String]
+        attr_accessor :language_code
+      
+        # 
+        # Corresponds to the JSON property `role`
+        # @return [String]
+        attr_accessor :role
+      
+        # 
+        # Corresponds to the JSON property `text`
+        # @return [String]
+        attr_accessor :text
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @create_time = args[:create_time] if args.key?(:create_time)
+          @language_code = args[:language_code] if args.key?(:language_code)
+          @role = args[:role] if args.key?(:role)
+          @text = args[:text] if args.key?(:text)
+        end
+      end
+      
+      # 
       class GoogleCloudDialogflowV2beta1OriginalDetectIntentRequest
         include Google::Apis::Core::Hashable
       
@@ -24157,6 +24343,31 @@ module Google
         def update!(**args)
           @text_update = args[:text_update] if args.key?(:text_update)
           @tool_call_info = args[:tool_call_info] if args.key?(:tool_call_info)
+        end
+      end
+      
+      # 
+      class GoogleCloudDialogflowV2beta1TranslationSuggestion
+        include Google::Apis::Core::Hashable
+      
+        # 
+        # Corresponds to the JSON property `originalMessage`
+        # @return [Google::Apis::DialogflowV2::GoogleCloudDialogflowV2beta1MessageEntry]
+        attr_accessor :original_message
+      
+        # 
+        # Corresponds to the JSON property `translatedMessage`
+        # @return [Google::Apis::DialogflowV2::GoogleCloudDialogflowV2beta1MessageEntry]
+        attr_accessor :translated_message
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @original_message = args[:original_message] if args.key?(:original_message)
+          @translated_message = args[:translated_message] if args.key?(:translated_message)
         end
       end
       
