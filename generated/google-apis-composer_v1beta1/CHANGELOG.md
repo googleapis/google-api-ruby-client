@@ -1,5 +1,9 @@
 # Release history for google-apis-composer_v1beta1
 
+### v0.68.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261213
+
 ### v0.67.0 (2026-12-06)
 
 * Regenerated from discovery document revision 20261129

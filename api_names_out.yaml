@@ -105840,6 +105840,7 @@
 "/composer:v1beta1/EnvironmentConfig/resilienceMode": resilience_mode
 "/composer:v1beta1/EnvironmentConfig/scheduledHibernationConfig": scheduled_hibernation_config
 "/composer:v1beta1/EnvironmentConfig/softwareConfig": software_config
+"/composer:v1beta1/EnvironmentConfig/userWorkloadsConfig": user_workloads_config
 "/composer:v1beta1/EnvironmentConfig/webServerConfig": web_server_config
 "/composer:v1beta1/EnvironmentConfig/webServerNetworkAccessControl": web_server_network_access_control
 "/composer:v1beta1/EnvironmentConfig/workloadsConfig": workloads_config
@@ -106055,6 +106056,9 @@
 "/composer:v1beta1/TriggererResource/count": count
 "/composer:v1beta1/TriggererResource/cpu": cpu
 "/composer:v1beta1/TriggererResource/memoryGb": memory_gb
+"/composer:v1beta1/UserWorkloadsConfig": user_workloads_config
+"/composer:v1beta1/UserWorkloadsConfig/serviceAccounts": service_accounts
+"/composer:v1beta1/UserWorkloadsConfig/serviceAccounts/service_account": service_account
 "/composer:v1beta1/UserWorkloadsConfigMap": user_workloads_config_map
 "/composer:v1beta1/UserWorkloadsConfigMap/data": data
 "/composer:v1beta1/UserWorkloadsConfigMap/data/datum": datum
@@ -106064,6 +106068,9 @@
 "/composer:v1beta1/UserWorkloadsSecret/data/datum": datum
 "/composer:v1beta1/UserWorkloadsSecret/name": name
 "/composer:v1beta1/UserWorkloadsSecret/type": type
+"/composer:v1beta1/UserWorkloadsServiceAccount": user_workloads_service_account
+"/composer:v1beta1/UserWorkloadsServiceAccount/googleServiceAccount": google_service_account
+"/composer:v1beta1/UserWorkloadsServiceAccount/kubernetesServiceAccount": kubernetes_service_account
 "/composer:v1beta1/WebServerConfig": web_server_config
 "/composer:v1beta1/WebServerConfig/machineType": machine_type
 "/composer:v1beta1/WebServerNetworkAccessControl": web_server_network_access_control

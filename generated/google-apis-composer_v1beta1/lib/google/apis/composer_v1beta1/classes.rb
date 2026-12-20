@@ -777,6 +777,11 @@ module Google
         # @return [Google::Apis::ComposerV1beta1::SoftwareConfig]
         attr_accessor :software_config
       
+        # Configuration for user workloads in a Composer environment.
+        # Corresponds to the JSON property `userWorkloadsConfig`
+        # @return [Google::Apis::ComposerV1beta1::UserWorkloadsConfig]
+        attr_accessor :user_workloads_config
+      
         # The configuration settings for the Airflow web server App Engine instance.
         # Supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.
         # *.*.
@@ -819,6 +824,7 @@ module Google
           @resilience_mode = args[:resilience_mode] if args.key?(:resilience_mode)
           @scheduled_hibernation_config = args[:scheduled_hibernation_config] if args.key?(:scheduled_hibernation_config)
           @software_config = args[:software_config] if args.key?(:software_config)
+          @user_workloads_config = args[:user_workloads_config] if args.key?(:user_workloads_config)
           @web_server_config = args[:web_server_config] if args.key?(:web_server_config)
           @web_server_network_access_control = args[:web_server_network_access_control] if args.key?(:web_server_network_access_control)
           @workloads_config = args[:workloads_config] if args.key?(:workloads_config)
@@ -2529,6 +2535,28 @@ module Google
         end
       end
       
+      # Configuration for user workloads in a Composer environment.
+      class UserWorkloadsConfig
+        include Google::Apis::Core::Hashable
+      
+        # Optional. A list of service accounts used by user workloads. Currently, only
+        # KubernetesPodOperator workloads support usage of custom service accounts
+        # different from the environment service account. There is a limit of 100 user
+        # workloads service accounts per Composer environment. Only used in Composer 3.
+        # Corresponds to the JSON property `serviceAccounts`
+        # @return [Array<Google::Apis::ComposerV1beta1::UserWorkloadsServiceAccount>]
+        attr_accessor :service_accounts
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @service_accounts = args[:service_accounts] if args.key?(:service_accounts)
+        end
+      end
+      
       # User workloads ConfigMap used by Airflow tasks that run with Kubernetes
       # executor or KubernetesPodOperator.
       class UserWorkloadsConfigMap
@@ -2596,6 +2624,34 @@ module Google
           @data = args[:data] if args.key?(:data)
           @name = args[:name] if args.key?(:name)
           @type = args[:type] if args.key?(:type)
+        end
+      end
+      
+      # Describes a Kubernetes Service Account and its corresponding Google Service
+      # Account.
+      class UserWorkloadsServiceAccount
+        include Google::Apis::Core::Hashable
+      
+        # Required. The email address of the Google Service Account that will be used by
+        # the Kubernetes Service Account.
+        # Corresponds to the JSON property `googleServiceAccount`
+        # @return [String]
+        attr_accessor :google_service_account
+      
+        # Required. The name of the Kubernetes Service Account to be created in the
+        # Kubernetes cluster.
+        # Corresponds to the JSON property `kubernetesServiceAccount`
+        # @return [String]
+        attr_accessor :kubernetes_service_account
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @google_service_account = args[:google_service_account] if args.key?(:google_service_account)
+          @kubernetes_service_account = args[:kubernetes_service_account] if args.key?(:kubernetes_service_account)
         end
       end
       
