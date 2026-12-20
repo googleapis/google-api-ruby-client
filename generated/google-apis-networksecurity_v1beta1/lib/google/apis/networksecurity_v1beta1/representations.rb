@@ -1343,6 +1343,7 @@ module Google
           property :endpoint_settings, as: 'endpointSettings', class: Google::Apis::NetworksecurityV1beta1::FirewallEndpointEndpointSettings, decorator: Google::Apis::NetworksecurityV1beta1::FirewallEndpointEndpointSettings::Representation
       
           property :explicit_private_service_connect_attachment, as: 'explicitPrivateServiceConnectAttachment'
+          property :kms_key, as: 'kmsKey'
           hash :labels, as: 'labels'
           property :name, as: 'name'
           property :reconciling, as: 'reconciling'
@@ -1678,6 +1679,7 @@ module Google
           collection :authorization_policies, as: 'authorizationPolicies', class: Google::Apis::NetworksecurityV1beta1::AuthorizationPolicy, decorator: Google::Apis::NetworksecurityV1beta1::AuthorizationPolicy::Representation
       
           property :next_page_token, as: 'nextPageToken'
+          collection :unreachable, as: 'unreachable'
         end
       end
       
