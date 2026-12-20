@@ -862,6 +862,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class DropdownStyle
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class DuplicateFilterViewRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -2226,6 +2232,7 @@ module Google
       class BooleanCondition
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :allow_multiple_selections, as: 'allowMultipleSelections'
           property :type, as: 'type'
           collection :values, as: 'values', class: Google::Apis::SheetsV4::ConditionValue, decorator: Google::Apis::SheetsV4::ConditionValue::Representation
       
@@ -2614,6 +2621,8 @@ module Google
       class ConditionValue
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :dropdown_style, as: 'dropdownStyle', class: Google::Apis::SheetsV4::DropdownStyle, decorator: Google::Apis::SheetsV4::DropdownStyle::Representation
+      
           property :relative_date, as: 'relativeDate'
           property :user_entered_value, as: 'userEnteredValue'
         end
@@ -2898,6 +2907,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :condition, as: 'condition', class: Google::Apis::SheetsV4::BooleanCondition, decorator: Google::Apis::SheetsV4::BooleanCondition::Representation
       
+          property :custom_ui_mode, as: 'customUiMode'
           property :input_message, as: 'inputMessage'
           property :show_custom_ui, as: 'showCustomUi'
           property :strict, as: 'strict'
@@ -3139,6 +3149,16 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :drawing_id, as: 'drawingId'
           property :position, as: 'position', class: Google::Apis::SheetsV4::EmbeddedObjectPosition, decorator: Google::Apis::SheetsV4::EmbeddedObjectPosition::Representation
+      
+        end
+      end
+      
+      class DropdownStyle
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :background_color_style, as: 'backgroundColorStyle', class: Google::Apis::SheetsV4::ColorStyle, decorator: Google::Apis::SheetsV4::ColorStyle::Representation
+      
+          property :foreground_color_style, as: 'foregroundColorStyle', class: Google::Apis::SheetsV4::ColorStyle, decorator: Google::Apis::SheetsV4::ColorStyle::Representation
       
         end
       end
