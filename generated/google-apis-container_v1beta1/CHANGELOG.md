@@ -1,5 +1,9 @@
 # Release history for google-apis-container_v1beta1
 
+### v0.113.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261210
+
 ### v0.112.0 (2026-12-13)
 
 * Regenerated from discovery document revision 20261206
