@@ -46,6 +46,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class AutoReencryptConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class AvailableDatabaseVersion
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -154,6 +160,24 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class CustomerManagedCertificate
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class CustomerManagedCertificateConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class DnsEntry
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class DataCacheConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -257,6 +281,12 @@ module Google
       end
       
       class ExecuteSqlPayload
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class ExecuteSqlReadOnlyPayload
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -390,6 +420,18 @@ module Google
         
           include Google::Apis::Core::JsonObjectSupport
         end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class InitialUser
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class InitialUsersConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
       end
@@ -544,6 +586,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class ListCustomerManagedCertificatesResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class LocationPreference
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -682,6 +730,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class PscDnsReconcileNetworkingRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class QueryResult
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -790,6 +844,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class SqlInstancesExecuteSqlReadOnlyResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class SqlInstancesExecuteSqlResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -803,6 +863,12 @@ module Google
       end
       
       class SqlInstancesGetLatestRecoveryTimeResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class SqlInstancesReconcileNetworkingRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -874,7 +940,19 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class SqlServerPasswordValidationPolicy
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class SqlServerUserDetails
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class SqlServerUserPasswordPolicy
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1000,6 +1078,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class UpdateCustomerManagedCertificateRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class User
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1030,6 +1114,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class WorkloadCaptureConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class WorkloadCapturesListResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1055,6 +1145,12 @@ module Google
       end
       
       class WorkloadCapturesStopRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class WorkloadReplayConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1093,6 +1189,13 @@ module Google
           property :code, as: 'code'
           property :message, as: 'message'
           property :region, as: 'region'
+        end
+      end
+      
+      class AutoReencryptConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :resources, as: 'resources'
         end
       end
       
@@ -1353,6 +1456,35 @@ module Google
         end
       end
       
+      class CustomerManagedCertificate
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :certificate_type, as: 'certificateType'
+          property :content, :base64 => true, as: 'content'
+          property :file_path, as: 'filePath'
+        end
+      end
+      
+      class CustomerManagedCertificateConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :bundle, as: 'bundle'
+          collection :customer_managed_certificates, as: 'customerManagedCertificates', class: Google::Apis::SqladminV1beta4::CustomerManagedCertificate, decorator: Google::Apis::SqladminV1beta4::CustomerManagedCertificate::Representation
+      
+          property :intent, as: 'intent'
+          property :primary_dns_record, as: 'primaryDnsRecord', class: Google::Apis::SqladminV1beta4::DnsEntry, decorator: Google::Apis::SqladminV1beta4::DnsEntry::Representation
+      
+        end
+      end
+      
+      class DnsEntry
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :dns, as: 'dns'
+          property :ipv4_address, as: 'ipv4Address'
+        end
+      end
+      
       class DataCacheConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1457,6 +1589,10 @@ module Google
           hash :tags, as: 'tags'
           collection :upgradable_database_versions, as: 'upgradableDatabaseVersions', class: Google::Apis::SqladminV1beta4::AvailableDatabaseVersion, decorator: Google::Apis::SqladminV1beta4::AvailableDatabaseVersion::Representation
       
+          property :workload_capture_config, as: 'workloadCaptureConfig', class: Google::Apis::SqladminV1beta4::WorkloadCaptureConfig, decorator: Google::Apis::SqladminV1beta4::WorkloadCaptureConfig::Representation
+      
+          property :workload_replay_config, as: 'workloadReplayConfig', class: Google::Apis::SqladminV1beta4::WorkloadReplayConfig, decorator: Google::Apis::SqladminV1beta4::WorkloadReplayConfig::Representation
+      
           property :write_endpoint, as: 'writeEndpoint'
         end
         
@@ -1550,6 +1686,8 @@ module Google
       class DiskEncryptionConfiguration
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :auto_reencrypt_config, as: 'autoReencryptConfig', class: Google::Apis::SqladminV1beta4::AutoReencryptConfig, decorator: Google::Apis::SqladminV1beta4::AutoReencryptConfig::Representation
+      
           property :cmek_source_log_encryption_enforced, as: 'cmekSourceLogEncryptionEnforced'
           property :confidential_mode, as: 'confidentialMode'
           property :kind, as: 'kind'
@@ -1588,6 +1726,18 @@ module Google
           property :auto_iam_authn, as: 'autoIamAuthn'
           property :database, as: 'database'
           property :partial_result_mode, as: 'partialResultMode'
+          property :password_secret_version, as: 'passwordSecretVersion'
+          property :row_limit, :numeric_string => true, as: 'rowLimit'
+          property :sql_statement, as: 'sqlStatement'
+          property :user, as: 'user'
+        end
+      end
+      
+      class ExecuteSqlReadOnlyPayload
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :auto_iam_authn, as: 'autoIamAuthn'
+          property :database, as: 'database'
           property :password_secret_version, as: 'passwordSecretVersion'
           property :row_limit, :numeric_string => true, as: 'rowLimit'
           property :sql_statement, as: 'sqlStatement'
@@ -1841,6 +1991,23 @@ module Google
         end
       end
       
+      class InitialUser
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :name, as: 'name'
+          collection :roles, as: 'roles'
+          property :type, as: 'type'
+        end
+      end
+      
+      class InitialUsersConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :initial_users, as: 'initialUsers', class: Google::Apis::SqladminV1beta4::InitialUser, decorator: Google::Apis::SqladminV1beta4::InitialUser::Representation
+      
+        end
+      end
+      
       class InsightsConfig
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2078,6 +2245,14 @@ module Google
           collection :blue_green_deployments, as: 'blueGreenDeployments', class: Google::Apis::SqladminV1beta4::BlueGreenDeployment, decorator: Google::Apis::SqladminV1beta4::BlueGreenDeployment::Representation
       
           property :next_page_token, as: 'nextPageToken'
+        end
+      end
+      
+      class ListCustomerManagedCertificatesResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :customer_managed_certificates, as: 'customerManagedCertificates', class: Google::Apis::SqladminV1beta4::CustomerManagedCertificateConfig, decorator: Google::Apis::SqladminV1beta4::CustomerManagedCertificateConfig::Representation
+      
         end
       end
       
@@ -2386,6 +2561,14 @@ module Google
         end
       end
       
+      class PscDnsReconcileNetworkingRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :force, as: 'force'
+          collection :networks, as: 'networks'
+        end
+      end
+      
       class QueryResult
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2513,6 +2696,7 @@ module Google
           property :backup_configuration, as: 'backupConfiguration', class: Google::Apis::SqladminV1beta4::BackupConfiguration, decorator: Google::Apis::SqladminV1beta4::BackupConfiguration::Representation
       
           property :collation, as: 'collation'
+          property :connect_tunnel_access, as: 'connectTunnelAccess'
           property :connection_pool_config, as: 'connectionPoolConfig', class: Google::Apis::SqladminV1beta4::ConnectionPoolConfig, decorator: Google::Apis::SqladminV1beta4::ConnectionPoolConfig::Representation
       
           property :connector_enforcement, as: 'connectorEnforcement'
@@ -2537,6 +2721,8 @@ module Google
       
           property :final_backup_config, as: 'finalBackupConfig', class: Google::Apis::SqladminV1beta4::FinalBackupConfig, decorator: Google::Apis::SqladminV1beta4::FinalBackupConfig::Representation
       
+          property :initial_users_config, as: 'initialUsersConfig', class: Google::Apis::SqladminV1beta4::InitialUsersConfig, decorator: Google::Apis::SqladminV1beta4::InitialUsersConfig::Representation
+      
           property :insights_config, as: 'insightsConfig', class: Google::Apis::SqladminV1beta4::InsightsConfig, decorator: Google::Apis::SqladminV1beta4::InsightsConfig::Representation
       
           property :ip_configuration, as: 'ipConfiguration', class: Google::Apis::SqladminV1beta4::IpConfiguration, decorator: Google::Apis::SqladminV1beta4::IpConfiguration::Representation
@@ -2546,6 +2732,8 @@ module Google
       
           property :maintenance_window, as: 'maintenanceWindow', class: Google::Apis::SqladminV1beta4::MaintenanceWindow, decorator: Google::Apis::SqladminV1beta4::MaintenanceWindow::Representation
       
+          property :msdtc_enabled, as: 'msdtcEnabled'
+          property :msdtc_rpc_auth_mode, as: 'msdtcRpcAuthMode'
           property :password_validation_policy, as: 'passwordValidationPolicy', class: Google::Apis::SqladminV1beta4::PasswordValidationPolicy, decorator: Google::Apis::SqladminV1beta4::PasswordValidationPolicy::Representation
       
           property :performance_capture_config, as: 'performanceCaptureConfig', class: Google::Apis::SqladminV1beta4::PerformanceCaptureConfig, decorator: Google::Apis::SqladminV1beta4::PerformanceCaptureConfig::Representation
@@ -2558,6 +2746,8 @@ module Google
           property :retain_backups_on_delete, as: 'retainBackupsOnDelete'
           property :settings_version, :numeric_string => true, as: 'settingsVersion'
           property :sql_server_audit_config, as: 'sqlServerAuditConfig', class: Google::Apis::SqladminV1beta4::SqlServerAuditConfig, decorator: Google::Apis::SqladminV1beta4::SqlServerAuditConfig::Representation
+      
+          property :sql_server_password_validation_policy, as: 'sqlServerPasswordValidationPolicy', class: Google::Apis::SqladminV1beta4::SqlServerPasswordValidationPolicy, decorator: Google::Apis::SqladminV1beta4::SqlServerPasswordValidationPolicy::Representation
       
           property :storage_auto_resize, as: 'storageAutoResize'
           property :storage_auto_resize_limit, :numeric_string => true, as: 'storageAutoResizeLimit'
@@ -2619,6 +2809,20 @@ module Google
         end
       end
       
+      class SqlInstancesExecuteSqlReadOnlyResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :messages, as: 'messages', class: Google::Apis::SqladminV1beta4::Message, decorator: Google::Apis::SqladminV1beta4::Message::Representation
+      
+          property :metadata, as: 'metadata', class: Google::Apis::SqladminV1beta4::Metadata, decorator: Google::Apis::SqladminV1beta4::Metadata::Representation
+      
+          collection :results, as: 'results', class: Google::Apis::SqladminV1beta4::QueryResult, decorator: Google::Apis::SqladminV1beta4::QueryResult::Representation
+      
+          property :status, as: 'status', class: Google::Apis::SqladminV1beta4::Status, decorator: Google::Apis::SqladminV1beta4::Status::Representation
+      
+        end
+      end
+      
       class SqlInstancesExecuteSqlResponse
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2648,6 +2852,15 @@ module Google
           property :earliest_recovery_time, as: 'earliestRecoveryTime'
           property :kind, as: 'kind'
           property :latest_recovery_time, as: 'latestRecoveryTime'
+        end
+      end
+      
+      class SqlInstancesReconcileNetworkingRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :location, as: 'location'
+          property :psc_dns, as: 'pscDns', class: Google::Apis::SqladminV1beta4::PscDnsReconcileNetworkingRequest, decorator: Google::Apis::SqladminV1beta4::PscDnsReconcileNetworkingRequest::Representation
+      
         end
       end
       
@@ -2759,11 +2972,32 @@ module Google
         end
       end
       
+      class SqlServerPasswordValidationPolicy
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :enable_password_policy, as: 'enablePasswordPolicy'
+          property :password_history_length, as: 'passwordHistoryLength'
+          property :password_maximum_age, as: 'passwordMaximumAge'
+          property :password_minimum_age, as: 'passwordMinimumAge'
+          property :password_minimum_length, as: 'passwordMinimumLength'
+        end
+      end
+      
       class SqlServerUserDetails
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :disabled, as: 'disabled'
+          property :password_policy, as: 'passwordPolicy', class: Google::Apis::SqladminV1beta4::SqlServerUserPasswordPolicy, decorator: Google::Apis::SqladminV1beta4::SqlServerUserPasswordPolicy::Representation
+      
           collection :server_roles, as: 'serverRoles'
+        end
+      end
+      
+      class SqlServerUserPasswordPolicy
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :check_expiry, as: 'checkExpiry'
+          property :check_policy, as: 'checkPolicy'
         end
       end
       
@@ -2847,6 +3081,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :replay_instance, as: 'replayInstance'
+          property :source_instance, as: 'sourceInstance'
           property :workload_id, as: 'workloadId'
         end
       end
@@ -2938,6 +3173,16 @@ module Google
         end
       end
       
+      class UpdateCustomerManagedCertificateRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :allow_missing, as: 'allowMissing'
+          property :customer_managed_certificate_config, as: 'customerManagedCertificateConfig', class: Google::Apis::SqladminV1beta4::CustomerManagedCertificateConfig, decorator: Google::Apis::SqladminV1beta4::CustomerManagedCertificateConfig::Representation
+      
+          property :update_mask, as: 'updateMask'
+        end
+      end
+      
       class User
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2995,12 +3240,29 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :backup_id, as: 'backupId'
+          property :capture_mode, as: 'captureMode'
           property :end_time, as: 'endTime'
+          property :max_capture_duration, as: 'maxCaptureDuration'
           property :replay_instance, as: 'replayInstance'
           property :retention_days, as: 'retentionDays'
           property :source_instance, as: 'sourceInstance'
           property :start_time, as: 'startTime'
           property :workload_capture_state, as: 'workloadCaptureState'
+          property :workload_id, as: 'workloadId'
+        end
+      end
+      
+      class WorkloadCaptureConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :backup_id, as: 'backupId'
+          property :capture_mode, as: 'captureMode'
+          property :end_time, as: 'endTime'
+          property :max_capture_duration, as: 'maxCaptureDuration'
+          property :replay_instance, as: 'replayInstance'
+          property :retention_days, as: 'retentionDays'
+          property :start_time, as: 'startTime'
+          property :state, as: 'state'
           property :workload_id, as: 'workloadId'
         end
       end
@@ -3043,6 +3305,18 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :stop_workload_capture_context, as: 'stopWorkloadCaptureContext', class: Google::Apis::SqladminV1beta4::StopWorkloadCaptureContext, decorator: Google::Apis::SqladminV1beta4::StopWorkloadCaptureContext::Representation
       
+        end
+      end
+      
+      class WorkloadReplayConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :end_time, as: 'endTime'
+          property :replay_mode, as: 'replayMode'
+          property :source_instance, as: 'sourceInstance'
+          property :start_time, as: 'startTime'
+          property :state, as: 'state'
+          property :workload_id, as: 'workloadId'
         end
       end
     end
