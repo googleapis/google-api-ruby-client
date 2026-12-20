@@ -608,7 +608,7 @@ module Google
         end
         
         # Looks up LLM Context for the specified resources.Note: For each resource,
-        # LookupContext retrieves up to 5 linked Business Glossary terms (definition
+        # LookupContext retrieves up to 10 linked Business Glossary terms (definition
         # entry links) and includes up to 25 top-level schema fields by default (when
         # all_schema_fields is false, subject to context_budget). On wide tables with
         # many column-level glossary terms, some linked terms may not be returned.
@@ -3200,7 +3200,10 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Cancels a running/pending DataScan job.
+        # Cancels a running or pending DataScanJob resource.Canceling a job for a
+        # DataScan resource of type DATA_DOCUMENTATION is not supported. You can cancel
+        # jobs only for DataScan resources of type DATA_QUALITY, DATA_PROFILE,
+        # DATA_DISCOVERY, or DATA_QUALITY_ROLLUP.
         # @param [String] name
         #   Required. The resource name of the DataScanJob: projects/`project_id_or_number`
         #   /locations/`location_id`/dataScans/`data_scan_id`/jobs/`data_scan_job_id`
@@ -3989,6 +3992,93 @@ module Google
           command.response_representation = Google::Apis::DataplexV1::GoogleIamV1TestIamPermissionsResponse::Representation
           command.response_class = Google::Apis::DataplexV1::GoogleIamV1TestIamPermissionsResponse
           command.params['resource'] = resource unless resource.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Gets details of a single ChangeEvent.
+        # @param [String] name
+        #   Required. The resource name of the ChangeEvent, in the format: projects/`
+        #   project_id_or_number`/locations/`location_id`/entryGroups/`entry_group_id`/
+        #   changeEvents/`change_event_id`.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::DataplexV1::GoogleCloudDataplexV1ChangeEvent] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1ChangeEvent]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def get_project_location_entry_group_change_event(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::DataplexV1::GoogleCloudDataplexV1ChangeEvent::Representation
+          command.response_class = Google::Apis::DataplexV1::GoogleCloudDataplexV1ChangeEvent
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Lists ChangeEvents under an entry group, or across all entry groups in a
+        # project and location (using wildcard -). Results are returned in reverse
+        # chronological order (event_time descending). The new_state and old_state
+        # fields in the returned ChangeEvent objects are omitted. Use GetChangeEvent to
+        # retrieve them.
+        # @param [String] parent
+        #   Required. The parent entry group name, in the format: projects/`
+        #   project_id_or_number`/locations/`location_id`/entryGroups/`entry_group_id`.
+        #   Use - as the entry_group_id to list change events across all entry groups.
+        # @param [String] filter
+        #   Optional. Filter expression to restrict the returned change events. Supported
+        #   filter fields and operators: - resource: Exact match (=) or prefix match (:). -
+        #   resource_type: Exact match (=). - action_type: Exact match (=). - author:
+        #   Exact match (=). - event_time: Relational operators (>, >=, <, <=). -
+        #   aspect_keys: Has element operator (:). Filters by modified aspect keys.String
+        #   equality (=) and aspect_keys (:) support * wildcards. * cannot be escaped to
+        #   match a literal asterisk in these operators (\* is still treated as a wildcard)
+        #   , whereas resource: performs a literal prefix match.
+        # @param [Fixnum] page_size
+        #   Optional. Maximum number of ChangeEvents to return. The service may return
+        #   fewer than this value. If unspecified, at most 10 events will be returned. The
+        #   maximum value is 100; values above 100 will be coerced to 100.
+        # @param [String] page_token
+        #   Optional. A page token, received from a previous ListChangeEvents call.
+        #   Provide this to retrieve the subsequent page.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::DataplexV1::GoogleCloudDataplexV1ListChangeEventsResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::DataplexV1::GoogleCloudDataplexV1ListChangeEventsResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_entry_group_change_events(parent, filter: nil, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/changeEvents', options)
+          command.response_representation = Google::Apis::DataplexV1::GoogleCloudDataplexV1ListChangeEventsResponse::Representation
+          command.response_class = Google::Apis::DataplexV1::GoogleCloudDataplexV1ListChangeEventsResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['filter'] = filter unless filter.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)

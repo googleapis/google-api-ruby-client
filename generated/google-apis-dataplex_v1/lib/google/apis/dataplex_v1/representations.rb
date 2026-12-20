@@ -124,6 +124,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudDataplexV1AspectTypeMetadataTemplateConstraints
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -257,6 +263,12 @@ module Google
       end
       
       class GoogleCloudDataplexV1CancelMetadataJobRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDataplexV1ChangeEvent
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -605,6 +617,30 @@ module Google
       end
       
       class GoogleCloudDataplexV1DataQualityResultPostScanActionsResultBigQueryExportResult
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDataplexV1DataQualityRollupDimensionResult
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDataplexV1DataQualityRollupDimensionThreshold
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDataplexV1DataQualityRollupResult
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDataplexV1DataQualityRollupSpec
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -1222,6 +1258,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudDataplexV1ListChangeEventsResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudDataplexV1ListChangeRequestsResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1498,6 +1540,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudDataplexV1ResourceState
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudDataplexV1RunDataScanRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1559,6 +1607,12 @@ module Google
       end
       
       class GoogleCloudDataplexV1SearchEntriesResult
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -2027,8 +2081,17 @@ module Google
           property :description, as: 'description'
           property :display_name, as: 'displayName'
           property :display_order, as: 'displayOrder'
+          property :search, as: 'search', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch::Representation
+      
           property :string_type, as: 'stringType'
           collection :string_values, as: 'stringValues'
+        end
+      end
+      
+      class GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :retrievable, as: 'retrievable'
         end
       end
       
@@ -2266,6 +2329,24 @@ module Google
         end
       end
       
+      class GoogleCloudDataplexV1ChangeEvent
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :action_type, as: 'actionType'
+          collection :aspect_keys, as: 'aspectKeys'
+          property :author, as: 'author'
+          property :change_mask, as: 'changeMask'
+          property :event_time, as: 'eventTime'
+          property :name, as: 'name'
+          property :new_state, as: 'newState', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1ResourceState, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1ResourceState::Representation
+      
+          property :old_state, as: 'oldState', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1ResourceState, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1ResourceState::Representation
+      
+          property :resource, as: 'resource'
+          property :resource_type, as: 'resourceType'
+        end
+      end
+      
       class GoogleCloudDataplexV1ChangeRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -2393,6 +2474,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           hash :access_group_configs, as: 'accessGroupConfigs', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataAssetAccessGroupConfig, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataAssetAccessGroupConfig::Representation
       
+          property :asset_type, as: 'assetType'
           property :create_time, as: 'createTime'
           property :etag, as: 'etag'
           hash :labels, as: 'labels'
@@ -2921,6 +3003,47 @@ module Google
         end
       end
       
+      class GoogleCloudDataplexV1DataQualityRollupDimensionResult
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :dimension, as: 'dimension', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupDimensionThreshold, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupDimensionThreshold::Representation
+      
+          property :evaluated_asset_count, as: 'evaluatedAssetCount'
+          property :passed, as: 'passed'
+          property :score, as: 'score'
+        end
+      end
+      
+      class GoogleCloudDataplexV1DataQualityRollupDimensionThreshold
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :name, as: 'name'
+          property :threshold, as: 'threshold'
+        end
+      end
+      
+      class GoogleCloudDataplexV1DataQualityRollupResult
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :catalog_publishing_status, as: 'catalogPublishingStatus', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataScanCatalogPublishingStatus, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataScanCatalogPublishingStatus::Representation
+      
+          collection :dimension_results, as: 'dimensionResults', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupDimensionResult, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupDimensionResult::Representation
+      
+          property :passed, as: 'passed'
+          property :score, as: 'score'
+        end
+      end
+      
+      class GoogleCloudDataplexV1DataQualityRollupSpec
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :catalog_publishing_enabled, as: 'catalogPublishingEnabled'
+          collection :dimension_thresholds, as: 'dimensionThresholds', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupDimensionThreshold, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupDimensionThreshold::Representation
+      
+          property :overall_score_threshold, as: 'overallScoreThreshold'
+        end
+      end
+      
       class GoogleCloudDataplexV1DataQualityRule
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -3262,6 +3385,10 @@ module Google
       
           property :data_quality_result, as: 'dataQualityResult', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityResult, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityResult::Representation
       
+          property :data_quality_rollup_result, as: 'dataQualityRollupResult', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupResult, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupResult::Representation
+      
+          property :data_quality_rollup_spec, as: 'dataQualityRollupSpec', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupSpec, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupSpec::Representation
+      
           property :data_quality_spec, as: 'dataQualitySpec', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualitySpec, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualitySpec::Representation
       
           property :description, as: 'description'
@@ -3429,6 +3556,10 @@ module Google
           property :data_profile_spec, as: 'dataProfileSpec', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataProfileSpec, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataProfileSpec::Representation
       
           property :data_quality_result, as: 'dataQualityResult', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityResult, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityResult::Representation
+      
+          property :data_quality_rollup_result, as: 'dataQualityRollupResult', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupResult, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupResult::Representation
+      
+          property :data_quality_rollup_spec, as: 'dataQualityRollupSpec', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupSpec, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualityRollupSpec::Representation
       
           property :data_quality_spec, as: 'dataQualitySpec', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualitySpec, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1DataQualitySpec::Representation
       
@@ -4055,6 +4186,15 @@ module Google
         end
       end
       
+      class GoogleCloudDataplexV1ListChangeEventsResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :change_events, as: 'changeEvents', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1ChangeEvent, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1ChangeEvent::Representation
+      
+          property :next_page_token, as: 'nextPageToken'
+        end
+      end
+      
       class GoogleCloudDataplexV1ListChangeRequestsResponse
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -4519,6 +4659,18 @@ module Google
         end
       end
       
+      class GoogleCloudDataplexV1ResourceState
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :entry, as: 'entry', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1Entry, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1Entry::Representation
+      
+          property :entry_group, as: 'entryGroup', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryGroup, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryGroup::Representation
+      
+          property :entry_link, as: 'entryLink', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLink, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1EntryLink::Representation
+      
+        end
+      end
+      
       class GoogleCloudDataplexV1RunDataScanRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -4612,11 +4764,21 @@ module Google
       class GoogleCloudDataplexV1SearchEntriesResult
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          collection :aspect_field_values, as: 'aspectFieldValues', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue::Representation
+      
           property :dataplex_entry, as: 'dataplexEntry', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1Entry, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1Entry::Representation
       
           property :linked_resource, as: 'linkedResource'
           property :snippets, as: 'snippets', class: Google::Apis::DataplexV1::GoogleCloudDataplexV1SearchEntriesResultSnippets, decorator: Google::Apis::DataplexV1::GoogleCloudDataplexV1SearchEntriesResultSnippets::Representation
       
+        end
+      end
+      
+      class GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :path, as: 'path'
+          hash :struct_value, as: 'structValue'
         end
       end
       
