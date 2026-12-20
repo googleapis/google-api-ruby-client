@@ -65043,7 +65043,9 @@ module Google
       class SubnetworksScopedList
         include Google::Apis::Core::Hashable
       
-        # A list of subnetworks contained in this scope.
+        # A list of subnetworks contained in this scope. If there are no subnetworks
+        # created within the specified scope, then this field is not included in
+        # the results.
         # Corresponds to the JSON property `subnetworks`
         # @return [Array<Google::Apis::ComputeV1::Subnetwork>]
         attr_accessor :subnetworks
@@ -73464,7 +73466,13 @@ module Google
         attr_accessor :identity_certificate_enabled
         alias_method :identity_certificate_enabled?, :identity_certificate_enabled
       
-        # 
+        # The type of identity used by the instance. Supported values:
+        # * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+        # `SERVICE_ACCOUNT`.
+        # * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+        # identity.
+        # * `AGENT_IDENTITY`: The instance uses an agent identity as its default
+        # identity.
         # Corresponds to the JSON property `identityType`
         # @return [String]
         attr_accessor :identity_type
