@@ -1128,6 +1128,7 @@ module Google
           property :default_notebook_runtime_options, as: 'defaultNotebookRuntimeOptions', class: Google::Apis::DataformV1beta1::NotebookRuntimeOptions, decorator: Google::Apis::DataformV1beta1::NotebookRuntimeOptions::Representation
       
           property :default_schema, as: 'defaultSchema'
+          property :lineage_enabled, as: 'lineageEnabled'
           property :pipeline_config, as: 'pipelineConfig', class: Google::Apis::DataformV1beta1::PipelineConfig, decorator: Google::Apis::DataformV1beta1::PipelineConfig::Representation
       
           property :schema_suffix, as: 'schemaSuffix'
