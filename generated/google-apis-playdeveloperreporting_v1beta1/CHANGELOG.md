@@ -1,5 +1,9 @@
 # Release history for google-apis-playdeveloperreporting_v1beta1
 
+### v0.47.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261216
+
 ### v0.46.0 (2026-12-06)
 
 * Unspecified changes
