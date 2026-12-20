@@ -1624,6 +1624,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudDiscoveryengineV1alphaConnectorTool
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudDiscoveryengineV1alphaContactDetails
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -2861,6 +2867,12 @@ module Google
       end
       
       class GoogleCloudDiscoveryengineV1alphaTenant
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudDiscoveryengineV1alphaToolAnnotations
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -8534,6 +8546,20 @@ module Google
         end
       end
       
+      class GoogleCloudDiscoveryengineV1alphaConnectorTool
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :annotations, as: 'annotations', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaToolAnnotations, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaToolAnnotations::Representation
+      
+          property :available, as: 'available'
+          property :enabled, as: 'enabled'
+          property :hitl_mode, as: 'hitlMode'
+          property :short_description, as: 'shortDescription'
+          property :title, as: 'title'
+          property :tool_name, as: 'toolName'
+        end
+      end
+      
       class GoogleCloudDiscoveryengineV1alphaContactDetails
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -8715,6 +8741,8 @@ module Google
       
           collection :connector_modes, as: 'connectorModes'
           property :connector_source_id, as: 'connectorSourceId'
+          collection :connector_tools, as: 'connectorTools', class: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaConnectorTool, decorator: Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaConnectorTool::Representation
+      
           property :connector_type, as: 'connectorType'
           property :create_eua_saas, as: 'createEuaSaas'
           property :create_time, as: 'createTime'
@@ -10715,6 +10743,17 @@ module Google
           property :display_name, as: 'displayName'
           property :id, as: 'id'
           property :uri, as: 'uri'
+        end
+      end
+      
+      class GoogleCloudDiscoveryengineV1alphaToolAnnotations
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :destructive_hint, as: 'destructiveHint'
+          property :idempotent_hint, as: 'idempotentHint'
+          property :open_world_hint, as: 'openWorldHint'
+          property :read_only_hint, as: 'readOnlyHint'
+          property :title, as: 'title'
         end
       end
       

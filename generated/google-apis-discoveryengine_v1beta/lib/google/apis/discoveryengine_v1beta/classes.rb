@@ -10431,6 +10431,78 @@ module Google
         end
       end
       
+      # A connector tool, whether agents may call it, and when the user approves a
+      # call, as the admin records them on `DataConnector.connector_tools`. `enabled`
+      # and `hitl_mode` match Agent Registry's `toolEnabled` and `hitlMode`.
+      class GoogleCloudDiscoveryengineV1alphaConnectorTool
+        include Google::Apis::Core::Hashable
+      
+        # Field-for-field the MCP `ToolAnnotations`. An unset hint means "not declared",
+        # not false -- the MCP defaults of true are not applied.
+        # Corresponds to the JSON property `annotations`
+        # @return [Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaToolAnnotations]
+        attr_accessor :annotations
+      
+        # Output only. Whether the connector offers the tool: a registry action listed
+        # in BAPConfig.enabled_actions or read-only and always on, a runtime tool whose
+        # DynamicTool.enabled is set, or a custom tool the connector lists. Only an
+        # available tool can be updated.
+        # Corresponds to the JSON property `available`
+        # @return [Boolean]
+        attr_accessor :available
+        alias_method :available?, :available
+      
+        # Optional. Whether agents may call the tool: true while the tool is available
+        # and the admin allows it. On update, sets whether the admin allows it.
+        # Corresponds to the JSON property `enabled`
+        # @return [Boolean]
+        attr_accessor :enabled
+        alias_method :enabled?, :enabled
+      
+        # Optional. When the user must approve a call to the tool: the admin's choice,
+        # or the default (`HITL_MODE_DISABLED` when the tool only reads, else `
+        # HITL_MODE_IF_UNSAFE`) when there is none. The mode is `HITL_MODE_UNSPECIFIED`
+        # while the admin disallows the tool. On update, sets the admin's choice, and `
+        # HITL_MODE_UNSPECIFIED` restores the default; an update that disallows the tool
+        # clears it.
+        # Corresponds to the JSON property `hitlMode`
+        # @return [String]
+        attr_accessor :hitl_mode
+      
+        # Output only. One-line description of the tool, from the same source as title.
+        # Empty when neither source has one.
+        # Corresponds to the JSON property `shortDescription`
+        # @return [String]
+        attr_accessor :short_description
+      
+        # Output only. Display name of the tool, from the connector registry or, for a
+        # tool the registry does not declare, from the connector's runtime tool list.
+        # Equal to tool_name when neither has one.
+        # Corresponds to the JSON property `title`
+        # @return [String]
+        attr_accessor :title
+      
+        # Required. System name of the tool, e.g. "create_issue".
+        # Corresponds to the JSON property `toolName`
+        # @return [String]
+        attr_accessor :tool_name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @annotations = args[:annotations] if args.key?(:annotations)
+          @available = args[:available] if args.key?(:available)
+          @enabled = args[:enabled] if args.key?(:enabled)
+          @hitl_mode = args[:hitl_mode] if args.key?(:hitl_mode)
+          @short_description = args[:short_description] if args.key?(:short_description)
+          @title = args[:title] if args.key?(:title)
+          @tool_name = args[:tool_name] if args.key?(:tool_name)
+        end
+      end
+      
       # The contact info stored in resource level. If both project level and resource
       # level is populated, the resource level contact info will override the project
       # level contact info.
@@ -11091,6 +11163,14 @@ module Google
         # @return [String]
         attr_accessor :connector_source_id
       
+        # Optional. The connector's tools, each with whether it is available, whether
+        # agents may call it, and its HITL mode. Built when the connector is read; only
+        # the admin's choices are stored. On update, each listed tool's `enabled` and `
+        # hitl_mode` replace the admin's choice; only an available tool can change.
+        # Corresponds to the JSON property `connectorTools`
+        # @return [Array<Google::Apis::DiscoveryengineV1beta::GoogleCloudDiscoveryengineV1alphaConnectorTool>]
+        attr_accessor :connector_tools
+      
         # Output only. The type of connector. Each source can only map to one type. For
         # example, salesforce, confluence and jira have THIRD_PARTY connector type. It
         # is not mutable once set by system.
@@ -11371,6 +11451,7 @@ module Google
           @cli_config = args[:cli_config] if args.key?(:cli_config)
           @connector_modes = args[:connector_modes] if args.key?(:connector_modes)
           @connector_source_id = args[:connector_source_id] if args.key?(:connector_source_id)
+          @connector_tools = args[:connector_tools] if args.key?(:connector_tools)
           @connector_type = args[:connector_type] if args.key?(:connector_type)
           @create_eua_saas = args[:create_eua_saas] if args.key?(:create_eua_saas)
           @create_time = args[:create_time] if args.key?(:create_time)
@@ -19098,6 +19179,54 @@ module Google
           @display_name = args[:display_name] if args.key?(:display_name)
           @id = args[:id] if args.key?(:id)
           @uri = args[:uri] if args.key?(:uri)
+        end
+      end
+      
+      # Field-for-field the MCP `ToolAnnotations`. An unset hint means "not declared",
+      # not false -- the MCP defaults of true are not applied.
+      class GoogleCloudDiscoveryengineV1alphaToolAnnotations
+        include Google::Apis::Core::Hashable
+      
+        # Meaningful only when `read_only_hint` is false.
+        # Corresponds to the JSON property `destructiveHint`
+        # @return [Boolean]
+        attr_accessor :destructive_hint
+        alias_method :destructive_hint?, :destructive_hint
+      
+        # Repeated calls with the same arguments have no additional effect.
+        # Corresponds to the JSON property `idempotentHint`
+        # @return [Boolean]
+        attr_accessor :idempotent_hint
+        alias_method :idempotent_hint?, :idempotent_hint
+      
+        # The tool interacts with an open world of external entities.
+        # Corresponds to the JSON property `openWorldHint`
+        # @return [Boolean]
+        attr_accessor :open_world_hint
+        alias_method :open_world_hint?, :open_world_hint
+      
+        # Presence-tracked: unset means the surface said nothing, not false.
+        # Corresponds to the JSON property `readOnlyHint`
+        # @return [Boolean]
+        attr_accessor :read_only_hint
+        alias_method :read_only_hint?, :read_only_hint
+      
+        # Human-readable title for the tool.
+        # Corresponds to the JSON property `title`
+        # @return [String]
+        attr_accessor :title
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @destructive_hint = args[:destructive_hint] if args.key?(:destructive_hint)
+          @idempotent_hint = args[:idempotent_hint] if args.key?(:idempotent_hint)
+          @open_world_hint = args[:open_world_hint] if args.key?(:open_world_hint)
+          @read_only_hint = args[:read_only_hint] if args.key?(:read_only_hint)
+          @title = args[:title] if args.key?(:title)
         end
       end
       
