@@ -369263,10 +369263,14 @@
 : use_dhcp
 ? "/networkmanagement:v1/networkmanagement.projects.locations.networkMonitoringProviders.monitoringPoints.downloadRecreateInstallScript"
 : download_project_location_network_monitoring_provider_monitoring_point_recreate_install_script
+? "/networkmanagement:v1/networkmanagement.projects.locations.networkMonitoringProviders.monitoringPoints.downloadRecreateInstallScript/cloudDeploymentType"
+: cloud_deployment_type
 ? "/networkmanagement:v1/networkmanagement.projects.locations.networkMonitoringProviders.monitoringPoints.downloadRecreateInstallScript/hostname"
 : hostname
 ? "/networkmanagement:v1/networkmanagement.projects.locations.networkMonitoringProviders.monitoringPoints.downloadRecreateInstallScript/name"
 : name
+? "/networkmanagement:v1/networkmanagement.projects.locations.networkMonitoringProviders.monitoringPoints.downloadRecreateInstallScript/privateConnectivityEnabled"
+: private_connectivity_enabled
 ? "/networkmanagement:v1/networkmanagement.projects.locations.networkMonitoringProviders.monitoringPoints.downloadServerConnectConfig"
 : download_project_location_network_monitoring_provider_monitoring_point_server_connect_config
 ? "/networkmanagement:v1/networkmanagement.projects.locations.networkMonitoringProviders.monitoringPoints.downloadServerConnectConfig/parent"

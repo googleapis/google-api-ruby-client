@@ -1361,9 +1361,11 @@ module Google
         # @param [String] ntp_server_secondary_address
         #   Optional. Second NTP server.
         # @param [Boolean] private_connectivity_enabled
-        #   Optional. For Google Cloud MPs, this field indicates whether the Monitoring
-        #   Point is deployed in a Private Service Connect deployment. Not used for non-
-        #   Google Cloud MPs.
+        #   Optional. Whether the MonitoringPoint connects to the provider through private
+        #   connectivity, such as Private Service Connect. If `true`, the package for a `
+        #   GCE_VM`, `AZURE_VM`, or `AWS_EC2` MonitoringPoint uses the private endpoints
+        #   of the provider; otherwise, it uses the public endpoints. Not used for other
+        #   types.
         # @param [String] static_ip_address_dns_server_address
         #   Required. DNS server.
         # @param [String] static_ip_address_dns_server_secondary_address
@@ -1427,15 +1429,50 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Downloads an install script for a specific Container MonitoringPoint. Only
+        # Downloads an install script for recreating a specific MonitoringPoint with the
+        # same GUID. The returned file depends on how the MonitoringPoint is deployed: *
+        # Docker or Podman container: a tar.gz file with Docker Compose files. * Helm: a
+        # tar.gz file with Helm chart values files. * Compute Engine VM: a zip file with
+        # a Terraform package. * Azure VM: a zip file with an Azure Bicep package (
+        # default) or a Terraform package. * AWS EC2 instance: a zip file with an AWS
+        # CloudFormation package (default) or a Terraform package. A MonitoringPoint
+        # whose `deployment_type` is `DOCKER`, `PODMAN`, or `HELM` gets a container or
+        # Helm package, even if it runs in a cloud. Otherwise, `host.cloud_provider` (`
+        # GCP`, `Azure`, or `AWS`) determines whether it is a Compute Engine VM, Azure
+        # VM, or AWS EC2 instance. Other MonitoringPoints can't be recreated. Only
         # MonitoringPoints whose `connection_status` isn't `ONLINE` can be recreated;
-        # otherwise, the request fails with `FAILED_PRECONDITION`.
+        # otherwise, the request fails with `FAILED_PRECONDITION`. Before you deploy the
+        # recreated package, delete or stop the original container or Helm release, or
+        # delete the original VM, so that only one deployment connects with the GUID.
+        # The package of a Compute Engine VM, Azure VM, or AWS EC2 instance names its
+        # cloud resources after the hostname, which can't change.
         # @param [String] name
         #   Required. Resource name of the MonitoringPoint. Format: projects/`project`/
         #   locations/`location`/networkMonitoringProviders/`network_monitoring_provider`/
         #   monitoringPoints/`monitoring_point`
+        # @param [String] cloud_deployment_type
+        #   Optional. Specifies the deployment type for recreating a Compute Engine VM,
+        #   Azure VM, or AWS EC2 instance. Supported values: `TERRAFORM` for Compute
+        #   Engine VMs; `BICEP` or `TERRAFORM` for Azure VMs; and `CLOUD_FORMATION` or `
+        #   TERRAFORM` for AWS EC2 instances. If unspecified, defaults to `TERRAFORM`, `
+        #   BICEP`, and `CLOUD_FORMATION`, respectively. Must be unspecified for container
+        #   and Helm MonitoringPoints.
         # @param [String] hostname
-        #   Optional. The hostname of the MonitoringPoint, e.g. "test-vm"
+        #   Optional. The hostname for the recreated MonitoringPoint, for example `test-vm`
+        #   . * Container or Helm MonitoringPoint: it keeps the existing hostname unless
+        #   you set a new one. A new hostname must contain only ASCII letters, digits, and
+        #   hyphens, and start with a letter or digit. It's required if the existing
+        #   hostname can't be used in the package. * Compute Engine VM, Azure VM, or AWS
+        #   EC2 instance: it always keeps the existing hostname, like its GUID. A
+        #   different hostname fails with `INVALID_ARGUMENT`.
+        # @param [Boolean] private_connectivity_enabled
+        #   Optional. Whether the MonitoringPoint connects to the provider through private
+        #   connectivity, such as Private Service Connect. If `true`, the package for a
+        #   Compute Engine VM, Azure VM, or AWS EC2 instance uses the private endpoints of
+        #   the provider; otherwise, it uses the public endpoints. It isn't taken from the
+        #   existing MonitoringPoint, so set it again if that MonitoringPoint uses private
+        #   connectivity. Ignored for container and Helm MonitoringPoints, whose packages
+        #   have files for both the public and the private endpoints.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -1453,12 +1490,14 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def download_project_location_network_monitoring_provider_monitoring_point_recreate_install_script(name, hostname: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def download_project_location_network_monitoring_provider_monitoring_point_recreate_install_script(name, cloud_deployment_type: nil, hostname: nil, private_connectivity_enabled: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:get, 'v1/{+name}:downloadRecreateInstallScript', options)
           command.response_representation = Google::Apis::NetworkmanagementV1::HttpBody::Representation
           command.response_class = Google::Apis::NetworkmanagementV1::HttpBody
           command.params['name'] = name unless name.nil?
+          command.query['cloudDeploymentType'] = cloud_deployment_type unless cloud_deployment_type.nil?
           command.query['hostname'] = hostname unless hostname.nil?
+          command.query['privateConnectivityEnabled'] = private_connectivity_enabled unless private_connectivity_enabled.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
