@@ -311901,6 +311901,7 @@
 "/firebaseappdistribution:v1alpha/GoogleFirebaseAppdistroV1alphaLoginCredential/fieldHints": field_hints
 "/firebaseappdistribution:v1alpha/GoogleFirebaseAppdistroV1alphaLoginCredential/google": google
 "/firebaseappdistribution:v1alpha/GoogleFirebaseAppdistroV1alphaLoginCredential/password": password
+"/firebaseappdistribution:v1alpha/GoogleFirebaseAppdistroV1alphaLoginCredential/passwordSet": password_set
 "/firebaseappdistribution:v1alpha/GoogleFirebaseAppdistroV1alphaLoginCredential/username": username
 "/firebaseappdistribution:v1alpha/GoogleFirebaseAppdistroV1alphaLoginCredentialFieldHints": google_firebase_appdistro_v1alpha_login_credential_field_hints
 "/firebaseappdistribution:v1alpha/GoogleFirebaseAppdistroV1alphaLoginCredentialFieldHints/passwordResourceName": password_resource_name
@@ -312008,6 +312009,7 @@
 "/firebaseappdistribution:v1alpha/firebaseappdistribution.projects.apps.releases.tests.create": create_project_app_release_test
 "/firebaseappdistribution:v1alpha/firebaseappdistribution.projects.apps.releases.tests.create/parent": parent
 "/firebaseappdistribution:v1alpha/firebaseappdistribution.projects.apps.releases.tests.create/releaseTestId": release_test_id
+"/firebaseappdistribution:v1alpha/firebaseappdistribution.projects.apps.releases.tests.create/useTestConfigLoginCredentials": use_test_config_login_credentials
 "/firebaseappdistribution:v1alpha/firebaseappdistribution.projects.apps.releases.tests.get": get_project_app_release_test
 "/firebaseappdistribution:v1alpha/firebaseappdistribution.projects.apps.releases.tests.get/name": name
 "/firebaseappdistribution:v1alpha/firebaseappdistribution.projects.apps.releases.tests.list": list_project_app_release_tests
