@@ -1,8 +1,8 @@
 # Release history for google-apis-ces_v1
 
-### v0.19.0 (2026-12-13)
+### v0.19.0 (2026-12-20)
 
-* Regenerated from discovery document revision 20261204
+* Regenerated from discovery document revision 20261214
 
 ### v0.18.0 (2026-11-29)
 

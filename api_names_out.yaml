@@ -76649,6 +76649,7 @@
 "/ces:v1/TriggerAction": trigger_action
 "/ces:v1/TriggerAction/generativeAnswer": generative_answer
 "/ces:v1/TriggerAction/respondImmediately": respond_immediately
+"/ces:v1/TriggerAction/setVariables": set_variables
 "/ces:v1/TriggerAction/transferAgent": transfer_agent
 "/ces:v1/TriggerActionGenerativeAnswer": trigger_action_generative_answer
 "/ces:v1/TriggerActionGenerativeAnswer/prompt": prompt
@@ -76658,6 +76659,9 @@
 "/ces:v1/TriggerActionResponse": trigger_action_response
 "/ces:v1/TriggerActionResponse/disabled": disabled
 "/ces:v1/TriggerActionResponse/text": text
+"/ces:v1/TriggerActionSetVariables": trigger_action_set_variables
+"/ces:v1/TriggerActionSetVariables/variables": variables
+"/ces:v1/TriggerActionSetVariables/variables/variable": variable
 "/ces:v1/TriggerActionTransferAgent": trigger_action_transfer_agent
 "/ces:v1/TriggerActionTransferAgent/agent": agent
 "/ces:v1/TurnCompletedEvent": turn_completed_event
