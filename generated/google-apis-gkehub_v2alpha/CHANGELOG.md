@@ -1,5 +1,9 @@
 # Release history for google-apis-gkehub_v2alpha
 
+### v0.44.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261201
+
 ### v0.43.0 (2026-12-06)
 
 * Unspecified changes
