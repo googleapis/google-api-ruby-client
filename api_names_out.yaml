@@ -314488,6 +314488,7 @@
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1AudioResponseFormat/mimeType": mime_type
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1AudioResponseFormat/sampleRate": sample_rate
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1AudioTranscription": google_cloud_aiplatform_v1beta1_audio_transcription
+"/firebaseml:v2beta/GoogleCloudAiplatformV1beta1AudioTranscription/languageCode": language_code
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1AudioTranscription/speakerLabel": speaker_label
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1AudioTranscription/text": text
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1AudioTranscription/words": words
@@ -314633,6 +314634,7 @@
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1FunctionDeclaration": google_cloud_aiplatform_v1beta1_function_declaration
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1FunctionDeclaration/behavior": behavior
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1FunctionDeclaration/description": description
+"/firebaseml:v2beta/GoogleCloudAiplatformV1beta1FunctionDeclaration/interimResponse": interim_response
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1FunctionDeclaration/name": name
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1FunctionDeclaration/parameters": parameters
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1FunctionDeclaration/parametersJsonSchema": parameters_json_schema
@@ -314865,13 +314867,17 @@
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1GroundingSupport/segment": segment
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1ImageConfig": google_cloud_aiplatform_v1beta1_image_config
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1ImageConfig/aspectRatio": aspect_ratio
+"/firebaseml:v2beta/GoogleCloudAiplatformV1beta1ImageConfig/background": background
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1ImageConfig/imageOutputOptions": image_output_options
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1ImageConfig/imageSize": image_size
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1ImageConfig/personGeneration": person_generation
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1ImageConfig/prominentPeople": prominent_people
+"/firebaseml:v2beta/GoogleCloudAiplatformV1beta1ImageConfig/task": task
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1ImageConfigImageOutputOptions": google_cloud_aiplatform_v1beta1_image_config_image_output_options
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1ImageConfigImageOutputOptions/compressionQuality": compression_quality
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1ImageConfigImageOutputOptions/mimeType": mime_type
+"/firebaseml:v2beta/GoogleCloudAiplatformV1beta1ImageMetadata": google_cloud_aiplatform_v1beta1_image_metadata
+"/firebaseml:v2beta/GoogleCloudAiplatformV1beta1ImageMetadata/referenceType": reference_type
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1ImageResponseFormat": google_cloud_aiplatform_v1beta1_image_response_format
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1ImageResponseFormat/aspectRatio": aspect_ratio
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1ImageResponseFormat/delivery": delivery
@@ -314907,6 +314913,7 @@
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1Part/fileData": file_data
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1Part/functionCall": function_call
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1Part/functionResponse": function_response
+"/firebaseml:v2beta/GoogleCloudAiplatformV1beta1Part/imageMetadata": image_metadata
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1Part/inlineData": inline_data
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1Part/mediaProcessing": media_processing
 "/firebaseml:v2beta/GoogleCloudAiplatformV1beta1Part/mediaResolution": media_resolution
