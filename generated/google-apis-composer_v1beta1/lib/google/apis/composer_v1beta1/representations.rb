@@ -406,6 +406,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class UserWorkloadsConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class UserWorkloadsConfigMap
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -413,6 +419,12 @@ module Google
       end
       
       class UserWorkloadsSecret
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class UserWorkloadsServiceAccount
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -653,6 +665,8 @@ module Google
           property :scheduled_hibernation_config, as: 'scheduledHibernationConfig', class: Google::Apis::ComposerV1beta1::ScheduledHibernationConfig, decorator: Google::Apis::ComposerV1beta1::ScheduledHibernationConfig::Representation
       
           property :software_config, as: 'softwareConfig', class: Google::Apis::ComposerV1beta1::SoftwareConfig, decorator: Google::Apis::ComposerV1beta1::SoftwareConfig::Representation
+      
+          property :user_workloads_config, as: 'userWorkloadsConfig', class: Google::Apis::ComposerV1beta1::UserWorkloadsConfig, decorator: Google::Apis::ComposerV1beta1::UserWorkloadsConfig::Representation
       
           property :web_server_config, as: 'webServerConfig', class: Google::Apis::ComposerV1beta1::WebServerConfig, decorator: Google::Apis::ComposerV1beta1::WebServerConfig::Representation
       
@@ -1081,6 +1095,14 @@ module Google
         end
       end
       
+      class UserWorkloadsConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :service_accounts, as: 'serviceAccounts', class: Google::Apis::ComposerV1beta1::UserWorkloadsServiceAccount, decorator: Google::Apis::ComposerV1beta1::UserWorkloadsServiceAccount::Representation
+      
+        end
+      end
+      
       class UserWorkloadsConfigMap
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -1095,6 +1117,14 @@ module Google
           hash :data, as: 'data'
           property :name, as: 'name'
           property :type, as: 'type'
+        end
+      end
+      
+      class UserWorkloadsServiceAccount
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :google_service_account, as: 'googleServiceAccount'
+          property :kubernetes_service_account, as: 'kubernetesServiceAccount'
         end
       end
       
