@@ -406,6 +406,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class Metrics
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class NetworkConfig
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -912,6 +918,8 @@ module Google
           property :log_streaming_option, as: 'logStreamingOption'
           property :logging, as: 'logging'
           property :machine_type, as: 'machineType'
+          property :metrics, as: 'metrics', class: Google::Apis::CloudbuildV1::Metrics, decorator: Google::Apis::CloudbuildV1::Metrics::Representation
+      
           property :pool, as: 'pool', class: Google::Apis::CloudbuildV1::PoolOption, decorator: Google::Apis::CloudbuildV1::PoolOption::Representation
       
           property :pubsub_topic, as: 'pubsubTopic'
@@ -1409,6 +1417,13 @@ module Google
           property :path, as: 'path'
           property :repository, as: 'repository'
           property :version, as: 'version'
+        end
+      end
+      
+      class Metrics
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :sampling_interval, as: 'samplingInterval'
         end
       end
       

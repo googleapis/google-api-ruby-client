@@ -1,5 +1,9 @@
 # Release history for google-apis-cloudbuild_v1
 
+### v0.88.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261208
+
 ### v0.87.0 (2026-12-06)
 
 * Unspecified changes
