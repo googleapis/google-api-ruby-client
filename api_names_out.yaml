@@ -385917,6 +385917,7 @@
 "/places:v1/GoogleMapsPlacesV1Place/currentOpeningHours": current_opening_hours
 "/places:v1/GoogleMapsPlacesV1Place/currentSecondaryOpeningHours": current_secondary_opening_hours
 "/places:v1/GoogleMapsPlacesV1Place/currentSecondaryOpeningHours/current_secondary_opening_hour": current_secondary_opening_hour
+"/places:v1/GoogleMapsPlacesV1Place/darkIconBackgroundColor": dark_icon_background_color
 "/places:v1/GoogleMapsPlacesV1Place/delivery": delivery
 "/places:v1/GoogleMapsPlacesV1Place/dineIn": dine_in
 "/places:v1/GoogleMapsPlacesV1Place/displayName": display_name

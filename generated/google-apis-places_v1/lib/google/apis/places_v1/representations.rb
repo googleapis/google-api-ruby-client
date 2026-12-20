@@ -820,6 +820,7 @@ module Google
       
           collection :current_secondary_opening_hours, as: 'currentSecondaryOpeningHours', class: Google::Apis::PlacesV1::GoogleMapsPlacesV1PlaceOpeningHours, decorator: Google::Apis::PlacesV1::GoogleMapsPlacesV1PlaceOpeningHours::Representation
       
+          property :dark_icon_background_color, as: 'darkIconBackgroundColor'
           property :delivery, as: 'delivery'
           property :dine_in, as: 'dineIn'
           property :display_name, as: 'displayName', class: Google::Apis::PlacesV1::GoogleTypeLocalizedText, decorator: Google::Apis::PlacesV1::GoogleTypeLocalizedText::Representation

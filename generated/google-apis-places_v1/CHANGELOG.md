@@ -1,5 +1,9 @@
 # Release history for google-apis-places_v1
 
+### v0.51.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261216
+
 ### v0.50.0 (2026-12-06)
 
 * Unspecified changes
