@@ -188,6 +188,9 @@ module Google
         def parse_error(body)
           obj = JSON.load(body)
           error = obj['error']
+          if error.is_a?(String)
+            return extract_string_error_details(obj)
+          end
           if error['details']
             return extract_v2_error_details(error)
           elsif error['errors']
@@ -197,6 +200,24 @@ module Google
           end
         rescue
           return [nil, nil]
+        end
+
+        # Extracts details from an OAuth2-style error message, in which "error"
+        # is a code rather than a nested object, optionally accompanied by an
+        # "error_description", e.g.
+        #   {"error": "invalid_grant", "error_description": "Code was already redeemed."}
+        # @param [Hash] obj
+        #  Parsed JSON
+        # @return [Array<(String, String)>]
+        #   Error reason and message
+        def extract_string_error_details(obj)
+          error = obj['error']
+          description = obj['error_description']
+          return [nil, nil] if error.empty?
+          return [error, description] if description.is_a?(String) && !description.empty?
+          # Without a description there is nothing to prefix the code with,
+          # so report the code alone as the message.
+          return [nil, error]
         end
 
         # Extracts details from a v1 error message
