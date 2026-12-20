@@ -2458,7 +2458,7 @@ module Google
         # input: dict[str, Any], callback_context: CallbackContext) -> Optional[dict[str,
         # Any]]: To catch a specific tool call: def fake_`tool_id`(tool: Tool, input:
         # dict[str, Any], callback_context: CallbackContext) -> Optional[dict[str, Any]]:
-        # If the function returns None, the real tool will be invoked instead.
+        # If the function returns None, an empty dictionary (``) will be returned.
         # Corresponds to the JSON property `pythonCode`
         # @return [String]
         attr_accessor :python_code
@@ -3486,9 +3486,7 @@ module Google
         # @return [Google::Apis::CesV1::InstagramCredentials]
         attr_accessor :instagram_credentials
       
-        # Optional. The modality of the deployment. Note: Deployment-level modality
-        # override is gated behind an allowlist. Contact the CXAS team to enable this
-        # field.
+        # Optional. The modality of the deployment.
         # Corresponds to the JSON property `modality`
         # @return [String]
         attr_accessor :modality
@@ -9961,6 +9959,13 @@ module Google
         # @return [Google::Apis::CesV1::TriggerActionRespondImmediately]
         attr_accessor :respond_immediately
       
+        # Sets session variables when the guardrail is triggered. Unlike the other
+        # actions, it doesn't stop or replace the agent's response: the flagged response
+        # is still delivered. Only supported for Agent Supervisor guardrails.
+        # Corresponds to the JSON property `setVariables`
+        # @return [Google::Apis::CesV1::TriggerActionSetVariables]
+        attr_accessor :set_variables
+      
         # The agent will transfer the conversation to a different agent.
         # Corresponds to the JSON property `transferAgent`
         # @return [Google::Apis::CesV1::TriggerActionTransferAgent]
@@ -9974,6 +9979,7 @@ module Google
         def update!(**args)
           @generative_answer = args[:generative_answer] if args.key?(:generative_answer)
           @respond_immediately = args[:respond_immediately] if args.key?(:respond_immediately)
+          @set_variables = args[:set_variables] if args.key?(:set_variables)
           @transfer_agent = args[:transfer_agent] if args.key?(:transfer_agent)
         end
       end
@@ -10041,6 +10047,28 @@ module Google
         def update!(**args)
           @disabled = args[:disabled] if args.key?(:disabled)
           @text = args[:text] if args.key?(:text)
+        end
+      end
+      
+      # Sets session variables when the guardrail is triggered. Unlike the other
+      # actions, it doesn't stop or replace the agent's response: the flagged response
+      # is still delivered. Only supported for Agent Supervisor guardrails.
+      class TriggerActionSetVariables
+        include Google::Apis::Core::Hashable
+      
+        # Required. The session variables to set, as a map from variable name to value.
+        # Existing variables with the same name are overwritten.
+        # Corresponds to the JSON property `variables`
+        # @return [Hash<String,Object>]
+        attr_accessor :variables
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @variables = args[:variables] if args.key?(:variables)
         end
       end
       

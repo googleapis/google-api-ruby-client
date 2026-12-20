@@ -1480,6 +1480,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class TriggerActionSetVariables
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class TriggerActionTransferAgent
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -4266,6 +4272,8 @@ module Google
       
           property :respond_immediately, as: 'respondImmediately', class: Google::Apis::CesV1::TriggerActionRespondImmediately, decorator: Google::Apis::CesV1::TriggerActionRespondImmediately::Representation
       
+          property :set_variables, as: 'setVariables', class: Google::Apis::CesV1::TriggerActionSetVariables, decorator: Google::Apis::CesV1::TriggerActionSetVariables::Representation
+      
           property :transfer_agent, as: 'transferAgent', class: Google::Apis::CesV1::TriggerActionTransferAgent, decorator: Google::Apis::CesV1::TriggerActionTransferAgent::Representation
       
         end
@@ -4291,6 +4299,13 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :disabled, as: 'disabled'
           property :text, as: 'text'
+        end
+      end
+      
+      class TriggerActionSetVariables
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          hash :variables, as: 'variables'
         end
       end
       
