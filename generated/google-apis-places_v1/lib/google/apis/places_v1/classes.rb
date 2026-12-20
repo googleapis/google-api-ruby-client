@@ -1198,10 +1198,18 @@ module Google
         # subfield, which draws from a predefined list of opening hours types (such as
         # DRIVE_THROUGH, PICKUP, or TAKEOUT) based on the types of the place. This field
         # includes the special_days subfield of all hours, set for dates that have
-        # exceptional hours.
+        # exceptional hours. If a secondary hours schedule is closed for the entire
+        # seven-day window (for example, due to special hours), `open_now` is `false`, `
+        # periods` is empty, `weekday_descriptions` lists all seven days as closed, and `
+        # next_open_time` is not set.
         # Corresponds to the JSON property `currentSecondaryOpeningHours`
         # @return [Array<Google::Apis::PlacesV1::GoogleMapsPlacesV1PlaceOpeningHours>]
         attr_accessor :current_secondary_opening_hours
+      
+        # Background color for icon_mask in dark mode in hex format, e.g. #F0B178.
+        # Corresponds to the JSON property `darkIconBackgroundColor`
+        # @return [String]
+        attr_accessor :dark_icon_background_color
       
         # Specifies if the business supports delivery.
         # Corresponds to the JSON property `delivery`
@@ -1225,7 +1233,10 @@ module Google
         # @return [Google::Apis::PlacesV1::GoogleTypeLocalizedText]
         attr_accessor :editorial_summary
       
-        # Entrances for this destination.
+        # Entrances for this destination. Entrances are only populated for public places,
+        # such as businesses, venues, or multi-unit complexes associated with a point
+        # of interest. Entrances are not populated for private residences, such as
+        # single-family homes.
         # Corresponds to the JSON property `entrances`
         # @return [Array<Google::Apis::PlacesV1::GoogleMapsPlacesV1PlaceEntrance>]
         attr_accessor :entrances
@@ -1660,6 +1671,7 @@ module Google
           @curbside_pickup = args[:curbside_pickup] if args.key?(:curbside_pickup)
           @current_opening_hours = args[:current_opening_hours] if args.key?(:current_opening_hours)
           @current_secondary_opening_hours = args[:current_secondary_opening_hours] if args.key?(:current_secondary_opening_hours)
+          @dark_icon_background_color = args[:dark_icon_background_color] if args.key?(:dark_icon_background_color)
           @delivery = args[:delivery] if args.key?(:delivery)
           @dine_in = args[:dine_in] if args.key?(:dine_in)
           @display_name = args[:display_name] if args.key?(:display_name)
@@ -1954,7 +1966,10 @@ module Google
       end
       
       # An entrance is a single latitude/longitude coordinate pair that defines the
-      # location of an entry and exit point for a place.
+      # location of a building entry point for a place. Entrances are only populated
+      # for public places, such as businesses, venues, or multi-unit complexes
+      # associated with a point of interest. Entrances are not populated for private
+      # residences, such as single-family homes.
       class GoogleMapsPlacesV1PlaceEntrance
         include Google::Apis::Core::Hashable
       
