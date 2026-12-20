@@ -69,6 +69,12 @@ module Google
       # Add nutrition data to Google Health, and edit or delete the data it adds.
       AUTH_GOOGLEHEALTH_NUTRITION_WRITEONLY = 'https://www.googleapis.com/auth/googlehealth.nutrition.writeonly'
 
+      # See your Google Health pregnancy data
+      AUTH_GOOGLEHEALTH_PREGNANCY_READONLY = 'https://www.googleapis.com/auth/googlehealth.pregnancy.readonly'
+
+      # Add pregnancy data to Google Health, and edit or delete the data it adds
+      AUTH_GOOGLEHEALTH_PREGNANCY_WRITEONLY = 'https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly'
+
       # See your Google Health profile data
       AUTH_GOOGLEHEALTH_PROFILE_READONLY = 'https://www.googleapis.com/auth/googlehealth.profile.readonly'
 
@@ -86,6 +92,12 @@ module Google
 
       # Add settings data to Google Health, and edit or delete the data it adds.
       AUTH_GOOGLEHEALTH_SETTINGS_WRITEONLY = 'https://www.googleapis.com/auth/googlehealth.settings.writeonly'
+
+      # See your Google Health sexual health data
+      AUTH_GOOGLEHEALTH_SEXUAL_HEALTH_READONLY = 'https://www.googleapis.com/auth/googlehealth.sexual_health.readonly'
+
+      # Add sexual health data to Google Health, and edit or delete the data it adds
+      AUTH_GOOGLEHEALTH_SEXUAL_HEALTH_WRITEONLY = 'https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly'
 
       # See your Google Health sleep data
       AUTH_GOOGLEHEALTH_SLEEP_READONLY = 'https://www.googleapis.com/auth/googlehealth.sleep.readonly'
