@@ -920,6 +920,47 @@ module Google
         end
       end
       
+      # Represents a whole or partial calendar date, such as a birthday. The time of
+      # day and time zone are either specified elsewhere or are insignificant. The
+      # date is relative to the Gregorian Calendar. This can represent one of the
+      # following: * A full date, with non-zero year, month, and day values. * A month
+      # and day, with a zero year (for example, an anniversary). * A year on its own,
+      # with a zero month and a zero day. * A year and month, with a zero day (for
+      # example, a credit card expiration date). Related types: * google.type.
+      # TimeOfDay * google.type.DateTime * google.protobuf.Timestamp
+      class Date
+        include Google::Apis::Core::Hashable
+      
+        # Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to
+        # specify a year by itself or a year and month where the day isn't significant.
+        # Corresponds to the JSON property `day`
+        # @return [Fixnum]
+        attr_accessor :day
+      
+        # Month of a year. Must be from 1 to 12, or 0 to specify a year without a month
+        # and day.
+        # Corresponds to the JSON property `month`
+        # @return [Fixnum]
+        attr_accessor :month
+      
+        # Year of the date. Must be from 1 to 9999, or 0 to specify a date without a
+        # year.
+        # Corresponds to the JSON property `year`
+        # @return [Fixnum]
+        attr_accessor :year
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @day = args[:day] if args.key?(:day)
+          @month = args[:month] if args.key?(:month)
+          @year = args[:year] if args.key?(:year)
+        end
+      end
+      
       # 
       class DateTime
         include Google::Apis::Core::Hashable
@@ -957,6 +998,51 @@ module Google
         # Update properties of this object
         def update!(**args)
           @date = args[:date] if args.key?(:date)
+        end
+      end
+      
+      # The aggregated metrics over a single time window specified by the given dates.
+      class DatedMetric
+        include Google::Apis::Core::Hashable
+      
+        # Represents a whole or partial calendar date, such as a birthday. The time of
+        # day and time zone are either specified elsewhere or are insignificant. The
+        # date is relative to the Gregorian Calendar. This can represent one of the
+        # following: * A full date, with non-zero year, month, and day values. * A month
+        # and day, with a zero year (for example, an anniversary). * A year on its own,
+        # with a zero month and a zero day. * A year and month, with a zero day (for
+        # example, a credit card expiration date). Related types: * google.type.
+        # TimeOfDay * google.type.DateTime * google.protobuf.Timestamp
+        # Corresponds to the JSON property `endDate`
+        # @return [Google::Apis::WalletobjectsV1::Date]
+        attr_accessor :end_date
+      
+        # The aggregated metrics over a single time window.
+        # Corresponds to the JSON property `metric`
+        # @return [Google::Apis::WalletobjectsV1::Metric]
+        attr_accessor :metric
+      
+        # Represents a whole or partial calendar date, such as a birthday. The time of
+        # day and time zone are either specified elsewhere or are insignificant. The
+        # date is relative to the Gregorian Calendar. This can represent one of the
+        # following: * A full date, with non-zero year, month, and day values. * A month
+        # and day, with a zero year (for example, an anniversary). * A year on its own,
+        # with a zero month and a zero day. * A year and month, with a zero day (for
+        # example, a credit card expiration date). Related types: * google.type.
+        # TimeOfDay * google.type.DateTime * google.protobuf.Timestamp
+        # Corresponds to the JSON property `startDate`
+        # @return [Google::Apis::WalletobjectsV1::Date]
+        attr_accessor :start_date
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @end_date = args[:end_date] if args.key?(:end_date)
+          @metric = args[:metric] if args.key?(:metric)
+          @start_date = args[:start_date] if args.key?(:start_date)
         end
       end
       
@@ -6243,6 +6329,37 @@ module Google
         end
       end
       
+      # The aggregated metrics over a single time window.
+      class Metric
+        include Google::Apis::Core::Hashable
+      
+        # The number of objects created.
+        # Corresponds to the JSON property `objectsCreatedCount`
+        # @return [Fixnum]
+        attr_accessor :objects_created_count
+      
+        # The number of views of saved passes.
+        # Corresponds to the JSON property `passViewsCount`
+        # @return [Fixnum]
+        attr_accessor :pass_views_count
+      
+        # The number of passes saved.
+        # Corresponds to the JSON property `passesSavedCount`
+        # @return [Fixnum]
+        attr_accessor :passes_saved_count
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @objects_created_count = args[:objects_created_count] if args.key?(:objects_created_count)
+          @pass_views_count = args[:pass_views_count] if args.key?(:pass_views_count)
+          @passes_saved_count = args[:passes_saved_count] if args.key?(:passes_saved_count)
+        end
+      end
+      
       # 
       class ModifyLinkedOfferObjects
         include Google::Apis::Core::Hashable
@@ -7238,6 +7355,25 @@ module Google
           @purchase_date_time = args[:purchase_date_time] if args.key?(:purchase_date_time)
           @purchase_receipt_number = args[:purchase_receipt_number] if args.key?(:purchase_receipt_number)
           @ticket_cost = args[:ticket_cost] if args.key?(:ticket_cost)
+        end
+      end
+      
+      # Response with the queried analytics.
+      class QueryAnalyticsResponse
+        include Google::Apis::Core::Hashable
+      
+        # The series of metrics over the requested date range.
+        # Corresponds to the JSON property `metrics`
+        # @return [Array<Google::Apis::WalletobjectsV1::DatedMetric>]
+        attr_accessor :metrics
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @metrics = args[:metrics] if args.key?(:metrics)
         end
       end
       

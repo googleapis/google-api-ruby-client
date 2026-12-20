@@ -1,5 +1,9 @@
 # Release history for google-apis-walletobjects_v1
 
+### v0.37.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261218
+
 ### v0.36.0 (2026-12-06)
 
 * Unspecified changes

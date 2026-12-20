@@ -51,6 +51,65 @@ module Google
           @batch_path = 'batch'
         end
         
+        # Returns analytics for a particular class over a requested date range.
+        # @param [Fixnum] issuer_id
+        #   Required. The ID of the issuer account.
+        # @param [String] class_id
+        #   Required. The ID of the class. Analytics data is queried on a per-class basis.
+        #   Class IDs should follow the format `issuerID.identifier` where `issuerID` is
+        #   issued by Google and `identifier` is chosen by you.
+        # @param [Fixnum] end_date_day
+        #   Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to
+        #   specify a year by itself or a year and month where the day isn't significant.
+        # @param [Fixnum] end_date_month
+        #   Month of a year. Must be from 1 to 12, or 0 to specify a year without a month
+        #   and day.
+        # @param [Fixnum] end_date_year
+        #   Year of the date. Must be from 1 to 9999, or 0 to specify a date without a
+        #   year.
+        # @param [Fixnum] start_date_day
+        #   Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to
+        #   specify a year by itself or a year and month where the day isn't significant.
+        # @param [Fixnum] start_date_month
+        #   Month of a year. Must be from 1 to 12, or 0 to specify a year without a month
+        #   and day.
+        # @param [Fixnum] start_date_year
+        #   Year of the date. Must be from 1 to 9999, or 0 to specify a date without a
+        #   year.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::WalletobjectsV1::QueryAnalyticsResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::WalletobjectsV1::QueryAnalyticsResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def query_analytic_analytics(issuer_id, class_id: nil, end_date_day: nil, end_date_month: nil, end_date_year: nil, start_date_day: nil, start_date_month: nil, start_date_year: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'walletobjects/v1/analytics/{issuerId}', options)
+          command.response_representation = Google::Apis::WalletobjectsV1::QueryAnalyticsResponse::Representation
+          command.response_class = Google::Apis::WalletobjectsV1::QueryAnalyticsResponse
+          command.params['issuerId'] = issuer_id unless issuer_id.nil?
+          command.query['classId'] = class_id unless class_id.nil?
+          command.query['endDate.day'] = end_date_day unless end_date_day.nil?
+          command.query['endDate.month'] = end_date_month unless end_date_month.nil?
+          command.query['endDate.year'] = end_date_year unless end_date_year.nil?
+          command.query['startDate.day'] = start_date_day unless start_date_day.nil?
+          command.query['startDate.month'] = start_date_month unless start_date_month.nil?
+          command.query['startDate.year'] = start_date_year unless start_date_year.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Adds a message to the event ticket class referenced by the given class ID.
         # @param [String] resource_id
         #   The unique identifier for a class. This ID must be unique across all classes
