@@ -1,0 +1,7 @@
+{
+    "api_id": "businessprofilereviews:v1alpha",
+    "name_pretty": "Business Profile Reviews API",
+    "distribution_name": "google-apis-businessprofilereviews_v1alpha",
+    "language": "ruby",
+    "library_type": "REST"
+}
