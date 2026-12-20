@@ -1516,8 +1516,12 @@ module Google
         # @return [Google::Apis::GkehubV2::Origin]
         attr_accessor :origin
       
-        # **Policy Controller**: Configuration for a single cluster. Intended to
-        # parallel the PolicyController CR.
+        # Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission,
+        # or self-managed OPA Gatekeeper instead. Policy Controller reaches end of
+        # support on December 31, 2027. For migration steps, see https://cloud.google.
+        # com/kubernetes-engine/docs/deprecations/policy-controller. **Policy Controller*
+        # *: Configuration for a single cluster. Intended to parallel the
+        # PolicyController CR.
         # Corresponds to the JSON property `policycontroller`
         # @return [Google::Apis::GkehubV2::PolicyControllerSpec]
         attr_accessor :policycontroller
@@ -1588,7 +1592,11 @@ module Google
         # @return [Google::Apis::GkehubV2::MeteringState]
         attr_accessor :metering
       
-        # **Policy Controller**: State for a single cluster.
+        # Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission,
+        # or self-managed OPA Gatekeeper instead. Policy Controller reaches end of
+        # support on December 31, 2027. For migration steps, see https://cloud.google.
+        # com/kubernetes-engine/docs/deprecations/policy-controller. **Policy Controller*
+        # *: State for a single cluster.
         # Corresponds to the JSON property `policycontroller`
         # @return [Google::Apis::GkehubV2::PolicyControllerState]
         attr_accessor :policycontroller
@@ -3019,8 +3027,12 @@ module Google
         end
       end
       
-      # **Policy Controller**: Configuration for a single cluster. Intended to
-      # parallel the PolicyController CR.
+      # Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission,
+      # or self-managed OPA Gatekeeper instead. Policy Controller reaches end of
+      # support on December 31, 2027. For migration steps, see https://cloud.google.
+      # com/kubernetes-engine/docs/deprecations/policy-controller. **Policy Controller*
+      # *: Configuration for a single cluster. Intended to parallel the
+      # PolicyController CR.
       class PolicyControllerSpec
         include Google::Apis::Core::Hashable
       
@@ -3045,7 +3057,11 @@ module Google
         end
       end
       
-      # **Policy Controller**: State for a single cluster.
+      # Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission,
+      # or self-managed OPA Gatekeeper instead. Policy Controller reaches end of
+      # support on December 31, 2027. For migration steps, see https://cloud.google.
+      # com/kubernetes-engine/docs/deprecations/policy-controller. **Policy Controller*
+      # *: State for a single cluster.
       class PolicyControllerState
         include Google::Apis::Core::Hashable
       
