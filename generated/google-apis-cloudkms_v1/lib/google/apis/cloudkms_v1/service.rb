@@ -85,7 +85,8 @@ module Google
         end
         
         # Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder,
-        # or project.
+        # or project. # IAM Permissions Authorization requires the following IAM
+        # permission on the specified resource `name`: - `cloudkms.kajPolicyConfigs.get`
         # @param [String] name
         #   Required. Specifies the name of the KeyAccessJustificationsPolicyConfig to get.
         # @param [String] fields
@@ -195,7 +196,9 @@ module Google
         end
         
         # Updates the KeyAccessJustificationsPolicyConfig for a given organization,
-        # folder, or project.
+        # folder, or project. # IAM Permissions Authorization requires the following IAM
+        # permission on the specified resource `key_access_justifications_policy_config.
+        # name`: - `cloudkms.kajPolicyConfigs.update`
         # @param [String] name
         #   Identifier. Represents the resource name for this
         #   KeyAccessJustificationsPolicyConfig in the format of "`organizations|folders|
@@ -234,7 +237,8 @@ module Google
         end
         
         # Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder,
-        # or project.
+        # or project. # IAM Permissions Authorization requires the following IAM
+        # permission on the specified resource `name`: - `cloudkms.kajPolicyConfigs.get`
         # @param [String] name
         #   Required. Specifies the name of the KeyAccessJustificationsPolicyConfig to get.
         # @param [String] fields
@@ -265,7 +269,9 @@ module Google
         end
         
         # Updates the KeyAccessJustificationsPolicyConfig for a given organization,
-        # folder, or project.
+        # folder, or project. # IAM Permissions Authorization requires the following IAM
+        # permission on the specified resource `key_access_justifications_policy_config.
+        # name`: - `cloudkms.kajPolicyConfigs.update`
         # @param [String] name
         #   Identifier. Represents the resource name for this
         #   KeyAccessJustificationsPolicyConfig in the format of "`organizations|folders|
@@ -336,7 +342,8 @@ module Google
         end
         
         # Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder,
-        # or project.
+        # or project. # IAM Permissions Authorization requires the following IAM
+        # permission on the specified resource `name`: - `cloudkms.kajPolicyConfigs.get`
         # @param [String] name
         #   Required. Specifies the name of the KeyAccessJustificationsPolicyConfig to get.
         # @param [String] fields
@@ -404,7 +411,9 @@ module Google
         end
         
         # Returns the KeyAccessJustificationsEnrollmentConfig of the resource closest to
-        # the given project in hierarchy.
+        # the given project in hierarchy. # IAM Permissions Authorization requires the
+        # following IAM permission on the specified resource `project`: - `cloudkms.
+        # projects.showEffectiveKajEnrollmentConfig`
         # @param [String] project
         #   Required. Specifies the number or id of the project to get the effective
         #   KeyAccessJustificationsEnrollmentConfig for.
@@ -436,7 +445,9 @@ module Google
         end
         
         # Returns the KeyAccessJustificationsPolicyConfig of the resource closest to the
-        # given project in hierarchy.
+        # given project in hierarchy. # IAM Permissions Authorization requires the
+        # following IAM permission on the specified resource `project`: - `cloudkms.
+        # projects.showEffectiveKajPolicyConfig`
         # @param [String] project
         #   Required. Specifies the number or id of the project to get the effective
         #   KeyAccessJustificationsPolicyConfig. In the format of "projects/`|`"
@@ -510,7 +521,9 @@ module Google
         end
         
         # Updates the KeyAccessJustificationsPolicyConfig for a given organization,
-        # folder, or project.
+        # folder, or project. # IAM Permissions Authorization requires the following IAM
+        # permission on the specified resource `key_access_justifications_policy_config.
+        # name`: - `cloudkms.kajPolicyConfigs.update`
         # @param [String] name
         #   Identifier. Represents the resource name for this
         #   KeyAccessJustificationsPolicyConfig in the format of "`organizations|folders|
@@ -549,7 +562,9 @@ module Google
         end
         
         # Generate random bytes using the Cloud KMS randomness source in the provided
-        # location.
+        # location. # IAM Permissions Authorization requires the following IAM
+        # permission on the specified resource `location`: - `cloudkms.locations.
+        # generateRandomBytes`
         # @param [String] location
         #   The project-specific location in which to generate random bytes. For example, "
         #   projects/my-project/locations/us-central1".
@@ -699,9 +714,11 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Updates the EkmConfig singleton resource for a given project and location.
+        # Updates the EkmConfig singleton resource for a given project and location. #
+        # IAM Permissions Authorization requires the following IAM permission on the
+        # specified resource `ekm_config.name`: - `cloudkms.ekmConfigs.update`
         # @param [String] name
-        #   Output only. The resource name for the EkmConfig in the format `projects/*/
+        #   Identifier. The resource name for the EkmConfig in the format `projects/*/
         #   locations/*/ekmConfig`.
         # @param [Google::Apis::CloudkmsV1::EkmConfig] ekm_config_object
         # @param [String] update_mask
@@ -737,7 +754,13 @@ module Google
         end
         
         # Gets the access control policy for a resource. Returns an empty policy if the
-        # resource exists and does not have a policy set.
+        # resource exists and does not have a policy set. # IAM Permissions
+        # Authorization requires the following IAM permission on the specified `resource`
+        # , depending on the resource type: - `cloudkms.keyRings.getIamPolicy` (for a `
+        # KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) - `cloudkms.
+        # importJobs.getIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.
+        # getIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.getIamPolicy` (
+        # for an `EkmConnection`)
         # @param [String] resource
         #   REQUIRED: The resource for which the policy is being requested. See [Resource
         #   names](https://cloud.google.com/apis/design/resource_names) for the
@@ -783,7 +806,13 @@ module Google
         
         # Sets the access control policy on the specified resource. Replaces any
         # existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `
-        # PERMISSION_DENIED` errors.
+        # PERMISSION_DENIED` errors. # IAM Permissions Authorization requires the
+        # following IAM permission on the specified `resource`, depending on the
+        # resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) - `
+        # cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.
+        # setIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for
+        # an `EkmConfig`) - `cloudkms.ekmConnections.setIamPolicy` (for an `
+        # EkmConnection`)
         # @param [String] resource
         #   REQUIRED: The resource for which the policy is being specified. See [Resource
         #   names](https://cloud.google.com/apis/design/resource_names) for the
@@ -822,7 +851,10 @@ module Google
         # resource does not exist, this will return an empty set of permissions, not a `
         # NOT_FOUND` error. Note: This operation is designed to be used for building
         # permission-aware UIs and command-line tools, not for authorization checking.
-        # This operation may "fail open" without warning.
+        # This operation may "fail open" without warning. # IAM Permissions Calling this
+        # method does not require any IAM permissions on `resource`. The response
+        # returns the subset of the requested `permissions` that the caller has on `
+        # resource`.
         # @param [String] resource
         #   REQUIRED: The resource for which the policy detail is being requested. See [
         #   Resource names](https://cloud.google.com/apis/design/resource_names) for the
@@ -926,7 +958,13 @@ module Google
         end
         
         # Gets the access control policy for a resource. Returns an empty policy if the
-        # resource exists and does not have a policy set.
+        # resource exists and does not have a policy set. # IAM Permissions
+        # Authorization requires the following IAM permission on the specified `resource`
+        # , depending on the resource type: - `cloudkms.keyRings.getIamPolicy` (for a `
+        # KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) - `cloudkms.
+        # importJobs.getIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.
+        # getIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.getIamPolicy` (
+        # for an `EkmConnection`)
         # @param [String] resource
         #   REQUIRED: The resource for which the policy is being requested. See [Resource
         #   names](https://cloud.google.com/apis/design/resource_names) for the
@@ -1022,9 +1060,11 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Updates an EkmConnection's metadata.
+        # Updates an EkmConnection's metadata. # IAM Permissions Authorization requires
+        # the following IAM permission on the specified resource `ekm_connection.name`: -
+        # `cloudkms.ekmConnections.update`
         # @param [String] name
-        #   Output only. The resource name for the EkmConnection in the format `projects/*/
+        #   Identifier. The resource name for the EkmConnection in the format `projects/*/
         #   locations/*/ekmConnections/*`.
         # @param [Google::Apis::CloudkmsV1::EkmConnection] ekm_connection_object
         # @param [String] update_mask
@@ -1061,7 +1101,13 @@ module Google
         
         # Sets the access control policy on the specified resource. Replaces any
         # existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `
-        # PERMISSION_DENIED` errors.
+        # PERMISSION_DENIED` errors. # IAM Permissions Authorization requires the
+        # following IAM permission on the specified `resource`, depending on the
+        # resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) - `
+        # cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.
+        # setIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for
+        # an `EkmConfig`) - `cloudkms.ekmConnections.setIamPolicy` (for an `
+        # EkmConnection`)
         # @param [String] resource
         #   REQUIRED: The resource for which the policy is being specified. See [Resource
         #   names](https://cloud.google.com/apis/design/resource_names) for the
@@ -1100,7 +1146,10 @@ module Google
         # resource does not exist, this will return an empty set of permissions, not a `
         # NOT_FOUND` error. Note: This operation is designed to be used for building
         # permission-aware UIs and command-line tools, not for authorization checking.
-        # This operation may "fail open" without warning.
+        # This operation may "fail open" without warning. # IAM Permissions Calling this
+        # method does not require any IAM permissions on `resource`. The response
+        # returns the subset of the requested `permissions` that the caller has on `
+        # resource`.
         # @param [String] resource
         #   REQUIRED: The resource for which the policy detail is being requested. See [
         #   Resource names](https://cloud.google.com/apis/design/resource_names) for the
@@ -1394,7 +1443,13 @@ module Google
         end
         
         # Gets the access control policy for a resource. Returns an empty policy if the
-        # resource exists and does not have a policy set.
+        # resource exists and does not have a policy set. # IAM Permissions
+        # Authorization requires the following IAM permission on the specified `resource`
+        # , depending on the resource type: - `cloudkms.keyRings.getIamPolicy` (for a `
+        # KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) - `cloudkms.
+        # importJobs.getIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.
+        # getIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.getIamPolicy` (
+        # for an `EkmConnection`)
         # @param [String] resource
         #   REQUIRED: The resource for which the policy is being requested. See [Resource
         #   names](https://cloud.google.com/apis/design/resource_names) for the
@@ -1492,7 +1547,13 @@ module Google
         
         # Sets the access control policy on the specified resource. Replaces any
         # existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `
-        # PERMISSION_DENIED` errors.
+        # PERMISSION_DENIED` errors. # IAM Permissions Authorization requires the
+        # following IAM permission on the specified `resource`, depending on the
+        # resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) - `
+        # cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.
+        # setIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for
+        # an `EkmConfig`) - `cloudkms.ekmConnections.setIamPolicy` (for an `
+        # EkmConnection`)
         # @param [String] resource
         #   REQUIRED: The resource for which the policy is being specified. See [Resource
         #   names](https://cloud.google.com/apis/design/resource_names) for the
@@ -1531,7 +1592,10 @@ module Google
         # resource does not exist, this will return an empty set of permissions, not a `
         # NOT_FOUND` error. Note: This operation is designed to be used for building
         # permission-aware UIs and command-line tools, not for authorization checking.
-        # This operation may "fail open" without warning.
+        # This operation may "fail open" without warning. # IAM Permissions Calling this
+        # method does not require any IAM permissions on `resource`. The response
+        # returns the subset of the requested `permissions` that the caller has on `
+        # resource`.
         # @param [String] resource
         #   REQUIRED: The resource for which the policy detail is being requested. See [
         #   Resource names](https://cloud.google.com/apis/design/resource_names) for the
@@ -1567,7 +1631,19 @@ module Google
         end
         
         # Create a new CryptoKey within a KeyRing. CryptoKey.purpose and CryptoKey.
-        # version_template.algorithm are required.
+        # version_template.algorithm are required. # IAM Permissions Authorization
+        # requires the following IAM permission on the specified resource `parent`: - `
+        # cloudkms.cryptoKeys.create` Some key configurations require the following
+        # additional permissions: - `cloudkms.ekmConnections.use` on the `EkmConnection`
+        # specified in crypto_key_backend when protection_level is `EXTERNAL_VPC` and
+        # crypto_key_backend is set - `cloudkms.singleTenantHsmInstances.use` on the `
+        # SingleTenantHsmInstance` specified in crypto_key_backend when protection_level
+        # is `HSM_SINGLE_TENANT` - `cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on `
+        # parent` when algorithm is `RSA_SIGN_RAW_PKCS1_2048`, `RSA_SIGN_RAW_PKCS1_3072`,
+        # or `RSA_SIGN_RAW_PKCS1_4096` - `cloudkms.cryptoKeyVersions.
+        # manageRawAesCbcKeys` on `parent` when algorithm is `AES_128_CBC` or `
+        # AES_256_CBC` - `cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on `parent`
+        # when algorithm is `AES_128_CTR` or `AES_256_CTR`
         # @param [String] parent
         #   Required. The name of the KeyRing associated with the CryptoKeys.
         # @param [Google::Apis::CloudkmsV1::CryptoKey] crypto_key_object
@@ -1751,7 +1827,13 @@ module Google
         end
         
         # Gets the access control policy for a resource. Returns an empty policy if the
-        # resource exists and does not have a policy set.
+        # resource exists and does not have a policy set. # IAM Permissions
+        # Authorization requires the following IAM permission on the specified `resource`
+        # , depending on the resource type: - `cloudkms.keyRings.getIamPolicy` (for a `
+        # KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) - `cloudkms.
+        # importJobs.getIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.
+        # getIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.getIamPolicy` (
+        # for an `EkmConnection`)
         # @param [String] resource
         #   REQUIRED: The resource for which the policy is being requested. See [Resource
         #   names](https://cloud.google.com/apis/design/resource_names) for the
@@ -1850,9 +1932,17 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Update a CryptoKey.
+        # Update a CryptoKey. # IAM Permissions Authorization requires the following IAM
+        # permission on the specified resource `crypto_key.name`: - `cloudkms.cryptoKeys.
+        # update` In addition, when updating algorithm, authorization requires: - `
+        # cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on `crypto_key.name` when
+        # setting algorithm to `RSA_SIGN_RAW_PKCS1_2048`, `RSA_SIGN_RAW_PKCS1_3072`, or `
+        # RSA_SIGN_RAW_PKCS1_4096` - `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys` on
+        # `crypto_key.name` when setting algorithm to `AES_128_CBC` or `AES_256_CBC` - `
+        # cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on `crypto_key.name` when
+        # setting algorithm to `AES_128_CTR` or `AES_256_CTR`
         # @param [String] name
-        #   Output only. The resource name for this CryptoKey in the format `projects/*/
+        #   Identifier. The resource name for this CryptoKey in the format `projects/*/
         #   locations/*/keyRings/*/cryptoKeys/*`.
         # @param [Google::Apis::CloudkmsV1::CryptoKey] crypto_key_object
         # @param [String] update_mask
@@ -1889,7 +1979,13 @@ module Google
         
         # Sets the access control policy on the specified resource. Replaces any
         # existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `
-        # PERMISSION_DENIED` errors.
+        # PERMISSION_DENIED` errors. # IAM Permissions Authorization requires the
+        # following IAM permission on the specified `resource`, depending on the
+        # resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) - `
+        # cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.
+        # setIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for
+        # an `EkmConfig`) - `cloudkms.ekmConnections.setIamPolicy` (for an `
+        # EkmConnection`)
         # @param [String] resource
         #   REQUIRED: The resource for which the policy is being specified. See [Resource
         #   names](https://cloud.google.com/apis/design/resource_names) for the
@@ -1928,7 +2024,10 @@ module Google
         # resource does not exist, this will return an empty set of permissions, not a `
         # NOT_FOUND` error. Note: This operation is designed to be used for building
         # permission-aware UIs and command-line tools, not for authorization checking.
-        # This operation may "fail open" without warning.
+        # This operation may "fail open" without warning. # IAM Permissions Calling this
+        # method does not require any IAM permissions on `resource`. The response
+        # returns the subset of the requested `permissions` that the caller has on `
+        # resource`.
         # @param [String] resource
         #   REQUIRED: The resource for which the policy detail is being requested. See [
         #   Resource names](https://cloud.google.com/apis/design/resource_names) for the
@@ -2067,7 +2166,17 @@ module Google
         end
         
         # Create a new CryptoKeyVersion in a CryptoKey. The server will assign the next
-        # sequential id. If unset, state will be set to ENABLED.
+        # sequential id. If unset, state will be set to ENABLED. # IAM Permissions
+        # Authorization requires the following IAM permission on the specified resource `
+        # parent`: - `cloudkms.cryptoKeyVersions.create` Some key configurations require
+        # the following additional permissions: - `cloudkms.ekmConnections.use` on the `
+        # EkmConnection` specified in ekm_connection_backend_override when set - `
+        # cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on `parent` when the parent key'
+        # s algorithm is `RSA_SIGN_RAW_PKCS1_2048`, `RSA_SIGN_RAW_PKCS1_3072`, or `
+        # RSA_SIGN_RAW_PKCS1_4096` - `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys` on
+        # `parent` when the parent key's algorithm is `AES_128_CBC` or `AES_256_CBC` - `
+        # cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on `parent` when the parent
+        # key's algorithm is `AES_128_CTR` or `AES_256_CTR`
         # @param [String] parent
         #   Required. The name of the CryptoKey associated with the CryptoKeyVersions.
         # @param [Google::Apis::CloudkmsV1::CryptoKeyVersion] crypto_key_version_object
@@ -2210,7 +2319,9 @@ module Google
         # Exports a CryptoKeyVersion with a trusted key. The CryptoKeyVersion must have
         # trusted_wrapping_enabled set to true. The CryptoKeyVersion of the [
         # wrapping_key] must have the AES_WRAPPING purpose. The [wrapping_key] must have
-        # the AES_256_KWP algorithm.
+        # the AES_256_KWP algorithm. # IAM Permissions Authorization requires the
+        # following IAM permissions: - `cloudkms.cryptoKeyVersions.get` on `name` - `
+        # cloudkms.cryptoKeyVersions.trustedImportExport` on `wrapping_key`
         # @param [String] name
         #   Required. The name of the CryptoKeyVersion to export. The CryptoKeyVersion
         #   must have trusted_wrapping_enabled set to true.
@@ -2317,7 +2428,18 @@ module Google
         # a CryptoKey. If a CryptoKeyVersion is additionally specified in the request,
         # key material will be reimported into that version. Otherwise, a new version
         # will be created, and will be assigned the next sequential id within the
-        # CryptoKey.
+        # CryptoKey. # IAM Permissions Authorization requires the following IAM
+        # permissions: - `cloudkms.cryptoKeyVersions.create` on `parent` when creating a
+        # new CryptoKeyVersion (when `crypto_key_version` is not specified), or `
+        # cloudkms.cryptoKeyVersions.update` on `crypto_key_version` when reimporting
+        # into an existing version - `cloudkms.importJobs.useToImport` on `import_job`
+        # Some key configurations require the following additional permissions: - `
+        # cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on `parent` when `algorithm` is
+        # `RSA_SIGN_RAW_PKCS1_2048`, `RSA_SIGN_RAW_PKCS1_3072`, or `
+        # RSA_SIGN_RAW_PKCS1_4096` - `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys` on
+        # `parent` when `algorithm` is `AES_128_CBC` or `AES_256_CBC` - `cloudkms.
+        # cryptoKeyVersions.manageRawAesCtrKeys` on `parent` when `algorithm` is `
+        # AES_128_CTR` or `AES_256_CTR`
         # @param [String] parent
         #   Required. The name of the CryptoKey to be imported into. The create permission
         #   is only required on this key when creating a new CryptoKeyVersion.
@@ -2356,7 +2478,12 @@ module Google
         # specified in the request, key material will be reimported into that version.
         # Otherwise, a new version will be created, and will be assigned the next
         # sequential id within the CryptoKey. The CryptoKeyVersion will have
-        # trusted_wrapping_enabled set to true.
+        # trusted_wrapping_enabled set to true. # IAM Permissions Authorization requires
+        # the following IAM permissions: - `cloudkms.cryptoKeyVersions.create` on `
+        # parent` when creating a new CryptoKeyVersion (when `crypto_key_version` is not
+        # specified), or `cloudkms.cryptoKeyVersions.update` on `crypto_key_version`
+        # when reimporting into an existing version - `cloudkms.cryptoKeyVersions.
+        # trustedImportExport` on `importing_key`
         # @param [String] parent
         #   Required. The name of the CryptoKey to be imported into.
         # @param [Google::Apis::CloudkmsV1::ImportTrustedKeyWrappedCryptoKeyVersionRequest] import_trusted_key_wrapped_crypto_key_version_request_object
@@ -2515,9 +2642,16 @@ module Google
         
         # Update a CryptoKeyVersion's metadata. state may be changed between ENABLED and
         # DISABLED using this method. See DestroyCryptoKeyVersion and
-        # RestoreCryptoKeyVersion to move between other states.
+        # RestoreCryptoKeyVersion to move between other states. # IAM Permissions
+        # Authorization requires the following IAM permission on the specified resource `
+        # crypto_key_version.name`: - `cloudkms.cryptoKeyVersions.update` In addition,
+        # when changing the `EkmConnection` associated with an `EXTERNAL_VPC` key
+        # version (for example, when updating ekm_connection_backend_override or
+        # changing protection_level from `EXTERNAL` to `EXTERNAL_VPC`), authorization
+        # requires the following IAM permission on the target `EkmConnection`: - `
+        # cloudkms.ekmConnections.use`
         # @param [String] name
-        #   Output only. The resource name for this CryptoKeyVersion in the format `
+        #   Identifier. The resource name for this CryptoKeyVersion in the format `
         #   projects/*/locations/*/keyRings/*/cryptoKeys/*/cryptoKeyVersions/*`.
         # @param [Google::Apis::CloudkmsV1::CryptoKeyVersion] crypto_key_version_object
         # @param [String] update_mask
@@ -2656,7 +2790,12 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Create a new ImportJob within a KeyRing. ImportJob.import_method is required.
+        # Create a new ImportJob within a KeyRing. ImportJob.import_method is required. #
+        # IAM Permissions Authorization requires the following IAM permission on the
+        # specified resource `parent`: - `cloudkms.importJobs.create` In addition, when
+        # protection_level is `HSM_SINGLE_TENANT`, authorization requires the following
+        # IAM permission on the `SingleTenantHsmInstance` specified in
+        # crypto_key_backend: - `cloudkms.singleTenantHsmInstances.use`
         # @param [String] parent
         #   Required. The name of the KeyRing associated with the ImportJobs.
         # @param [Google::Apis::CloudkmsV1::ImportJob] import_job_object
@@ -2732,7 +2871,13 @@ module Google
         end
         
         # Gets the access control policy for a resource. Returns an empty policy if the
-        # resource exists and does not have a policy set.
+        # resource exists and does not have a policy set. # IAM Permissions
+        # Authorization requires the following IAM permission on the specified `resource`
+        # , depending on the resource type: - `cloudkms.keyRings.getIamPolicy` (for a `
+        # KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) - `cloudkms.
+        # importJobs.getIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.
+        # getIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.getIamPolicy` (
+        # for an `EkmConnection`)
         # @param [String] resource
         #   REQUIRED: The resource for which the policy is being requested. See [Resource
         #   names](https://cloud.google.com/apis/design/resource_names) for the
@@ -2830,7 +2975,13 @@ module Google
         
         # Sets the access control policy on the specified resource. Replaces any
         # existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `
-        # PERMISSION_DENIED` errors.
+        # PERMISSION_DENIED` errors. # IAM Permissions Authorization requires the
+        # following IAM permission on the specified `resource`, depending on the
+        # resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) - `
+        # cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.
+        # setIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for
+        # an `EkmConfig`) - `cloudkms.ekmConnections.setIamPolicy` (for an `
+        # EkmConnection`)
         # @param [String] resource
         #   REQUIRED: The resource for which the policy is being specified. See [Resource
         #   names](https://cloud.google.com/apis/design/resource_names) for the
@@ -2869,7 +3020,10 @@ module Google
         # resource does not exist, this will return an empty set of permissions, not a `
         # NOT_FOUND` error. Note: This operation is designed to be used for building
         # permission-aware UIs and command-line tools, not for authorization checking.
-        # This operation may "fail open" without warning.
+        # This operation may "fail open" without warning. # IAM Permissions Calling this
+        # method does not require any IAM permissions on `resource`. The response
+        # returns the subset of the requested `permissions` that the caller has on `
+        # resource`.
         # @param [String] resource
         #   REQUIRED: The resource for which the policy detail is being requested. See [
         #   Resource names](https://cloud.google.com/apis/design/resource_names) for the
