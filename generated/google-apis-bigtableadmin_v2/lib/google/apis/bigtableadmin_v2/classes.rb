@@ -4149,12 +4149,31 @@ module Google
         # @return [String]
         attr_accessor :backup
       
+        # A collection of user data indexed by row, column, and timestamp. Each table is
+        # served using the resources of its parent cluster.
+        # Corresponds to the JSON property `table`
+        # @return [Google::Apis::BigtableadminV2::Table]
+        attr_accessor :table
+      
         # Required. The id of the table to create and restore to. This table must not
         # already exist. The `table_id` appended to `parent` forms the full table name
         # of the form `projects//instances//tables/`.
         # Corresponds to the JSON property `tableId`
         # @return [String]
         attr_accessor :table_id
+      
+        # Optional. The list of fields to set on the new table. A mask specifying which
+        # fields (e.g. `deletion_protection`) in the `table` field should be set. This
+        # mask is relative to the `table` field, not to the request message. The
+        # wildcard (*) path is currently not supported. Currently RestoreTable only
+        # supports the following fields for modification: * `deletion_protection`:
+        # Defaults to `false` if not set. * `automated_backup_policy`: Defaults to no
+        # automated backup policy if not set. Output-only fields in the mask will be
+        # ignored. If any other field not listed above is included in `update_mask`, it
+        # will result in an INVALID_ARGUMENT error.
+        # Corresponds to the JSON property `updateMask`
+        # @return [String]
+        attr_accessor :update_mask
       
         def initialize(**args)
            update!(**args)
@@ -4163,7 +4182,9 @@ module Google
         # Update properties of this object
         def update!(**args)
           @backup = args[:backup] if args.key?(:backup)
+          @table = args[:table] if args.key?(:table)
           @table_id = args[:table_id] if args.key?(:table_id)
+          @update_mask = args[:update_mask] if args.key?(:update_mask)
         end
       end
       
@@ -5165,6 +5186,63 @@ module Google
         def update!(**args)
           @memory_layer = args[:memory_layer] if args.key?(:memory_layer)
           @update_mask = args[:update_mask] if args.key?(:update_mask)
+        end
+      end
+      
+      # The metadata for the LRO returned by UpdateNodeScalingFactor.
+      class UpdateNodeScalingFactorMetadata
+        include Google::Apis::Core::Hashable
+      
+        # The time at which the operation failed or was completed successfully.
+        # Corresponds to the JSON property `finishTime`
+        # @return [String]
+        attr_accessor :finish_time
+      
+        # Request message for BigtableInstanceAdmin.UpdateNodeScalingFactor.
+        # Corresponds to the JSON property `originalRequest`
+        # @return [Google::Apis::BigtableadminV2::UpdateNodeScalingFactorRequest]
+        attr_accessor :original_request
+      
+        # The time at which the original request was received.
+        # Corresponds to the JSON property `requestTime`
+        # @return [String]
+        attr_accessor :request_time
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @finish_time = args[:finish_time] if args.key?(:finish_time)
+          @original_request = args[:original_request] if args.key?(:original_request)
+          @request_time = args[:request_time] if args.key?(:request_time)
+        end
+      end
+      
+      # Request message for BigtableInstanceAdmin.UpdateNodeScalingFactor.
+      class UpdateNodeScalingFactorRequest
+        include Google::Apis::Core::Hashable
+      
+        # Required. The unique name of the cluster to update. Values are of the form `
+        # projects/`project`/instances/`instance`/clusters/`cluster``.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Required. The node scaling factor to set for the cluster.
+        # Corresponds to the JSON property `nodeScalingFactor`
+        # @return [String]
+        attr_accessor :node_scaling_factor
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @name = args[:name] if args.key?(:name)
+          @node_scaling_factor = args[:node_scaling_factor] if args.key?(:node_scaling_factor)
         end
       end
       

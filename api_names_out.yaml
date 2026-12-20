@@ -71601,6 +71601,13 @@
 "/bigtableadmin:v2/UpdateMemoryLayerRequest": update_memory_layer_request
 "/bigtableadmin:v2/UpdateMemoryLayerRequest/memoryLayer": memory_layer
 "/bigtableadmin:v2/UpdateMemoryLayerRequest/updateMask": update_mask
+"/bigtableadmin:v2/UpdateNodeScalingFactorMetadata": update_node_scaling_factor_metadata
+"/bigtableadmin:v2/UpdateNodeScalingFactorMetadata/finishTime": finish_time
+"/bigtableadmin:v2/UpdateNodeScalingFactorMetadata/originalRequest": original_request
+"/bigtableadmin:v2/UpdateNodeScalingFactorMetadata/requestTime": request_time
+"/bigtableadmin:v2/UpdateNodeScalingFactorRequest": update_node_scaling_factor_request
+"/bigtableadmin:v2/UpdateNodeScalingFactorRequest/name": name
+"/bigtableadmin:v2/UpdateNodeScalingFactorRequest/nodeScalingFactor": node_scaling_factor
 "/bigtableadmin:v2/UpdateSchemaBundleMetadata": update_schema_bundle_metadata
 "/bigtableadmin:v2/UpdateSchemaBundleMetadata/endTime": end_time
 "/bigtableadmin:v2/UpdateSchemaBundleMetadata/finishTime": finish_time
@@ -71696,6 +71703,8 @@
 "/bigtableadmin:v2/bigtableadmin.projects.instances.clusters.updateMemoryLayer": update_project_instance_cluster_memory_layer
 "/bigtableadmin:v2/bigtableadmin.projects.instances.clusters.updateMemoryLayer/name": name
 "/bigtableadmin:v2/bigtableadmin.projects.instances.clusters.updateMemoryLayer/updateMask": update_mask
+"/bigtableadmin:v2/bigtableadmin.projects.instances.clusters.updateNodeScalingFactor": update_cluster_node_scaling_factor
+"/bigtableadmin:v2/bigtableadmin.projects.instances.clusters.updateNodeScalingFactor/name": name
 "/bigtableadmin:v2/bigtableadmin.projects.instances.create": create_instance
 "/bigtableadmin:v2/bigtableadmin.projects.instances.create/parent": parent
 "/bigtableadmin:v2/bigtableadmin.projects.instances.delete": delete_project_instance

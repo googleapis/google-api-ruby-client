@@ -1,5 +1,9 @@
 # Release history for google-apis-bigtableadmin_v2
 
+### v0.98.0 (2026-12-20)
+
+* Regenerated from discovery document revision 20261212
+
 ### v0.97.0 (2026-12-13)
 
 * Regenerated from discovery document revision 20261204

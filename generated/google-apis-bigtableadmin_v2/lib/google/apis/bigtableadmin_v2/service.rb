@@ -932,6 +932,54 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Update a cluster's node scaling factor. This updates the cluster's `
+        # node_scaling_factor` to the requested value. Changing the node scaling factor
+        # adjusts the node count granularity requirements (e.g. node counts must be
+        # multiples of the target node scaling factor) when manually scaling or
+        # configuring autoscaling. See https://docs.cloud.google.com/bigtable/docs/
+        # scaling#node-scaling To qualify for a node scaling factor update: * For
+        # manually scaled clusters, `serve_nodes` must be a multiple of the target node
+        # scaling factor (e.g., an even node count when updating to `
+        # NODE_SCALING_FACTOR_2X`). * For autoscaled clusters, `min_serve_nodes` and `
+        # max_serve_nodes` in `cluster_config.cluster_autoscaling_config.
+        # autoscaling_limits` must be multiples of the target node scaling factor. If
+        # the current `serve_nodes` is not a multiple of the target node scaling factor,
+        # it is rounded up to the nearest multiple during the update. Note that node
+        # scaling factor updates are only supported for SSD clusters, and downgrading
+        # the node scaling factor is not supported.
+        # @param [String] name
+        #   Required. The unique name of the cluster to update. Values are of the form `
+        #   projects/`project`/instances/`instance`/clusters/`cluster``.
+        # @param [Google::Apis::BigtableadminV2::UpdateNodeScalingFactorRequest] update_node_scaling_factor_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::BigtableadminV2::Operation] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::BigtableadminV2::Operation]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def update_cluster_node_scaling_factor(name, update_node_scaling_factor_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v2/{+name}:updateNodeScalingFactor', options)
+          command.request_representation = Google::Apis::BigtableadminV2::UpdateNodeScalingFactorRequest::Representation
+          command.request_object = update_node_scaling_factor_request_object
+          command.response_representation = Google::Apis::BigtableadminV2::Operation::Representation
+          command.response_class = Google::Apis::BigtableadminV2::Operation
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Copy a Cloud Bigtable backup to a new backup in the destination cluster
         # located in the destination instance and project.
         # @param [String] parent

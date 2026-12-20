@@ -934,6 +934,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class UpdateNodeScalingFactorMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class UpdateNodeScalingFactorRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class UpdateSchemaBundleMetadata
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -2081,7 +2093,10 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :backup, as: 'backup'
+          property :table, as: 'table', class: Google::Apis::BigtableadminV2::Table, decorator: Google::Apis::BigtableadminV2::Table::Representation
+      
           property :table_id, as: 'tableId'
+          property :update_mask, as: 'updateMask'
         end
       end
       
@@ -2372,6 +2387,24 @@ module Google
           property :memory_layer, as: 'memoryLayer', class: Google::Apis::BigtableadminV2::MemoryLayer, decorator: Google::Apis::BigtableadminV2::MemoryLayer::Representation
       
           property :update_mask, as: 'updateMask'
+        end
+      end
+      
+      class UpdateNodeScalingFactorMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :finish_time, as: 'finishTime'
+          property :original_request, as: 'originalRequest', class: Google::Apis::BigtableadminV2::UpdateNodeScalingFactorRequest, decorator: Google::Apis::BigtableadminV2::UpdateNodeScalingFactorRequest::Representation
+      
+          property :request_time, as: 'requestTime'
+        end
+      end
+      
+      class UpdateNodeScalingFactorRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :name, as: 'name'
+          property :node_scaling_factor, as: 'nodeScalingFactor'
         end
       end
       
