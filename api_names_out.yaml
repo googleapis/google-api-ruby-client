@@ -108746,6 +108746,7 @@
 "/compute:alpha/HaController/kind": kind
 "/compute:alpha/HaController/name": name
 "/compute:alpha/HaController/networkingAutoConfiguration": networking_auto_configuration
+"/compute:alpha/HaController/params": params
 "/compute:alpha/HaController/region": region
 "/compute:alpha/HaController/secondaryZoneCapacity": secondary_zone_capacity
 "/compute:alpha/HaController/selfLink": self_link
@@ -108760,6 +108761,8 @@
 "/compute:alpha/HaControllerNetworkingAutoConfigurationInternal/ipAddress": ip_address
 "/compute:alpha/HaControllerNetworkingAutoConfigurationInternal/ipv6Address": ipv6_address
 "/compute:alpha/HaControllerNetworkingAutoConfigurationInternal/stackType": stack_type
+"/compute:alpha/HaControllerParams": ha_controller_params
+"/compute:alpha/HaControllerParams/migrateDisksToRegional": migrate_disks_to_regional
 "/compute:alpha/HaControllerStatus": ha_controller_status
 "/compute:alpha/HaControllerStatus/failoverProgress": failover_progress
 "/compute:alpha/HaControllerStatus/lastFailoverInfo": last_failover_info

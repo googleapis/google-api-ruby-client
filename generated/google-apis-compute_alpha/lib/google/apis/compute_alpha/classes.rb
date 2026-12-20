@@ -21187,6 +21187,11 @@ module Google
         # @return [Google::Apis::ComputeAlpha::HaControllerNetworkingAutoConfiguration]
         attr_accessor :networking_auto_configuration
       
+        # Additional HA Controller params.
+        # Corresponds to the JSON property `params`
+        # @return [Google::Apis::ComputeAlpha::HaControllerParams]
+        attr_accessor :params
+      
         # Output only. [Output Only] URL of the region where the resource resides.
         # You must specify this field as part of the HTTP request URL.
         # It is not settable as a field in the request body.
@@ -21237,6 +21242,7 @@ module Google
           @kind = args[:kind] if args.key?(:kind)
           @name = args[:name] if args.key?(:name)
           @networking_auto_configuration = args[:networking_auto_configuration] if args.key?(:networking_auto_configuration)
+          @params = args[:params] if args.key?(:params)
           @region = args[:region] if args.key?(:region)
           @self_link = args[:self_link] if args.key?(:self_link)
           @self_link_with_id = args[:self_link_with_id] if args.key?(:self_link_with_id)
@@ -21296,6 +21302,27 @@ module Google
           @ip_address = args[:ip_address] if args.key?(:ip_address)
           @ipv6_address = args[:ipv6_address] if args.key?(:ipv6_address)
           @stack_type = args[:stack_type] if args.key?(:stack_type)
+        end
+      end
+      
+      # Additional HA Controller params.
+      class HaControllerParams
+        include Google::Apis::Core::Hashable
+      
+        # Specifies whether to automatically migrate all disks of an instance from
+        # zonal to regional before attempting to create the HaController.
+        # Corresponds to the JSON property `migrateDisksToRegional`
+        # @return [Boolean]
+        attr_accessor :migrate_disks_to_regional
+        alias_method :migrate_disks_to_regional?, :migrate_disks_to_regional
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @migrate_disks_to_regional = args[:migrate_disks_to_regional] if args.key?(:migrate_disks_to_regional)
         end
       end
       
@@ -77793,7 +77820,9 @@ module Google
       class SubnetworksScopedList
         include Google::Apis::Core::Hashable
       
-        # A list of subnetworks contained in this scope.
+        # A list of subnetworks contained in this scope. If there are no subnetworks
+        # created within the specified scope, then this field is not included in
+        # the results.
         # Corresponds to the JSON property `subnetworks`
         # @return [Array<Google::Apis::ComputeAlpha::Subnetwork>]
         attr_accessor :subnetworks
@@ -87048,7 +87077,13 @@ module Google
         attr_accessor :identity_certificate_enabled
         alias_method :identity_certificate_enabled?, :identity_certificate_enabled
       
-        # 
+        # The type of identity used by the instance. Supported values:
+        # * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+        # `SERVICE_ACCOUNT`.
+        # * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+        # identity.
+        # * `AGENT_IDENTITY`: The instance uses an agent identity as its default
+        # identity.
         # Corresponds to the JSON property `identityType`
         # @return [String]
         attr_accessor :identity_type
