@@ -653,6 +653,15 @@ module Google
       class CheckInfo
         include Google::Apis::Core::Hashable
       
+        # The unique id of the API key string in the format of "keystring:". Introduced
+        # for API Keys V3, where an API key is a combination of a key (identified by `
+        # api_key_uid`) and one or more key strings (each with its own UID). This field
+        # will be populated when the consumer passed to Chemist is an API key and all
+        # the API key related validations are successful.
+        # Corresponds to the JSON property `apiKeyStringUid`
+        # @return [String]
+        attr_accessor :api_key_string_uid
+      
         # The unique id of the api key in the format of "apikey:". This field will be
         # populated when the consumer passed to Chemist is an API key and all the API
         # key related validations are successful.
@@ -685,6 +694,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @api_key_string_uid = args[:api_key_string_uid] if args.key?(:api_key_string_uid)
           @api_key_uid = args[:api_key_uid] if args.key?(:api_key_uid)
           @consumer_info = args[:consumer_info] if args.key?(:consumer_info)
           @ignore_api_key_uid_as_credential_id = args[:ignore_api_key_uid_as_credential_id] if args.key?(:ignore_api_key_uid_as_credential_id)

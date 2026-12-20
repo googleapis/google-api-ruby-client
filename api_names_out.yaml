@@ -432104,6 +432104,7 @@
 "/servicecontrol:v1/CheckError/status": status
 "/servicecontrol:v1/CheckError/subject": subject
 "/servicecontrol:v1/CheckInfo": check_info
+"/servicecontrol:v1/CheckInfo/apiKeyStringUid": api_key_string_uid
 "/servicecontrol:v1/CheckInfo/apiKeyUid": api_key_uid
 "/servicecontrol:v1/CheckInfo/consumerInfo": consumer_info
 "/servicecontrol:v1/CheckInfo/ignoreApiKeyUidAsCredentialId": ignore_api_key_uid_as_credential_id
