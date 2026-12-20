@@ -31,9 +31,6 @@ module Google
 
       # Read, write, and delete your Colab resources
       AUTH_COLABORATORY = 'https://www.googleapis.com/auth/colaboratory'
-
-      # Read-only access to your Colab resources
-      AUTH_COLABORATORY_READONLY = 'https://www.googleapis.com/auth/colaboratory.readonly'
     end
   end
 end
