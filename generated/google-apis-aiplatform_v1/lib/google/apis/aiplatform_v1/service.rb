@@ -12056,6 +12056,41 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
+        # Evaluates a batch of structured decision questions against a shared context
+        # state.
+        # @param [String] parent
+        #   Required. The location to evaluate the decisions in. Format: `projects/`
+        #   project`/locations/`location`` Supported only by the Vertex API.
+        # @param [Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionRequest] genai_vertex_v1_create_decision_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def create_project_location_decision(parent, genai_vertex_v1_create_decision_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+parent}/decisions:create', options)
+          command.request_representation = Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionRequest::Representation
+          command.request_object = genai_vertex_v1_create_decision_request_object
+          command.response_representation = Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionResponse::Representation
+          command.response_class = Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
         # Create a DeploymentResourcePool.
         # @param [String] parent
         #   Required. The parent location resource where this DeploymentResourcePool will
@@ -12462,6 +12497,310 @@ module Google
           command.response_class = Google::Apis::AiplatformV1::GoogleLongrunningOperation
           command.params['name'] = name unless name.nil?
           command.query['timeout'] = timeout unless timeout.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Creates a new customer-defined Detector. The detector is always created
+        # DISABLED; EnableDetector starts it scanning.
+        # @param [String] parent
+        #   Required. The resource name of the Location to create the Detector in. Format:
+        #   `projects/`project`/locations/`location``
+        # @param [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector] google_cloud_aiplatform_v1_detector_object
+        # @param [String] detector_id
+        #   Optional. The ID to use for the Detector, which becomes the final component of
+        #   its resource name. Must match `^[a-z]([a-z0-9-]`0,61`[a-z0-9])?$`. If omitted,
+        #   the server generates one.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def create_project_location_detector(parent, google_cloud_aiplatform_v1_detector_object = nil, detector_id: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+parent}/detectors', options)
+          command.request_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector::Representation
+          command.request_object = google_cloud_aiplatform_v1_detector_object
+          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector
+          command.params['parent'] = parent unless parent.nil?
+          command.query['detectorId'] = detector_id unless detector_id.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Deletes a specific detector. Hard and irreversible: the detector is gone from
+        # every read path at once.
+        # @param [String] name
+        #   Required. The name of the detector to delete. Format: `projects/`project`/
+        #   locations/`location`/detectors/`detector``
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleProtobufEmpty] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleProtobufEmpty]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def delete_project_location_detector(name, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:delete, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::AiplatformV1::GoogleProtobufEmpty::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleProtobufEmpty
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Disables a specific detector, so that it stops scanning. Disabling an already-
+        # DISABLED detector succeeds and changes nothing. The detector's config and
+        # history survive; only DeleteDetector removes a detector.
+        # @param [String] name
+        #   Required. The name of the detector to disable. Format: `projects/`project`/
+        #   locations/`location`/detectors/`detector``
+        # @param [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DisableDetectorRequest] google_cloud_aiplatform_v1_disable_detector_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def disable_project_location_detector(name, google_cloud_aiplatform_v1_disable_detector_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+name}:disable', options)
+          command.request_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1DisableDetectorRequest::Representation
+          command.request_object = google_cloud_aiplatform_v1_disable_detector_request_object
+          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Enables a specific detector, so that it starts scanning. Enabling an already-
+        # ACTIVE detector succeeds and changes nothing.
+        # @param [String] name
+        #   Required. The name of the detector to enable. Format: `projects/`project`/
+        #   locations/`location`/detectors/`detector``
+        # @param [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1EnableDetectorRequest] google_cloud_aiplatform_v1_enable_detector_request_object
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def enable_project_location_detector(name, google_cloud_aiplatform_v1_enable_detector_request_object = nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+name}:enable', options)
+          command.request_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1EnableDetectorRequest::Representation
+          command.request_object = google_cloud_aiplatform_v1_enable_detector_request_object
+          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector
+          command.params['name'] = name unless name.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Gets the details of a specific detector, including its current configuration.
+        # @param [String] name
+        #   Required. The resource name of the detector. Format: `projects/`project`/
+        #   locations/`location`/detectors/`detector``
+        # @param [String] revision_id
+        #   Optional. Return the detector as configured at this revision. Unset returns
+        #   the latest revision.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def get_project_location_detector(name, revision_id: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+name}', options)
+          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector
+          command.params['name'] = name unless name.nil?
+          command.query['revisionId'] = revision_id unless revision_id.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Lists the detectors in a Location.
+        # @param [String] parent
+        #   Required. The resource name of the Location to list the detectors from. Format:
+        #   `projects/`project`/locations/`location``
+        # @param [Fixnum] page_size
+        #   Optional. The maximum number of detectors to return. The maximum value is 100;
+        #   values above 100 will be coerced to 100. If unspecified, at most 10 detectors
+        #   will be returned.
+        # @param [String] page_token
+        #   Optional. A page token, received from a previous `ListDetectors` call. Provide
+        #   this to retrieve the subsequent page. When paginating, all other parameters
+        #   provided to `ListDetectors` must match the call that provided the page token.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListDetectorsResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListDetectorsResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_detectors(parent, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+parent}/detectors', options)
+          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListDetectorsResponse::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListDetectorsResponse
+          command.params['parent'] = parent unless parent.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Lists the revisions of a detector, newest first. Each entry is the detector as
+        # configured at one revision, with `revision_id` and `revision_create_time` set.
+        # `state` and `selected_revision_id` are unset: neither is a property of a
+        # revision, and GetDetector returns both.
+        # @param [String] name
+        #   Required. The detector whose revisions to list. Format: `projects/`project`/
+        #   locations/`location`/detectors/`detector``
+        # @param [Fixnum] page_size
+        #   Optional. The maximum number of revisions to return. The maximum value is 100;
+        #   values above 100 will be coerced to 100. If unspecified, at most 10 revisions
+        #   will be returned.
+        # @param [String] page_token
+        #   Optional. A page token, received from a previous `ListDetectorRevisions` call.
+        #   Provide this to retrieve the subsequent page. When paginating, `name` must
+        #   match the call that provided the page token.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListDetectorRevisionsResponse] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListDetectorRevisionsResponse]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def list_project_location_detector_revisions(name, page_size: nil, page_token: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:get, 'v1/{+name}:listRevisions', options)
+          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListDetectorRevisionsResponse::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ListDetectorRevisionsResponse
+          command.params['name'] = name unless name.nil?
+          command.query['pageSize'] = page_size unless page_size.nil?
+          command.query['pageToken'] = page_token unless page_token.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Updates an existing detector. A mask covering `custom_detector_config`
+        # replaces the whole config; `state` cannot be changed here, use EnableDetector
+        # or DisableDetector.
+        # @param [String] name
+        #   Identifier. The resource name of the detector. Format: `projects/`project`/
+        #   locations/`location`/detectors/`detector``
+        # @param [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector] google_cloud_aiplatform_v1_detector_object
+        # @param [String] update_mask
+        #   Optional. The list of fields to update. Supported paths are `display_name`, `
+        #   description` and `custom_detector_config`. `name` and `state` are ignored if
+        #   named; any other path is rejected with INVALID_ARGUMENT.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def patch_project_location_detector(name, google_cloud_aiplatform_v1_detector_object = nil, update_mask: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:patch, 'v1/{+name}', options)
+          command.request_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector::Representation
+          command.request_object = google_cloud_aiplatform_v1_detector_object
+          command.response_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector
+          command.params['name'] = name unless name.nil?
+          command.query['updateMask'] = update_mask unless update_mask.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
@@ -16052,7 +16391,7 @@ module Google
         #   big_query_source` * `big_query_source.uri` * `big_query_source.
         #   entity_id_columns` * `feature_registry_source` * `feature_registry_source.
         #   feature_groups` * `sync_config` * `sync_config.cron` * `optimized_config.
-        #   automatic_resources`
+        #   automatic_resources` (deprecated)
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -16083,9 +16422,10 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Search the nearest entities under a FeatureView. Search only works for
-        # indexable feature view; if a feature view isn't indexable, returns Invalid
-        # argument response.
+        # Deprecated: Vector search via FeatureOnlineStoreService is deprecated along
+        # with Optimized Feature Online Store. Search the nearest entities under a
+        # FeatureView. Search only works for indexable feature view; if a feature view
+        # isn't indexable, returns Invalid argument response.
         # @param [String] feature_view
         #   Required. FeatureView resource format `projects/`project`/locations/`location`/
         #   featureOnlineStores/`featureOnlineStore`/featureViews/`featureView``
@@ -29252,6 +29592,45 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
+        def decisions_project_location_publisher_v1(endpoint, google_api_http_body_object = nil, deployed_model_id: nil, fields: nil, quota_user: nil, options: nil, &block)
+          command = make_simple_command(:post, 'v1/{+endpoint}/v1/decisions', options)
+          command.request_representation = Google::Apis::AiplatformV1::GoogleApiHttpBody::Representation
+          command.request_object = google_api_http_body_object
+          command.response_representation = Google::Apis::AiplatformV1::GoogleApiHttpBody::Representation
+          command.response_class = Google::Apis::AiplatformV1::GoogleApiHttpBody
+          command.params['endpoint'] = endpoint unless endpoint.nil?
+          command.query['deployedModelId'] = deployed_model_id unless deployed_model_id.nil?
+          command.query['fields'] = fields unless fields.nil?
+          command.query['quotaUser'] = quota_user unless quota_user.nil?
+          execute_or_queue_command(command, &block)
+        end
+        
+        # Forwards arbitrary HTTP requests for both streaming and non-streaming cases.
+        # To use this method, invoke_route_prefix must be set to allow the paths that
+        # will be specified in the request.
+        # @param [String] endpoint
+        #   Required. The name of the Endpoint requested to serve the prediction. Format: `
+        #   projects/`project`/locations/`location`/endpoints/`endpoint``
+        # @param [Google::Apis::AiplatformV1::GoogleApiHttpBody] google_api_http_body_object
+        # @param [String] deployed_model_id
+        #   ID of the DeployedModel that serves the invoke request.
+        # @param [String] fields
+        #   Selector specifying which fields to include in a partial response.
+        # @param [String] quota_user
+        #   Available to use for quota purposes for server-side applications. Can be any
+        #   arbitrary string assigned to a user, but should not exceed 40 characters.
+        # @param [Google::Apis::RequestOptions] options
+        #   Request-specific options
+        #
+        # @yield [result, err] Result & error if block supplied
+        # @yieldparam result [Google::Apis::AiplatformV1::GoogleApiHttpBody] parsed result object
+        # @yieldparam err [StandardError] error object if request failed
+        #
+        # @return [Google::Apis::AiplatformV1::GoogleApiHttpBody]
+        #
+        # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
+        # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
+        # @raise [Google::Apis::AuthorizationError] Authorization is required
         def responses_project_location_publisher_v1(endpoint, google_api_http_body_object = nil, deployed_model_id: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:post, 'v1/{+endpoint}/v1/responses', options)
           command.request_representation = Google::Apis::AiplatformV1::GoogleApiHttpBody::Representation
@@ -33621,7 +34000,8 @@ module Google
         #   Optional. Optional. If true, the policy is saved without running the conflict
         #   check, even if it conflicts with other policies on its agent. `policy_analysis.
         #   state` is then SKIPPED, because the check didn't run. If false, the check runs
-        #   when it's enabled for the project, and a conflict fails the operation. Set it
+        #   when it's enabled for the project, and a conflict fails the operation. The
+        #   check compares only policies that set `natural_language_constraint`. Set it
         #   after an operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
         # @param [String] semantic_governance_policy_id
         #   Required. The ID to use for the SemanticGovernancePolicy, which will become
@@ -33629,6 +34009,15 @@ module Google
         #   value may be up to 63 characters, and valid characters are `[a-z0-9-]`. The
         #   first character cannot be a number or hyphen. The last character must be a
         #   letter or a number.
+        # @param [Boolean] validate_only
+        #   Optional. If true, validate the request as creating the policy would, and fail
+        #   as creating it would fail, but don't create it. The project's policy quota isn'
+        #   t checked, so a create that passes validation can still fail with `
+        #   RESOURCE_EXHAUSTED`. The conflict check doesn't run, so a request that passes
+        #   validation can still fail with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND. On
+        #   success, returns a done operation whose response is the policy that would have
+        #   been created. The operation is not stored, so getting it by name returns `
+        #   NOT_FOUND`.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -33646,7 +34035,7 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def create_project_location_semantic_governance_policy(parent, google_cloud_aiplatform_v1_semantic_governance_policy_object = nil, ignore_conflicts: nil, semantic_governance_policy_id: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def create_project_location_semantic_governance_policy(parent, google_cloud_aiplatform_v1_semantic_governance_policy_object = nil, ignore_conflicts: nil, semantic_governance_policy_id: nil, validate_only: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:post, 'v1/{+parent}/semanticGovernancePolicies', options)
           command.request_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SemanticGovernancePolicy::Representation
           command.request_object = google_cloud_aiplatform_v1_semantic_governance_policy_object
@@ -33655,6 +34044,7 @@ module Google
           command.params['parent'] = parent unless parent.nil?
           command.query['ignoreConflicts'] = ignore_conflicts unless ignore_conflicts.nil?
           command.query['semanticGovernancePolicyId'] = semantic_governance_policy_id unless semantic_governance_policy_id.nil?
+          command.query['validateOnly'] = validate_only unless validate_only.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
@@ -33776,7 +34166,8 @@ module Google
         #   `policy_analysis.state` is then SKIPPED, because the check didn't run. If
         #   false, the check runs when it's enabled for the project and the update changes
         #   `natural_language_constraint`, `mcp_tools` or `agent`, and a conflict fails
-        #   the operation. Set it after an operation failed with
+        #   the operation. The check compares only policies that set `
+        #   natural_language_constraint`. Set it after an operation failed with
         #   SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
         # @param [String] update_mask
         #   Optional. `update_mask` is used to specify the fields to be overwritten in the
@@ -33785,6 +34176,14 @@ module Google
         #   be overwritten if it is in the mask. If the mask is not present, then all
         #   fields that are populated in the request message will be overwritten. Set the `
         #   update_mask` to `*` to override all fields.
+        # @param [Boolean] validate_only
+        #   Optional. If true, validate the request as the update would, and fail as the
+        #   update would fail, but don't update the policy. The conflict check doesn't run,
+        #   so a request that passes validation can still fail with
+        #   SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND. On success, returns a done
+        #   operation whose response is the policy as it would be after the update, with
+        #   the policy's current etag. The operation is not stored, so getting it by name
+        #   returns `NOT_FOUND`.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -33802,7 +34201,7 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def patch_project_location_semantic_governance_policy(name, google_cloud_aiplatform_v1_semantic_governance_policy_object = nil, ignore_conflicts: nil, update_mask: nil, fields: nil, quota_user: nil, options: nil, &block)
+        def patch_project_location_semantic_governance_policy(name, google_cloud_aiplatform_v1_semantic_governance_policy_object = nil, ignore_conflicts: nil, update_mask: nil, validate_only: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:patch, 'v1/{+name}', options)
           command.request_representation = Google::Apis::AiplatformV1::GoogleCloudAiplatformV1SemanticGovernancePolicy::Representation
           command.request_object = google_cloud_aiplatform_v1_semantic_governance_policy_object
@@ -33811,6 +34210,7 @@ module Google
           command.params['name'] = name unless name.nil?
           command.query['ignoreConflicts'] = ignore_conflicts unless ignore_conflicts.nil?
           command.query['updateMask'] = update_mask unless update_mask.nil?
+          command.query['validateOnly'] = validate_only unless validate_only.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)
