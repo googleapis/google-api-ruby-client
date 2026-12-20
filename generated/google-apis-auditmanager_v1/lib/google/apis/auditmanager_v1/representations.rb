@@ -76,6 +76,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class DownloadCertificationsRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class DownloadCertificationsResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class EligibleDestination
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -333,6 +345,20 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :gcs_bucket_uri, as: 'gcsBucketUri'
+        end
+      end
+      
+      class DownloadCertificationsRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :certification_framework, as: 'certificationFramework'
+        end
+      end
+      
+      class DownloadCertificationsResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :signed_url, as: 'signedUrl'
         end
       end
       
