@@ -272531,6 +272531,14 @@
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaConnectorRunEntityRunProgress/currentCount": current_count
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaConnectorRunEntityRunProgress/percentile": percentile
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaConnectorRunEntityRunProgress/totalCount": total_count
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaConnectorTool": google_cloud_discoveryengine_v1alpha_connector_tool
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaConnectorTool/annotations": annotations
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaConnectorTool/available": available
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaConnectorTool/enabled": enabled
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaConnectorTool/hitlMode": hitl_mode
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaConnectorTool/shortDescription": short_description
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaConnectorTool/title": title
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaConnectorTool/toolName": tool_name
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaContactDetails": google_cloud_discoveryengine_v1alpha_contact_details
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaContactDetails/emailAddress": email_address
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaControl": google_cloud_discoveryengine_v1alpha_control
@@ -272625,6 +272633,8 @@
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaDataConnector/connectorModes": connector_modes
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaDataConnector/connectorModes/connector_mode": connector_mode
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaDataConnector/connectorSourceId": connector_source_id
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaDataConnector/connectorTools": connector_tools
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaDataConnector/connectorTools/connector_tool": connector_tool
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaDataConnector/connectorType": connector_type
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaDataConnector/createEuaSaas": create_eua_saas
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaDataConnector/createTime": create_time
@@ -273710,6 +273720,12 @@
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaTenant/displayName": display_name
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaTenant/id": id
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaTenant/uri": uri
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaToolAnnotations": google_cloud_discoveryengine_v1alpha_tool_annotations
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaToolAnnotations/destructiveHint": destructive_hint
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaToolAnnotations/idempotentHint": idempotent_hint
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaToolAnnotations/openWorldHint": open_world_hint
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaToolAnnotations/readOnlyHint": read_only_hint
+"/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaToolAnnotations/title": title
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaTrainCustomModelMetadata": google_cloud_discoveryengine_v1alpha_train_custom_model_metadata
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaTrainCustomModelMetadata/createTime": create_time
 "/discoveryengine:v1beta/GoogleCloudDiscoveryengineV1alphaTrainCustomModelMetadata/updateTime": update_time
