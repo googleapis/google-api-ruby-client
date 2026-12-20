@@ -406,6 +406,11 @@ module Google
       class CloudAiLargeModelsVisionGenerateVideoExperimentsLoraConfigAdapter
         include Google::Apis::Core::Hashable
       
+        # Optional checkpoint ID for dynamic LoRA adapters.
+        # Corresponds to the JSON property `checkpointId`
+        # @return [String]
+        attr_accessor :checkpoint_id
+      
         # The registered ID of the LoRA adapter (e.g. "lora_xxx").
         # Corresponds to the JSON property `id`
         # @return [String]
@@ -428,6 +433,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @checkpoint_id = args[:checkpoint_id] if args.key?(:checkpoint_id)
           @id = args[:id] if args.key?(:id)
           @resolved_path = args[:resolved_path] if args.key?(:resolved_path)
           @weight = args[:weight] if args.key?(:weight)
@@ -2110,6 +2116,13 @@ module Google
         # @return [String]
         attr_accessor :finding_id
       
+        # Whether pre-fix triage should evaluate reachability, mitigations, and scanner
+        # context before editing source code (used for unverified imported findings).
+        # Corresponds to the JSON property `preFixTriage`
+        # @return [Boolean]
+        attr_accessor :pre_fix_triage
+        alias_method :pre_fix_triage?, :pre_fix_triage
+      
         # A list of source files providing context for the remediation. These files are
         # typically the ones containing the identified vulnerability.
         # Corresponds to the JSON property `sourceFiles`
@@ -2124,6 +2137,7 @@ module Google
         def update!(**args)
           @description = args[:description] if args.key?(:description)
           @finding_id = args[:finding_id] if args.key?(:finding_id)
+          @pre_fix_triage = args[:pre_fix_triage] if args.key?(:pre_fix_triage)
           @source_files = args[:source_files] if args.key?(:source_files)
         end
       end
@@ -2245,6 +2259,340 @@ module Google
         # Update properties of this object
         def update!(**args)
           @contents = args[:contents] if args.key?(:contents)
+        end
+      end
+      
+      # Request message for `CreateDecision`. Evaluates one or more structured
+      # decision questions (Noul, Choice, or Score) against a shared `input`.
+      class GenaiVertexV1CreateDecisionRequest
+        include Google::Apis::Core::Hashable
+      
+        # Required. Shared input prefix evaluated once across all decision questions.
+        # Corresponds to the JSON property `input`
+        # @return [Array<Google::Apis::AiplatformV1::GenaiVertexV1Content>]
+        attr_accessor :input
+      
+        # Required. The name of the `Model` to use for evaluating the decisions. Format:
+        # `models/`model``.
+        # Corresponds to the JSON property `model`
+        # @return [String]
+        attr_accessor :model
+      
+        # Required. The decision questions to evaluate, keyed by caller-defined unique
+        # question identifiers (at least 1 question).
+        # Corresponds to the JSON property `questions`
+        # @return [Hash<String,Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionRequestQuestion>]
+        attr_accessor :questions
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @input = args[:input] if args.key?(:input)
+          @model = args[:model] if args.key?(:model)
+          @questions = args[:questions] if args.key?(:questions)
+        end
+      end
+      
+      # A single-select categorical decision question over mutually exclusive options.
+      class GenaiVertexV1CreateDecisionRequestChoiceQuestion
+        include Google::Apis::Core::Hashable
+      
+        # Required. Mutually exclusive options to choose from (between 2 and 255 options)
+        # , mapping option ID to optional description or rubric criteria. Option IDs
+        # must be non-empty with no control characters or leading/trailing whitespace.
+        # Corresponds to the JSON property `criteria`
+        # @return [Hash<String,String>]
+        attr_accessor :criteria
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @criteria = args[:criteria] if args.key?(:criteria)
+        end
+      end
+      
+      # A binary (true / false) decision question.
+      class GenaiVertexV1CreateDecisionRequestNoulQuestion
+        include Google::Apis::Core::Hashable
+      
+        # Criteria descriptions for the `true` and `false` outcomes.
+        # Corresponds to the JSON property `criteria`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionRequestNoulQuestionCriteria]
+        attr_accessor :criteria
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @criteria = args[:criteria] if args.key?(:criteria)
+        end
+      end
+      
+      # Criteria descriptions for the `true` and `false` outcomes.
+      class GenaiVertexV1CreateDecisionRequestNoulQuestionCriteria
+        include Google::Apis::Core::Hashable
+      
+        # Optional. Optional criteria or description for the `false` outcome.
+        # Corresponds to the JSON property `falseDescription`
+        # @return [String]
+        attr_accessor :false_description
+      
+        # Optional. Optional criteria or description for the `true` outcome.
+        # Corresponds to the JSON property `trueDescription`
+        # @return [String]
+        attr_accessor :true_description
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @false_description = args[:false_description] if args.key?(:false_description)
+          @true_description = args[:true_description] if args.key?(:true_description)
+        end
+      end
+      
+      # A single decision question.
+      class GenaiVertexV1CreateDecisionRequestQuestion
+        include Google::Apis::Core::Hashable
+      
+        # A single-select categorical decision question over mutually exclusive options.
+        # Corresponds to the JSON property `choice`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionRequestChoiceQuestion]
+        attr_accessor :choice
+      
+        # Required. Human-readable decision guidelines, rubrics, or criteria evaluated
+        # against the shared `input`. At least one content block is required.
+        # Corresponds to the JSON property `instructions`
+        # @return [Array<Google::Apis::AiplatformV1::GenaiVertexV1Content>]
+        attr_accessor :instructions
+      
+        # A binary (true / false) decision question.
+        # Corresponds to the JSON property `noul`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionRequestNoulQuestion]
+        attr_accessor :noul
+      
+        # A quantitative rubric scoring question over discrete numeric levels.
+        # Corresponds to the JSON property `score`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionRequestScoreQuestion]
+        attr_accessor :score
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @choice = args[:choice] if args.key?(:choice)
+          @instructions = args[:instructions] if args.key?(:instructions)
+          @noul = args[:noul] if args.key?(:noul)
+          @score = args[:score] if args.key?(:score)
+        end
+      end
+      
+      # A quantitative rubric scoring question over discrete numeric levels.
+      class GenaiVertexV1CreateDecisionRequestScoreQuestion
+        include Google::Apis::Core::Hashable
+      
+        # Required. Discrete score levels in the rubric (between 2 and 255 non-empty
+        # levels), where 0-based index `i` corresponds to numeric level value `i` and
+        # rubric description `criteria[i]`.
+        # Corresponds to the JSON property `criteria`
+        # @return [Array<String>]
+        attr_accessor :criteria
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @criteria = args[:criteria] if args.key?(:criteria)
+        end
+      end
+      
+      # Response message for `CreateDecision`.
+      class GenaiVertexV1CreateDecisionResponse
+        include Google::Apis::Core::Hashable
+      
+        # Output only. Decision answers keyed by the question identifiers from `
+        # CreateDecisionRequest.questions`.
+        # Corresponds to the JSON property `answers`
+        # @return [Hash<String,Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionResponseAnswer>]
+        attr_accessor :answers
+      
+        # Feedback from input content filters.
+        # Corresponds to the JSON property `promptFeedback`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionResponsePromptFeedback]
+        attr_accessor :prompt_feedback
+      
+        # Statistics on the interaction request's token usage.
+        # Corresponds to the JSON property `usage`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1InteractionUsage]
+        attr_accessor :usage
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @answers = args[:answers] if args.key?(:answers)
+          @prompt_feedback = args[:prompt_feedback] if args.key?(:prompt_feedback)
+          @usage = args[:usage] if args.key?(:usage)
+        end
+      end
+      
+      # Decision answer for a single `CreateDecisionRequest.Question`.
+      class GenaiVertexV1CreateDecisionResponseAnswer
+        include Google::Apis::Core::Hashable
+      
+        # Calibrated result for a `ChoiceQuestion`.
+        # Corresponds to the JSON property `choice`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionResponseChoiceAnswer]
+        attr_accessor :choice
+      
+        # Required. Output only. Closed-world confidence score in `[0, 1]`, equal to the
+        # calibrated probability of the winning outcome: - `NoulAnswer`: `max(noul, 1 -
+        # noul)` - `ChoiceAnswer`: `p_max` (the probability of `choice`) - `ScoreAnswer`:
+        # `p_max` (the highest probability in `probabilities`).
+        # Corresponds to the JSON property `confidence`
+        # @return [Float]
+        attr_accessor :confidence
+      
+        # Calibrated result for a `NoulQuestion`.
+        # Corresponds to the JSON property `noul`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionResponseNoulAnswer]
+        attr_accessor :noul
+      
+        # Calibrated result for a `ScoreQuestion`.
+        # Corresponds to the JSON property `score`
+        # @return [Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionResponseScoreAnswer]
+        attr_accessor :score
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @choice = args[:choice] if args.key?(:choice)
+          @confidence = args[:confidence] if args.key?(:confidence)
+          @noul = args[:noul] if args.key?(:noul)
+          @score = args[:score] if args.key?(:score)
+        end
+      end
+      
+      # Calibrated result for a `ChoiceQuestion`.
+      class GenaiVertexV1CreateDecisionResponseChoiceAnswer
+        include Google::Apis::Core::Hashable
+      
+        # Required. Output only. The option ID with the highest probability.
+        # Corresponds to the JSON property `choice`
+        # @return [String]
+        attr_accessor :choice
+      
+        # Required. Output only. Closed-world normalized probability in `[0, 1]` for
+        # each option ID.
+        # Corresponds to the JSON property `probabilities`
+        # @return [Hash<String,Float>]
+        attr_accessor :probabilities
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @choice = args[:choice] if args.key?(:choice)
+          @probabilities = args[:probabilities] if args.key?(:probabilities)
+        end
+      end
+      
+      # Calibrated result for a `NoulQuestion`.
+      class GenaiVertexV1CreateDecisionResponseNoulAnswer
+        include Google::Apis::Core::Hashable
+      
+        # Required. Output only. Calibrated probability `P(true)` in `[0.01, 0.99]`.
+        # Corresponds to the JSON property `noul`
+        # @return [Float]
+        attr_accessor :noul
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @noul = args[:noul] if args.key?(:noul)
+        end
+      end
+      
+      # Feedback from input content filters.
+      class GenaiVertexV1CreateDecisionResponsePromptFeedback
+        include Google::Apis::Core::Hashable
+      
+        # Optional. If set, the input was blocked and no answers are returned.
+        # Corresponds to the JSON property `blockReason`
+        # @return [String]
+        attr_accessor :block_reason
+      
+        # Optional. Optional message detailing the reason for blocking.
+        # Corresponds to the JSON property `blockReasonMessage`
+        # @return [String]
+        attr_accessor :block_reason_message
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @block_reason = args[:block_reason] if args.key?(:block_reason)
+          @block_reason_message = args[:block_reason_message] if args.key?(:block_reason_message)
+        end
+      end
+      
+      # Calibrated result for a `ScoreQuestion`.
+      class GenaiVertexV1CreateDecisionResponseScoreAnswer
+        include Google::Apis::Core::Hashable
+      
+        # Required. Output only. Rubric description for each non-empty 0-based level
+        # index.
+        # Corresponds to the JSON property `legend`
+        # @return [Hash<String,String>]
+        attr_accessor :legend
+      
+        # Required. Output only. Closed-world normalized probability in `[0, 1]` for
+        # each 0-based level index.
+        # Corresponds to the JSON property `probabilities`
+        # @return [Hash<String,Float>]
+        attr_accessor :probabilities
+      
+        # Required. Output only. Probability-weighted expected score (`sum_k k *
+        # probability_k`).
+        # Corresponds to the JSON property `score`
+        # @return [Float]
+        attr_accessor :score
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @legend = args[:legend] if args.key?(:legend)
+          @probabilities = args[:probabilities] if args.key?(:probabilities)
+          @score = args[:score] if args.key?(:score)
         end
       end
       
@@ -5045,7 +5393,7 @@ module Google
         # @return [Google::Apis::AiplatformV1::GenaiVertexV1StepDeltaData]
         attr_accessor :delta
       
-        # 
+        # Required. The 0-based index of the step to which this delta applies.
         # Corresponds to the JSON property `index`
         # @return [Fixnum]
         attr_accessor :index
@@ -5169,7 +5517,7 @@ module Google
       class GenaiVertexV1StepStart
         include Google::Apis::Core::Hashable
       
-        # 
+        # Required. The 0-based index of the step.
         # Corresponds to the JSON property `index`
         # @return [Fixnum]
         attr_accessor :index
@@ -5194,7 +5542,7 @@ module Google
       class GenaiVertexV1StepStop
         include Google::Apis::Core::Hashable
       
-        # 
+        # Required. The 0-based index of the step that stopped.
         # Corresponds to the JSON property `index`
         # @return [Fixnum]
         attr_accessor :index
@@ -6564,6 +6912,14 @@ module Google
         # @return [String]
         attr_accessor :end_offset
       
+        # Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/
+        # IETF_language_tag) language code of the detected language for this word or
+        # segment (e.g. "en", "es"). Populated automatically in `verbatim` transcription
+        # mode.
+        # Corresponds to the JSON property `languageCode`
+        # @return [String]
+        attr_accessor :language_code
+      
         # Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when
         # diarization_mode is set in TranscriptionConfig.
         # Corresponds to the JSON property `speaker`
@@ -6588,6 +6944,7 @@ module Google
         # Update properties of this object
         def update!(**args)
           @end_offset = args[:end_offset] if args.key?(:end_offset)
+          @language_code = args[:language_code] if args.key?(:language_code)
           @speaker = args[:speaker] if args.key?(:speaker)
           @start_offset = args[:start_offset] if args.key?(:start_offset)
           @text = args[:text] if args.key?(:text)
@@ -7299,12 +7656,6 @@ module Google
         # @return [String]
         attr_accessor :model
       
-        # Optional. Sampling temperature for the model's generation config (valid range (
-        # 0.0, 2.0]); a value outside that range leaves the backend default standing.
-        # Corresponds to the JSON property `temperature`
-        # @return [Float]
-        attr_accessor :temperature
-      
         def initialize(**args)
            update!(**args)
         end
@@ -7312,7 +7663,6 @@ module Google
         # Update properties of this object
         def update!(**args)
           @model = args[:model] if args.key?(:model)
-          @temperature = args[:temperature] if args.key?(:temperature)
         end
       end
       
@@ -7885,6 +8235,14 @@ module Google
       class GoogleCloudAiplatformV1AnalyzedSessionSeveritySummary
         include Google::Apis::Core::Hashable
       
+        # Output only. The display names of the customer-defined detectors in `
+        # detector_ids`, keyed by detector ID. A detector ID with no entry -- a Google-
+        # managed detector, or a customer-defined detector that has since been deleted --
+        # has no display name.
+        # Corresponds to the JSON property `detectorDisplayNames`
+        # @return [Hash<String,String>]
+        attr_accessor :detector_display_names
+      
         # The list of detectors summaries for this severity level.
         # Corresponds to the JSON property `detectorIds`
         # @return [Array<String>]
@@ -7910,6 +8268,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @detector_display_names = args[:detector_display_names] if args.key?(:detector_display_names)
           @detector_ids = args[:detector_ids] if args.key?(:detector_ids)
           @sessions_count = args[:sessions_count] if args.key?(:sessions_count)
           @severity_level = args[:severity_level] if args.key?(:severity_level)
@@ -8603,6 +8962,14 @@ module Google
       class GoogleCloudAiplatformV1AudioTranscription
         include Google::Apis::Core::Hashable
       
+        # Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/
+        # IETF_language_tag) language code of the detected language for this audio
+        # segment (e.g. "en", "es"). Populated automatically in `VERBATIM` transcription
+        # mode.
+        # Corresponds to the JSON property `languageCode`
+        # @return [String]
+        attr_accessor :language_code
+      
         # Optional. A label identifying the speaker of this audio segment (e.g. `spk_1`,
         # `spk_2`). Present when `diarization` is set.
         # Corresponds to the JSON property `speakerLabel`
@@ -8626,6 +8993,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @language_code = args[:language_code] if args.key?(:language_code)
           @speaker_label = args[:speaker_label] if args.key?(:speaker_label)
           @text = args[:text] if args.key?(:text)
           @words = args[:words] if args.key?(:words)
@@ -13416,6 +13784,201 @@ module Google
         end
       end
       
+      # The detection logic of a customer-defined detector: deterministic Filters, an
+      # LLM-evaluated AnomalyAnalysis, or both. At least one must be set.
+      class GoogleCloudAiplatformV1CustomDetectorConfig
+        include Google::Apis::Core::Hashable
+      
+        # A customer-authored description of the anomaly to detect, evaluated by an LLM.
+        # Corresponds to the JSON property `anomalyAnalysis`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfigAnomalyAnalysis]
+        attr_accessor :anomaly_analysis
+      
+        # Optional. How the entries in `filters` combine, as a join over their 1-based
+        # positions, for example "1 AND 2" or "1 OR 2 OR 3". The operators are uppercase
+        # "AND" and "OR", and each level uses only one of them. To combine both, put one
+        # inside parentheses, as in "(1 AND 2) OR 3". Parentheses nest at most one level,
+        # and every filter must appear. Required when `filters` holds more than one
+        # entry, and validated whenever set.
+        # Corresponds to the JSON property `filterCombination`
+        # @return [String]
+        attr_accessor :filter_combination
+      
+        # Optional. Deterministic predicates a session must satisfy. At most five.
+        # Corresponds to the JSON property `filters`
+        # @return [Array<Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfigFilter>]
+        attr_accessor :filters
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @anomaly_analysis = args[:anomaly_analysis] if args.key?(:anomaly_analysis)
+          @filter_combination = args[:filter_combination] if args.key?(:filter_combination)
+          @filters = args[:filters] if args.key?(:filters)
+        end
+      end
+      
+      # A customer-authored description of the anomaly to detect, evaluated by an LLM.
+      class GoogleCloudAiplatformV1CustomDetectorConfigAnomalyAnalysis
+        include Google::Apis::Core::Hashable
+      
+        # Required. What the detector should flag, written as a description of the
+        # anomaly rather than as instructions to the model. Evaluated against each
+        # session's transcript.
+        # Corresponds to the JSON property `prompt`
+        # @return [String]
+        attr_accessor :prompt
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @prompt = args[:prompt] if args.key?(:prompt)
+        end
+      end
+      
+      # One deterministic predicate over a session: `(field, operation, value)`. A
+      # config may carry several; `CustomDetectorConfig.filter_combination` says how
+      # they join.
+      class GoogleCloudAiplatformV1CustomDetectorConfigFilter
+        include Google::Apis::Core::Hashable
+      
+        # Optional. How to interpret the field and value. Required for TOOL_CALL_ARGS
+        # and TOOL_CALL_RESPONSE, whose underlying values are untyped; must be unset for
+        # every other field type, whose type the field itself determines.
+        # Corresponds to the JSON property `dataType`
+        # @return [String]
+        attr_accessor :data_type
+      
+        # What the filter observes.
+        # Corresponds to the JSON property `field`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfigFilterField]
+        attr_accessor :field
+      
+        # How the field is compared against the value.
+        # Corresponds to the JSON property `operation`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfigFilterOperation]
+        attr_accessor :operation
+      
+        # The literal compared against the field.
+        # Corresponds to the JSON property `value`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfigFilterValue]
+        attr_accessor :value
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @data_type = args[:data_type] if args.key?(:data_type)
+          @field = args[:field] if args.key?(:field)
+          @operation = args[:operation] if args.key?(:operation)
+          @value = args[:value] if args.key?(:value)
+        end
+      end
+      
+      # What the filter observes.
+      class GoogleCloudAiplatformV1CustomDetectorConfigFilterField
+        include Google::Apis::Core::Hashable
+      
+        # Additional context for a field type. One shared message covers every type;
+        # which members are required, optional, or rejected depends on `type`, and is
+        # validated on write.
+        # Corresponds to the JSON property `qualifiers`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfigFilterFieldQualifiers]
+        attr_accessor :qualifiers
+      
+        # Required. The observable property.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @qualifiers = args[:qualifiers] if args.key?(:qualifiers)
+          @type = args[:type] if args.key?(:type)
+        end
+      end
+      
+      # Additional context for a field type. One shared message covers every type;
+      # which members are required, optional, or rejected depends on `type`, and is
+      # validated on write.
+      class GoogleCloudAiplatformV1CustomDetectorConfigFilterFieldQualifiers
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The tool this field refers to. Required for TOOL_CALL_COUNT,
+        # TOOL_CALL_ARGS and TOOL_CALL_RESPONSE; enforced on write.
+        # Corresponds to the JSON property `toolName`
+        # @return [String]
+        attr_accessor :tool_name
+      
+        # Optional. The tool parameter whose argument this field refers to. Required for
+        # TOOL_CALL_ARGS; enforced on write.
+        # Corresponds to the JSON property `toolParameterName`
+        # @return [String]
+        attr_accessor :tool_parameter_name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @tool_name = args[:tool_name] if args.key?(:tool_name)
+          @tool_parameter_name = args[:tool_parameter_name] if args.key?(:tool_parameter_name)
+        end
+      end
+      
+      # How the field is compared against the value.
+      class GoogleCloudAiplatformV1CustomDetectorConfigFilterOperation
+        include Google::Apis::Core::Hashable
+      
+        # Required. The comparison to apply.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @type = args[:type] if args.key?(:type)
+        end
+      end
+      
+      # The literal compared against the field.
+      class GoogleCloudAiplatformV1CustomDetectorConfigFilterValue
+        include Google::Apis::Core::Hashable
+      
+        # Required. The literal, always carried as a string. `Field.Type` determines how
+        # it is interpreted, except for TOOL_CALL_ARGS and TOOL_CALL_RESPONSE, where `
+        # Filter.data_type` does.
+        # Corresponds to the JSON property `literal`
+        # @return [String]
+        attr_accessor :literal
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @literal = args[:literal] if args.key?(:literal)
+        end
+      end
+      
       # Represents a job that runs custom workloads such as a Docker container or a
       # Python package. A CustomJob can have multiple worker pools and each worker
       # pool can have its own machine and input spec. A CustomJob will be cleaned up
@@ -15888,6 +16451,75 @@ module Google
         end
       end
       
+      # Represents a security rule or LLM-as-a-judge entity that scans agent
+      # interactions for anomalies.
+      class GoogleCloudAiplatformV1Detector
+        include Google::Apis::Core::Hashable
+      
+        # The detection logic of a customer-defined detector: deterministic Filters, an
+        # LLM-evaluated AnomalyAnalysis, or both. At least one must be set.
+        # Corresponds to the JSON property `customDetectorConfig`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfig]
+        attr_accessor :custom_detector_config
+      
+        # Optional. A description of what the detector scans for.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Optional. The human-readable name of the detector. Example: "Large refund
+        # issued".
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # Identifier. The resource name of the detector. Format: `projects/`project`/
+        # locations/`location`/detectors/`detector``
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Output only. When this revision was created.
+        # Corresponds to the JSON property `revisionCreateTime`
+        # @return [String]
+        attr_accessor :revision_create_time
+      
+        # Output only. The revision id of the configuration in this response.
+        # Corresponds to the JSON property `revisionId`
+        # @return [String]
+        attr_accessor :revision_id
+      
+        # Output only. The revision that runs when this detector is ACTIVE. Set whatever
+        # the state, because the selected revision is kept through a disable. May differ
+        # from `revision_id`: an edit does not change the selected revision, so `
+        # revision_id != selected_revision_id` means this detector is holding an edit
+        # that enabling it would not apply.
+        # Corresponds to the JSON property `selectedRevisionId`
+        # @return [String]
+        attr_accessor :selected_revision_id
+      
+        # Output only. The state of the detector. Only an ACTIVE detector scans.
+        # Corresponds to the JSON property `state`
+        # @return [String]
+        attr_accessor :state
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @custom_detector_config = args[:custom_detector_config] if args.key?(:custom_detector_config)
+          @description = args[:description] if args.key?(:description)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @name = args[:name] if args.key?(:name)
+          @revision_create_time = args[:revision_create_time] if args.key?(:revision_create_time)
+          @revision_id = args[:revision_id] if args.key?(:revision_id)
+          @selected_revision_id = args[:selected_revision_id] if args.key?(:selected_revision_id)
+          @state = args[:state] if args.key?(:state)
+        end
+      end
+      
       # Request message for PredictionService.DirectPredict.
       class GoogleCloudAiplatformV1DirectPredictRequest
         include Google::Apis::Core::Hashable
@@ -15988,6 +16620,19 @@ module Google
       
       # The input content is encapsulated and uploaded in the request.
       class GoogleCloudAiplatformV1DirectUploadSource
+        include Google::Apis::Core::Hashable
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+        end
+      end
+      
+      # Request message for AgentAnomalyDetectionService.DisableDetector.
+      class GoogleCloudAiplatformV1DisableDetectorRequest
         include Google::Apis::Core::Hashable
       
         def initialize(**args)
@@ -16351,6 +16996,26 @@ module Google
         # Update properties of this object
         def update!(**args)
           @values = args[:values] if args.key?(:values)
+        end
+      end
+      
+      # Request message for AgentAnomalyDetectionService.EnableDetector.
+      class GoogleCloudAiplatformV1EnableDetectorRequest
+        include Google::Apis::Core::Hashable
+      
+        # Optional. The revision to run. Unset enables the detector's latest revision,
+        # which is the common case: publish what I just wrote.
+        # Corresponds to the JSON property `revisionId`
+        # @return [String]
+        attr_accessor :revision_id
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @revision_id = args[:revision_id] if args.key?(:revision_id)
         end
       end
       
@@ -21706,9 +22371,10 @@ module Google
         # @return [String]
         attr_accessor :create_time
       
-        # The dedicated serving endpoint for this FeatureOnlineStore. Only need to set
-        # when you choose Optimized storage type. Public endpoint is provisioned by
-        # default.
+        # Deprecated: Dedicated serving endpoint is deprecated along with Optimized
+        # Feature Online Store. The dedicated serving endpoint for this
+        # FeatureOnlineStore. Only need to set when you choose Optimized storage type.
+        # Public endpoint is provisioned by default.
         # Corresponds to the JSON property `dedicatedServingEndpoint`
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FeatureOnlineStoreDedicatedServingEndpoint]
         attr_accessor :dedicated_serving_endpoint
@@ -21743,7 +22409,8 @@ module Google
         # @return [String]
         attr_accessor :name
       
-        # Optimized storage type
+        # Deprecated: Optimized storage type is no longer supported for new stores; use
+        # FeatureOnlineStore.Bigtable instead. Optimized storage type
         # Corresponds to the JSON property `optimized`
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FeatureOnlineStoreOptimized]
         attr_accessor :optimized
@@ -21902,9 +22569,10 @@ module Google
         end
       end
       
-      # The dedicated serving endpoint for this FeatureOnlineStore. Only need to set
-      # when you choose Optimized storage type. Public endpoint is provisioned by
-      # default.
+      # Deprecated: Dedicated serving endpoint is deprecated along with Optimized
+      # Feature Online Store. The dedicated serving endpoint for this
+      # FeatureOnlineStore. Only need to set when you choose Optimized storage type.
+      # Public endpoint is provisioned by default.
       class GoogleCloudAiplatformV1FeatureOnlineStoreDedicatedServingEndpoint
         include Google::Apis::Core::Hashable
       
@@ -21937,7 +22605,8 @@ module Google
         end
       end
       
-      # Optimized storage type
+      # Deprecated: Optimized storage type is no longer supported for new stores; use
+      # FeatureOnlineStore.Bigtable instead. Optimized storage type
       class GoogleCloudAiplatformV1FeatureOnlineStoreOptimized
         include Google::Apis::Core::Hashable
       
@@ -22239,7 +22908,8 @@ module Google
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FeatureViewFeatureRegistrySource]
         attr_accessor :feature_registry_source
       
-        # Configuration for vector indexing.
+        # Deprecated: Vector search indexing is deprecated along with Optimized Feature
+        # Online Store. Configuration for vector indexing.
         # Corresponds to the JSON property `indexConfig`
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FeatureViewIndexConfig]
         attr_accessor :index_config
@@ -22263,7 +22933,8 @@ module Google
         # @return [String]
         attr_accessor :name
       
-        # Configuration for FeatureViews created in Optimized FeatureOnlineStore.
+        # Deprecated: Optimized Feature Online Store is deprecated. Configuration for
+        # FeatureViews created in Optimized FeatureOnlineStore.
         # Corresponds to the JSON property `optimizedConfig`
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FeatureViewOptimizedConfig]
         attr_accessor :optimized_config
@@ -22306,7 +22977,9 @@ module Google
         # @return [String]
         attr_accessor :update_time
       
-        # A Vertex Rag source for features that need to be synced to Online Store.
+        # Deprecated: Vertex RAG source is deprecated along with Optimized Feature
+        # Online Store. A Vertex Rag source for features that need to be synced to
+        # Online Store.
         # Corresponds to the JSON property `vertexRagSource`
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FeatureViewVertexRagSource]
         attr_accessor :vertex_rag_source
@@ -22605,7 +23278,8 @@ module Google
         end
       end
       
-      # Configuration for vector indexing.
+      # Deprecated: Vector search indexing is deprecated along with Optimized Feature
+      # Online Store. Configuration for vector indexing.
       class GoogleCloudAiplatformV1FeatureViewIndexConfig
         include Google::Apis::Core::Hashable
       
@@ -22699,7 +23373,8 @@ module Google
         end
       end
       
-      # Configuration for FeatureViews created in Optimized FeatureOnlineStore.
+      # Deprecated: Optimized Feature Online Store is deprecated. Configuration for
+      # FeatureViews created in Optimized FeatureOnlineStore.
       class GoogleCloudAiplatformV1FeatureViewOptimizedConfig
         include Google::Apis::Core::Hashable
       
@@ -22855,7 +23530,9 @@ module Google
         end
       end
       
-      # A Vertex Rag source for features that need to be synced to Online Store.
+      # Deprecated: Vertex RAG source is deprecated along with Optimized Feature
+      # Online Store. A Vertex Rag source for features that need to be synced to
+      # Online Store.
       class GoogleCloudAiplatformV1FeatureViewVertexRagSource
         include Google::Apis::Core::Hashable
       
@@ -23957,6 +24634,13 @@ module Google
         # @return [String]
         attr_accessor :description
       
+        # Optional. Specifies whether the model gives an interim response before calling
+        # this function. This is a hint to the model, so the behavior is best effort.
+        # This field is currently only supported by the BidiGenerateContent method.
+        # Corresponds to the JSON property `interimResponse`
+        # @return [String]
+        attr_accessor :interim_response
+      
         # Required. The name of the function to call. Must start with a letter or an
         # underscore. Must be a-z, A-Z, 0-9, or contain underscores, dots, colons and
         # dashes, with a maximum length of 128.
@@ -24001,6 +24685,7 @@ module Google
         def update!(**args)
           @behavior = args[:behavior] if args.key?(:behavior)
           @description = args[:description] if args.key?(:description)
+          @interim_response = args[:interim_response] if args.key?(:interim_response)
           @name = args[:name] if args.key?(:name)
           @parameters = args[:parameters] if args.key?(:parameters)
           @parameters_json_schema = args[:parameters_json_schema] if args.key?(:parameters_json_schema)
@@ -26746,20 +27431,29 @@ module Google
       class GoogleCloudAiplatformV1ImageConfig
         include Google::Apis::Core::Hashable
       
-        # Optional. The desired aspect ratio for the generated images. The following
-        # aspect ratios are supported: "1:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4" "9:
-        # 16", "16:9" "21:9"
+        # Optional. The desired aspect ratio for the generated images. Supported aspect
+        # ratios depend on the model and include: "1:1" "1:4", "4:1" "1:8", "8:1" "2:3",
+        # "3:2" "3:4", "4:3" "4:5", "5:4" "9:16", "16:9" "21:9" Cannot be specified when
+        # `image_size` is set to custom pixel dimensions.
         # Corresponds to the JSON property `aspectRatio`
         # @return [String]
         attr_accessor :aspect_ratio
+      
+        # Optional. Background transparency mode for generated images.
+        # Corresponds to the JSON property `background`
+        # @return [String]
+        attr_accessor :background
       
         # The image output format for generated images.
         # Corresponds to the JSON property `imageOutputOptions`
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ImageConfigImageOutputOptions]
         attr_accessor :image_output_options
       
-        # Optional. Specifies the size of generated images. Supported values are `1K`, `
-        # 2K`, `4K`. If not specified, the model will use default value `1K`.
+        # Optional. Specifies the size of generated images. Supported values depend on
+        # the model and include `512`, `1K`, `2K`, `4K`, `8K`, or custom pixel
+        # dimensions in `x` format (for example, `1024x1024`). Custom pixel dimensions
+        # cannot be combined with `aspect_ratio`. If not specified, the model uses its
+        # default size.
         # Corresponds to the JSON property `imageSize`
         # @return [String]
         attr_accessor :image_size
@@ -26778,6 +27472,12 @@ module Google
         # @return [String]
         attr_accessor :prominent_people
       
+        # Optional. Optional image task. If not set, the model decides what to do from
+        # the prompt and input images.
+        # Corresponds to the JSON property `task`
+        # @return [String]
+        attr_accessor :task
+      
         def initialize(**args)
            update!(**args)
         end
@@ -26785,10 +27485,12 @@ module Google
         # Update properties of this object
         def update!(**args)
           @aspect_ratio = args[:aspect_ratio] if args.key?(:aspect_ratio)
+          @background = args[:background] if args.key?(:background)
           @image_output_options = args[:image_output_options] if args.key?(:image_output_options)
           @image_size = args[:image_size] if args.key?(:image_size)
           @person_generation = args[:person_generation] if args.key?(:person_generation)
           @prominent_people = args[:prominent_people] if args.key?(:prominent_people)
+          @task = args[:task] if args.key?(:task)
         end
       end
       
@@ -26814,6 +27516,25 @@ module Google
         def update!(**args)
           @compression_quality = args[:compression_quality] if args.key?(:compression_quality)
           @mime_type = args[:mime_type] if args.key?(:mime_type)
+        end
+      end
+      
+      # Metadata describing how the model uses an input image.
+      class GoogleCloudAiplatformV1ImageMetadata
+        include Google::Apis::Core::Hashable
+      
+        # Optional. How the model uses this image.
+        # Corresponds to the JSON property `referenceType`
+        # @return [String]
+        attr_accessor :reference_type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @reference_type = args[:reference_type] if args.key?(:reference_type)
         end
       end
       
@@ -29189,6 +29910,56 @@ module Google
         end
       end
       
+      # Response message for AgentAnomalyDetectionService.ListDetectorRevisions.
+      class GoogleCloudAiplatformV1ListDetectorRevisionsResponse
+        include Google::Apis::Core::Hashable
+      
+        # The detector as configured at each revision, newest first.
+        # Corresponds to the JSON property `detectors`
+        # @return [Array<Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector>]
+        attr_accessor :detectors
+      
+        # A token to retrieve the next page of results.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @detectors = args[:detectors] if args.key?(:detectors)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+        end
+      end
+      
+      # Response message for AgentAnomalyDetectionService.ListDetectors.
+      class GoogleCloudAiplatformV1ListDetectorsResponse
+        include Google::Apis::Core::Hashable
+      
+        # The list of detectors.
+        # Corresponds to the JSON property `detectors`
+        # @return [Array<Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector>]
+        attr_accessor :detectors
+      
+        # A token to retrieve the next page of results.
+        # Corresponds to the JSON property `nextPageToken`
+        # @return [String]
+        attr_accessor :next_page_token
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @detectors = args[:detectors] if args.key?(:detectors)
+          @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
+        end
+      end
+      
       # Response message for EndpointService.ListEndpoints.
       class GoogleCloudAiplatformV1ListEndpointsResponse
         include Google::Apis::Core::Hashable
@@ -30098,6 +30869,14 @@ module Google
         # @return [Array<Google::Apis::AiplatformV1::GoogleCloudAiplatformV1OnlineEvaluator>]
         attr_accessor :online_evaluators
       
+        # Unordered list. OnlineEvaluators that could not be reached, for example when
+        # the customer-managed encryption key (CMEK) securing the OnlineEvaluator is
+        # disabled or destroyed. Format: projects/`project`/locations/`location`/
+        # onlineEvaluators/`id`.
+        # Corresponds to the JSON property `unreachable`
+        # @return [Array<String>]
+        attr_accessor :unreachable
+      
         def initialize(**args)
            update!(**args)
         end
@@ -30106,6 +30885,7 @@ module Google
         def update!(**args)
           @next_page_token = args[:next_page_token] if args.key?(:next_page_token)
           @online_evaluators = args[:online_evaluators] if args.key?(:online_evaluators)
+          @unreachable = args[:unreachable] if args.key?(:unreachable)
         end
       end
       
@@ -35118,7 +35898,9 @@ module Google
         end
       end
       
-      # A query to find a number of similar entities.
+      # Deprecated: Vector search via FeatureOnlineStoreService is deprecated along
+      # with Optimized Feature Online Store. A query to find a number of similar
+      # entities.
       class GoogleCloudAiplatformV1NearestNeighborQuery
         include Google::Apis::Core::Hashable
       
@@ -35438,7 +36220,8 @@ module Google
         end
       end
       
-      # Nearest neighbors for one query.
+      # Deprecated: Vector search via FeatureOnlineStoreService is deprecated along
+      # with Optimized Feature Online Store. Nearest neighbors for one query.
       class GoogleCloudAiplatformV1NearestNeighbors
         include Google::Apis::Core::Hashable
       
@@ -36574,6 +37357,12 @@ module Google
         # @return [String]
         attr_accessor :display_name
       
+        # Represents a customer-managed encryption key specification that can be applied
+        # to a Vertex AI resource.
+        # Corresponds to the JSON property `encryptionSpec`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1EncryptionSpec]
+        attr_accessor :encryption_spec
+      
         # Required. A list of metric sources to be used for evaluating samples. At least
         # one MetricSource must be provided. Right now, only predefined metrics and
         # registered metrics are supported. Every registered metric must have `
@@ -36617,6 +37406,7 @@ module Google
           @config = args[:config] if args.key?(:config)
           @create_time = args[:create_time] if args.key?(:create_time)
           @display_name = args[:display_name] if args.key?(:display_name)
+          @encryption_spec = args[:encryption_spec] if args.key?(:encryption_spec)
           @metric_sources = args[:metric_sources] if args.key?(:metric_sources)
           @name = args[:name] if args.key?(:name)
           @state = args[:state] if args.key?(:state)
@@ -37543,6 +38333,11 @@ module Google
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FunctionResponse]
         attr_accessor :function_response
       
+        # Metadata describing how the model uses an input image.
+        # Corresponds to the JSON property `imageMetadata`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ImageMetadata]
+        attr_accessor :image_metadata
+      
         # A content blob. A Blob contains data of a specific media type. It is used to
         # represent images, audio, and video.
         # Corresponds to the JSON property `inlineData`
@@ -37633,6 +38428,7 @@ module Google
           @file_data = args[:file_data] if args.key?(:file_data)
           @function_call = args[:function_call] if args.key?(:function_call)
           @function_response = args[:function_response] if args.key?(:function_response)
+          @image_metadata = args[:image_metadata] if args.key?(:image_metadata)
           @inline_data = args[:inline_data] if args.key?(:inline_data)
           @media_processing = args[:media_processing] if args.key?(:media_processing)
           @media_resolution = args[:media_resolution] if args.key?(:media_resolution)
@@ -38030,6 +38826,13 @@ module Google
         # @return [String]
         attr_accessor :role
       
+        # Optional. The ID of the prebuilt voice the agent speaks with, as listed by the
+        # voices service, for example "Puck" or "en-us-fola". Empty means the default
+        # voice. At most 64 characters, and only letters, digits and hyphens.
+        # Corresponds to the JSON property `voiceName`
+        # @return [String]
+        attr_accessor :voice_name
+      
         def initialize(**args)
            update!(**args)
         end
@@ -38040,6 +38843,7 @@ module Google
           @display_name = args[:display_name] if args.key?(:display_name)
           @personality = args[:personality] if args.key?(:personality)
           @role = args[:role] if args.key?(:role)
+          @voice_name = args[:voice_name] if args.key?(:voice_name)
         end
       end
       
@@ -53333,11 +54137,15 @@ module Google
         end
       end
       
-      # The request message for FeatureOnlineStoreService.SearchNearestEntities.
+      # Deprecated: Vector search via FeatureOnlineStoreService is deprecated along
+      # with Optimized Feature Online Store. The request message for
+      # FeatureOnlineStoreService.SearchNearestEntities.
       class GoogleCloudAiplatformV1SearchNearestEntitiesRequest
         include Google::Apis::Core::Hashable
       
-        # A query to find a number of similar entities.
+        # Deprecated: Vector search via FeatureOnlineStoreService is deprecated along
+        # with Optimized Feature Online Store. A query to find a number of similar
+        # entities.
         # Corresponds to the JSON property `query`
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1NearestNeighborQuery]
         attr_accessor :query
@@ -53362,11 +54170,14 @@ module Google
         end
       end
       
-      # Response message for FeatureOnlineStoreService.SearchNearestEntities
+      # Deprecated: Vector search via FeatureOnlineStoreService is deprecated along
+      # with Optimized Feature Online Store. Response message for
+      # FeatureOnlineStoreService.SearchNearestEntities
       class GoogleCloudAiplatformV1SearchNearestEntitiesResponse
         include Google::Apis::Core::Hashable
       
-        # Nearest neighbors for one query.
+        # Deprecated: Vector search via FeatureOnlineStoreService is deprecated along
+        # with Optimized Feature Online Store. Nearest neighbors for one query.
         # Corresponds to the JSON property `nearestNeighbors`
         # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1NearestNeighbors]
         attr_accessor :nearest_neighbors
@@ -53549,10 +54360,23 @@ module Google
         # @return [String]
         attr_accessor :name
       
-        # Required. The natural language constraint of the SemanticGovernancePolicy.
+        # Optional. The natural language constraint of the SemanticGovernancePolicy.
+        # Exactly one of this field and `tool_call_rule` must be set.
         # Corresponds to the JSON property `naturalLanguageConstraint`
         # @return [String]
         attr_accessor :natural_language_constraint
+      
+        # A rule, written in Common Expression Language (CEL), over the arguments of
+        # each call to the MCP tool that the policy's `mcp_tools` names. Calls are
+        # matched by tool name, so a tool with the same name on another MCP server is
+        # governed too. On every call to the tool, the runtime evaluates `
+        # normalized_expression`: `true` allows the call and `false` denies it. If
+        # evaluation fails, the call is blocked. Evaluation fails, for example, when a
+        # call omits an argument that the expression reads and the tool's schema marks
+        # as required, or sends such an argument with the wrong type.
+        # Corresponds to the JSON property `toolCallRule`
+        # @return [Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ToolCallRule]
+        attr_accessor :tool_call_rule
       
         # Output only. Timestamp when this SemanticGovernancePolicy was last updated.
         # Corresponds to the JSON property `updateTime`
@@ -53576,6 +54400,7 @@ module Google
           @mcp_tools = args[:mcp_tools] if args.key?(:mcp_tools)
           @name = args[:name] if args.key?(:name)
           @natural_language_constraint = args[:natural_language_constraint] if args.key?(:natural_language_constraint)
+          @tool_call_rule = args[:tool_call_rule] if args.key?(:tool_call_rule)
           @update_time = args[:update_time] if args.key?(:update_time)
         end
       end
@@ -57357,6 +58182,118 @@ module Google
         def update!(**args)
           @tool_input = args[:tool_input] if args.key?(:tool_input)
           @tool_name = args[:tool_name] if args.key?(:tool_name)
+        end
+      end
+      
+      # A rule, written in Common Expression Language (CEL), over the arguments of
+      # each call to the MCP tool that the policy's `mcp_tools` names. Calls are
+      # matched by tool name, so a tool with the same name on another MCP server is
+      # governed too. On every call to the tool, the runtime evaluates `
+      # normalized_expression`: `true` allows the call and `false` denies it. If
+      # evaluation fails, the call is blocked. Evaluation fails, for example, when a
+      # call omits an argument that the expression reads and the tool's schema marks
+      # as required, or sends such an argument with the wrong type.
+      class GoogleCloudAiplatformV1ToolCallRule
+        include Google::Apis::Core::Hashable
+      
+        # Required. The CEL expression, as written. It must evaluate to a boolean: `true`
+        # allows the call and `false` denies it. It reads an argument of the tool
+        # defined in `tool_definition` as `toolCall.`, and the text of the latest user
+        # turn that has text as `request.prompt`. An argument is readable only if its
+        # name is a valid CEL identifier, so an argument such as `user-id` can't be read.
+        # For example: `toolCall.amount <= 100 && toolCall.currency == "USD"`.
+        # Corresponds to the JSON property `expression`
+        # @return [String]
+        attr_accessor :expression
+      
+        # Output only. The expression the runtime evaluates: `expression` with each
+        # integer literal that is compared with a `DOUBLE` value rewritten as a double (
+        # for example, `100` becomes `100.0`). Equal to `expression` when nothing needs
+        # rewriting.
+        # Corresponds to the JSON property `normalizedExpression`
+        # @return [String]
+        attr_accessor :normalized_expression
+      
+        # Output only. A declaration for each tool argument that `expression` reads,
+        # derived from `tool_definition`. Arguments the expression doesn't read are not
+        # declared and are not checked.
+        # Corresponds to the JSON property `parameters`
+        # @return [Array<Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ToolCallRuleParameterDeclaration>]
+        attr_accessor :parameters
+      
+        # Optional. The definition of the tool the rule governs, as the MCP server
+        # returns it in a `tools/list` result: an object with the tool's `name` and its `
+        # inputSchema`, a JSON Schema. `name` must match the tool in the policy's `
+        # mcp_tools`. The server reads `inputSchema` to derive `parameters`, and stores
+        # the definition so that an update can change `expression` alone. Other members
+        # of the object are kept but not read.
+        # Corresponds to the JSON property `toolDefinition`
+        # @return [Hash<String,Object>]
+        attr_accessor :tool_definition
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @expression = args[:expression] if args.key?(:expression)
+          @normalized_expression = args[:normalized_expression] if args.key?(:normalized_expression)
+          @parameters = args[:parameters] if args.key?(:parameters)
+          @tool_definition = args[:tool_definition] if args.key?(:tool_definition)
+        end
+      end
+      
+      # The declaration of one tool argument that `expression` reads, derived from the
+      # tool's input schema in `tool_definition`.
+      class GoogleCloudAiplatformV1ToolCallRuleParameterDeclaration
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The type of the elements of a `LIST`: `STRING`, `INT`, `DOUBLE`, `
+        # BOOL`, or `TIMESTAMP`. Set only when `type` is `LIST`.
+        # Corresponds to the JSON property `elementType`
+        # @return [String]
+        attr_accessor :element_type
+      
+        # Output only. The properties of an object that the expression reads. Set only
+        # when `type` is `MESSAGE`.
+        # Corresponds to the JSON property `fields`
+        # @return [Array<Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ToolCallRuleParameterDeclaration>]
+        attr_accessor :fields
+      
+        # Output only. The argument's name in the tool's input schema. The expression
+        # reads a top-level argument as `toolCall.`, and a property of an object
+        # argument as `toolCall..`.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Output only. Whether the tool's input schema lists the argument as required.
+        # When `false`, a call can omit the argument or send it as null, so the
+        # expression must use `has()` before it reads the argument, for example `!has(
+        # toolCall.limit) || toolCall.limit <= 10`. When `true`, a call that omits the
+        # argument is blocked.
+        # Corresponds to the JSON property `required`
+        # @return [Boolean]
+        attr_accessor :required
+        alias_method :required?, :required
+      
+        # Output only. The type the argument must have.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @element_type = args[:element_type] if args.key?(:element_type)
+          @fields = args[:fields] if args.key?(:fields)
+          @name = args[:name] if args.key?(:name)
+          @required = args[:required] if args.key?(:required)
+          @type = args[:type] if args.key?(:type)
         end
       end
       

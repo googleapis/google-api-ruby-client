@@ -406,6 +406,78 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GenaiVertexV1CreateDecisionRequest
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GenaiVertexV1CreateDecisionRequestChoiceQuestion
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GenaiVertexV1CreateDecisionRequestNoulQuestion
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GenaiVertexV1CreateDecisionRequestNoulQuestionCriteria
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GenaiVertexV1CreateDecisionRequestQuestion
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GenaiVertexV1CreateDecisionRequestScoreQuestion
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GenaiVertexV1CreateDecisionResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GenaiVertexV1CreateDecisionResponseAnswer
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GenaiVertexV1CreateDecisionResponseChoiceAnswer
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GenaiVertexV1CreateDecisionResponseNoulAnswer
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GenaiVertexV1CreateDecisionResponsePromptFeedback
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GenaiVertexV1CreateDecisionResponseScoreAnswer
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GenaiVertexV1CreateInteractionHttpRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -2488,6 +2560,48 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudAiplatformV1CustomDetectorConfig
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudAiplatformV1CustomDetectorConfigAnomalyAnalysis
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudAiplatformV1CustomDetectorConfigFilter
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudAiplatformV1CustomDetectorConfigFilterField
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudAiplatformV1CustomDetectorConfigFilterFieldQualifiers
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudAiplatformV1CustomDetectorConfigFilterOperation
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudAiplatformV1CustomDetectorConfigFilterValue
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudAiplatformV1CustomJob
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -2794,6 +2908,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudAiplatformV1Detector
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudAiplatformV1DirectPredictRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -2819,6 +2939,12 @@ module Google
       end
       
       class GoogleCloudAiplatformV1DirectUploadSource
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudAiplatformV1DisableDetectorRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -2885,6 +3011,12 @@ module Google
       end
       
       class GoogleCloudAiplatformV1EmbedContentResponseEmbedding
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudAiplatformV1EnableDetectorRequest
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -4426,6 +4558,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudAiplatformV1ImageMetadata
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudAiplatformV1ImageResponseFormat
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -4775,6 +4913,18 @@ module Google
       end
       
       class GoogleCloudAiplatformV1ListDeploymentResourcePoolsResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudAiplatformV1ListDetectorRevisionsResponse
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudAiplatformV1ListDetectorsResponse
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -9430,6 +9580,18 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class GoogleCloudAiplatformV1ToolCallRule
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class GoogleCloudAiplatformV1ToolCallRuleParameterDeclaration
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class GoogleCloudAiplatformV1ToolCallValidInput
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -10454,6 +10616,7 @@ module Google
       class CloudAiLargeModelsVisionGenerateVideoExperimentsLoraConfigAdapter
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :checkpoint_id, as: 'checkpointId'
           property :id, as: 'id'
           property :resolved_path, as: 'resolvedPath'
           property :weight, as: 'weight'
@@ -10959,6 +11122,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :description, as: 'description'
           property :finding_id, as: 'findingId'
+          property :pre_fix_triage, as: 'preFixTriage'
           collection :source_files, as: 'sourceFiles', class: Google::Apis::AiplatformV1::GenaiVertexV1CodeMenderAgentConfigFileContent, decorator: Google::Apis::AiplatformV1::GenaiVertexV1CodeMenderAgentConfigFileContent::Representation
       
         end
@@ -11002,6 +11166,118 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :contents, as: 'contents', class: Google::Apis::AiplatformV1::GenaiVertexV1Content, decorator: Google::Apis::AiplatformV1::GenaiVertexV1Content::Representation
       
+        end
+      end
+      
+      class GenaiVertexV1CreateDecisionRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :input, as: 'input', class: Google::Apis::AiplatformV1::GenaiVertexV1Content, decorator: Google::Apis::AiplatformV1::GenaiVertexV1Content::Representation
+      
+          property :model, as: 'model'
+          hash :questions, as: 'questions', class: Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionRequestQuestion, decorator: Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionRequestQuestion::Representation
+      
+        end
+      end
+      
+      class GenaiVertexV1CreateDecisionRequestChoiceQuestion
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          hash :criteria, as: 'criteria'
+        end
+      end
+      
+      class GenaiVertexV1CreateDecisionRequestNoulQuestion
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :criteria, as: 'criteria', class: Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionRequestNoulQuestionCriteria, decorator: Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionRequestNoulQuestionCriteria::Representation
+      
+        end
+      end
+      
+      class GenaiVertexV1CreateDecisionRequestNoulQuestionCriteria
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :false_description, as: 'falseDescription'
+          property :true_description, as: 'trueDescription'
+        end
+      end
+      
+      class GenaiVertexV1CreateDecisionRequestQuestion
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :choice, as: 'choice', class: Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionRequestChoiceQuestion, decorator: Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionRequestChoiceQuestion::Representation
+      
+          collection :instructions, as: 'instructions', class: Google::Apis::AiplatformV1::GenaiVertexV1Content, decorator: Google::Apis::AiplatformV1::GenaiVertexV1Content::Representation
+      
+          property :noul, as: 'noul', class: Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionRequestNoulQuestion, decorator: Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionRequestNoulQuestion::Representation
+      
+          property :score, as: 'score', class: Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionRequestScoreQuestion, decorator: Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionRequestScoreQuestion::Representation
+      
+        end
+      end
+      
+      class GenaiVertexV1CreateDecisionRequestScoreQuestion
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :criteria, as: 'criteria'
+        end
+      end
+      
+      class GenaiVertexV1CreateDecisionResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          hash :answers, as: 'answers', class: Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionResponseAnswer, decorator: Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionResponseAnswer::Representation
+      
+          property :prompt_feedback, as: 'promptFeedback', class: Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionResponsePromptFeedback, decorator: Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionResponsePromptFeedback::Representation
+      
+          property :usage, as: 'usage', class: Google::Apis::AiplatformV1::GenaiVertexV1InteractionUsage, decorator: Google::Apis::AiplatformV1::GenaiVertexV1InteractionUsage::Representation
+      
+        end
+      end
+      
+      class GenaiVertexV1CreateDecisionResponseAnswer
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :choice, as: 'choice', class: Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionResponseChoiceAnswer, decorator: Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionResponseChoiceAnswer::Representation
+      
+          property :confidence, as: 'confidence'
+          property :noul, as: 'noul', class: Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionResponseNoulAnswer, decorator: Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionResponseNoulAnswer::Representation
+      
+          property :score, as: 'score', class: Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionResponseScoreAnswer, decorator: Google::Apis::AiplatformV1::GenaiVertexV1CreateDecisionResponseScoreAnswer::Representation
+      
+        end
+      end
+      
+      class GenaiVertexV1CreateDecisionResponseChoiceAnswer
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :choice, as: 'choice'
+          hash :probabilities, as: 'probabilities'
+        end
+      end
+      
+      class GenaiVertexV1CreateDecisionResponseNoulAnswer
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :noul, as: 'noul'
+        end
+      end
+      
+      class GenaiVertexV1CreateDecisionResponsePromptFeedback
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :block_reason, as: 'blockReason'
+          property :block_reason_message, as: 'blockReasonMessage'
+        end
+      end
+      
+      class GenaiVertexV1CreateDecisionResponseScoreAnswer
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          hash :legend, as: 'legend'
+          hash :probabilities, as: 'probabilities'
+          property :score, as: 'score'
         end
       end
       
@@ -12387,6 +12663,7 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :end_offset, as: 'endOffset'
+          property :language_code, as: 'languageCode'
           property :speaker, as: 'speaker'
           property :start_offset, as: 'startOffset'
           property :text, as: 'text'
@@ -12586,7 +12863,6 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :model, as: 'model'
-          property :temperature, as: 'temperature'
         end
       end
       
@@ -12735,6 +13011,7 @@ module Google
       class GoogleCloudAiplatformV1AnalyzedSessionSeveritySummary
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          hash :detector_display_names, as: 'detectorDisplayNames'
           collection :detector_ids, as: 'detectorIds'
           property :sessions_count, as: 'sessionsCount'
           property :severity_level, as: 'severityLevel'
@@ -12917,6 +13194,7 @@ module Google
       class GoogleCloudAiplatformV1AudioTranscription
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :language_code, as: 'languageCode'
           property :speaker_label, as: 'speakerLabel'
           property :text, as: 'text'
           collection :words, as: 'words', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AudioTranscriptionWordInfo, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1AudioTranscriptionWordInfo::Representation
@@ -14401,6 +14679,68 @@ module Google
         end
       end
       
+      class GoogleCloudAiplatformV1CustomDetectorConfig
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :anomaly_analysis, as: 'anomalyAnalysis', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfigAnomalyAnalysis, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfigAnomalyAnalysis::Representation
+      
+          property :filter_combination, as: 'filterCombination'
+          collection :filters, as: 'filters', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfigFilter, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfigFilter::Representation
+      
+        end
+      end
+      
+      class GoogleCloudAiplatformV1CustomDetectorConfigAnomalyAnalysis
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :prompt, as: 'prompt'
+        end
+      end
+      
+      class GoogleCloudAiplatformV1CustomDetectorConfigFilter
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :data_type, as: 'dataType'
+          property :field, as: 'field', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfigFilterField, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfigFilterField::Representation
+      
+          property :operation, as: 'operation', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfigFilterOperation, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfigFilterOperation::Representation
+      
+          property :value, as: 'value', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfigFilterValue, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfigFilterValue::Representation
+      
+        end
+      end
+      
+      class GoogleCloudAiplatformV1CustomDetectorConfigFilterField
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :qualifiers, as: 'qualifiers', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfigFilterFieldQualifiers, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfigFilterFieldQualifiers::Representation
+      
+          property :type, as: 'type'
+        end
+      end
+      
+      class GoogleCloudAiplatformV1CustomDetectorConfigFilterFieldQualifiers
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :tool_name, as: 'toolName'
+          property :tool_parameter_name, as: 'toolParameterName'
+        end
+      end
+      
+      class GoogleCloudAiplatformV1CustomDetectorConfigFilterOperation
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :type, as: 'type'
+        end
+      end
+      
+      class GoogleCloudAiplatformV1CustomDetectorConfigFilterValue
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :literal, as: 'literal'
+        end
+      end
+      
       class GoogleCloudAiplatformV1CustomJob
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -15001,6 +15341,21 @@ module Google
         end
       end
       
+      class GoogleCloudAiplatformV1Detector
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :custom_detector_config, as: 'customDetectorConfig', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfig, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1CustomDetectorConfig::Representation
+      
+          property :description, as: 'description'
+          property :display_name, as: 'displayName'
+          property :name, as: 'name'
+          property :revision_create_time, as: 'revisionCreateTime'
+          property :revision_id, as: 'revisionId'
+          property :selected_revision_id, as: 'selectedRevisionId'
+          property :state, as: 'state'
+        end
+      end
+      
       class GoogleCloudAiplatformV1DirectPredictRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -15037,6 +15392,12 @@ module Google
       end
       
       class GoogleCloudAiplatformV1DirectUploadSource
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+        end
+      end
+      
+      class GoogleCloudAiplatformV1DisableDetectorRequest
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
         end
@@ -15138,6 +15499,13 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           collection :values, as: 'values'
+        end
+      end
+      
+      class GoogleCloudAiplatformV1EnableDetectorRequest
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :revision_id, as: 'revisionId'
         end
       end
       
@@ -17264,6 +17632,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :behavior, as: 'behavior'
           property :description, as: 'description'
+          property :interim_response, as: 'interimResponse'
           property :name, as: 'name'
           property :parameters, as: 'parameters', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Schema, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Schema::Representation
       
@@ -18025,11 +18394,13 @@ module Google
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
           property :aspect_ratio, as: 'aspectRatio'
+          property :background, as: 'background'
           property :image_output_options, as: 'imageOutputOptions', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ImageConfigImageOutputOptions, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ImageConfigImageOutputOptions::Representation
       
           property :image_size, as: 'imageSize'
           property :person_generation, as: 'personGeneration'
           property :prominent_people, as: 'prominentPeople'
+          property :task, as: 'task'
         end
       end
       
@@ -18038,6 +18409,13 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :compression_quality, as: 'compressionQuality'
           property :mime_type, as: 'mimeType'
+        end
+      end
+      
+      class GoogleCloudAiplatformV1ImageMetadata
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :reference_type, as: 'referenceType'
         end
       end
       
@@ -18701,6 +19079,24 @@ module Google
         end
       end
       
+      class GoogleCloudAiplatformV1ListDetectorRevisionsResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :detectors, as: 'detectors', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector::Representation
+      
+          property :next_page_token, as: 'nextPageToken'
+        end
+      end
+      
+      class GoogleCloudAiplatformV1ListDetectorsResponse
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :detectors, as: 'detectors', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Detector::Representation
+      
+          property :next_page_token, as: 'nextPageToken'
+        end
+      end
+      
       class GoogleCloudAiplatformV1ListEndpointsResponse
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -19014,6 +19410,7 @@ module Google
           property :next_page_token, as: 'nextPageToken'
           collection :online_evaluators, as: 'onlineEvaluators', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1OnlineEvaluator, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1OnlineEvaluator::Representation
       
+          collection :unreachable, as: 'unreachable'
         end
       end
       
@@ -20780,6 +21177,8 @@ module Google
       
           property :create_time, as: 'createTime'
           property :display_name, as: 'displayName'
+          property :encryption_spec, as: 'encryptionSpec', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1EncryptionSpec, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1EncryptionSpec::Representation
+      
           collection :metric_sources, as: 'metricSources', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1MetricSource, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1MetricSource::Representation
       
           property :name, as: 'name'
@@ -21080,6 +21479,8 @@ module Google
       
           property :function_response, as: 'functionResponse', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FunctionResponse, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1FunctionResponse::Representation
       
+          property :image_metadata, as: 'imageMetadata', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ImageMetadata, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ImageMetadata::Representation
+      
           property :inline_data, as: 'inlineData', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Blob, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1Blob::Representation
       
           property :media_processing, as: 'mediaProcessing'
@@ -21200,6 +21601,7 @@ module Google
           property :display_name, as: 'displayName'
           property :personality, as: 'personality'
           property :role, as: 'role'
+          property :voice_name, as: 'voiceName'
         end
       end
       
@@ -25552,6 +25954,8 @@ module Google
       
           property :name, as: 'name'
           property :natural_language_constraint, as: 'naturalLanguageConstraint'
+          property :tool_call_rule, as: 'toolCallRule', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ToolCallRule, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ToolCallRule::Representation
+      
           property :update_time, as: 'updateTime'
         end
       end
@@ -26600,6 +27004,29 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :tool_input, as: 'toolInput'
           property :tool_name, as: 'toolName'
+        end
+      end
+      
+      class GoogleCloudAiplatformV1ToolCallRule
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :expression, as: 'expression'
+          property :normalized_expression, as: 'normalizedExpression'
+          collection :parameters, as: 'parameters', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ToolCallRuleParameterDeclaration, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ToolCallRuleParameterDeclaration::Representation
+      
+          hash :tool_definition, as: 'toolDefinition'
+        end
+      end
+      
+      class GoogleCloudAiplatformV1ToolCallRuleParameterDeclaration
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :element_type, as: 'elementType'
+          collection :fields, as: 'fields', class: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ToolCallRuleParameterDeclaration, decorator: Google::Apis::AiplatformV1::GoogleCloudAiplatformV1ToolCallRuleParameterDeclaration::Representation
+      
+          property :name, as: 'name'
+          property :required, as: 'required'
+          property :type, as: 'type'
         end
       end
       
