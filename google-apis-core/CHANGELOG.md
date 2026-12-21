@@ -1,5 +1,11 @@
 # Release History
 
+### 1.4.8 (2026-12-20)
+
+#### Bug Fixes
+
+* avoid duplicated range warning in upload URL regex ([#29523](https://github.com/googleapis/google-api-ruby-client/issues/29523)) ([65b9cf4](https://github.com/googleapis/google-api-ruby-client/commit/65b9cf40b4c17d29e974efde6983f9d303d8e5e4)), refs [#29308](https://github.com/googleapis/google-api-ruby-client/issues/29308)
+
 ### 1.4.7 (2026-12-15)
 
 #### Documentation
