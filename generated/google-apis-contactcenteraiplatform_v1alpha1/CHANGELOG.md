@@ -1,5 +1,9 @@
 # Release history for google-apis-contactcenteraiplatform_v1alpha1
 
+### v0.44.0 (2026-12-27)
+
+* Regenerated from discovery document revision 20261223
+
 ### v0.43.0 (2026-12-06)
 
 * Unspecified changes
