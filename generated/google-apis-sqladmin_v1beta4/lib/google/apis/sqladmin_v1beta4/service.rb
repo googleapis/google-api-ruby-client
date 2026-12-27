@@ -22,7 +22,7 @@ module Google
     module SqladminV1beta4
       # Cloud SQL Admin API
       #
-      # Cloud SQL Admin API
+      # Cloud SQL Admin API.
       #
       # @example
       #    require 'google/apis/sqladmin_v1beta4'
