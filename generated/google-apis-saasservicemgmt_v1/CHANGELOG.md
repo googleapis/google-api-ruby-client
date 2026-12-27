@@ -1,5 +1,9 @@
 # Release history for google-apis-saasservicemgmt_v1
 
+### v0.13.0 (2026-12-27)
+
+* Regenerated from discovery document revision 20261216
+
 ### v0.12.0 (2026-12-06)
 
 * Unspecified changes
