@@ -971,9 +971,26 @@ module Google
           execute_or_queue_command(command, &block)
         end
         
-        # Initiates reprovisioning of a bucket. This is allowed only a single time for a
-        # bucket and results in data loss. Subsequent calls to this method for the same
-        # bucket will result in a FAILED_PRECONDITION (400 Bad Request) error.
+        # Initiates reprovisioning of a `_Trace` observability bucket to match the
+        # configured default `Settings` (storage location and Cloud KMS key) for the
+        # project, folder, or organization. Use this method to satisfy data residency or
+        # CMEK requirements, such as retroactively appling CMEK or changing a bucket's
+        # storage location. To update only a bucket's `display_name`, `description`, or
+        # existing `cmek_settings.kms_key`, use `UpdateBucket`. Reprovisioning is an
+        # asynchronous, long-running operation that typically takes several hours to
+        # complete. Limitations: * **Single-use:** Allowed at most once per bucket.
+        # Subsequent calls for the same bucket fail with `FAILED_PRECONDITION` (400 Bad
+        # Request). * **`_Trace` buckets only:** Only buckets named `_Trace` are
+        # eligible. * **Configuration change required:** Default `Settings` must exist
+        # and require changing the bucket's location or upgrading from Google-default
+        # encryption to CMEK. Replacing CMEK with Google-default encryption is not
+        # supported. * **Permanent data loss:** All data stored in the bucket before
+        # reprovisioning is initiated is permanently deleted and cannot be recovered. * *
+        # *Impact on links:** Changing the bucket's location deletes existing `Link`
+        # resources and linked BigQuery datasets, which must be recreated. * **
+        # Irreversible:** A reprovisioning operation cannot be cancelled or undone;
+        # cancellation requests are ignored. * **Queries during operation:** Query
+        # behavior is undefined while reprovisioning is in progress.
         # @param [String] name
         #   Required. Name of the bucket to reprovision. The format is: projects/[
         #   PROJECT_ID]/locations/[LOCATION]/buckets/[BUCKET_ID]
@@ -1526,6 +1543,10 @@ module Google
         # @param [String] name
         #   Required. The resource name of the report to delete. Format: projects/`project`
         #   /locations/`location`/reports/`REPORT_ID`
+        # @param [Boolean] force
+        #   Optional. If set to true, the Cloud Scheduler job referenced by the report's `
+        #   scheduling_job` field is also deleted. If false (the default) and the report
+        #   has a `scheduling_job`, the request fails with `FAILED_PRECONDITION`.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -1543,11 +1564,12 @@ module Google
         # @raise [Google::Apis::ServerError] An error occurred on the server and the request can be retried
         # @raise [Google::Apis::ClientError] The request is invalid and should not be retried without modification
         # @raise [Google::Apis::AuthorizationError] Authorization is required
-        def delete_project_location_report(name, fields: nil, quota_user: nil, options: nil, &block)
+        def delete_project_location_report(name, force: nil, fields: nil, quota_user: nil, options: nil, &block)
           command = make_simple_command(:delete, 'v1/{+name}', options)
           command.response_representation = Google::Apis::ObservabilityV1::Operation::Representation
           command.response_class = Google::Apis::ObservabilityV1::Operation
           command.params['name'] = name unless name.nil?
+          command.query['force'] = force unless force.nil?
           command.query['fields'] = fields unless fields.nil?
           command.query['quotaUser'] = quota_user unless quota_user.nil?
           execute_or_queue_command(command, &block)

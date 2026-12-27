@@ -1,5 +1,9 @@
 # Release history for google-apis-observability_v1
 
+### v0.23.0 (2026-12-27)
+
+* Regenerated from discovery document revision 20261210
+
 ### v0.22.0 (2026-12-06)
 
 * Unspecified changes
