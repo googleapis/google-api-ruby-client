@@ -77171,6 +77171,8 @@
 "/chat:v1/Availability/doNotDisturbMetadata": do_not_disturb_metadata
 "/chat:v1/Availability/name": name
 "/chat:v1/Availability/state": state
+"/chat:v1/Avatar": avatar
+"/chat:v1/Avatar/emoji": emoji
 "/chat:v1/Button": button
 "/chat:v1/Button/imageButton": image_button
 "/chat:v1/Button/textButton": text_button
@@ -77952,6 +77954,7 @@
 "/chat:v1/SpaceDataSource": space_data_source
 "/chat:v1/SpaceDataSource/defaultToCurrentSpace": default_to_current_space
 "/chat:v1/SpaceDetails": space_details
+"/chat:v1/SpaceDetails/avatar": avatar
 "/chat:v1/SpaceDetails/description": description
 "/chat:v1/SpaceDetails/guidelines": guidelines
 "/chat:v1/SpaceEvent": space_event
