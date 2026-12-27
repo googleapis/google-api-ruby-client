@@ -1,8 +1,8 @@
 # Release history for google-apis-firebasecrashlytics_v1alpha
 
-### v0.8.0 (2026-12-20)
+### v0.8.0 (2026-12-27)
 
-* Regenerated from discovery document revision 20261217
+* Regenerated from discovery document revision 20261218
 
 ### v0.7.0 (2026-12-06)
 
