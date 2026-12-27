@@ -1,5 +1,9 @@
 # Release history for google-apis-civicinfo_v2
 
+### v0.31.0 (2026-12-27)
+
+* Regenerated from discovery document revision 20261211
+
 ### v0.30.0 (2026-12-06)
 
 * Unspecified changes
