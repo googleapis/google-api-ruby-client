@@ -424,10 +424,8 @@ module Google
         
         # Forward a manifest request for a given SHL
         # @param [String] external_shl_id
-        #   Required. External ID mapping to a ShlSharedLinkCapabilityToken object See
-        #   https://docs.google.com/document/d/
-        #   1Pch20pxJHRbsaMxp0EYgs3ZU0Gu7QTUznk8LhvbQvfY/edit?tab=t.0#heading=h.
-        #   17wg41voij6q
+        #   Required. External ID mapping to a URL token that resolves to a SMART Health
+        #   Link.
         # @param [Google::Apis::HealthV4::ManifestParams] manifest_params_object
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
@@ -460,10 +458,8 @@ module Google
         
         # Forward a resource request for a given SHL
         # @param [String] external_shl_id
-        #   Required. External ID mapping to a ShlSharedLinkCapabilityToken object See
-        #   https://docs.google.com/document/d/
-        #   1Pch20pxJHRbsaMxp0EYgs3ZU0Gu7QTUznk8LhvbQvfY/edit?tab=t.0#heading=h.
-        #   17wg41voij6q
+        #   Required. External ID mapping to a URL token that resolves to a SMART Health
+        #   Link.
         # @param [String] resource_token
         #   Required. Encoded, encrypted message containing resource access details
         # @param [String] fields
