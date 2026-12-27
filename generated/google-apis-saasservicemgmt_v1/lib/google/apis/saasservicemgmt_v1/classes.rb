@@ -779,8 +779,8 @@ module Google
       
         # Optional. Annotations is an unstructured key-value map stored with a resource
         # that may be set by external tools to store and retrieve arbitrary metadata.
-        # They are not queryable and should be preserved when modifying objects. More
-        # info: https://kubernetes.io/docs/user-guide/annotations
+        # They should be preserved when modifying objects. More info: https://kubernetes.
+        # io/docs/concepts/overview/working-with-objects/annotations/
         # Corresponds to the JSON property `annotations`
         # @return [Hash<String,String>]
         attr_accessor :annotations
@@ -918,8 +918,8 @@ module Google
       
         # Optional. Annotations is an unstructured key-value map stored with a resource
         # that may be set by external tools to store and retrieve arbitrary metadata.
-        # They are not queryable and should be preserved when modifying objects. More
-        # info: https://kubernetes.io/docs/user-guide/annotations
+        # They should be preserved when modifying objects. More info: https://kubernetes.
+        # io/docs/concepts/overview/working-with-objects/annotations/
         # Corresponds to the JSON property `annotations`
         # @return [Hash<String,String>]
         attr_accessor :annotations
@@ -973,7 +973,7 @@ module Google
         attr_accessor :labels
       
         # Identifier. The resource name (full URI of the resource) following the
-        # standard naming scheme: "projects/`project`/locations/`location`/rollout/`
+        # standard naming scheme: "projects/`project`/locations/`location`/rollouts/`
         # rollout_id`"
         # Corresponds to the JSON property `name`
         # @return [String]
@@ -1134,8 +1134,8 @@ module Google
       
         # Optional. Annotations is an unstructured key-value map stored with a resource
         # that may be set by external tools to store and retrieve arbitrary metadata.
-        # They are not queryable and should be preserved when modifying objects. More
-        # info: https://kubernetes.io/docs/user-guide/annotations
+        # They should be preserved when modifying objects. More info: https://kubernetes.
+        # io/docs/concepts/overview/working-with-objects/annotations/
         # Corresponds to the JSON property `annotations`
         # @return [Hash<String,String>]
         attr_accessor :annotations
@@ -1306,8 +1306,8 @@ module Google
       
         # Optional. Annotations is an unstructured key-value map stored with a resource
         # that may be set by external tools to store and retrieve arbitrary metadata.
-        # They are not queryable and should be preserved when modifying objects. More
-        # info: https://kubernetes.io/docs/user-guide/annotations
+        # They should be preserved when modifying objects. More info: https://kubernetes.
+        # io/docs/concepts/overview/working-with-objects/annotations/
         # Corresponds to the JSON property `annotations`
         # @return [Hash<String,String>]
         attr_accessor :annotations
@@ -1544,8 +1544,8 @@ module Google
       
         # Optional. Annotations is an unstructured key-value map stored with a resource
         # that may be set by external tools to store and retrieve arbitrary metadata.
-        # They are not queryable and should be preserved when modifying objects. More
-        # info: https://kubernetes.io/docs/user-guide/annotations
+        # They should be preserved when modifying objects. More info: https://kubernetes.
+        # io/docs/concepts/overview/working-with-objects/annotations/
         # Corresponds to the JSON property `annotations`
         # @return [Hash<String,String>]
         attr_accessor :annotations
@@ -1666,8 +1666,8 @@ module Google
       
         # Optional. Annotations is an unstructured key-value map stored with a resource
         # that may be set by external tools to store and retrieve arbitrary metadata.
-        # They are not queryable and should be preserved when modifying objects. More
-        # info: https://kubernetes.io/docs/user-guide/annotations
+        # They should be preserved when modifying objects. More info: https://kubernetes.
+        # io/docs/concepts/overview/working-with-objects/annotations/
         # Corresponds to the JSON property `annotations`
         # @return [Hash<String,String>]
         attr_accessor :annotations
@@ -1940,8 +1940,8 @@ module Google
       
         # Optional. Annotations is an unstructured key-value map stored with a resource
         # that may be set by external tools to store and retrieve arbitrary metadata.
-        # They are not queryable and should be preserved when modifying objects. More
-        # info: https://kubernetes.io/docs/user-guide/annotations
+        # They should be preserved when modifying objects. More info: https://kubernetes.
+        # io/docs/concepts/overview/working-with-objects/annotations/
         # Corresponds to the JSON property `annotations`
         # @return [Hash<String,String>]
         attr_accessor :annotations
@@ -2087,8 +2087,8 @@ module Google
       
         # Optional. Annotations is an unstructured key-value map stored with a resource
         # that may be set by external tools to store and retrieve arbitrary metadata.
-        # They are not queryable and should be preserved when modifying objects. More
-        # info: https://kubernetes.io/docs/user-guide/annotations
+        # They should be preserved when modifying objects. More info: https://kubernetes.
+        # io/docs/concepts/overview/working-with-objects/annotations/
         # Corresponds to the JSON property `annotations`
         # @return [Hash<String,String>]
         attr_accessor :annotations
