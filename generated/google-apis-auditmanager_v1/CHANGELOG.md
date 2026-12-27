@@ -1,8 +1,8 @@
 # Release history for google-apis-auditmanager_v1
 
-### v0.4.0 (2026-12-20)
+### v0.4.0 (2026-12-27)
 
-* Regenerated from discovery document revision 20261214
+* Regenerated from discovery document revision 20261217
 
 ### v0.3.0 (2026-12-13)
 

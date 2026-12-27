@@ -22,6 +22,400 @@ module Google
   module Apis
     module AuditmanagerV1
       
+      # A cloud control in a framework.
+      class AuditCloudControlDetail
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The description of the cloud control.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Output only. The friendly name of the cloud control.
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # Output only. The major version of the cloud control.
+        # Corresponds to the JSON property `majorRevisionId`
+        # @return [Fixnum]
+        attr_accessor :major_revision_id
+      
+        # Output only. The name of the cloud control, in one of the following formats: *
+        # `organizations/`organization`/locations/`location`/cloudControls/`
+        # cloud_control`` * `projects/`project`/locations/`location`/cloudControls/`
+        # cloud_control`` When available, this value matches the `
+        # cloud_control_resource_name` field of the `AuditObservationDetail` messages
+        # that were evaluated for this cloud control.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Output only. The effective parameter values, including your overrides and
+        # default values, that were used to evaluate the cloud control.
+        # Corresponds to the JSON property `parameters`
+        # @return [Array<Google::Apis::AuditmanagerV1::AuditParameter>]
+        attr_accessor :parameters
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @description = args[:description] if args.key?(:description)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @major_revision_id = args[:major_revision_id] if args.key?(:major_revision_id)
+          @name = args[:name] if args.key?(:name)
+          @parameters = args[:parameters] if args.key?(:parameters)
+        end
+      end
+      
+      # A cloud control group in a framework. A cloud control group associates a set
+      # of cloud controls with a control of the framework.
+      class AuditCloudControlGroupDetail
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The cloud controls that are included in the cloud control group.
+        # Corresponds to the JSON property `cloudControls`
+        # @return [Array<Google::Apis::AuditmanagerV1::AuditCloudControlDetail>]
+        attr_accessor :cloud_controls
+      
+        # Output only. The name of the industry-defined control that's associated with
+        # the cloud controls in this group, in one of the following formats: * `
+        # organizations/`organization`/locations/`location`/controls/`control`` * `
+        # projects/`project`/locations/`location`/controls/`control`` Empty if the cloud
+        # control group isn't associated with a control.
+        # Corresponds to the JSON property `control`
+        # @return [String]
+        attr_accessor :control
+      
+        # Output only. The identifier of the control that's associated with the cloud
+        # control group. The identifier is the same as the control report name. It isn't
+        # necessarily the same as the ``control`` segment of the `control` resource name.
+        # Empty if the cloud control group isn't associated with a control.
+        # Corresponds to the JSON property `controlId`
+        # @return [String]
+        attr_accessor :control_id
+      
+        # Output only. The description of the cloud control group.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Output only. The major version of the cloud control group.
+        # Corresponds to the JSON property `majorRevisionId`
+        # @return [Fixnum]
+        attr_accessor :major_revision_id
+      
+        # Output only. The name of the cloud control group, in one of the following
+        # formats: * `organizations/`organization`/locations/`location`/
+        # cloudControlGroups/`cloud_control_group`` * `projects/`project`/locations/`
+        # location`/cloudControlGroups/`cloud_control_group``
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Output only. The type of cloud control group.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cloud_controls = args[:cloud_controls] if args.key?(:cloud_controls)
+          @control = args[:control] if args.key?(:control)
+          @control_id = args[:control_id] if args.key?(:control_id)
+          @description = args[:description] if args.key?(:description)
+          @major_revision_id = args[:major_revision_id] if args.key?(:major_revision_id)
+          @name = args[:name] if args.key?(:name)
+          @type = args[:type] if args.key?(:type)
+        end
+      end
+      
+      # The compliance framework that an audit report was generated for, exported to
+      # your Cloud Storage bucket as part of the audit report. Use it to map each
+      # observation to the cloud controls, cloud control groups, and controls of the
+      # framework.
+      class AuditFrameworkDetail
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The cloud control groups that are included in the framework.
+        # Corresponds to the JSON property `cloudControlGroups`
+        # @return [Array<Google::Apis::AuditmanagerV1::AuditCloudControlGroupDetail>]
+        attr_accessor :cloud_control_groups
+      
+        # Output only. The cloud controls that are directly included in the framework
+        # without a cloud control group.
+        # Corresponds to the JSON property `cloudControls`
+        # @return [Array<Google::Apis::AuditmanagerV1::AuditCloudControlDetail>]
+        attr_accessor :cloud_controls
+      
+        # Output only. The description of the framework.
+        # Corresponds to the JSON property `description`
+        # @return [String]
+        attr_accessor :description
+      
+        # Output only. The friendly name of the framework.
+        # Corresponds to the JSON property `displayName`
+        # @return [String]
+        attr_accessor :display_name
+      
+        # Output only. The major version of the framework that was used for the audit
+        # report.
+        # Corresponds to the JSON property `majorRevisionId`
+        # @return [Fixnum]
+        attr_accessor :major_revision_id
+      
+        # Output only. The name of the framework, in one of the following formats: * `
+        # organizations/`organization`/locations/`location`/frameworks/`framework`` * `
+        # projects/`project`/locations/`location`/frameworks/`framework``
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # Output only. The type of framework.
+        # Corresponds to the JSON property `type`
+        # @return [String]
+        attr_accessor :type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @cloud_control_groups = args[:cloud_control_groups] if args.key?(:cloud_control_groups)
+          @cloud_controls = args[:cloud_controls] if args.key?(:cloud_controls)
+          @description = args[:description] if args.key?(:description)
+          @display_name = args[:display_name] if args.key?(:display_name)
+          @major_revision_id = args[:major_revision_id] if args.key?(:major_revision_id)
+          @name = args[:name] if args.key?(:name)
+          @type = args[:type] if args.key?(:type)
+        end
+      end
+      
+      # The detailed information for a single observation that's exported to your
+      # Cloud Storage bucket as part of an audit report.
+      class AuditObservationDetail
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The actual value of the measured field on the resource.
+        # Corresponds to the JSON property `actualValue`
+        # @return [String]
+        attr_accessor :actual_value
+      
+        # Output only. The display name of the cloud control.
+        # Corresponds to the JSON property `cloudControlDisplayName`
+        # @return [String]
+        attr_accessor :cloud_control_display_name
+      
+        # Output only. The resource name of the cloud control.
+        # Corresponds to the JSON property `cloudControlResourceName`
+        # @return [String]
+        attr_accessor :cloud_control_resource_name
+      
+        # Output only. Instructions to resolve the observation.
+        # Corresponds to the JSON property `customerRemediationInstructions`
+        # @return [String]
+        attr_accessor :customer_remediation_instructions
+      
+        # Output only. The evaluated asset types and their instances.
+        # Corresponds to the JSON property `evaluatedAssetTypeDetails`
+        # @return [Array<Google::Apis::AuditmanagerV1::EvaluatedAssetTypeDetail>]
+        attr_accessor :evaluated_asset_type_details
+      
+        # Output only. The evaluation state of the observation.
+        # Corresponds to the JSON property `evaluationState`
+        # @return [String]
+        attr_accessor :evaluation_state
+      
+        # Output only. The path to the evidence in your Cloud Storage bucket.
+        # Corresponds to the JSON property `evidencePath`
+        # @return [String]
+        attr_accessor :evidence_path
+      
+        # Output only. A human-readable description of the expectation. This field is
+        # set only for manual measurements and data extraction constraints.
+        # Corresponds to the JSON property `expectationDescription`
+        # @return [String]
+        attr_accessor :expectation_description
+      
+        # Output only. The expected value of the measured field.
+        # Corresponds to the JSON property `expectedValue`
+        # @return [String]
+        attr_accessor :expected_value
+      
+        # Output only. A human-readable description of the expression that was evaluated
+        # for the observation.
+        # Corresponds to the JSON property `expressionDescription`
+        # @return [String]
+        attr_accessor :expression_description
+      
+        # Output only. The hierarchy of the attribute that's measured. For example, `
+        # attribute1 -> attribute2 -> attribute3`.
+        # Corresponds to the JSON property `measuredField`
+        # @return [String]
+        attr_accessor :measured_field
+      
+        # Output only. The unique identifier of the measurement.
+        # Corresponds to the JSON property `measurementId`
+        # @return [String]
+        attr_accessor :measurement_id
+      
+        # Output only. The source type of the measurement.
+        # Corresponds to the JSON property `measurementType`
+        # @return [String]
+        attr_accessor :measurement_type
+      
+        # Output only. The unique identifier of the observation.
+        # Corresponds to the JSON property `observationId`
+        # @return [String]
+        attr_accessor :observation_id
+      
+        # Output only. The name of the audited resource.
+        # Corresponds to the JSON property `resourceName`
+        # @return [String]
+        attr_accessor :resource_name
+      
+        # Output only. The type of the audited resource.
+        # Corresponds to the JSON property `resourceType`
+        # @return [String]
+        attr_accessor :resource_type
+      
+        # Output only. The review state of the observation.
+        # Corresponds to the JSON property `reviewState`
+        # @return [String]
+        attr_accessor :review_state
+      
+        # Output only. The name of the Google Cloud service that the audited resource
+        # belongs to.
+        # Corresponds to the JSON property `serviceName`
+        # @return [String]
+        attr_accessor :service_name
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @actual_value = args[:actual_value] if args.key?(:actual_value)
+          @cloud_control_display_name = args[:cloud_control_display_name] if args.key?(:cloud_control_display_name)
+          @cloud_control_resource_name = args[:cloud_control_resource_name] if args.key?(:cloud_control_resource_name)
+          @customer_remediation_instructions = args[:customer_remediation_instructions] if args.key?(:customer_remediation_instructions)
+          @evaluated_asset_type_details = args[:evaluated_asset_type_details] if args.key?(:evaluated_asset_type_details)
+          @evaluation_state = args[:evaluation_state] if args.key?(:evaluation_state)
+          @evidence_path = args[:evidence_path] if args.key?(:evidence_path)
+          @expectation_description = args[:expectation_description] if args.key?(:expectation_description)
+          @expected_value = args[:expected_value] if args.key?(:expected_value)
+          @expression_description = args[:expression_description] if args.key?(:expression_description)
+          @measured_field = args[:measured_field] if args.key?(:measured_field)
+          @measurement_id = args[:measurement_id] if args.key?(:measurement_id)
+          @measurement_type = args[:measurement_type] if args.key?(:measurement_type)
+          @observation_id = args[:observation_id] if args.key?(:observation_id)
+          @resource_name = args[:resource_name] if args.key?(:resource_name)
+          @resource_type = args[:resource_type] if args.key?(:resource_type)
+          @review_state = args[:review_state] if args.key?(:review_state)
+          @service_name = args[:service_name] if args.key?(:service_name)
+        end
+      end
+      
+      # A list of observation details that's exported to your Cloud Storage bucket as
+      # part of an audit report.
+      class AuditObservationDetailList
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The observation details.
+        # Corresponds to the JSON property `observationDetails`
+        # @return [Array<Google::Apis::AuditmanagerV1::AuditObservationDetail>]
+        attr_accessor :observation_details
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @observation_details = args[:observation_details] if args.key?(:observation_details)
+        end
+      end
+      
+      # A parameter of a cloud control, as a key-value pair. For example, ``"name": "
+      # location", "parameter_value": `"string_value": "us-west1"```.
+      class AuditParameter
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The name or key of the parameter.
+        # Corresponds to the JSON property `name`
+        # @return [String]
+        attr_accessor :name
+      
+        # The value of a cloud control parameter.
+        # Corresponds to the JSON property `parameterValue`
+        # @return [Google::Apis::AuditmanagerV1::AuditParameterValue]
+        attr_accessor :parameter_value
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @name = args[:name] if args.key?(:name)
+          @parameter_value = args[:parameter_value] if args.key?(:parameter_value)
+        end
+      end
+      
+      # The value of a cloud control parameter.
+      class AuditParameterValue
+        include Google::Apis::Core::Hashable
+      
+        # Output only. A boolean value.
+        # Corresponds to the JSON property `boolValue`
+        # @return [Boolean]
+        attr_accessor :bool_value
+        alias_method :bool_value?, :bool_value
+      
+        # Output only. A numeric value.
+        # Corresponds to the JSON property `numberValue`
+        # @return [Float]
+        attr_accessor :number_value
+      
+        # A parameter of a cloud control, as a key-value pair. For example, ``"name": "
+        # location", "parameter_value": `"string_value": "us-west1"```.
+        # Corresponds to the JSON property `oneofValue`
+        # @return [Google::Apis::AuditmanagerV1::AuditParameter]
+        attr_accessor :oneof_value
+      
+        # A list of string values of a cloud control parameter.
+        # Corresponds to the JSON property `stringListValue`
+        # @return [Google::Apis::AuditmanagerV1::AuditStringList]
+        attr_accessor :string_list_value
+      
+        # Output only. A string value.
+        # Corresponds to the JSON property `stringValue`
+        # @return [String]
+        attr_accessor :string_value
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @bool_value = args[:bool_value] if args.key?(:bool_value)
+          @number_value = args[:number_value] if args.key?(:number_value)
+          @oneof_value = args[:oneof_value] if args.key?(:oneof_value)
+          @string_list_value = args[:string_list_value] if args.key?(:string_list_value)
+          @string_value = args[:string_value] if args.key?(:string_value)
+        end
+      end
+      
       # An audit report.
       class AuditReport
         include Google::Apis::Core::Hashable
@@ -265,6 +659,25 @@ module Google
         end
       end
       
+      # A list of string values of a cloud control parameter.
+      class AuditStringList
+        include Google::Apis::Core::Hashable
+      
+        # Output only. The string values.
+        # Corresponds to the JSON property `values`
+        # @return [Array<String>]
+        attr_accessor :values
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @values = args[:values] if args.key?(:values)
+        end
+      end
+      
       # The request message for Operations.CancelOperation.
       class CancelOperationRequest
         include Google::Apis::Core::Hashable
@@ -456,8 +869,10 @@ module Google
       class DownloadCertificationsRequest
         include Google::Apis::Core::Hashable
       
-        # Required. The certification framework to download. Supported values: `fedramp-
-        # 20x-class-b`. Values are case-insensitive. Unsupported values return an `
+        # Required. The certification framework to download. Supported values: * `
+        # fedramp-20x-class-b` * `fedramp-cr26-google-services-certification-data` * `
+        # fedramp-cr26-workspace-certification-data` * `fedramp-cr26-emergency-test-
+        # files` Values are case-insensitive. Unsupported values return an `
         # INVALID_ARGUMENT` error.
         # Corresponds to the JSON property `certificationFramework`
         # @return [String]
@@ -595,6 +1010,80 @@ module Google
         def update!(**args)
           @destination_details = args[:destination_details] if args.key?(:destination_details)
           @name = args[:name] if args.key?(:name)
+        end
+      end
+      
+      # Evaluated asset details grouped by type.
+      class EvaluatedAssetTypeDetail
+        include Google::Apis::Core::Hashable
+      
+        # Output only. Unique identifier of the asset.
+        # Corresponds to the JSON property `assetId`
+        # @return [String]
+        attr_accessor :asset_id
+      
+        # Output only. Type of the asset (primary or secondary).
+        # Corresponds to the JSON property `assetType`
+        # @return [String]
+        attr_accessor :asset_type
+      
+        # Output only. Details of the evaluated attributes of the resource.
+        # Corresponds to the JSON property `evaluatedAttributeDetails`
+        # @return [Array<Google::Apis::AuditmanagerV1::EvaluatedAttributeDetail>]
+        attr_accessor :evaluated_attribute_details
+      
+        # Output only. Filter expression applied to the asset.
+        # Corresponds to the JSON property `filterExpression`
+        # @return [String]
+        attr_accessor :filter_expression
+      
+        # Output only. Names of the resources.
+        # Corresponds to the JSON property `resourceNames`
+        # @return [Array<String>]
+        attr_accessor :resource_names
+      
+        # Output only. Type of the resource.
+        # Corresponds to the JSON property `resourceType`
+        # @return [String]
+        attr_accessor :resource_type
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @asset_id = args[:asset_id] if args.key?(:asset_id)
+          @asset_type = args[:asset_type] if args.key?(:asset_type)
+          @evaluated_attribute_details = args[:evaluated_attribute_details] if args.key?(:evaluated_attribute_details)
+          @filter_expression = args[:filter_expression] if args.key?(:filter_expression)
+          @resource_names = args[:resource_names] if args.key?(:resource_names)
+          @resource_type = args[:resource_type] if args.key?(:resource_type)
+        end
+      end
+      
+      # Details of an evaluated attribute of a resource.
+      class EvaluatedAttributeDetail
+        include Google::Apis::Core::Hashable
+      
+        # Output only. Unique identifier of the attribute.
+        # Corresponds to the JSON property `attributeId`
+        # @return [String]
+        attr_accessor :attribute_id
+      
+        # Output only. Name or hierarchy of the field that was audited.
+        # Corresponds to the JSON property `auditedField`
+        # @return [String]
+        attr_accessor :audited_field
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @attribute_id = args[:attribute_id] if args.key?(:attribute_id)
+          @audited_field = args[:audited_field] if args.key?(:audited_field)
         end
       end
       

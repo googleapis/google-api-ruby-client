@@ -22,6 +22,48 @@ module Google
   module Apis
     module AuditmanagerV1
       
+      class AuditCloudControlDetail
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class AuditCloudControlGroupDetail
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class AuditFrameworkDetail
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class AuditObservationDetail
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class AuditObservationDetailList
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class AuditParameter
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class AuditParameterValue
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class AuditReport
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -35,6 +77,12 @@ module Google
       end
       
       class AuditScopeReport
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class AuditStringList
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -107,6 +155,18 @@ module Google
       end
       
       class Enrollment
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class EvaluatedAssetTypeDetail
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
+      class EvaluatedAttributeDetail
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
         include Google::Apis::Core::JsonObjectSupport
@@ -238,6 +298,102 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class AuditCloudControlDetail
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :description, as: 'description'
+          property :display_name, as: 'displayName'
+          property :major_revision_id, :numeric_string => true, as: 'majorRevisionId'
+          property :name, as: 'name'
+          collection :parameters, as: 'parameters', class: Google::Apis::AuditmanagerV1::AuditParameter, decorator: Google::Apis::AuditmanagerV1::AuditParameter::Representation
+      
+        end
+      end
+      
+      class AuditCloudControlGroupDetail
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :cloud_controls, as: 'cloudControls', class: Google::Apis::AuditmanagerV1::AuditCloudControlDetail, decorator: Google::Apis::AuditmanagerV1::AuditCloudControlDetail::Representation
+      
+          property :control, as: 'control'
+          property :control_id, as: 'controlId'
+          property :description, as: 'description'
+          property :major_revision_id, :numeric_string => true, as: 'majorRevisionId'
+          property :name, as: 'name'
+          property :type, as: 'type'
+        end
+      end
+      
+      class AuditFrameworkDetail
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :cloud_control_groups, as: 'cloudControlGroups', class: Google::Apis::AuditmanagerV1::AuditCloudControlGroupDetail, decorator: Google::Apis::AuditmanagerV1::AuditCloudControlGroupDetail::Representation
+      
+          collection :cloud_controls, as: 'cloudControls', class: Google::Apis::AuditmanagerV1::AuditCloudControlDetail, decorator: Google::Apis::AuditmanagerV1::AuditCloudControlDetail::Representation
+      
+          property :description, as: 'description'
+          property :display_name, as: 'displayName'
+          property :major_revision_id, :numeric_string => true, as: 'majorRevisionId'
+          property :name, as: 'name'
+          property :type, as: 'type'
+        end
+      end
+      
+      class AuditObservationDetail
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :actual_value, as: 'actualValue'
+          property :cloud_control_display_name, as: 'cloudControlDisplayName'
+          property :cloud_control_resource_name, as: 'cloudControlResourceName'
+          property :customer_remediation_instructions, as: 'customerRemediationInstructions'
+          collection :evaluated_asset_type_details, as: 'evaluatedAssetTypeDetails', class: Google::Apis::AuditmanagerV1::EvaluatedAssetTypeDetail, decorator: Google::Apis::AuditmanagerV1::EvaluatedAssetTypeDetail::Representation
+      
+          property :evaluation_state, as: 'evaluationState'
+          property :evidence_path, as: 'evidencePath'
+          property :expectation_description, as: 'expectationDescription'
+          property :expected_value, as: 'expectedValue'
+          property :expression_description, as: 'expressionDescription'
+          property :measured_field, as: 'measuredField'
+          property :measurement_id, as: 'measurementId'
+          property :measurement_type, as: 'measurementType'
+          property :observation_id, as: 'observationId'
+          property :resource_name, as: 'resourceName'
+          property :resource_type, as: 'resourceType'
+          property :review_state, as: 'reviewState'
+          property :service_name, as: 'serviceName'
+        end
+      end
+      
+      class AuditObservationDetailList
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :observation_details, as: 'observationDetails', class: Google::Apis::AuditmanagerV1::AuditObservationDetail, decorator: Google::Apis::AuditmanagerV1::AuditObservationDetail::Representation
+      
+        end
+      end
+      
+      class AuditParameter
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :name, as: 'name'
+          property :parameter_value, as: 'parameterValue', class: Google::Apis::AuditmanagerV1::AuditParameterValue, decorator: Google::Apis::AuditmanagerV1::AuditParameterValue::Representation
+      
+        end
+      end
+      
+      class AuditParameterValue
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :bool_value, as: 'boolValue'
+          property :number_value, as: 'numberValue'
+          property :oneof_value, as: 'oneofValue', class: Google::Apis::AuditmanagerV1::AuditParameter, decorator: Google::Apis::AuditmanagerV1::AuditParameter::Representation
+      
+          property :string_list_value, as: 'stringListValue', class: Google::Apis::AuditmanagerV1::AuditStringList, decorator: Google::Apis::AuditmanagerV1::AuditStringList::Representation
+      
+          property :string_value, as: 'stringValue'
+        end
+      end
+      
       class AuditReport
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
@@ -288,6 +444,13 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :name, as: 'name'
           property :scope_report_contents, :base64 => true, as: 'scopeReportContents'
+        end
+      end
+      
+      class AuditStringList
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          collection :values, as: 'values'
         end
       end
       
@@ -390,6 +553,27 @@ module Google
           collection :destination_details, as: 'destinationDetails', class: Google::Apis::AuditmanagerV1::DestinationDetails, decorator: Google::Apis::AuditmanagerV1::DestinationDetails::Representation
       
           property :name, as: 'name'
+        end
+      end
+      
+      class EvaluatedAssetTypeDetail
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :asset_id, as: 'assetId'
+          property :asset_type, as: 'assetType'
+          collection :evaluated_attribute_details, as: 'evaluatedAttributeDetails', class: Google::Apis::AuditmanagerV1::EvaluatedAttributeDetail, decorator: Google::Apis::AuditmanagerV1::EvaluatedAttributeDetail::Representation
+      
+          property :filter_expression, as: 'filterExpression'
+          collection :resource_names, as: 'resourceNames'
+          property :resource_type, as: 'resourceType'
+        end
+      end
+      
+      class EvaluatedAttributeDetail
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :attribute_id, as: 'attributeId'
+          property :audited_field, as: 'auditedField'
         end
       end
       
