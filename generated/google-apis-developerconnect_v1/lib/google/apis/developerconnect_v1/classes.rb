@@ -1295,6 +1295,11 @@ module Google
         # @return [String]
         attr_accessor :path
       
+        # The previous path of the file. Only populated when `status` is "RENAMED".
+        # Corresponds to the JSON property `previousPath`
+        # @return [String]
+        attr_accessor :previous_path
+      
         # Status of change: "ADDED", "MODIFIED", "REMOVED", "RENAMED".
         # Corresponds to the JSON property `status`
         # @return [String]
@@ -1308,6 +1313,7 @@ module Google
         def update!(**args)
           @patch = args[:patch] if args.key?(:patch)
           @path = args[:path] if args.key?(:path)
+          @previous_path = args[:previous_path] if args.key?(:previous_path)
           @status = args[:status] if args.key?(:status)
         end
       end
@@ -2841,6 +2847,14 @@ module Google
         # @return [String]
         attr_accessor :base_ref
       
+        # Output only. The base commit SHA. For GitHub and GitHub Enterprise, this is
+        # the tip of the base branch recorded on the pull request. For GitLab and GitLab
+        # Enterprise, this is the merge-base commit and may be empty in list responses
+        # or while diff references are still being computed.
+        # Corresponds to the JSON property `baseSha`
+        # @return [String]
+        attr_accessor :base_sha
+      
         # Optional. The body description of the PR.
         # Corresponds to the JSON property `body`
         # @return [String]
@@ -2864,10 +2878,22 @@ module Google
         # @return [String]
         attr_accessor :decline_time
       
+        # Output only. Whether the Pull Request is a draft. Ignored by `
+        # OpenGitRepositoryLinkPullRequest`.
+        # Corresponds to the JSON property `draft`
+        # @return [Boolean]
+        attr_accessor :draft
+        alias_method :draft?, :draft
+      
         # Required. The name of the source (head) branch that contains the changes.
         # Corresponds to the JSON property `headRef`
         # @return [String]
         attr_accessor :head_ref
+      
+        # Output only. The commit SHA of the head (source) branch tip.
+        # Corresponds to the JSON property `headSha`
+        # @return [String]
+        attr_accessor :head_sha
       
         # Output only. The HTML URL of the pull request on the SCM provider.
         # Corresponds to the JSON property `htmlUrl`
@@ -2923,11 +2949,14 @@ module Google
         def update!(**args)
           @author = args[:author] if args.key?(:author)
           @base_ref = args[:base_ref] if args.key?(:base_ref)
+          @base_sha = args[:base_sha] if args.key?(:base_sha)
           @body = args[:body] if args.key?(:body)
           @close_time = args[:close_time] if args.key?(:close_time)
           @create_time = args[:create_time] if args.key?(:create_time)
           @decline_time = args[:decline_time] if args.key?(:decline_time)
+          @draft = args[:draft] if args.key?(:draft)
           @head_ref = args[:head_ref] if args.key?(:head_ref)
+          @head_sha = args[:head_sha] if args.key?(:head_sha)
           @html_url = args[:html_url] if args.key?(:html_url)
           @id = args[:id] if args.key?(:id)
           @merge_time = args[:merge_time] if args.key?(:merge_time)
