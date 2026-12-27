@@ -16,13 +16,13 @@ module Google
   module Apis
     module FileV1beta1
       # Version of the google-apis-file_v1beta1 gem
-      GEM_VERSION = "0.76.0"
+      GEM_VERSION = "0.77.0"
 
       # Version of the code generator used to generate this client
       GENERATOR_VERSION = "0.19.3"
 
       # Revision of the discovery document this client was generated from
-      REVISION = "20261029"
+      REVISION = "20261214"
     end
   end
 end

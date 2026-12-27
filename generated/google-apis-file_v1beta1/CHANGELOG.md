@@ -1,5 +1,9 @@
 # Release history for google-apis-file_v1beta1
 
+### v0.77.0 (2026-12-27)
+
+* Regenerated from discovery document revision 20261214
+
 ### v0.76.0 (2026-12-06)
 
 * Unspecified changes
