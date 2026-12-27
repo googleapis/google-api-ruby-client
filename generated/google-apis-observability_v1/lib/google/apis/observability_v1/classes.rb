@@ -777,8 +777,8 @@ module Google
         end
       end
       
-      # Request for reprovisioning a bucket, replaces configuration with that of the
-      # configured Observability settings.
+      # Request for reprovisioning a bucket. Replaces the bucket's storage location
+      # and CMEK configuration with the configured default `Settings`.
       class ReprovisionBucketRequest
         include Google::Apis::Core::Hashable
       

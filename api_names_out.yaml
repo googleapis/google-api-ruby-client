@@ -377912,6 +377912,7 @@
 "/observability:v1/observability.projects.locations.reports.create/parent": parent
 "/observability:v1/observability.projects.locations.reports.create/reportId": report_id
 "/observability:v1/observability.projects.locations.reports.delete": delete_project_location_report
+"/observability:v1/observability.projects.locations.reports.delete/force": force
 "/observability:v1/observability.projects.locations.reports.delete/name": name
 "/observability:v1/observability.projects.locations.reports.get": get_project_location_report
 "/observability:v1/observability.projects.locations.reports.get/name": name
