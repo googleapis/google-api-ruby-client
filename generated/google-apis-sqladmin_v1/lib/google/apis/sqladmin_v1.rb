@@ -21,7 +21,7 @@ module Google
   module Apis
     # Cloud SQL Admin API
     #
-    # Cloud SQL Admin API
+    # Cloud SQL Admin API.
     #
     # @see https://cloud.google.com/sql/docs
     module SqladminV1
