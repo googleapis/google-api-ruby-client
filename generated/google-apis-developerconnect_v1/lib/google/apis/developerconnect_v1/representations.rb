@@ -923,6 +923,7 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :patch, as: 'patch'
           property :path, as: 'path'
+          property :previous_path, as: 'previousPath'
           property :status, as: 'status'
         end
       end
@@ -1336,11 +1337,14 @@ module Google
         class Representation < Google::Apis::Core::JsonRepresentation
           property :author, as: 'author'
           property :base_ref, as: 'baseRef'
+          property :base_sha, as: 'baseSha'
           property :body, as: 'body'
           property :close_time, as: 'closeTime'
           property :create_time, as: 'createTime'
           property :decline_time, as: 'declineTime'
+          property :draft, as: 'draft'
           property :head_ref, as: 'headRef'
+          property :head_sha, as: 'headSha'
           property :html_url, as: 'htmlUrl'
           property :id, as: 'id'
           property :merge_time, as: 'mergeTime'

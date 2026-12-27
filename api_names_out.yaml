@@ -212588,6 +212588,7 @@
 "/developerconnect:v1/FileDiff": file_diff
 "/developerconnect:v1/FileDiff/patch": patch
 "/developerconnect:v1/FileDiff/path": path
+"/developerconnect:v1/FileDiff/previousPath": previous_path
 "/developerconnect:v1/FileDiff/status": status
 "/developerconnect:v1/FinishOAuthResponse": finish_o_auth_response
 "/developerconnect:v1/FinishOAuthResponse/exchangeError": exchange_error
@@ -212795,11 +212796,14 @@
 "/developerconnect:v1/PullRequest": pull_request
 "/developerconnect:v1/PullRequest/author": author
 "/developerconnect:v1/PullRequest/baseRef": base_ref
+"/developerconnect:v1/PullRequest/baseSha": base_sha
 "/developerconnect:v1/PullRequest/body": body
 "/developerconnect:v1/PullRequest/closeTime": close_time
 "/developerconnect:v1/PullRequest/createTime": create_time
 "/developerconnect:v1/PullRequest/declineTime": decline_time
+"/developerconnect:v1/PullRequest/draft": draft
 "/developerconnect:v1/PullRequest/headRef": head_ref
+"/developerconnect:v1/PullRequest/headSha": head_sha
 "/developerconnect:v1/PullRequest/htmlUrl": html_url
 "/developerconnect:v1/PullRequest/id": id
 "/developerconnect:v1/PullRequest/mergeTime": merge_time
