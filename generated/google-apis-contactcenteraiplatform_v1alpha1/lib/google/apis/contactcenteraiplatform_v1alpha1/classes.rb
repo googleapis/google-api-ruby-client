@@ -1270,7 +1270,8 @@ module Google
         # @return [String]
         attr_accessor :sso_uri
       
-        # Email address of the first admin users.
+        # Deprecated: Use `ContactCenter.user_email` instead. Email address of the first
+        # admin users.
         # Corresponds to the JSON property `userEmail`
         # @return [String]
         attr_accessor :user_email
