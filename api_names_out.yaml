@@ -330560,6 +330560,7 @@
 "/groupssettings:v1/Groups/showInGroupDirectory": show_in_group_directory
 "/groupssettings:v1/Groups/spamModerationLevel": spam_moderation_level
 "/groupssettings:v1/Groups/whoCanAdd": who_can_add
+"/groupssettings:v1/Groups/whoCanAddExternalMembers": who_can_add_external_members
 "/groupssettings:v1/Groups/whoCanAddReferences": who_can_add_references
 "/groupssettings:v1/Groups/whoCanApproveMembers": who_can_approve_members
 "/groupssettings:v1/Groups/whoCanApproveMessages": who_can_approve_messages

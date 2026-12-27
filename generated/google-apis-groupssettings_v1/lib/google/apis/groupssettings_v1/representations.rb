@@ -59,6 +59,7 @@ module Google
           property :show_in_group_directory, as: 'showInGroupDirectory'
           property :spam_moderation_level, as: 'spamModerationLevel'
           property :who_can_add, as: 'whoCanAdd'
+          property :who_can_add_external_members, as: 'whoCanAddExternalMembers'
           property :who_can_add_references, as: 'whoCanAddReferences'
           property :who_can_approve_members, as: 'whoCanApproveMembers'
           property :who_can_approve_messages, as: 'whoCanApproveMessages'
