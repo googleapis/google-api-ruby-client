@@ -282,6 +282,14 @@ module Google
         # @return [String]
         attr_accessor :who_can_add
       
+        # Specifies who can add external members. UPDATE and PATCH requests ignore this
+        # field if allowExternalMembers is false. Possible values are:
+        # - ONLY_ADMINS_CAN_ADD_EXTERNAL_MEMBERS
+        # - END_USERS_CAN_ADD_EXTERNAL_MEMBERS
+        # Corresponds to the JSON property `whoCanAddExternalMembers`
+        # @return [String]
+        attr_accessor :who_can_add_external_members
+      
         # Deprecated. This functionality is no longer supported in the Google Groups UI.
         # The value is always "NONE".
         # Corresponds to the JSON property `whoCanAddReferences`
@@ -421,8 +429,7 @@ module Google
         # your Google Groups service and view the list of groups in your Groups
         # directory. Warning: Group owners can add external addresses, outside of the
         # domain to their groups. They can also allow people outside your domain to join
-        # their groups. If you later disable this option, any external addresses already
-        # added to users' groups remain in those groups.
+        # their groups.
         # - ALL_IN_DOMAIN_CAN_JOIN: Anyone in the account domain can join. This includes
         # accounts with multiple domains.
         # - INVITED_CAN_JOIN: Candidates for membership can be invited to join.
@@ -686,6 +693,7 @@ module Google
           @show_in_group_directory = args[:show_in_group_directory] if args.key?(:show_in_group_directory)
           @spam_moderation_level = args[:spam_moderation_level] if args.key?(:spam_moderation_level)
           @who_can_add = args[:who_can_add] if args.key?(:who_can_add)
+          @who_can_add_external_members = args[:who_can_add_external_members] if args.key?(:who_can_add_external_members)
           @who_can_add_references = args[:who_can_add_references] if args.key?(:who_can_add_references)
           @who_can_approve_members = args[:who_can_approve_members] if args.key?(:who_can_approve_members)
           @who_can_approve_messages = args[:who_can_approve_messages] if args.key?(:who_can_approve_messages)

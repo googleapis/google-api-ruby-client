@@ -1,6 +1,6 @@
 # Release history for google-apis-groupssettings_v1
 
-### v0.21.0 (2026-12-13)
+### v0.21.0 (2026-12-27)
 
 * Unspecified changes
 
