@@ -23,7 +23,7 @@ module Google
     #
     # Provides programmatic access to Firebase Crashlytics reports, issues, retained
     # events, notes, alert policies, and user crash report deletion. Mirrors
-    # Firebase console operational views (up to 90 days of retention); for complete
+    # Firebase console operational views of up to 90 days of retention. For complete
     # event-level exports and reconciliation, use the Crashlytics BigQuery export.
     #
     # @see https://firebase.google.com/docs/crashlytics

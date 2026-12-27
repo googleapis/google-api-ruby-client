@@ -26,8 +26,8 @@ module Google
       class BatchGetEventsResponse
         include Google::Apis::Core::Hashable
       
-        # The list of retrieved events. Requested event IDs that do not exist for the
-        # parent app (including IDs belonging to another app), or that lack retained
+        # The list of retrieved events. Requested event IDs that don't exist for the
+        # parent app, including IDs belonging to another app, or that lack retained
         # details, are expired, or were deleted, are omitted.
         # Corresponds to the JSON property `events`
         # @return [Array<Google::Apis::FirebasecrashlyticsV1alpha::Event>]
@@ -762,8 +762,8 @@ module Google
         attr_accessor :alert_type
       
         # Optional. Channel format to generate the alert policy for. `EMAIL` renders a
-        # rich HTML template (using `language`, defaulting to the requester's language
-        # preference), and `INTEGRATION` always uses en-US with a concise Markdown
+        # rich HTML template using `language`, defaulting to the requester's language
+        # preference, and `INTEGRATION` always uses en-US with a concise Markdown
         # template. Defaults to EMAIL behavior when unspecified.
         # Corresponds to the JSON property `channelFormat`
         # @return [String]

@@ -24,7 +24,7 @@ module Google
       #
       # Provides programmatic access to Firebase Crashlytics reports, issues, retained
       #  events, notes, alert policies, and user crash report deletion. Mirrors
-      #  Firebase console operational views (up to 90 days of retention); for complete
+      #  Firebase console operational views of up to 90 days of retention. For complete
       #  event-level exports and reconciliation, use the Crashlytics BigQuery export.
       #
       # @example
@@ -127,8 +127,8 @@ module Google
         # @param [String] update_mask
         #   Optional. The list of ProfilingManagerConfig fields to update (`bucket`, `
         #   heap_dump_collection_enabled`). If omitted, all populated (non-default) fields
-        #   are updated; specify an explicit `update_mask` (or `*`) when clearing a field
-        #   to its default value (such as `""` or `false`).
+        #   are updated; specify an explicit `update_mask` or `*` when clearing a field to
+        #   its default value, such as `""` or `false`.
         # @param [String] fields
         #   Selector specifying which fields to include in a partial response.
         # @param [String] quota_user
@@ -161,10 +161,10 @@ module Google
         
         # Fetch a batch of up to 100 events by name. Every entry in `names` must match
         # the `parent` app and project (`project` may be `-`), or the entire request
-        # fails with `INVALID_ARGUMENT`. Requested event IDs that do not exist for the `
-        # parent` app (including IDs belonging to another app) or lack retained details (
-        # for example, not sampled for detailed storage on mobile, deleted via `
-        # DeleteUserCrashReports`, or past the 90-day retention window) are omitted from
+        # fails with `INVALID_ARGUMENT`. Requested event IDs that don't exist for the `
+        # parent` app, including IDs belonging to another app, or lack retained details,
+        # including not sampled for detailed storage on mobile, deleted using `
+        # DeleteUserCrashReports`, or past the 90-day retention window, are omitted from
         # the response.
         # @param [String] parent
         #   Required. The firebase application. Format: "projects/`project`/apps/`app_id`".
@@ -252,8 +252,8 @@ module Google
         #   within the quotes ("abc foo*" will match "abc foobar", but not "foo abc" "abcd
         #   foobar", or "abc xyz foobar").
         # @param [Array<String>, String] filter_issue_error_types
-        #   Optional. Only counts events of the given error types. Mobile apps only;
-        #   rejected with `INVALID_ARGUMENT` for web apps. This field matches Issue.
+        #   Optional. Mobile apps only. Only counts events of the given error types.
+        #   Rejected with `INVALID_ARGUMENT` for web apps. This field matches Issue.
         #   error_type.
         # @param [String] filter_issue_id
         #   Optional. Only counts events in the given issue ID. This field matches Issue.
@@ -574,15 +574,14 @@ module Google
         # Get a report with its computed results. Reports aggregate all processed events
         # matching the requested filters within the last 90 days (defaulting to the
         # previous 7 days when `filter.interval` is omitted). On mobile apps, `
-        # events_count` reflects all processed events (including events whose detailed
-        # payloads were not retained), while distinct user and session counts are
+        # events_count` reflects all processed events, including events whose detailed
+        # payloads weren't retained, while distinct user and session counts are
         # approximate. On web apps, use `metrics_mode` to choose between observed and
         # extrapolated counts. Individual reports may cap the number of returned groups
-        # or apply default filters (for example, `topIssues` defaults to `OPEN` issues
-        # on mobile apps); check each report's `usage` field from `ListReports` or `
-        # GetReport` for report-specific behavior and limits. For complete event-level
-        # exports and reconciliation, use the [Crashlytics BigQuery export](https://
-        # firebase.google.com/docs/crashlytics/bigquery-export).
+        # or apply default filters. Check each report's `usage` field from `ListReports`
+        # or `GetReport` for report-specific behavior and limits. For complete event-
+        # level exports and reconciliation, use the [Crashlytics BigQuery export](https:/
+        # /firebase.google.com/docs/crashlytics/bigquery-export).
         # @param [String] name
         #   Required. The report name. Format: "projects/`project`/apps/`app_id`/reports/`
         #   report`".
@@ -619,8 +618,8 @@ module Google
         #   within the quotes ("abc foo*" will match "abc foobar", but not "foo abc" "abcd
         #   foobar", or "abc xyz foobar").
         # @param [Array<String>, String] filter_issue_error_types
-        #   Optional. Only counts events of the given error types. Mobile apps only;
-        #   rejected with `INVALID_ARGUMENT` for web apps. This field matches Issue.
+        #   Optional. Mobile apps only. Only counts events of the given error types.
+        #   Rejected with `INVALID_ARGUMENT` for web apps. This field matches Issue.
         #   error_type.
         # @param [String] filter_issue_id
         #   Optional. Only counts events in the given issue ID. This field matches Issue.

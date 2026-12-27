@@ -22,7 +22,7 @@ module Google
       GENERATOR_VERSION = "0.19.3"
 
       # Revision of the discovery document this client was generated from
-      REVISION = "20261217"
+      REVISION = "20261218"
     end
   end
 end
