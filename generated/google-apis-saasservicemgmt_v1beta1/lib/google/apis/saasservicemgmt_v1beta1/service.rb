@@ -1741,7 +1741,7 @@ module Google
         # Update a single rollout.
         # @param [String] name
         #   Identifier. The resource name (full URI of the resource) following the
-        #   standard naming scheme: "projects/`project`/locations/`location`/rollout/`
+        #   standard naming scheme: "projects/`project`/locations/`location`/rollouts/`
         #   rollout_id`"
         # @param [Google::Apis::SaasservicemgmtV1beta1::Rollout] rollout_object
         # @param [String] request_id
