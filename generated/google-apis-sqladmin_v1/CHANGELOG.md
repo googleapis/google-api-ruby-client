@@ -1,8 +1,8 @@
 # Release history for google-apis-sqladmin_v1
 
-### v0.109.0 (2026-12-20)
+### v0.109.0 (2026-12-27)
 
-* Regenerated from discovery document revision 20261204
+* Regenerated from discovery document revision 20261210
 
 ### v0.108.0 (2026-12-06)
 
