@@ -554,6 +554,25 @@ module Google
         end
       end
       
+      # An avatar.
+      class Avatar
+        include Google::Apis::Core::Hashable
+      
+        # An emoji that is used as a reaction to a message or as a space avatar.
+        # Corresponds to the JSON property `emoji`
+        # @return [Google::Apis::ChatV1::Emoji]
+        attr_accessor :emoji
+      
+        def initialize(**args)
+           update!(**args)
+        end
+      
+        # Update properties of this object
+        def update!(**args)
+          @emoji = args[:emoji] if args.key?(:emoji)
+        end
+      end
+      
       # A button. Can be a text button or an image button.
       class Button
         include Google::Apis::Core::Hashable
@@ -781,11 +800,12 @@ module Google
         # @return [String]
         attr_accessor :card_id
       
-        # If your Chat app [authenticates as a user](https://developers.google.com/
-        # workspace/chat/authenticate-authorize-chat-user), the output for a `User`
-        # resource (such as in the Messages and Memberships APIs) only populates the `
-        # name` and `type` fields for both internal and external users, unless they are
-        # members of the space or have prior affinity with the calling user.
+        # A user in Google Chat. When returned as an output from a request, if your Chat
+        # app [authenticates as a user](https://developers.google.com/workspace/chat/
+        # authenticate-authorize-chat-user), the output for a `User` resource (such as
+        # in the Messages and Memberships APIs) only populates the `name` and `type`
+        # fields for both internal and external users, unless they are members of the
+        # space or have prior affinity with the calling user.
         # Corresponds to the JSON property `ownerUser`
         # @return [Google::Apis::ChatV1::User]
         attr_accessor :owner_user
@@ -1384,7 +1404,7 @@ module Google
       class CustomStatus
         include Google::Apis::Core::Hashable
       
-        # An emoji that is used as a reaction to a message.
+        # An emoji that is used as a reaction to a message or as a space avatar.
         # Corresponds to the JSON property `emoji`
         # @return [Google::Apis::ChatV1::Emoji]
         attr_accessor :emoji
@@ -1617,11 +1637,12 @@ module Google
         # @return [String]
         attr_accessor :type
       
-        # If your Chat app [authenticates as a user](https://developers.google.com/
-        # workspace/chat/authenticate-authorize-chat-user), the output for a `User`
-        # resource (such as in the Messages and Memberships APIs) only populates the `
-        # name` and `type` fields for both internal and external users, unless they are
-        # members of the space or have prior affinity with the calling user.
+        # A user in Google Chat. When returned as an output from a request, if your Chat
+        # app [authenticates as a user](https://developers.google.com/workspace/chat/
+        # authenticate-authorize-chat-user), the output for a `User` resource (such as
+        # in the Messages and Memberships APIs) only populates the `name` and `type`
+        # fields for both internal and external users, unless they are members of the
+        # space or have prior affinity with the calling user.
         # Corresponds to the JSON property `user`
         # @return [Google::Apis::ChatV1::User]
         attr_accessor :user
@@ -1850,7 +1871,7 @@ module Google
         end
       end
       
-      # An emoji that is used as a reaction to a message.
+      # An emoji that is used as a reaction to a message or as a space avatar.
       class Emoji
         include Google::Apis::Core::Hashable
       
@@ -1880,7 +1901,7 @@ module Google
       class EmojiReactionSummary
         include Google::Apis::Core::Hashable
       
-        # An emoji that is used as a reaction to a message.
+        # An emoji that is used as a reaction to a message or as a space avatar.
         # Corresponds to the JSON property `emoji`
         # @return [Google::Apis::ChatV1::Emoji]
         attr_accessor :emoji
@@ -5618,11 +5639,12 @@ module Google
         # @return [Google::Apis::ChatV1::Group]
         attr_accessor :group_member
       
-        # If your Chat app [authenticates as a user](https://developers.google.com/
-        # workspace/chat/authenticate-authorize-chat-user), the output for a `User`
-        # resource (such as in the Messages and Memberships APIs) only populates the `
-        # name` and `type` fields for both internal and external users, unless they are
-        # members of the space or have prior affinity with the calling user.
+        # A user in Google Chat. When returned as an output from a request, if your Chat
+        # app [authenticates as a user](https://developers.google.com/workspace/chat/
+        # authenticate-authorize-chat-user), the output for a `User` resource (such as
+        # in the Messages and Memberships APIs) only populates the `name` and `type`
+        # fields for both internal and external users, unless they are members of the
+        # space or have prior affinity with the calling user.
         # Corresponds to the JSON property `member`
         # @return [Google::Apis::ChatV1::User]
         attr_accessor :member
@@ -5981,11 +6003,12 @@ module Google
         # @return [String]
         attr_accessor :name
       
-        # If your Chat app [authenticates as a user](https://developers.google.com/
-        # workspace/chat/authenticate-authorize-chat-user), the output for a `User`
-        # resource (such as in the Messages and Memberships APIs) only populates the `
-        # name` and `type` fields for both internal and external users, unless they are
-        # members of the space or have prior affinity with the calling user.
+        # A user in Google Chat. When returned as an output from a request, if your Chat
+        # app [authenticates as a user](https://developers.google.com/workspace/chat/
+        # authenticate-authorize-chat-user), the output for a `User` resource (such as
+        # in the Messages and Memberships APIs) only populates the `name` and `type`
+        # fields for both internal and external users, unless they are members of the
+        # space or have prior affinity with the calling user.
         # Corresponds to the JSON property `privateMessageViewer`
         # @return [Google::Apis::ChatV1::User]
         attr_accessor :private_message_viewer
@@ -5998,11 +6021,12 @@ module Google
         # @return [Google::Apis::ChatV1::QuotedMessageMetadata]
         attr_accessor :quoted_message_metadata
       
-        # If your Chat app [authenticates as a user](https://developers.google.com/
-        # workspace/chat/authenticate-authorize-chat-user), the output for a `User`
-        # resource (such as in the Messages and Memberships APIs) only populates the `
-        # name` and `type` fields for both internal and external users, unless they are
-        # members of the space or have prior affinity with the calling user.
+        # A user in Google Chat. When returned as an output from a request, if your Chat
+        # app [authenticates as a user](https://developers.google.com/workspace/chat/
+        # authenticate-authorize-chat-user), the output for a `User` resource (such as
+        # in the Messages and Memberships APIs) only populates the `name` and `type`
+        # fields for both internal and external users, unless they are members of the
+        # space or have prior affinity with the calling user.
         # Corresponds to the JSON property `sender`
         # @return [Google::Apis::ChatV1::User]
         attr_accessor :sender
@@ -6623,7 +6647,7 @@ module Google
       class Reaction
         include Google::Apis::Core::Hashable
       
-        # An emoji that is used as a reaction to a message.
+        # An emoji that is used as a reaction to a message or as a space avatar.
         # Corresponds to the JSON property `emoji`
         # @return [Google::Apis::ChatV1::Emoji]
         attr_accessor :emoji
@@ -6634,11 +6658,12 @@ module Google
         # @return [String]
         attr_accessor :name
       
-        # If your Chat app [authenticates as a user](https://developers.google.com/
-        # workspace/chat/authenticate-authorize-chat-user), the output for a `User`
-        # resource (such as in the Messages and Memberships APIs) only populates the `
-        # name` and `type` fields for both internal and external users, unless they are
-        # members of the space or have prior affinity with the calling user.
+        # A user in Google Chat. When returned as an output from a request, if your Chat
+        # app [authenticates as a user](https://developers.google.com/workspace/chat/
+        # authenticate-authorize-chat-user), the output for a `User` resource (such as
+        # in the Messages and Memberships APIs) only populates the `name` and `type`
+        # fields for both internal and external users, unless they are members of the
+        # space or have prior affinity with the calling user.
         # Corresponds to the JSON property `user`
         # @return [Google::Apis::ChatV1::User]
         attr_accessor :user
@@ -7257,11 +7282,12 @@ module Google
       class SlashCommandMetadata
         include Google::Apis::Core::Hashable
       
-        # If your Chat app [authenticates as a user](https://developers.google.com/
-        # workspace/chat/authenticate-authorize-chat-user), the output for a `User`
-        # resource (such as in the Messages and Memberships APIs) only populates the `
-        # name` and `type` fields for both internal and external users, unless they are
-        # members of the space or have prior affinity with the calling user.
+        # A user in Google Chat. When returned as an output from a request, if your Chat
+        # app [authenticates as a user](https://developers.google.com/workspace/chat/
+        # authenticate-authorize-chat-user), the output for a `User` resource (such as
+        # in the Messages and Memberships APIs) only populates the `name` and `type`
+        # fields for both internal and external users, unless they are members of the
+        # space or have prior affinity with the calling user.
         # Corresponds to the JSON property `bot`
         # @return [Google::Apis::ChatV1::User]
         attr_accessor :bot
@@ -7475,7 +7501,7 @@ module Google
         attr_accessor :single_user_bot_dm
         alias_method :single_user_bot_dm?, :single_user_bot_dm
       
-        # Details about the space including description and rules.
+        # Details about the space including description, rules, and avatar.
         # Corresponds to the JSON property `spaceDetails`
         # @return [Google::Apis::ChatV1::SpaceDetails]
         attr_accessor :space_details
@@ -7588,9 +7614,14 @@ module Google
         end
       end
       
-      # Details about the space including description and rules.
+      # Details about the space including description, rules, and avatar.
       class SpaceDetails
         include Google::Apis::Core::Hashable
+      
+        # An avatar.
+        # Corresponds to the JSON property `avatar`
+        # @return [Google::Apis::ChatV1::Avatar]
+        attr_accessor :avatar
       
         # Optional. A description of the space. For example, describe the space's
         # discussion topic, functional purpose, or participants. Supports up to 4,096
@@ -7611,6 +7642,7 @@ module Google
       
         # Update properties of this object
         def update!(**args)
+          @avatar = args[:avatar] if args.key?(:avatar)
           @description = args[:description] if args.key?(:description)
           @guidelines = args[:guidelines] if args.key?(:guidelines)
         end
@@ -8409,11 +8441,12 @@ module Google
         end
       end
       
-      # If your Chat app [authenticates as a user](https://developers.google.com/
-      # workspace/chat/authenticate-authorize-chat-user), the output for a `User`
-      # resource (such as in the Messages and Memberships APIs) only populates the `
-      # name` and `type` fields for both internal and external users, unless they are
-      # members of the space or have prior affinity with the calling user.
+      # A user in Google Chat. When returned as an output from a request, if your Chat
+      # app [authenticates as a user](https://developers.google.com/workspace/chat/
+      # authenticate-authorize-chat-user), the output for a `User` resource (such as
+      # in the Messages and Memberships APIs) only populates the `name` and `type`
+      # fields for both internal and external users, unless they are members of the
+      # space or have prior affinity with the calling user.
       class User
         include Google::Apis::Core::Hashable
       
@@ -8441,7 +8474,10 @@ module Google
         # @return [String]
         attr_accessor :display_name
       
-        # Unique identifier of the user's Google Workspace domain.
+        # Unique, opaque identifier of the user's Google Workspace domain, rather than a
+        # human-readable domain name such as `example.com`. This field is populated only
+        # for non-anonymous human Google Workspace users. It's empty in gRPC and omitted
+        # in JSON for Chat apps, personal Google Accounts, and anonymous users.
         # Corresponds to the JSON property `domainId`
         # @return [String]
         attr_accessor :domain_id
@@ -8511,11 +8547,12 @@ module Google
         # @return [String]
         attr_accessor :type
       
-        # If your Chat app [authenticates as a user](https://developers.google.com/
-        # workspace/chat/authenticate-authorize-chat-user), the output for a `User`
-        # resource (such as in the Messages and Memberships APIs) only populates the `
-        # name` and `type` fields for both internal and external users, unless they are
-        # members of the space or have prior affinity with the calling user.
+        # A user in Google Chat. When returned as an output from a request, if your Chat
+        # app [authenticates as a user](https://developers.google.com/workspace/chat/
+        # authenticate-authorize-chat-user), the output for a `User` resource (such as
+        # in the Messages and Memberships APIs) only populates the `name` and `type`
+        # fields for both internal and external users, unless they are members of the
+        # space or have prior affinity with the calling user.
         # Corresponds to the JSON property `user`
         # @return [Google::Apis::ChatV1::User]
         attr_accessor :user

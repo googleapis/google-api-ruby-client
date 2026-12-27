@@ -112,6 +112,12 @@ module Google
         include Google::Apis::Core::JsonObjectSupport
       end
       
+      class Avatar
+        class Representation < Google::Apis::Core::JsonRepresentation; end
+      
+        include Google::Apis::Core::JsonObjectSupport
+      end
+      
       class Button
         class Representation < Google::Apis::Core::JsonRepresentation; end
       
@@ -1406,6 +1412,14 @@ module Google
       
           property :name, as: 'name'
           property :state, as: 'state'
+        end
+      end
+      
+      class Avatar
+        # @private
+        class Representation < Google::Apis::Core::JsonRepresentation
+          property :emoji, as: 'emoji', class: Google::Apis::ChatV1::Emoji, decorator: Google::Apis::ChatV1::Emoji::Representation
+      
         end
       end
       
@@ -3159,6 +3173,8 @@ module Google
       class SpaceDetails
         # @private
         class Representation < Google::Apis::Core::JsonRepresentation
+          property :avatar, as: 'avatar', class: Google::Apis::ChatV1::Avatar, decorator: Google::Apis::ChatV1::Avatar::Representation
+      
           property :description, as: 'description'
           property :guidelines, as: 'guidelines'
         end
